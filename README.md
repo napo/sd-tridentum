@@ -57,8 +57,16 @@ Concept and prototyping phase: storyboard, comic booklet, character and
 vehicle sprites, a playable Piazza Duomo vertical slice, 2.5D scene tests
 animated travel scenes and the two on-foot routes between Piazza Duomo
 and Piazza Fiera, drawn stage by stage from real photos, exist as
-prototypes: see `prototypes/walk-routes-demo.html`. The full game build has not
-started yet.
+prototypes: see `prototypes/walk-routes-demo.html`. Also prototyped from
+real photos: the Vivane portelle that open on click
+(`prototypes/vivane-portelle.html`), the bicycle arrival at the Fersina
+following a hand-drawn route (`prototypes/fersina-bike-arrival.html`),
+Alice placing her water sensor (`prototypes/fersina-sensor.html`), the
+Trentino bus route up to the Mesiano university gate, where Alice gets
+off and walks in (`prototypes/mesiano-bus-route.html`), and the Mesiano
+classroom with the water-probe diagram on screen and a professor and
+students to talk to (`prototypes/mesiano-classroom.html`). The full game
+build has not started yet.
 
 ## Licences
 
