@@ -55,7 +55,9 @@ for the interface and the dialogues.
 
 Concept and prototyping phase: storyboard, comic booklet, character and
 vehicle sprites, a playable Piazza Duomo vertical slice, 2.5D scene tests
-and animated travel scenes exist as prototypes. The full game build has not
+animated travel scenes and the two on-foot routes between Piazza Duomo
+and Piazza Fiera, drawn stage by stage from real photos, exist as
+prototypes: see `prototypes/walk-routes-demo.html`. The full game build has not
 started yet.
 
 ## Licences
