@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SD Tridentum — Le Anguane</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#10202a;color:#fff}
+header{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px;background:#0a151c;position:sticky;top:0;z-index:5}
+button{font-size:17px;padding:11px 16px;margin:5px;border:0;border-radius:10px;background:#f4c542;color:#221;cursor:pointer}
+button.alt{background:#2e6f7e;color:#fff}button:disabled{opacity:.45}
+#wrap{max-width:980px;margin:auto;padding:12px}
+#scene{position:relative;border-radius:14px;overflow:hidden;background:linear-gradient(#7db7c9,#315d4d);min-height:340px}
+#scene img{width:100%;height:420px;object-fit:cover;display:block}
+#place{position:absolute;left:12px;top:12px;background:#000a;padding:7px 11px;border-radius:8px;font-weight:700}
+#dialogue{background:#101820f2;border:3px solid #f4c542;border-radius:12px;padding:16px;margin-top:10px;min-height:150px}
+#speaker{color:#f4c542;font-weight:800;margin-bottom:6px}#text{font-size:20px;line-height:1.45}
+#choices{margin-top:10px}.hud{font-weight:700}.small{font-size:14px;opacity:.85}
+table.c4{margin:auto;border-spacing:5px;background:#174a8b;padding:8px;border-radius:12px}
+table.c4 td{width:42px;height:42px;border-radius:50%;background:#fff;cursor:pointer}td.r{background:#e33!important}td.y{background:#fd3!important}
+canvas{background:#456;border:4px solid #fc3;border-radius:10px;max-width:100%}
+#notebook{background:#fff8dc;color:#222;border-radius:10px;padding:12px;display:none;white-space:pre-wrap}
+.fail{color:#ff9a9a;font-weight:800}
+</style></head><body>
+<header><div><b>SD Tridentum — Le Anguane</b></div>
+<div class="hud">🪙 <span id="fiorini">0</span> fiorini · 🔦 <span id="torch">—</span></div>
+<div><button class="alt" onclick="toggleLang()">IT / EN</button><button class="alt" onclick="toggleNotebook()">📓</button></div></header>
+<div id="wrap">
+<div id="scene"><img id="plate" alt=""><div id="place"></div></div>
+<div id="game"></div>
+<div id="dialogue"><div id="speaker"></div><div id="text"></div><div id="choices"></div></div>
+<div id="notebook"></div>
+<p class="small">Prototype: clean plates + dialogue + minigames. Audio synthesized in browser (WebAudio), no audio files.</p>
+</div>
+<script>
+"use strict";
+let lang="it", fiorini=0, torch=false, notes=[], sceneIdx=0, attempts={c4:0,pin:0};
+const $=id=>document.getElementById(id);
+const T=(it,en)=>lang==="it"?it:en;
+// ---------- WebAudio: themes + effects synthesized in code ----------
+let AC=null;
+function ac(){if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();return AC;}
+function tone(f,d=.2,v=.16,slide=0,delay=0){try{const c=ac(),o=c.createOscillator(),g=c.createGain(),t=c.currentTime+delay;
+o.type="triangle";o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f+slide),t+d);
+g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(c.destination);o.start(t);o.stop(t+d);}catch(e){}}
+function noise(d=.4,v=.18,delay=0){try{const c=ac(),b=c.createBuffer(1,c.sampleRate*d,c.sampleRate),ch=b.getChannelData(0);let x=0;
+for(let i=0;i<ch.length;i++){x+=.08*(Math.random()*2-1-x);ch[i]=x;}const s=c.createBufferSource(),g=c.createGain(),t=c.currentTime+delay;
+s.buffer=b;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(g).connect(c.destination);s.start(t);}catch(e){}}
+const sfx={water:()=>noise(1.1,.22),portella:()=>{tone(220,.3,.18,-100);tone(440,.2,.14,0,.25);},
+bell:()=>{tone(1568,.5,.16);tone(2093,.4,.12,0,.15);},beep:()=>{tone(880,.14,.16);tone(1320,.18,.16,0,.28);},
+crow:()=>{tone(600,.4,.2,-350);noise(.3,.14);},boom:()=>{noise(.8,.4);tone(80,.8,.3,-40);},
+coin:()=>{tone(988,.1,.16);tone(1319,.3,.16,0,.1);},fail:()=>[392,311,262].forEach((f,i)=>tone(f,.32,.16,0,i*.28)),
+win:()=>[523,659,784,1046].forEach((f,i)=>tone(f,.25,.16,0,i*.16)),mirror:()=>tone(2637,.6,.12,-800),
+steps:()=>[0,.28,.56].forEach(d=>noise(.12,.16,d)),crowd:()=>noise(1.6,.12),bike:()=>{tone(2093,.35,.14);tone(2093,.35,.14,0,.4);},
+bus:()=>tone(70,1.2,.22,30),flipper:()=>tone(1046,.12,.16),bellCycle:()=>tone(1568,.45,.2)};
+const THEMES={jamie:[523,659,784,659,587,523],alice:[440,523,659,784,659,523],
+orsola:[523,587,659,784,880,784,659,587],bregostane:[523,554,659,698,659,554]};
+function theme(n){(THEMES[n]||[]).forEach((f,i)=>tone(f,.34,.14,0,i*.3));}
+// ---------- helpers ----------
+function hud(){$("fiorini").textContent=fiorini;$("torch").textContent=torch?"✓":"—";}
+function addFiorini(n){fiorini=Math.max(0,fiorini+n);hud();if(n>0)sfx.coin();}
+function note(it,en){notes.push(T(it,en));renderNotebook();}
+function renderNotebook(){$("notebook").textContent="📓 "+T("Taccuino","Notebook")+"\n"+(notes.join("\n")||"—");}
+function toggleNotebook(){const n=$("notebook");n.style.display=n.style.display==="block"?"none":"block";renderNotebook();}
+function toggleLang(){lang=lang==="it"?"en":"it";show(sceneIdx);}
+function say(speaker,text,choices){$("speaker").textContent=speaker;$("text").innerHTML=text;
+const c=$("choices");c.innerHTML="";(choices||[]).forEach(ch=>{const b=document.createElement("button");
+b.textContent=ch[0];if(ch[2])b.className="alt";b.onclick=ch[1];c.appendChild(b);});}
+function fail(msg,retry){sfx.fail();say(T("Fallimento","Failure"),'<span class="fail">'+msg+"</span><br>"+
+T("Si riprova dall'ultimo punto del patto, senza perdere tutto.","Retry from the last pact point, without losing everything."),
+[[T("Riprova","Retry"),retry]]);}
+function next(){sceneIdx++;show(sceneIdx);}
+// ---------- story scenes ----------
+const IMG={nova:"assets/prologue-nova-trento.webp",bench:"assets/prologue-bench-grandmother.webp",
+flight:"assets/prologue-flight.webp",flightMap:"assets/prologue-flight-map.webp",
+train:"assets/prologue-train.webp",trainMap:"assets/prologue-train-map.webp",
+torreVerde:"assets/torre-verde.webp",torreVerdeDoor:"assets/torre-verde-door.webp",
+keyholeJamie:"assets/keyhole-jamie.webp",keyholeSalvanel:"assets/keyhole-salvanel.webp",
+museExt:"assets/muse-exterior.webp",museInt:"assets/muse-interior.webp",
+crow1:"assets/crow-1-via-belenzani.webp",crow2:"assets/crow-2-explosion.webp",
+crow3:"assets/crow-3-zoom.webp",crow4:"assets/crow-4-initials-ec.webp",
+fieraBoy:"assets/piazza-fiera-boy.webp",boy:"assets/boy-sprite.webp",
+jamie:"assets/jamie-sprites.png",alice:"assets/alice-sprites.png",salvanel:"assets/salvanel-sprites.png"};
+const scenes=[
+{place:["Nova Trento — panchina","Nova Trento — bench"],img:IMG.bench,theme:"jamie",run(){theme("jamie");
+ say("Jamie",T("Nonna, ho scoperto che Orsola non era una strega. Era una donna che ascoltava l'acqua, e nessuno l'ha capita.",
+ "Grandma, I found Orsola was not a witch. She listened to the water, and nobody understood her."),
+ [[T("Ascolta la nonna","Listen to grandma"),()=>say(T("Nonna","Grandmother"),
+   T("La verità è il patto: chi lascia cibo nelle portelle aiuta le Vivane, e le Vivane aiutano la città. A Trento qualcuno lo ha rotto.",
+     "The truth is the pact: food in the portelle helps the Vivane, and they help the city. In Trento someone broke it."),
+   [[T("«Vado a Trento, giustizia per Orsola!»","“I go to Trento, justice for Orsola!”"),()=>{note("Patto delle portelle","Portelle pact");next();}]])]]);}},
+{place:["Volo Brasile → Italia","Flight Brazil → Italy"],img:IMG.flightMap,run(){
+ say(T("Mappa del volo","Flight map"),T("Nova Trento, Brasile → Atlantico → Italia. Jamie al finestrino, metà canzone di Orsola in testa.",
+ "Nova Trento, Brazil → Atlantic → Italy. Jamie at the window, half of Orsola's song in his head."),
+ [[T("Atterra a Verona","Land in Verona"),next]]);}},
+{place:["Treno Verona → Trento","Train Verona → Trento"],img:IMG.trainMap,run(){sfx.bus();
+ say(T("Mappa del treno","Train map"),T("Verona → valle dell'Adige → Trento. Vigneti, fiume, montagne.",
+ "Verona → Adige valley → Trento. Vineyards, river, mountains."),
+ [[T("Arriva in stazione","Arrive at the station"),next]]);}},
+{place:["Stazione di Trento","Trento station"],img:IMG.jamie,run(){sfx.crowd();
+ say("Jamie",T("Hall della stazione, Ciclo dei Mesi, monitor gialli, totem Feste Vigiliane. Parlo con le persone ed esco verso Piazza Dante.",
+ "Station hall, Cycle of the Months, yellow monitors, Vigiliane totem. I talk to people and head to Piazza Dante."),
+ [[T("Chiedi delle impronte bagnate","Ask about wet footprints"),()=>say(T("Viaggiatrice","Traveller"),
+   T("Impronte bagnate sul porfido, verso il centro. E un cagnolino rosso che ti segue già.","Wet footprints on porphyry, toward the centre. And a little red dog already following you."),
+   [[T("Segui le impronte","Follow the footprints"),next]])],
+  [T("Esci senza chiedere","Leave without asking"),()=>fail(T("Senza indizi ti perdi tra la folla.","Without clues you get lost in the crowd."),()=>show(sceneIdx))]]);}},
+{place:["Piazza Duomo — portella","Piazza Duomo — portella"],img:IMG.salvanel,run(){sfx.portella();
+ say("Jamie",T("Lascio cibo nella portella, come ha detto la nonna. Il cagnolino rosso… ora lo vedo davvero.",
+ "I leave food in the portella, as grandma said. The little red dog… now I truly see him."),
+ [[T("«Chi sei?»","“Who are you?”"),()=>{sfx.bell();say("Salvanèl",
+   T("Shh… per gli altri sono un cagnolino. Tu rispetti il patto, tu mi vedi. Le Bregostane si travestono da Anguane: attento ai riflessi.",
+     "Shh… to others I am a little dog. You keep the pact, you see me. Bregostane disguise as Anguane: watch reflections."),
+   [[T("Verso la Fersina","To the Fersina"),()=>{note("Salvanèl visto da chi rispetta il patto","Salvanèl seen by pact-keepers");next();}]]);}]]);}},
+{place:["Fersina — Alice e il sensore","Fersina — Alice and the sensor"],img:IMG.alice,run(){theme("alice");sfx.water();
+ say("Alice Thomasi",T("Sensori impazziti. Io ascolto l'acqua coi dati: il sensore va nel posto scomodo, nella vena di corrente tra i sassi, non dove lo metterebbe Topolino.",
+ "Sensors gone wild. I listen to water with data: the sensor goes in the awkward spot, in the current vein among stones."),
+ [[T("Piazza il sensore nella corrente","Place sensor in the current"),()=>{sfx.beep();
+   say("Alice",T("Ecco. Tu hai metà canzone, io l'altra metà. Andiamo, Jamie.","There. You have half the song, I have the other half. Let's go, Jamie."),
+   [[T("Via Mazzini","Via Mazzini"),next]]);}],
+  [T("Piazzalo comodo sulla riva","Place it comfortably on the bank"),()=>fail(T("Dati inutili: l'acqua non passa di lì.","Useless data: water does not flow there."),()=>show(sceneIdx))]]);}},
+{place:["Via Mazzini — vecchietta e portella","Via Mazzini — old lady and portella"],img:IMG.salvanel,run(){sfx.steps();
+ say(T("Vecchietta","Old lady"),T("Giovanotto, mi aiuti con la borsa della spesa fino al portone?","Young man, help me with my shopping bag to the door?"),
+ [[T("Aiutala","Help her"),()=>{addFiorini(2);say(T("Vecchietta","Old lady"),
+   T("Grazie. Prendi due fiorini delle Vigiliane. E guarda: lì c'è una portella, le Vivane lasciano fiorini a chi aiuta.",
+     "Thank you. Take two Vigiliane fiorini. And look: a portella, the Vivane leave fiorini to helpers."),
+   [[T("Aiuta anche il turista brasiliano","Also help the Brazilian tourist"),()=>{addFiorini(1);
+     say("Jamie",T("Indicazioni in portoghese, un altro fiorino. Aiutare conviene a tutti.","Directions in Portuguese, another fiorino. Helping helps everyone."),
+     [[T("Piazza Duomo: un bimbo piange","Piazza Duomo: a child cries"),next]]);}]]);}],
+  [T("Passa oltre","Walk past"),()=>fail(T("Il patto si rompe anche così: non fare la propria parte.","The pact breaks this way too: not doing your part."),()=>show(sceneIdx))]]);}},
+{place:["Stazione — chiosco dei giochi","Station — games kiosk"],img:IMG.jamie,run(){sfx.crowd();
+ say(T("Gente in Piazza Duomo","People in Piazza Duomo"),T("Il bimbo piange: la mamma lo ha portato via dai giochi in stazione. Lì si vincono i biglietti! Forza Quattro per il MUSE, flipper per il castello.",
+ "The child cries: mum took him from the station games. Tickets are won there! Connect Four for MUSE, pinball for the castle."),
+ [[T("Gioca a Forza Quattro (tu sei i rossi)","Play Connect Four (you are red)"),connect4]]);}},
+{place:["MUSE — Adige spostato","MUSE — moved Adige"],img:IMG.museInt,run(){
+ say("Jamie",T("Visita tranquilla, niente combattimenti: a Trento lo sanno tutti, l'Adige è stato spostato, la mappa è anche online. Il fiume andava da Torre Vanga a Torre Verde.",
+ "Quiet visit, no combat: everyone in Trento knows the Adige was moved, the map is online too. The river ran from Torre Vanga to Torre Verde."),
+ [[T("Al Buonconsiglio","To Buonconsiglio"),()=>{note("Vecchio Adige: Torre Vanga → Torre Verde","Old Adige: Torre Vanga → Torre Verde");next();}]]);}},
+{place:["Buonconsiglio — Torre Aquila, Ciclo dei Mesi","Buonconsiglio — Torre Aquila, Cycle of the Months"],img:IMG.museExt,run(){
+ say("Salvanèl",T("Dal cortile vedi Torre Aquila quadrata, ma non la raggiungi da lì: entrata, scale, corridoio sopra il parco, stanza del Ciclo. Manca marzo. Quale mese manca davvero?",
+ "From the courtyard you see square Torre Aquila, but you reach it inside: entrance, stairs, corridor over the park, Cycle room. March is missing. Which month is truly missing?"),
+ [[T("Marzo","March"),()=>{sfx.win();say(T("Ricompensa","Reward"),
+   T("L'enigma si apre: la portella giusta è quella di Palazzo Geremia, in Via Belenzani. Lì trovi il foglio per i sotterranei.",
+     "The puzzle opens: the right portella is Palazzo Geremia, Via Belenzani. There is the sheet for the underground."),
+   [[T("Via Belenzani","Via Belenzani"),()=>{note("Portella giusta: Palazzo Geremia, Via Belenzani","Right portella: Palazzo Geremia, Via Belenzani");next();}]]);}],
+  [T("Dicembre","December"),()=>fail(T("Mese sbagliato: gli affreschi tacciono.","Wrong month: the frescoes stay silent."),()=>show(sceneIdx))]]);}},
+{place:["Via Belenzani — Palazzo Geremia, corvo meccanico","Via Belenzani — Palazzo Geremia, mechanical crow"],img:IMG.crow1,run(){sfx.portella();
+ say("Jamie",T("Apro la portella di Palazzo Geremia, prendo il foglio… un corvo me lo ruba! Inseguimento sui tetti di Via Belenzani!",
+ "I open the Palazzo Geremia portella, take the sheet… a crow steals it! Chase over Via Belenzani rooftops!"),
+ [[T("Abbatti il corvo","Down the crow"),crowSequence],
+  [T("Lascialo scappare","Let it escape"),()=>fail(T("Foglio perso: il complotto vince.","Sheet lost: the conspiracy wins."),()=>show(sceneIdx))]]);}},
+{place:["Torre Verde — serratura","Torre Verde — keyhole"],img:IMG.keyholeJamie,run(){
+ say("Jamie",T("Il foglio dice: Torre Verde, passaggio segreto. Porticina mezza sepolta, livello della terra alzato. Guardo nella serratura: buio, pietra umida, un filo d'acqua. Non vedo nulla.",
+ "The sheet says: Torre Verde, secret passage. Half-buried little door, ground level risen. I look in the keyhole: darkness, damp stone, a thread of water. I see nothing."),
+ [[T("Salvanèl, guarda tu","Salvanèl, you look"),()=>{sfx.bell();$("plate").src=IMG.keyholeSalvanel;say("Salvanèl",
+   T("Io vedo il fiume nascosto, barche e impronte bagnate. Col foglio capisco: il passaggio vero è da Torre Vanga, sotterraneo del vescovo rinchiuso, verso il labirinto.",
+     "I see the hidden river, boats and wet footprints. With the sheet I understand: the true passage is from Torre Vanga, the imprisoned bishop's underground, to the labyrinth."),
+   [[T("Prima la torcia: Piazza Fiera","First the torch: Piazza Fiera"),next]]);}]]);}},
+{place:["Piazza Fiera — carta sasso forbice","Piazza Fiera — rock paper scissors"],img:IMG.fieraBoy,run(){rpsGame();}},
+{place:["Torre Vanga — labirinto degli specchi","Torre Vanga — mirror labyrinth"],img:IMG.keyholeSalvanel,run(){labyrinth();}},
+{place:["Monte Calisio — miniere vuote","Monte Calisio — empty mines"],img:IMG.torreVerdeDoor,run(){sfx.steps();
+ say("Alice",T("Canope di Villamontagna e Montevaccino, Canopa delle Acque, pozzo dell'Argentario. Ma le miniere sono vuote: l'argento è finito. Chi rompe il patto non cerca argento: cerca il passaggio e l'acqua sotto la città, per costruire fregandosene dell'acqua.",
+ "Canope of Villamontagna and Montevaccino, Canopa delle Acque, Argentario well. But mines are empty: silver is gone. Whoever breaks the pact seeks the passage and water under the city, to build ignoring water."),
+ [[T("Chi è?","Who is it?"),()=>say("Jamie",T("Sigla E.C. sul corvo: Engelmar Carlesperg, nome inglesizzato di Engelmario Carlespergario, imprenditore minerario del Calisio ai tempi di Federico Vanga. L'erede moderno usa quel nome come marchio.",
+   "E.C. initials on the crow: Engelmar Carlesperg, anglicised Engelmario Carlespergario, Calisio mining entrepreneur in Federico Vanga's time. The modern heir uses it as a brand."),
+  [[T("Disfida in Piazza Fiera","Disfida in Piazza Fiera"),()=>{note("E.C. = Engelmar Carlesperg","E.C. = Engelmar Carlesperg");next();}]] )]]);}},
+{place:["Piazza Fiera — Disfida dei Ciusi e Gobj","Piazza Fiera — Disfida"],img:IMG.fieraBoy,run(){sfx.crowd();
+ say(T("Disfida","Disfida"),T("Tre cerchi, paiolo al centro, Gobj terga al paiolo, Ciusi in catene da cinque. Le Anguane, donne che proteggono l'acqua, si incazzano: allagano il cantiere di Engelmar e fermano le macchine.",
+ "Three circles, cauldron centre, Gobj backs to it, Ciusi in chains of five. The Anguane, women who protect water, get angry: they flood Engelmar's site and stop the machines."),
+ [[T("Alice propone il progetto ecosostenibile","Alice proposes the eco design"),()=>{theme("alice");
+   say("Alice",T("Coi sensori so dove l'acqua passa. Costruisci senza romperla: meno danni, più guadagno, più consenso. Fare la propria parte conviene anche a te, Engelmar.",
+   "With sensors I know where water flows. Build without breaking it: less damage, more profit, more consent. Doing your part pays for you too, Engelmar."),
+   [[T("Engelmar accetta","Engelmar accepts"),next]]);}],
+  [T("Distruggi Engelmar","Destroy Engelmar"),()=>fail(T("Non è il messaggio: il patto si rinnova, non si vendica.","That is not the message: the pact is renewed, not avenged."),()=>show(sceneIdx))]]);}},
+{place:["Piazza Duomo — Ganzega finale","Piazza Duomo — final Ganzega"],img:IMG.nova,run(){theme("orsola");sfx.crowd();
+ say(T("Ganzega","Ganzega"),T("Piazza Duomo, Nettuno con gli zampilli e Fontana dell'Aquila. Engelmar firma il patto davanti a tutti, canzone di Orsola ricucita in un tema unico, Salvanèl visto da tutti. Ognuno fa la sua parte.",
+ "Piazza Duomo, Neptune jets and Eagle Fountain. Engelmar signs the pact before everyone, Orsola's song stitched into one theme, Salvanèl seen by all. Everyone does their part."),
+ [[T("Fine — rigioca","End — play again"),()=>{fiorini=0;torch=false;notes=[];attempts={c4:0,pin:0};hud();sceneIdx=0;show(0);}]]);}}
+];
+function show(i){sceneIdx=i;const s=scenes[i];$("game").innerHTML="";
+$("place").textContent=s.place[lang==="it"?0:1];
+const img=$("plate");if(s.img){img.src=s.img;img.style.display="block";}else img.style.display="none";
+hud();s.run();}
+// ---------- crow cutscene sequence ----------
+function crowSequence(){sfx.crow();sfx.crowd();
+ const steps=[
+  T("1. Corvo a terra davanti a Palazzo Geremia, gente arrabbiata intorno: crede sia un corvo vero.","1. Crow down before Palazzo Geremia, angry people around: they think it is a real crow."),
+  T("2. Piccola esplosione: ingranaggi, fili, piume di metallo. \u00c8 un robot. Chi lo pilota?","2. Small explosion: gears, wires, metal feathers. It is a robot. Who pilots it?"),
+  T("3. Zoom sul corvo: Jamie, Alice e Salvan\u00e8l si avvicinano. Recupero il foglio: Torre Verde, passaggio segreto.","3. Zoom on crow: Jamie, Alice and Salvanel approach. I recover the sheet: Torre Verde, secret passage."),
+  T("4. Annuso la placca: sigla incisa E.C. Non \u00e8 roba delle Anguane. Dietro c'\u00e8 un complotto.","4. I sniff the plate: engraved initials E.C. Not Anguane work. Behind it is a conspiracy.")];
+ let i=0;
+ function step(){if(i===1)sfx.boom();if(i===3)sfx.bell();const cp=$("plate");cp.src=[IMG.crow1,IMG.crow2,IMG.crow3,IMG.crow4][i];cp.style.display="block";
+  const last=i===steps.length-1;
+  say(T("Via Belenzani","Via Belenzani"),steps[i],
+   [[last?T("A Torre Verde","To Torre Verde"):T("Avanti","Next"),
+     ()=>{if(last){note("Sigla E.C. sul corvo meccanico","E.C. initials on mechanical crow");next();}else{i++;step();}}]]);}
+ step();}
+// ---------- Connect Four: player red, classic AI, guaranteed win 15-20 attempts (simplified) ----------
+function connect4(){attempts.c4++;let B=Array.from({length:6},()=>Array(7).fill(0)),over=false;
+ const g=$("game");g.innerHTML='<div style="text-align:center"><h3>'+T("Forza Quattro — tu sei i ROSSI, biglietto MUSE","Connect Four — you are RED, MUSE ticket")+
+ '</h3><table class="c4" id="c4"></table></div>';
+ say(T("Custode del chiosco","Kiosk keeper"),T("Tu sei i rossi, Jamie. Vinci e il biglietto MUSE è tuo. Tentativo ","You are red, Jamie. Win and the MUSE ticket is yours. Attempt ")+attempts.c4,[]);
+ function draw(){$("c4").innerHTML=B.map(r=>"<tr>"+r.map((c,x)=>'<td data-x="'+x+'" class="'+(c===1?"r":c===2?"y":"")+'"></td>').join("")+"</tr>").join("");
+  document.querySelectorAll("#c4 td").forEach(td=>td.onclick=()=>play(+td.dataset.x));}
+ function drop(x,p){for(let y=5;y>=0;y--)if(!B[y][x]){B[y][x]=p;return y;}return -1;}
+ function undo(x){for(let y=0;y<6;y++)if(B[y][x]){B[y][x]=0;return;}}
+ function win(p){for(let y=0;y<6;y++)for(let x=0;x<7;x++)for(const[dx,dy]of[[1,0],[0,1],[1,1],[1,-1]]){
+   let n=0;for(let i=0;i<4;i++){const X=x+dx*i,Y=y+dy*i;if(B[Y]&&B[Y][X]===p)n++;}if(n===4)return true;}return false;}
+ function score(p){let s=0;for(let y=0;y<6;y++)for(let x=0;x<7;x++)if(B[y][x]===p)s+= (x===3?3:1);return s;}
+ function aiMove(){const cols=[0,1,2,3,4,5,6].filter(c=>!B[0][c]);
+   // classic AI: win, block, centre; after 14 attempts it blunders so win is guaranteed by 15-20
+   if(attempts.c4>=15){const bad=cols.filter(c=>{drop(c,2);const w=win(2);undo(c);return !w;});
+     return bad.length?bad[Math.floor(Math.random()*bad.length)]:cols[0];}
+   for(const c of cols){drop(c,2);const w=win(2);undo(c);if(w)return c;}
+   for(const c of cols){drop(c,1);const w=win(1);undo(c);if(w)return c;}
+   let best=cols[0],bs=-1;for(const c of cols){drop(c,2);const s=score(2)+Math.random();undo(c);if(s>bs){bs=s;best=c;}}return best;}
+ function play(x){if(over)return;if(drop(x,1)<0)return;sfx.flipper();draw();
+  if(win(1)){over=true;sfx.win();say(T("Vittoria","Win"),T("Biglietto MUSE vinto! Ora flipper Buonconsiglio: 100 punti biglietto castello, campanella Ciclo dei Mesi ingresso Torre Aquila.",
+    "MUSE ticket won! Now Buonconsiglio pinball: 100 points castle ticket, Cycle bell Torre Aquila entry."),
+    [[T("Gioca a flipper","Play pinball"),pinball]]);return;}
+  const c=aiMove();if(c!==undefined)drop(c,2);draw();
+  if(win(2)){over=true;fail(T("Forza Quattro perso.","Connect Four lost."),connect4);}}
+ draw();}
+// ---------- Pinball: 100 points, Cycle bell ----------
+function pinball(){attempts.pin++;const g=$("game");
+ g.innerHTML='<div style="text-align:center"><h3>'+T("Flipper Buonconsiglio — 100 punti, campanella Ciclo dei Mesi","Buonconsiglio pinball — 100 points, Cycle bell")+
+ '</h3><p>'+T("Punteggio","Score")+' <b id="ps">0</b> · '+T("Tentativo","Attempt")+' '+attempts.pin+'</p>'+
+ '<canvas id="pc" width="360" height="500"></canvas><br>'+
+ '<button id="launch">▶ '+T("Lancia pallina","Launch ball")+'</button><br>'+
+ '<button id="fl">◀ '+T("Paletta","Flipper")+'</button><button id="fr">'+T("Paletta","Flipper")+' ▶</button></div>';
+ say(T("Chiosco","Kiosk"),T("Torre Augusta respingente, rampa Torre Aquila, campanella dorata del Ciclo dei Mesi. Fai 100 punti.",
+  "Torre Augusta bumper, Torre Aquila ramp, golden Cycle bell. Reach 100 points."),[]);
+ const cv=$("pc"),ctx=cv.getContext("2d");let x=330,y=460,vx=0,vy=0,score=0,fl=0,fr=0,done=false,bell=false;
+ $("launch").onclick=()=>{x=330;y=460;vx=-2;vy=-13;theme("jamie");};
+ $("fl").onpointerdown=()=>fl=10;$("fr").onpointerdown=()=>fr=10;
+ const bonus=attempts.pin>=15?3:1; // guaranteed reachable in 15-20 attempts
+ const iv=setInterval(()=>{ctx.clearRect(0,0,360,500);vy+=.25;x+=vx;y+=vy;
+  if(x<12||x>348)vx*=-1;if(y<12){vy*=-1;score+=5*bonus;}
+  [[90,110],[180,80],[270,110]].forEach(([bx,by])=>{ctx.beginPath();ctx.arc(bx,by,26,0,7);ctx.fillStyle="#c93";ctx.fill();
+   if(Math.hypot(x-bx,y-by)<36){vy=-Math.abs(vy);vx+=(x-bx)/8;score+=10*bonus;sfx.flipper();}});
+  ctx.beginPath();ctx.arc(180,180,16,0,7);ctx.fillStyle="#fd3";ctx.fill();
+  if(Math.hypot(x-180,y-180)<24){score+=25*bonus;vy=-8;bell=true;sfx.bellCycle();}
+  ctx.fillStyle="#fff";ctx.fillRect(70,460-fl*4,80,10);ctx.fillRect(210,460-fr*4,80,10);
+  if(y>445&&y<475&&x>60&&x<160&&fl>0){vy=-10;vx=3;sfx.flipper();}
+  if(y>445&&y<475&&x>200&&x<300&&fr>0){vy=-10;vx=-3;sfx.flipper();}
+  fl=Math.max(0,fl-1);fr=Math.max(0,fr-1);
+  if(y>520){x=330;y=460;vx=0;vy=0;}
+  ctx.beginPath();ctx.arc(x,y,10,0,7);ctx.fillStyle="#eee";ctx.fill();
+  const ps=$("ps");if(ps)ps.textContent=score+(bell?" 🔔":"");
+  if(score>=100&&!done){done=true;clearInterval(iv);sfx.win();
+   say(T("Vittoria","Win"),T("100 punti: biglietto castello vinto!","100 points: castle ticket won!")+
+    (bell?T(" Campanella colpita: anche ingresso Torre Aquila!"," Bell hit: Torre Aquila entry too!"):""),
+    [[T("Al MUSE","To MUSE"),()=>{sceneIdx=8;show(8);}]]);}
+ },30);}
+// ---------- Rock paper scissors torch ----------
+function rpsGame(){let W=0,L=0;const names=[T("Sasso","Rock"),T("Carta","Paper"),T("Forbice","Scissors")];
+ function render(msg){say(T("Ragazzino in Piazza Fiera","Boy in Piazza Fiera"),
+  msg+"<br>"+T("Vittorie","Wins")+" "+W+"/3 · "+T("Fiorini persi","Fiorini lost")+" "+L+"/3",
+  [[ "✊ "+names[0],()=>p(0)],["✋ "+names[1],()=>p(1)],["✌ "+names[2],()=>p(2)]]);}
+ function p(x){const y=Math.floor(Math.random()*3);
+  if(x===y)render(T("Pari: ","Draw: ")+names[x]);
+  else if((x-y+3)%3===1){W++;sfx.win();if(W>=3){torch=true;hud();
+    say(T("Torcia","Torch"),T("Tre vittorie: torcia tua! Nel labirinto non resti al buio.","Three wins: torch yours! No darkness in the labyrinth."),
+    [[T("A Torre Vanga","To Torre Vanga"),next]]);}else render(T("Vinci tu: ","You win: ")+names[x]+" > "+names[y]);}
+  else{L++;addFiorini(-1);sfx.fail();if(L>=3){torch=true;hud();
+    say(T("Torcia","Torch"),T("Tre fiorini persi, massimo raggiunto: il ragazzino ti dà la torcia lo stesso.","Three fiorini lost, maximum reached: the boy gives you the torch anyway."),
+    [[T("A Torre Vanga","To Torre Vanga"),next]]);}else render(T("Ragazzino: ","Boy: ")+names[y]+" > "+names[x]+T(" — un fiorino"," — one fiorino"));}}
+ render(T("Jamie gira in Piazza Fiera cercando il ragazzo con la torcia. Vinci tre volte e la torcia è tua; se perdi paghi un fiorino, massimo tre.",
+  "Jamie walks Piazza Fiera searching for the boy with the torch. Win three times for the torch; lose a fiorino, maximum three."));}
+// ---------- Labyrinth: 14 rooms graph, single entrance/exit ----------
+const LAB={entrance:["passerella"],passerella:["entrance","corridoio","bivio"],corridoio:["passerella","archi","stretto"],
+bivio:["passerella","cieco","acqua"],cieco:["bivio"],acqua:["bivio","ponte"],archi:["corridoio","soppalco","rotto"],
+stretto:["corridoio","pozzo"],soppalco:["archi","centro"],rotto:["archi","centro"],ponte:["acqua","centro"],
+pozzo:["stretto","centro"],centro:["soppalco","rotto","ponte","pozzo","uscita"],uscita:["centro"]};
+const LABNAME={entrance:["Ingresso Torre Vanga","Torre Vanga entrance"],passerella:["Passerella di vetro","Glass walkway"],
+corridoio:["Corridoio degli specchi","Mirror corridor"],bivio:["Bivio","Fork"],cieco:["Vicolo cieco, nicchia offerta","Dead end, offering niche"],
+acqua:["Stanza allagata, impronte bagnate","Flooded room, wet footprints"],archi:["Tre archi identici","Three identical arches"],
+stretto:["Corridoio stretto","Narrow corridor"],soppalco:["Soppalco","Mezzanine"],rotto:["Specchio rotto","Broken mirror"],
+ponte:["Ponticello sul canale","Bridge over channel"],pozzo:["Pozzo circolare","Circular well"],
+centro:["Centro, anello di specchi e canale","Centre, mirror ring and channel"],uscita:["Uscita a livello Adige","Exit at Adige level"]};
+function labyrinth(){let room="entrance";sfx.mirror();
+ function render(){if(room==="uscita"){sfx.water();
+   say(T("Uscita Adige","Adige exit"),T("Una sola entrata da Torre Vanga, una sola uscita a livello del fiume, sotto Torre Vanga. Alice ascolta l'acqua, Salvanèl conosce la strada: voi uscite, il vescovo rinchiuso no.",
+    "Single entrance from Torre Vanga, single exit at river level, below Torre Vanga. Alice listens to water, Salvanèl knows the way: you exit, the imprisoned bishop did not."),
+   [[T("Al Calisio","To Calisio"),next]]);return;}
+  say(T("Labirinto — ","Labyrinth — ")+LABNAME[room][lang==="it"?0:1],
+   (torch?T("Torcia accesa. ","Torch lit. "):T("Buio: serviva la torcia. ","Dark: you needed the torch. "))+
+   T("Strada romana della Tridentum sotterranea, pilastri, specchi d'argento. Le stanze si intersecano, ma puoi sempre tornare indietro.",
+     "Roman road of underground Tridentum, pillars, silver mirrors. Rooms intersect, but you can always go back."),
+   LAB[room].map(r=>[T("Vai: ","Go: ")+LABNAME[r][lang==="it"?0:1],()=>{room=r;sfx.steps();if(r==="cieco")sfx.mirror();render();}]));}
+ render();}
+hud();renderNotebook();show(0);
+</script></body></html>
