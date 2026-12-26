@@ -37,7 +37,7 @@ const act4 = {
   // Piazza Duomo, coming from the eagle: she crosses the square and runs behind the tower.
   start(s) {
     if (!G.sworn || G.chase || s.moving || UI.busy() || runner.path) return; UI.panel = true; Sound.music("chase"); s.player.dir = "right"; s.eyes = false; hud();
-    s.watch = runner; runner.run([[236, 364], [600, 368], [790, 420], [955, 458]], () => { scene.watch = null; UI.panel = false; UI.say([["salvanel", "ca1"], ["jamie", "ca2"]], () => { set({ chase: true }); scene.target = { x: 900, y: 452 }; }); });
+    s.watch = runner; runner.run([[446, 366], [600, 368], [790, 420], [955, 458]], () => { scene.watch = null; UI.panel = false; UI.say([["salvanel", "ca1"], ["jamie", "ca2"]], () => { set({ chase: true }); scene.target = { x: 900, y: 452 }; }); });
   },
   arrive(s) {
     if (G.fiera || s.moving || UI.busy() || runner.path || s.player.y > 494) return; UI.panel = true;

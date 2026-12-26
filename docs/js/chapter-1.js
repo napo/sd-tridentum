@@ -1,9 +1,9 @@
 // Chapter 1: the arrival (station, Piazza Dante) and scene 1, Piazza Duomo. Story in docs/chapter-1-script.md, sources in docs/legends.md.
 const $ = id => document.getElementById(id), SAVE = "sd-tridentum-chapter-1";
-const fresh = () => ({ lang: 0, mute: false, coins: 0, prints: false, witness: false, tourist: 0, milk: false, met: false, eagle: false, opened: false, end: false, place: "platform", way: false, poster: false, dante: false, negrelli: false, trail: false, square: false, friend: false, spilt: false, seen: false, glow: false, spirits: false, awake: false, tale1: false, tale2: false, veil: false, dim: false, sworn: false, chase: false, two: false, angu: false, bread: false, hunt: 0, fiera: false, chain: false, pot: false, mask: false, told: false, choice: "", called: false, river: false, months: false, guide: [], galasso: false, x: 0, y: 0 });
+const fresh = () => ({ lang: 0, mute: false, coins: 0, prints: false, witness: false, tourist: 0, milk: false, met: false, eagle: false, opened: false, end: false, place: "platform", way: false, poster: false, dante: false, negrelli: false, trail: false, square: false, friend: false, spilt: false, seen: false, glow: false, spirits: false, awake: false, tale1: false, tale2: false, veil: false, dim: false, sworn: false, chase: false, two: false, angu: false, bread: false, hunt: 0, fiera: false, chain: false, pot: false, mask: false, told: false, choice: "", called: false, river: false, been: [], travel: false, months: false, guide: [], galasso: false, x: 0, y: 0 });
 let G = fresh(); try { const s = JSON.parse(localStorage.getItem(SAVE)); if (s && typeof s === "object") G = { ...G, ...s, place: s.place || (s.opened ? "duomo" : "platform") }; if (G.place === "duomo") G.square = true; if (G.end && G.spirits && !G.awake) Object.assign(G, { end: false, awake: true, place: "eagle", x: 500, y: 440 }); if (G.end && G.sworn && !G.river) G.end = false; if (G.end && !G.friend) Object.assign(G, { end: false, witness: true, milk: true, square: true, place: "duomo", x: 120, y: 366 }); if (!G.square && G.place === "dante" && G.x > 960) G.x = 0; } catch (_) {}
 if (G.tourist === 2) G.tourist = 3; // he was wandering when the page was closed
-const save = () => { if (scene && !scene.moving && scene.def === PLACES[G.place]) { G.x = Math.round(scene.player.x); G.y = Math.round(scene.player.y); } try { localStorage.setItem(SAVE, JSON.stringify(G)); } catch (_) {} };
+const save = () => { if (scene && !scene.moving && scene.def === PLACES[G.place]) { G.x = Math.round(scene.player.x); G.y = Math.round(scene.player.y); } try { localStorage.setItem(SAVE, JSON.stringify(G)); } catch (_) {} Start.keep(); };
 const t = k => (Array.isArray(k) ? k : TEXT[k])[G.lang];
 
 // ---- sound (js/sound.js)
@@ -129,22 +129,29 @@ const act = {
 };
 
 // ---- opening: three pictures, one tap each
+// The prologue. The four pictures of the tales (ship, vivane, bregostane, orsola) are provisional: shadow theatre until the drawn ones arrive, same names.
+const BENCH = "assets/plates/opening-bench-grandmother.webp", tale = n => "assets/plates/opening-" + n + ".webp";
 const OPENING = [
-  { src: "assets/plates/opening-bench-grandmother.webp", title: "oOpening", from: [.62, .3, 1], to: [.78, .84, 2.3], secs: 7, up: true, lines: [["grandma", "i1"], ["grandma", "i2"], ["jamie", "i3"]] },
-  { src: "assets/plates/opening-flight.webp", title: "oFlight", from: [.3, .5, 1.15], to: [.42, .5, 1], secs: 6, lines: [["jamie", "i4"]] },
+  { src: BENCH, title: "oOpening", where: "wNova", from: [.62, .3, 1], to: [.78, .84, 2.3], secs: 8, up: true, lines: [["grandma", "pr1"], ["jamie", "pr2"]] },
+  { src: tale("ship"), title: "oOpening", where: "wShip", from: [.3, .5, 1.05], to: [.5, .5, 1.05], secs: 9, up: true, lines: [["grandma", "pr3"], ["grandma", "pr4"]] },
+  { src: tale("vivane"), title: "oOpening", where: "wStream", from: [.36, .5, 1.02], to: [.6, .5, 1.1], secs: 8, up: true, lines: [["grandma", "pr5"], ["grandma", "pr6"]] },
+  { src: tale("bregostane"), title: "oOpening", from: [.7, .6, 1.1], to: [.34, .6, 1.1], secs: 8, up: true, lines: [["grandma", "pr7"], ["grandma", "pr8"]] },
+  { src: tale("orsola"), title: "oOpening", where: "wOrsola", from: [.74, .6, 1.1], to: [.32, .6, 1.15], secs: 8, up: true, lines: [["grandma", "pr9"], ["grandma", "pr10"]] },
+  { src: BENCH, title: "oOpening", from: [.78, .84, 2.2], to: [.84, .9, 3], secs: 9, up: true, lines: [["grandma", "pr11"], ["grandma", "pr12"], ["jamie", "pr13"], ["jamie", "pr14"], ["grandma", "pr15"]] },
+  { src: "assets/plates/opening-flight.webp", title: "oFlight", from: [.3, .5, 1.15], to: [.42, .5, 1], secs: 6, lines: [["jamie", "i4"], ["jamie", "pr16"]] },
   { src: "assets/plates/opening-train-map.webp", title: "oTrain", from: [.52, 1, 1.7], to: [.52, 0, 1.7], secs: 8, lines: [["jamie", "i6"]] },
-  { src: "assets/plates/opening-train.webp", title: "oTrain", from: [.36, .5, 1], to: [.45, .5, 1.12], secs: 6, lines: [["jamie", "i5"]] }];
+  { src: "assets/plates/opening-train.webp", title: "oTrain", where: "wTrain", from: [.36, .5, 1], to: [.45, .5, 1.12], secs: 6, lines: [["jamie", "i5"]] }];
 let opening = -1;
 function openingStep(n) {
   if (n >= OPENING.length) return openingEnd();
-  opening = n; const o = OPENING[n]; scene.full = { ...o }; Sound.music("travel"); $("skip").hidden = false; $("skip").classList.toggle("low", !!o.up); hud(); UI.say(o.lines, () => openingStep(n + 1));
+  opening = n; const o = OPENING[n]; scene.full = { ...o, secs: o.secs * (scene.vh > scene.vw ? .55 : 1) }; Sound.music("travel"); $("skip").hidden = false; $("skip").classList.toggle("low", !!o.up); $("where").textContent = o.where ? t(o.where) : ""; $("where").classList.toggle("on", !!o.where); $("where").classList.toggle("low", !!o.up); hud(); UI.say(o.lines, () => openingStep(n + 1));
 }
-function openingEnd() { if (opening < 0) return; opening = -1; UI.queue = []; UI.done = null; UI.hide(); $("skip").hidden = true; set({ opened: true }); go("platform"); }
+function openingEnd() { if (opening < 0) return; opening = -1; $("where").classList.remove("on"); UI.queue = []; UI.done = null; UI.hide(); $("skip").hidden = true; set({ opened: true }); go("platform", "wTrento"); }
 
 // ---- the wet print: pixel shape used on the ground and in the close-up
 const SOLE = ["..####..", ".######.", "########", "#.##.##.", "########", "##.##.##", "########", ".######.", "..####..", "..####..", ".######.", ".#.##.#.", ".######.", "..####.."];
 function sole(x, px, py, s, sy, alpha, flip) { if (scene.eyes) { scene.glow(px, py, 9 * s, .16); alpha = .5; } x.fillStyle = "rgba(150,226,255," + alpha + ")"; SOLE.forEach((r, j) => [...r].forEach((c, i) => { if (c === "#") x.fillRect(px + ((flip ? 7 - i : i) - 4) * s, py + (j - 7) * sy, s + .2, sy + .2); })); }
-const TRAIL = [[420, 456], [452, 450], [486, 455], [518, 445], [549, 440], [574, 424], [583, 405], [572, 387], [548, 375], [518, 368], [486, 366], [456, 363], [150, 366], [176, 363]].reverse(); // from Via Belenzani, round the Neptune
+const TRAIL = [[420, 456], [452, 450], [486, 455], [518, 445], [549, 440], [574, 424], [583, 405], [572, 387], [548, 375], [518, 368], [486, 366], [456, 363], [432, 364]].reverse(); // from the Eagle Fountain at the corner of Via Belenzani, round the Neptune
 function under(x, s) { TRAIL.forEach(([a, b], i) => sole(x, a, b, 1.5, .75, (.42 + .16 * Math.sin(s.time * 1.6 - i * .6)).toFixed(2), i % 2)); }
 function drawPrint(x, vw, vh) { const w = 170, h = 210, a = vw / 2 - w / 2, b = $("talk").classList.contains("up") ? vh - h - 16 : 60; x.fillStyle = "#1b2140"; x.strokeStyle = "#f4c542"; x.lineWidth = 3; x.beginPath(); x.roundRect(a, b, w, h, 10); x.fill(); x.stroke(); for (let j = 0; j < 7; j++) for (let i = 0; i < 6; i++) { x.fillStyle = (i + j) % 2 ? "#3a3558" : "#443d64"; x.beginPath(); x.roundRect(a + 7 + i * 26 + (j % 2 ? 2 : 0), b + 8 + j * 28, 24, 25, 4); x.fill(); } sole(x, vw / 2, b + h / 2, 13, 13, .92, false); }
 
@@ -154,6 +161,13 @@ const pick = k => { const l = CHATTER[k]; let n; do n = Math.floor(Math.random()
 const phrase = k => CHATTER[k] ? pick(G.friend && k !== "bSeller" && k !== "bOfficer" && Math.random() < .4 ? (G.chase && !G.fiera && Math.random() < .7 ? "ran" : "cute") : k) : k;
 const gone = { x: 214, y: 362 }, home = { x: 690, y: 402 };
 const barkNear = (a, k, r = 170) => { a.b = (a.b || 1 + Math.random() * 3) - scene.dtBark; if (a.b <= 0) { a.b = 7 + Math.random() * 4; if (Math.hypot(scene.player.x - a.x, scene.player.y - a.y) < r) { const say = phrase(k); if (scene.bark(a, { toString: () => t(say) })) { if (k === "bEagle") Sound.drip(); if (k === "bDog" || k === "bDogman") Sound.bark(); } } } };
+// The Brazilian tourist asks everybody whether they speak Portuguese. Nobody does, except Jamie.
+function lostTalk(a, dt) {
+  a.ask = (a.ask === undefined ? 1.5 : a.ask) - dt; if (a.ask > 0 || UI.busy() || scene.moving) return; a.ask = 5.5 + Math.random() * 3; if (Math.hypot(scene.player.x - a.x, scene.player.y - a.y) > 430) return;
+  const far = b => Math.hypot(b.x - a.x, b.y - a.y), who = scene.actors.filter(b => b.chat && scene.shown(b) && b.x > 20 && b.x < 940 && far(b) < 190).sort((p, q) => far(p) - far(q))[0], say = (b, l, s) => { scene.barks = scene.barks.filter(q => q.a !== a && q.a !== b); scene.barks.push({ a: b, text: { toString: () => t(l) }, t: s }); };
+  say(a, Math.random() < .65 ? CHATTER.bTourist[7] : pick("bTourist"), 2.8); if (!who) return; a.dir = who.x < a.x ? "left" : "right"; a.wait = 5; who.rest = 5;
+  setTimeout(() => { if (UI.busy() || scene.moving || scene.def !== PIAZZA || !scene.shown(who)) return; who.rest = 3; who.moving = false; who.dir = a.x < who.x ? "left" : "right"; say(who, pick("noPort"), 2.9); }, 2400);
+}
 // Citizens strolling: they follow their points back and forth, resting at each end.
 function stroll(sprite, size, speed, pts, bark, start = 0, more = {}) {
   let this_; return this_ = { ...more, chat: () => { const say = phrase(bark); scene.barks = scene.barks.filter(b => b.a.sprite !== sprite); scene.bark(this_, { toString: () => t(say) }); }, id: more.id || sprite, sprite, size, x: pts[0][0], y: pts[0][1], step: 0, n: 1, way: 1, rest: start, tick(dt) {
@@ -184,13 +198,13 @@ const actors = [
       const dx = to.x - this.x, dy = to.y - this.y, d = Math.hypot(dx, dy); this.moving = false;
       if (UI.busy()) return;
       if (d > 3) { const v = Math.min(d, 85 * dt); this.x += dx / d * v; this.y += dy / d * v; this.moving = true; this.step += dt * 8; this.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? "left" : "right") : (dy < 0 ? "back" : "front"); this.away = false; }
-      else if (leaving && to === gone) this.away = true; else if (to !== home) this.x = leaving ? 589 : 581; else { this.away = false; wander(this, dt); if (this.use) barkNear(this, "bTourist"); }
+      else if (leaving && to === gone) this.away = true; else if (to !== home) this.x = leaving ? 589 : 581; else { this.away = false; wander(this, dt); if (this.use) lostTalk(this, dt); }
     } },
   { id: "seller", x: 893, y: 459, sprite: "seller", only: "front", stand: [885, 488], reach: 66, use: act.seller, tick() { if (!G.milk) barkNear(this, "bSeller"); } },
   { id: "portella", x: 100, y: 358, tall: 48, wide: 60, stand: [104, 366], reach: 34, use: act.portella, hidden: () => !G.witness || G.friend },
   { id: "dog", x: 58, y: 368, sprite: "dog", only: "right", size: .5, use: act.dog, reach: 26, hidden: () => !G.milk || G.friend, tick() { barkNear(this, "bDog", 200); } },
   info("cazuffi", [400, 110, 640, 290], [560, 165]),
-  { id: "corner", x: 190, y: 362, box: [146, 292, 262, 370], mark: [190, 292], stand: [206, 365], reach: 34, use: () => go("eagle", null, { x: 880, y: 500, dir: "left" }), tick() { if (!G.eagle) barkNear(this, "bEagle", 420); }, tall: 62 }, // to the Eagle Fountain and Via Belenzani
+  { id: "corner", x: 414, y: 361, box: [386, 280, 446, 368], mark: [414, 288], stand: [440, 365], reach: 34, use: () => go("eagle", null, { x: 880, y: 500, dir: "left" }), tick() { if (!G.eagle) barkNear(this, "bEagle", 420); }, tall: 62 }, // to the Eagle Fountain and Via Belenzani
   { id: "neptune", x: 285, y: 440, box: [225, 120, 385, 300], mark: [300, 120], stand: [285, 452], reach: 44, first: () => G.glow && !G.spirits, use: act.neptune }
 ];
 // Real Anguane in the Neptune fountain: only the Salvanèl's eyes see them.
@@ -206,12 +220,12 @@ function anguane(x, s) {
 const PIAZZA = {
   secret: (x, s) => { s.glow(100, 345, 34 + Math.sin(s.time * 2) * 3, .7, "255,205,110"); anguane(x, s); },
   tick: (dt, s) => { act4.start(s); Sound.stream(s.full ? .15 : Math.max(.12, 1 - Math.hypot(s.player.x - 280, s.player.y - 420) / 520)); },
-  plate: P + "piazza-duomo-large.webp", zoom: 1.25, also: [...["jamie", "lady", "traveller", "seller", "dog"].map(n => "assets/sprites/chapter-1/face-" + n + ".webp")], start: { x: 206, y: 364, dir: "right" }, actors, under,
+  plate: P + "piazza-duomo-large.webp", zoom: 1.25, also: [...["jamie", "lady", "traveller", "seller", "dog"].map(n => "assets/sprites/chapter-1/face-" + n + ".webp")], start: { x: 452, y: 367, dir: "right" }, actors, under,
   scale: y => 40 + (Math.max(355, y) - 355) / 150 * 62,
   strip: x => [x < 700 ? 362 : x < 790 ? 380 : 392, 512],
   behind: p => p.y < 400 && p.x > 20 && p.x < 520,
   solids: [{ x: 272, y: 405, rx: 256, ry: 37 }, { x: 893, y: 464, rx: 66, ry: 16 }],
-  layers: [{ src: P + "duomo-fountain.webp", y: 420, x: 0, top: 0, w: 540, h: 450 }, { src: P + "duomo-eagle.webp", y: 361, x: 154, top: 300, w: 30, h: 62 }, { src: P + "duomo-stall.webp", y: 466, x: 828, top: 358, w: 126, h: 110 }]
+  layers: [{ src: P + "duomo-fountain.webp", y: 420, x: 0, top: 0, w: 540, h: 450 }, { src: P + "duomo-eagle.webp", y: 361, x: 398, top: 298, w: 31, h: 63 }, { src: P + "duomo-stall.webp", y: 466, x: 828, top: 358, w: 126, h: 110 }]
 };
 
 let birdIn = 2; const birds = dt => { if ((birdIn -= dt) < 0) { birdIn = 3 + Math.random() * 6; Sound.bird(); } };
@@ -223,7 +237,7 @@ const PLATFORM = {
   plate: P + "arrival-platform.webp", zoom: 1.12, light: DAY, start: { x: 792, y: 404 }, also: [...OPENING.map(o => o.src), ...["jamie", "grandma"].map(n => "assets/sprites/chapter-1/face-" + n + ".webp")],
   scale: y => 8 + (y - 345) * .72, sides: [590, 935], strip: edge([[600, 519], [640, 497], [775, 402], [862, 402], [868, 494], [960, 494]]), solids: [], layers: [],
   actors: [{ id: "sign", far: true, x: 462, y: 290, box: [430, 245, 512, 305], mark: [478, 248], stand: [650, 505], reach: 70, use: act.sign },
-    ...crowd([1, [[846, 456], [856, 446]], 20], [22, [[848, 400], [862, 420], [858, 486], [850, 516]], 44], [27, [[858, 408], [862, 470], [900, 515]], 34], [20, [[640, 512], [700, 500], [760, 512]], 50], [8, [[840, 402], [856, 440], [820, 515]], 62], [28, [[676, 498], [677, 498]]], [2, [[700, 512], [780, 470], [846, 404]], 50], [18, [[852, 396], [860, 430], [861, 430]], 50], [14, [[880, 516], [858, 470], [846, 400]], 46]), way("right", [922, 508], [930, 440], () => go("hall"))]
+    ...crowd([1, [[846, 456], [856, 446]], 20], [22, [[848, 400], [862, 420], [858, 486], [850, 516]], 44], [27, [[858, 408], [862, 470], [900, 515]], 34], [20, [[640, 512], [700, 500], [760, 512]], 50], [8, [[840, 402], [856, 440], [820, 515]], 62], [28, [[676, 498], [677, 498]]], [2, [[700, 512], [780, 470], [846, 404]], 50], [25, [[852, 396], [860, 430], [861, 430]], 50], [14, [[880, 516], [858, 470], [846, 400]], 46]), way("right", [922, 508], [930, 440], () => go("hall"))]
 };
 const HALL = {
   plate: P + "arrival-hall.webp", zoom: 1.12, light: "rgba(30,34,110,.24)", start: { x: 70, y: 500 }, also: ["assets/sprites/chapter-1/face-jamie.webp", P + "arrival-from-above.webp"],
@@ -231,7 +245,7 @@ const HALL = {
   actors: [
     { ...info("mosaics", [0, 0, 480, 190], [285, 200]), use: () => guide("mosaics", G.months ? [] : [["jamie", "g3"], ["jamie", "g4"]]) },
     { id: "poster", far: true, x: 555, y: 405, box: [522, 245, 580, 410], mark: [552, 240], stand: [672, 432], reach: 60, use: act.poster },
-    ...crowd([17, [[700, 376], [715, 420], [745, 500], [820, 512]], 64], [3, [[760, 376], [770, 440], [700, 500], [300, 505], [-60, 512]], 54], [4, [[180, 440], [181, 440]]], [15, [[-60, 505], [250, 500], [560, 508], [780, 500]], 32], [30, [[730, 380], [700, 440], [660, 505], [420, 512]], 66], [9, [[-70, 498], [300, 494], [640, 498], [790, 508]], 56], [29, [[690, 402], [691, 402]]], [24, [[715, 378], [690, 392], [680, 440], [690, 500]], 48], [21, [[770, 380], [745, 460], [600, 500], [330, 508]], 46], [16, [[232, 432], [233, 432]]], [23, [[745, 374], [760, 420], [720, 512], [120, 515], [-60, 516]], 66], [12, [[700, 372], [740, 400], [780, 470]], 48], [7, [[-60, 516], [420, 514], [800, 516]], 60], [1, [[660, 480], [700, 470]], 18]),
+    ...crowd([17, [[700, 376], [715, 420], [745, 500], [820, 512]], 64], [3, [[760, 376], [770, 440], [700, 500], [300, 505], [-60, 512]], 54], ["c24", [[180, 440], [181, 440]]], [15, [[-60, 505], [250, 500], [560, 508], [780, 500]], 32], [30, [[730, 380], [700, 440], [660, 505], [420, 512]], 66], [10, [[-70, 498], [300, 494], [640, 498], [790, 508]], 56], [29, [[690, 402], [691, 402]]], [24, [[715, 378], [690, 392], [680, 440], [690, 500]], 48], [21, [[770, 380], [745, 460], [600, 500], [330, 508]], 46], [16, [[232, 432], [233, 432]]], [23, [[745, 374], [760, 420], [720, 512], [120, 515], [-60, 516]], 66], [12, [[700, 372], [740, 400], [780, 470]], 48], [7, [[-60, 516], [420, 514], [800, 516]], 60]),
     way("right", [846, 508], [858, 440], () => { scene.full = { src: P + "arrival-from-above.webp", from: [.12, .7, 1], to: [.75, .5, 1], secs: 7 }; UI.say([["jamie", "g2"]], () => go("exterior")); })]
 };
 const EXTERIOR = {
@@ -242,7 +256,7 @@ const EXTERIOR = {
     { id: "poster", far: true, x: 392, y: 314, box: [360, 205, 424, 318], mark: [392, 200], stand: [392, 332], reach: 44, use: act.poster2 },
     { id: "officer", x: 440, y: 404, sprite: "officer", face: true, use: act.officer, tick(dt) { if (UI.busy()) return; if (G.way) this.dir = "left"; else { wander(this, dt); barkNear(this, "bOfficer", 260); } } },
     info("station", [440, 195, 700, 300], [500, 190]),
-    ...crowd([11, [[600, 328], [560, 380], [330, 430], [-60, 450]], 56], [26, [[540, 328], [545, 329]]], [6, [[480, 328], [500, 420], [700, 490], [1010, 500]], 64], [18, [[620, 330], [580, 400], [560, 516]], 54], ["c11", [[-60, 500], [300, 470], [640, 500], [1010, 515]], 110], ["c03", [[1010, 470], [660, 430], [600, 330]], 66], [5, [[330, 335], [250, 400], [120, 430], [-60, 440]], 32], [19, [[590, 330], [540, 390], [340, 440], [-60, 470]], 62]),
+    ...crowd([11, [[600, 328], [560, 380], [330, 430], [-60, 450]], 56], [13, [[540, 328], [545, 329]]], [6, [[480, 328], [500, 420], [700, 490], [1010, 500]], 64], [18, [[620, 330], [580, 400], [560, 516]], 54], ["c11", [[-60, 500], [300, 470], [640, 500], [1010, 515]], 110], ["c03", [[1010, 470], [660, 430], [600, 330]], 66], ["c13", [[330, 335], [250, 400], [120, 430], [-60, 440]], 32], [19, [[590, 330], [540, 390], [340, 440], [-60, 470]], 62]),
     stroll("dogman", 1.02, 58, [[1000, 500], [620, 470], [350, 430], [330, 340]], "bDogman", 0), stroll("boy1", .8, 92, [[480, 328], [560, 440], [1000, 506]], "bBoy", 3), stroll("girl2", .8, 92, [[450, 328], [520, 440], [1030, 512]], "bGirl", 3),
     stroll("showy", 1.04, 46, [[930, 470], [660, 440], [560, 340], [480, 330]], "bShowy", 2), stroll("boy2", .82, 58, [[-40, 480], [300, 470], [560, 490], [990, 512]], "bBoy2", 1),
     way("left", [30, 440], [34, 390], () => go("dante"), () => !G.way)]
@@ -304,6 +318,7 @@ const PLACES = { platform: PLATFORM, hall: HALL, exterior: EXTERIOR, dante: DANT
     { id: "teller1", x: 420, y: 436, sprite: "lady", size: .92, face: true, use: act.tale1, hidden: () => !G.awake }, { id: "teller2", x: 604, y: 442, sprite: "boy1", size: .8, face: true, use: act.tale2, hidden: () => !G.awake }, veiled, stroll("girl2", .8, 88, [[300, 380], [560, 480], [1040, 500]], "bGirl", 5),
     { id: "eagle", x: 517, y: 398, box: [476, 210, 560, 402], mark: [517, 206], stand: [500, 428], reach: 60, tall: 180, use: act.eagle, tick() { if (!G.eagle) barkNear(this, "bEagle", 700); } },
     { id: "up", x: 240, y: 312, box: [190, 230, 300, 330], mark: [240, 262], tall: 40, stand: [242, 316], reach: 24, use: () => go("geremia"), hidden: () => !upstreet() },
+    { ...way("left", [26, 470], [30, 418], () => go("duomo", null, { x: 150, y: 366, dir: "left" }), () => !G.square), id: "toPortella" },
     ...crowd(["c19", [[700, 440], [701, 440]]], ["c30", [[660, 446], [610, 470], [680, 480]], 50], ["c09", [[-60, 420], [300, 450], [700, 510], [1010, 520]], 46], [14, [[250, 312], [330, 400], [420, 520]], 50], [27, [[80, 400], [360, 440], [820, 450]], 32]), stroll("mother", 1, 50, [[300, 420], [700, 480], [1010, 505]], "bMother", 3)] }), tick: (dt, s) => Sound.stream(Math.max(.1, 1 - Math.hypot(s.player.x - 517, s.player.y - 420) / 400) * .7) },
   duomo: PIAZZA };
 PIAZZA.actors.push(runner, way("right", [934, 454], [930, 404], () => go("garibaldi"), () => !G.chase)); Object.assign(PLACES, chasePlaces());
@@ -313,7 +328,7 @@ for (const n of ["geremia", "eagle", "duomo"]) PLACES[n].also = [...PLACES[n].al
 const EAGLE_TOP = { x: 252, y: 330 }; PLACES.eagle.also.push(P + "eagle-fountain.webp", ...["lady", "child", "bird", "veil"].map(n => "assets/sprites/chapter-1/face-" + n + ".webp")); PLACES.duomo.also.push(P + "portella-door.webp", "assets/sprites/chapter-1/bowl.webp");
 function go(place, caption, start) {
   const to = PLACES[place], first = place === "duomo" && !G.square;
-  UI.panel = false; scene.go(to, start || to.start, caption && t(caption), () => { G.place = place; if (place === "duomo") G.square = true; hud(); Sound.music(MUSIC[place] || "water"); if (place === "platform") { Sound.train(); setTimeout(() => Sound.chime(), 2600); } }).then(() => {
+  UI.panel = false; scene.go(to, start || to.start, caption && t(caption), () => { G.place = place; if (!G.been.includes(place)) G.been.push(place); if (place === "duomo") G.square = true; hud(); Sound.music(MUSIC[place] || "water"); if (place === "platform") { Sound.train(); setTimeout(() => Sound.chime(), 2600); } }).then(() => {
     save(); if (first) { bell(); scene.target = { x: 610, y: 470 }; } else if (to.walk && (!G.square || to.chase)) scene.target = { ...(to.hide < G.hunt ? { x: to.actors.at(-1).stand[0], y: to.actors.at(-1).stand[1] } : to.walk) };
   });
 }
@@ -323,42 +338,36 @@ let scene = null;
 const EARLY = { platform: "oExit", hall: "oExit", regione: "oCross", viale: "oCross" };
 const chaseGoal = () => { const d = PLACES[G.place]; return G.place === "duomo" ? "oTower" : G.place === "fiera" ? (!G.fiera ? "oRun" : !G.pot ? "oPot" : !G.mask ? "oThief" : !G.told ? "oTell" : !G.choice ? "oChoose" : !G.called ? "oCall" : !G.river ? "oRide" : "oRiver") : G.place === "bivio" ? (!G.two ? "oFork" : "oDull") : G.place === "mazzini1" && !G.bread ? "oBread" : d.hide >= G.hunt ? "oHide" : "oRun"; };
 const goal = () => EARLY[G.place] ? EARLY[G.place] : G.place === "exterior" ? (G.way ? "oLeft" : "oAsk") : G.place === "dante" ? (G.negrelli ? "oCross" : "oNegrelli") : G.place === "laghetto" ? (G.trail ? "oOn" : "oLake") : !G.square ? "oOn" : G.friend ? (!G.seen ? "oEyes" : !G.glow ? "oShine" : !G.spirits ? "oSpirits" : !G.awake ? "oAwake" : !G.veil ? "oTales" : !G.dim ? "oVeil" : !G.sworn ? "oSwear" : !G.chase ? "oFur" : chaseGoal()) : !G.prints ? "oPrints" : !G.witness ? "oWitness" : G.milk ? "oPortella" : G.coins ? "oMilk" : "oCoin";
+let goalAt = 0; setInterval(() => { if (!UI.busy() && !open && opening < 0) $("goal").classList.toggle("stuck", performance.now() - goalAt > 60000); }, 3000); // still the same after a minute: it asks to be tapped
 function hud() {
   document.documentElement.lang = G.lang ? "en" : "it"; document.title = "SD Tridentum — " + t("title");
-  $("goal").textContent = t(opening >= 0 ? OPENING[opening].title : goal()); $("coins").textContent = G.coins; $("skip").textContent = t("skip");
+  { const g = t(opening >= 0 ? OPENING[opening].title : goal()); if ($("goal").textContent !== g) { $("goal").textContent = g; $("goal").classList.remove("new"); void $("goal").offsetWidth; $("goal").classList.add("new"); goalAt = performance.now(); } } $("coins").textContent = G.coins; $("skip").textContent = t("skip");
   $("eyes").hidden = !G.friend; $("eyes").classList.toggle("on", !!scene && scene.eyes); $("eyes").classList.toggle("call", G.friend && !G.seen); $("eyes").setAttribute("aria-label", t("eyes"));
-  $("lang").textContent = G.lang ? "IT" : "EN"; $("sound").textContent = G.mute ? "🔇" : "🔊"; $("sound").setAttribute("aria-label", t("mute")); $("book").setAttribute("aria-label", t("notebook")); $("more").setAttribute("aria-label", t("next")); $("full").setAttribute("aria-label", t("full"));
+$("map").setAttribute("aria-label", t("map")); $("menu").setAttribute("aria-label", t("menu")); $("goal").setAttribute("title", t("mHelp")); $("book").setAttribute("aria-label", t("notebook")); $("more").setAttribute("aria-label", t("next")); $("tip").textContent = t("tipEyes"); $("tip").classList.toggle("on", G.friend && !G.seen && G.opened);
 }
-const SRC = { council: ["Wikisource, Le bregostane e l Conzil de Trent", "https://wikisource.org/wiki/Le_bregostane_e_l_Conzil_de_Trent"], disfida: ["Il Dolomiti, Vigiliane verso il gran finale", "https://www.ildolomiti.it/cultura-e-spettacoli/vigiliane-verso-il-gran-finale-questa-sera-i-fuochi-e-la-disfida-dei-ciusi-e"], breg: ["Wikisource, Fiabe e leggende della Valle di Fassa", "https://it.wikisource.org/wiki/Fiabe_e_leggende_della_Valle_di_Fassa/6"], eagle: ["Wikipedia, Fontana dell'Aquila (Trento)", "https://it.wikipedia.org/wiki/Fontana_dell%27Aquila_(Trento)"], salvanel: ["Visit Trentino, Salvan, Vivane e Bregostane", "https://www.visittrentino.info/it/articoli/dolomiti/leggende-salvan-vivane-bregostane"], guane: ["Il Dolomiti, La Guàna di Primiero", "https://www.ildolomiti.it/societa/2025/dalle-radici-della-tempesta-vaia-nasce-la-guana-di-primiero-la-nuova-scultura-di-marco-martalar-come-simbolo-di-rinascita-e-resilienza"], pond: ["Trentino Cultura, Giardini di piazza Dante", "https://www.cultura.trentino.it/Approfondimenti/Giardini-di-piazza-Dante"], galasso: ["Italia.it, Palazzo Fugger Galassio", "https://www.italia.it/it/trentino/trento/palazzo-fugger-galassio"], negrelli: ["Provincia di Trento, Luigi Negrelli, 150 anni fa il Canale di Suez", "https://www.ufficiostampa.provincia.tn.it/Comunicati/Luigi-Negrelli-150-anni-fa-il-Canale-di-Suez"], adige: ["Il Dolomiti, Dalle parole al bronzo", "https://www.ildolomiti.it/cultura/2021/dalle-parole-al-bronzo-una-mostra-letture-e-incontri-per-i-125-della-statua-di-dante-tonezzer-piazza-creata-per-dare-a-trento-un-volto-moderno"], dante: ["Anna Pegoretti, Il monumento a Dante nella Trento irredenta", "https://romatrepress.uniroma3.it/wp-content/uploads/2023/01/15-Anna-Pegoretti.pdf"], ave: ["Le bregostane e l Conzil de Trent, Wikisource", "https://wikisource.org/wiki/Le_bregostane_e_l_Conzil_de_Trent"], viv: ["Visit Trentino, Salvan, Vivane e Bregostane", "https://www.visittrentino.info/it/articoli/dolomiti/leggende-salvan-vivane-bregostane"] };
-let open = null;
+const SRC = { nova: ["IBGE, Nova Trento, Histórico", "https://biblioteca.ibge.gov.br/visualizacao/dtb/santacatarina/novatrento.pdf"], council: ["Wikisource, Le bregostane e l Conzil de Trent", "https://wikisource.org/wiki/Le_bregostane_e_l_Conzil_de_Trent"], disfida: ["Il Dolomiti, Vigiliane verso il gran finale", "https://www.ildolomiti.it/cultura-e-spettacoli/vigiliane-verso-il-gran-finale-questa-sera-i-fuochi-e-la-disfida-dei-ciusi-e"], breg: ["Wikisource, Fiabe e leggende della Valle di Fassa", "https://it.wikisource.org/wiki/Fiabe_e_leggende_della_Valle_di_Fassa/6"], eagle: ["Wikipedia, Fontana dell'Aquila (Trento)", "https://it.wikipedia.org/wiki/Fontana_dell%27Aquila_(Trento)"], salvanel: ["Visit Trentino, Salvan, Vivane e Bregostane", "https://www.visittrentino.info/it/articoli/dolomiti/leggende-salvan-vivane-bregostane"], guane: ["Il Dolomiti, La Guàna di Primiero", "https://www.ildolomiti.it/societa/2025/dalle-radici-della-tempesta-vaia-nasce-la-guana-di-primiero-la-nuova-scultura-di-marco-martalar-come-simbolo-di-rinascita-e-resilienza"], pond: ["Trentino Cultura, Giardini di piazza Dante", "https://www.cultura.trentino.it/Approfondimenti/Giardini-di-piazza-Dante"], galasso: ["Italia.it, Palazzo Fugger Galassio", "https://www.italia.it/it/trentino/trento/palazzo-fugger-galassio"], negrelli: ["Provincia di Trento, Luigi Negrelli, 150 anni fa il Canale di Suez", "https://www.ufficiostampa.provincia.tn.it/Comunicati/Luigi-Negrelli-150-anni-fa-il-Canale-di-Suez"], adige: ["Il Dolomiti, Dalle parole al bronzo", "https://www.ildolomiti.it/cultura/2021/dalle-parole-al-bronzo-una-mostra-letture-e-incontri-per-i-125-della-statua-di-dante-tonezzer-piazza-creata-per-dare-a-trento-un-volto-moderno"], dante: ["Anna Pegoretti, Il monumento a Dante nella Trento irredenta", "https://romatrepress.uniroma3.it/wp-content/uploads/2023/01/15-Anna-Pegoretti.pdf"], ave: ["Le bregostane e l Conzil de Trent, Wikisource", "https://wikisource.org/wiki/Le_bregostane_e_l_Conzil_de_Trent"], viv: ["Visit Trentino, Salvan, Vivane e Bregostane", "https://www.visittrentino.info/it/articoli/dolomiti/leggende-salvan-vivane-bregostane"] };
+let open = null; const Panel = { toggle(p) { panel(open === p ? null : p); } };
 function panel(kind) {
-  if (kind === "book") Sound.page(); open = kind; UI.panel = !!kind; $("panel").classList.toggle("on", !!kind); if (!kind) return; const b = $("box"); b.innerHTML = "";
-  const add = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; b.appendChild(e); return e; }, button = (k, f) => { add("button", t(k)).onclick = f; };
-  const again = () => { const l = G.lang, m = G.mute; G = { ...fresh(), lang: l, mute: m }; try { localStorage.setItem(SAVE, JSON.stringify(G)); } catch (_) {} location.reload(); };
+  if (kind === "book") Sound.page(); if (kind && !open) panel.was = UI.panel; open = kind; UI.panel = kind ? true : ["map", "book", "menu", "help", "sure"].includes(panel.last) ? !!panel.was : false; panel.last = kind; $("panel").classList.toggle("on", !!kind); if (!kind) return; const b = $("box"); b.innerHTML = ""; b.className = "";
+  const add = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; b.appendChild(e); return e; }, button = (k, f) => { const e = add("button", t(k)); e.onclick = f; return e; };
+  const again = () => panel("sure"); if (Pages[kind]) Pages[kind](b, button);
   if (kind === "start") { add("h1", t("title")); add("p", t("help")); const old = G.opened || G.prints || G.witness || G.coins || G.tourist; const bar = add("div", "", "bar"), fill = document.createElement("div"); fill.id = "load"; bar.appendChild(fill); let gone = false;
-    scene.ready.then(() => { if (open !== "start" || gone || !bar.isConnected) return; gone = true; bar.remove(); button(old ? "resume" : "start", () => { panel(null); fullscreen(true); if (!G.opened) openingStep(0); else { Sound.music(MUSIC[G.place] || "water"); if (G.place === "duomo") bell(); } }); if (old) button("restart", again); b.querySelector("button").focus(); }); }
+    scene.ready.then(() => { if (open !== "start" || gone || !bar.isConnected) return; gone = true; bar.remove(); button(old ? "resume" : "start", () => { panel(null); fullscreen(true); if (!G.opened) openingStep(0); else { Sound.music(MUSIC[G.place] || "water"); if (G.place === "duomo") bell(); } }); if (old) button("restart", again); const l = button("lang", () => { G.lang = 1 - G.lang; hud(); save(); panel("start"); }); l.textContent = G.lang ? "Italiano" : "English"; l.classList.add("quiet"); b.querySelector("button").focus(); }); }
   if (kind === "end") { add("h1", t("endTitle")); add("p", t("endText")); add("p", t("guideTitle") + ": " + G.guide.length + "/" + Object.keys(GUIDE).length); button("explore", () => { G.end = false; save(); panel(null); scene.full = null; Sound.music(MUSIC[G.place] || "water"); hud(); }); button("restart", again); }
-  if (kind === "book") {
-    const pic = add("div", "", "writing"); pic.setAttribute("aria-hidden", "true"); add("h1", t("notebook")); const note = (k, s) => { const p = add("p", t(k)); if (s) { p.appendChild(document.createElement("br")); const a = document.createElement("a"); a.href = s[1]; a.target = "_blank"; a.rel = "noopener"; a.textContent = t("source") + ": " + s[0]; p.appendChild(a); } };
-    if (G.negrelli) { note("nNegrelli", SRC.negrelli); note("nGuane", SRC.guane); note("nAdige", SRC.adige); } if (G.trail) note("nPond", SRC.pond); if (G.months) note("nMonths"); if (G.trail) note("nTrail"); if (G.dante) note("nDante", SRC.dante); if (G.galasso) note("nGalasso", SRC.galasso); if (G.prints) note("nPrints"); if (G.eagle) note("nEagle"); if (G.friend) note("nSalvanel", SRC.salvanel); if (G.spirits) note("nLight"); if (G.tale1) note("nTale1", SRC.eagle); if (G.tale2) note("nTale2", SRC.eagle); if (G.dim) note("nDim"); if (G.sworn) { note("nBell"); note("nFur"); } if (G.two) note("nTwo"); if (G.angu) note("nAngu", SRC.viv); if (G.bread) note("nBread", SRC.viv); if (G.fiera) note("nFiera"); if (G.pot) { note("nDisfida", SRC.disfida); note("nChain"); } if (G.mask) note("nMask", SRC.breg); if (G.told) { note("nBanished", SRC.council); note("nMan"); note("nSensor"); } if (G.choice) note(G.choice === "run" ? "nRun" : "nGave"); if (G.called) note("nAlice"); if (G.river) note("nRiver"); if (G.witness) { note("nWitness"); note("nAve", SRC.ave); note("nPortella", SRC.viv); } if (!G.prints && !G.witness && !G.eagle && !G.dante && !G.negrelli && !G.galasso && !G.guide.length) add("p", t("empty")); if (G.guide.length) { add("h1", t("guideTitle") + " " + G.guide.length + "/" + Object.keys(GUIDE).length); for (const id of G.guide) { const g = GUIDE[id], p = add("p", ""), h = document.createElement("b"); h.textContent = g.name[G.lang] + ". "; p.append(h, (G.lang ? g.en : g.it).join(" "), document.createElement("br")); const a = document.createElement("a"); a.href = g.src[1]; a.target = "_blank"; a.rel = "noopener"; a.textContent = t("source") + ": " + g.src[0]; p.appendChild(a); } }
-    button("close", () => panel(null));
-  }
+  if (kind === "book") Book.open(b);
   const f = b.querySelector("button"); if (f) f.focus(); b.scrollTop = 0;
 }
 // Full screen: asked at start, and with the button at the top. iPhone browsers do not allow it.
 const canFull = !!(document.documentElement.requestFullscreen && document.fullscreenEnabled);
 function fullscreen(on) { if (!canFull) return; const p = on ? (document.fullscreenElement ? null : document.documentElement.requestFullscreen({ navigationUI: "hide" })) : document.exitFullscreen(); if (p && p.catch) p.catch(() => {}); }
-$("full").hidden = !canFull; $("full").onclick = () => { fullscreen(!document.fullscreenElement); $("full").blur(); };
 const here = PLACES[G.place] || PLATFORM; here.player = G.x ? { x: G.x, y: G.y } : here.start; scene = new Scene($("c"), here, UI);
 scene.ready.then(async () => { const list = Object.values(PLACES); for (const p of list.slice(list.indexOf(here) + 1)) await scene.preload(p); }); // the next places arrive while playing
  scene.dtBark = 1 / 60;
 $("talk").onclick = e => { if (!e.target.closest("#options")) UI.advance(); };
-$("lang").onclick = () => { G.lang = 1 - G.lang; hud(); UI.refresh(); if (open) panel(open); save(); $("lang").blur(); };
-$("sound").onclick = () => { G.mute = !G.mute; Sound.mute(G.mute); hud(); save(); $("sound").blur(); };
 $("skip").onclick = openingEnd;
 $("eyes").onclick = () => { look(!scene.eyes); $("eyes").blur(); };
 addEventListener("keydown", e => { if (e.key.toLowerCase() === "q" && !e.repeat && !e.ctrlKey && !e.metaKey) look(!scene.eyes); });
-$("book").onclick = () => { if (!UI.queue.length && !UI.choice) panel(open === "book" ? null : open || "book"); };
-addEventListener("keydown", e => { if (e.key === "Escape" && open === "book") panel(null); });
+for (const k of ["map", "book", "menu", "goal"]) $(k).onclick = () => { const p = k === "goal" ? "help" : k; if (opening >= 0 && k !== "menu") return; if (open && !["map", "book", "menu", "help", "sure"].includes(open)) return; if (!open && (UI.panel || UI.queue.length || UI.choice) && k !== "menu") return; Panel.toggle(p); $(k).blur(); };
+addEventListener("keydown", e => { if (e.key === "Escape" && ["map", "book", "menu", "help", "sure"].includes(open)) Panel.toggle(open); if (e.key.toLowerCase() === "m" && !UI.busy() && !e.ctrlKey && !e.metaKey) Panel.toggle("map"); if (open === "book" && e.key.startsWith("Arrow")) { e.preventDefault(); Book.turn(e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : -1); } });
 addEventListener("pagehide", save);
-if (G.friend) scene.joined("salvanel"); hud(); if (G.end) panel("end"); else panel("start");
+if (G.friend) scene.joined("salvanel"); Start.keep(); hud(); if (G.end) panel("end"); else panel("start");

@@ -17,6 +17,8 @@ only when its starting photo is ours or openly licensed.
 |---|---|
 | `piazza-duomo.webp`, `piazza-duomo-large.webp`, `duomo-fountain.webp` | Ours |
 | `duomo-stall.webp` | Ours, drawn in code |
+| `opening-ship`, `opening-vivane`, `opening-bregostane`, `opening-orsola`, `shadow-*` | Ours, drawn in code |
+| `assets/fonts/patrick-hand.woff2` | Patrick Hand, by Patrick Wagesreiter, SIL Open Font License 1.1 |
 
 ## To photograph again
 

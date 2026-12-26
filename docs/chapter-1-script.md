@@ -36,9 +36,27 @@ blocked.
 
 ## Opening [Orsola and Jamie are INV]
 
-Three pictures, can be skipped: grandma on the bench in Nova Trento, the
-plane, the train (with the map from Verona to Trento). Grandma tells that Orsola was called a witch because she
-listened to the water and said the pact was broken. Jamie leaves for Trento.
+Nine short pictures, can be skipped. Grandma and Jamie on the bench, *Nova
+Trento, Brazil, June 2026*:
+
+1. **Why Nova Trento.** Its people came from the Trento area in 1875 and still
+   speak the dialect (source: IBGE). They packed little: dialect, polenta, stories.
+2. **The stories.** The Vivane, women of water, and the pact: respect for help.
+   The Bregostane, hairy and hungry; the door shut at the Ave Maria.
+3. **Orsola**, the ancestor in Trento who listened to the water. She said the pact
+   was broken; they called her a witch [INV].
+4. **Why now.** The fountain by the bench comes and goes, like breath [INV]: the sign
+   Orsola spoke of. The 26th is Saint Vigilius, the whole city will be there. Jamie
+   leaves that evening with her wooden bowl, the one used at the portella.
+5. Plane, map of the train journey, train. *Trento, 26 June 2026.*
+
+The pictures `opening-ship`, `opening-vivane`, `opening-bregostane` and
+`opening-orsola` are provisional (shadow theatre): the drawn ones take the same names.
+
+**Help for the player.** Tapping the objective explains what to do; after a minute
+on the same one a question mark appears. The menu goes back to the start of the
+scene or of the game. The map (key M) shows the next place; when the chapter is
+over, visited places can be tapped to go back.
 
 ## Arrival - the station
 

@@ -1,0 +1,32 @@
+// Jamie's notebook: three sections, a few notes on each page, a page that turns. Every note is written once, here.
+const NOTES = {
+  clues: () => [[G.months, "nMonths"], [G.trail, "nTrail"], [G.prints, "nPrints"], [G.witness, "nWitness"], [G.eagle, "nEagle"], [G.spirits, "nLight"], [G.dim, "nDim"], [G.sworn, "nBell"], [G.sworn, "nFur"], [G.two, "nTwo"], [G.bread, "nBread"], [G.fiera, "nFiera"], [G.pot, "nChain"], [G.told, "nSensor"], [G.choice === "run", "nRun"], [G.choice === "bread", "nGave"], [G.called, "nAlice"], [G.river, "nRiver"]],
+  tales: () => [[G.opened, "nNova", SRC.nova], [G.opened, "nOrsola"], [G.negrelli, "nNegrelli", SRC.negrelli], [G.negrelli, "nGuane", SRC.guane], [G.negrelli, "nAdige", SRC.adige], [G.trail, "nPond", SRC.pond], [G.dante, "nDante", SRC.dante], [G.galasso, "nGalasso", SRC.galasso], [G.witness, "nAve", SRC.ave], [G.witness, "nPortella", SRC.viv], [G.friend, "nSalvanel", SRC.salvanel], [G.tale1, "nTale1", SRC.eagle], [G.tale2, "nTale2", SRC.eagle], [G.angu, "nAngu", SRC.viv], [G.pot, "nDisfida", SRC.disfida], [G.mask, "nMask", SRC.breg], [G.told, "nBanished", SRC.council], [G.told, "nMan"]],
+  guide: () => G.guide.map(id => [true, null, GUIDE[id].src, GUIDE[id]])
+};
+const Book = {
+  tab: "clues", page: 0, pages: [],
+  open(b) {
+    b.className = "book"; b.innerHTML = '<div id="tabs" role="tablist"></div><div id="leaf"><div class="writing" aria-hidden="true"></div><div id="sheet"></div></div><div id="turn"><button id="prev">◀</button><span id="count" aria-live="polite"></span><button id="next">▶</button><button id="shut"></button></div>';
+    for (const k of Object.keys(NOTES)) { const c = document.createElement("button"); c.textContent = t("tab" + k); c.dataset.tab = k; c.setAttribute("role", "tab"); c.onclick = () => this.show(k, k === "clues" ? 99 : 0, 1); $("tabs").appendChild(c); }
+    $("prev").onclick = () => this.turn(-1); $("next").onclick = () => this.turn(1); $("shut").textContent = t("close"); $("shut").onclick = () => panel(null); $("prev").setAttribute("aria-label", t("prevPage")); $("next").setAttribute("aria-label", t("nextPage"));
+    let x0 = null; const leaf = $("leaf"); leaf.onpointerdown = e => x0 = e.clientX; leaf.onpointerup = e => { if (x0 !== null && Math.abs(e.clientX - x0) > 45) this.turn(e.clientX < x0 ? 1 : -1); x0 = null; };
+    this.show(this.tab, this.tab === "clues" ? 99 : this.page, 0); if (document.fonts && document.fonts.load) document.fonts.load("20px Hand").then(() => { if (open === "book") this.show(this.tab, this.page, 0); }).catch(() => {});
+  },
+  item([, k, src, g]) {
+    const p = document.createElement("p"); if (g) { const h = document.createElement("b"); h.textContent = g.name[G.lang]; p.append(h, document.createElement("br"), (G.lang ? g.en : g.it).join(" ")); } else p.textContent = t(k);
+    if (src) { const a = document.createElement("a"); a.href = src[1]; a.target = "_blank"; a.rel = "noopener"; a.textContent = t("source") + ": " + src[0]; p.append(document.createElement("br"), a); } return p;
+  },
+  // Notes are measured on the real page: when one does not fit, a new page starts.
+  layout() {
+    const s = $("sheet"), all = NOTES[this.tab]().filter(n => n[0]); this.pages = [[]]; s.innerHTML = "";
+    for (const n of all) { const e = this.item(n), last = this.pages[this.pages.length - 1]; s.appendChild(e); if (s.scrollHeight > s.clientHeight + 1 && last.length) { this.pages.push([n]); s.innerHTML = ""; s.appendChild(e); } else last.push(n); }
+    s.innerHTML = "";
+  },
+  show(tab, page, way) {
+    this.tab = tab; this.layout(); this.page = Math.max(0, Math.min(this.pages.length - 1, page)); const s = $("sheet"), list = this.pages[this.page]; if (list.length) list.forEach(n => s.appendChild(this.item(n))); else { const p = document.createElement("p"); p.textContent = t(tab === "guide" ? "emptyGuide" : "empty"); s.appendChild(p); }
+    document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === tab)); $("count").textContent = (this.page + 1) + " / " + this.pages.length + (tab === "guide" ? " · " + G.guide.length + "/" + Object.keys(GUIDE).length : ""); $("prev").disabled = !this.page; $("next").disabled = this.page === this.pages.length - 1;
+    if (way) { Sound.page(); const l = $("leaf"); l.classList.remove("fwd", "back"); void l.offsetWidth; l.classList.add(way > 0 ? "fwd" : "back"); }
+  },
+  turn(d) { const n = this.page + d; if (n >= 0 && n < this.pages.length) this.show(this.tab, n, d); }
+};
