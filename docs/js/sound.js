@@ -41,9 +41,11 @@ const Sound = {
   jingle(good) { (good ? [1760, 2093, 2637, 2093] : [900, 760]).forEach((f, i) => this.tone(f, good ? .5 : .15, good ? .06 : .05, i * .06, "sine")); },
   sing() { [2093, 2637, 2349, 3136, 2794, 2637].forEach((f, i) => this.tone(f, .14, .035, i * .13, "sine", f * 1.12)); },
   pencil() { [0, .16, .3, .5].forEach(a => this.noise(3800, .1, .05, a, 2600, 3)); },
+  dash() { [0, .09, .18, .27, .36].forEach(a => this.noise(1200, .05, .07, a, 500, 2)); },
+  drums() { [0, .47, .7, .94, 1.41, 1.53].forEach((a, i) => { this.tone(i % 3 ? 150 : 95, .22, i % 3 ? .07 : .13, a, "sine", 50); this.noise(i % 3 ? 420 : 200, .07, .06, a, 120, 2); }); },
   shutter() { this.noise(500, .3, .14, 0, 160, 4); },
   // One short note while the letters appear, a different pitch for each character.
-  voice(who, n) { const f = { jamie: 370, grandma: 494, lady: 523, traveller: 587, officer: 196, salvanel: 659, guide: 415, veil: 554, child: 622, bird: 988, seller: 440, dog: 294 }[who] || 370; this.tone(f * [1, 1.06, .94, 1.12][n % 4], .045, .028, 0, "square"); },
+  voice(who, n) { const f = { jamie: 370, grandma: 494, lady: 523, traveller: 587, officer: 196, salvanel: 659, guide: 415, veil: 554, child: 622, anguana: 880, baker: 466, bird: 988, seller: 440, dog: 294 }[who] || 370; this.tone(f * [1, 1.06, .94, 1.12][n % 4], .045, .028, 0, "square"); },
   // Running water, louder when near: v from 0 to 1.
   stream(v) {
     if (!this.ac || this.muted) return; if (!this.water) { if (v <= 0) return; const s = this.ac.createBufferSource(), b = this.ac.createBiquadFilter(), g = this.ac.createGain(); s.buffer = this.noiseBuf; s.loop = true; b.type = "bandpass"; b.frequency.value = 1500; b.Q.value = .5; g.gain.value = 0; s.connect(b).connect(g).connect(this.out); s.start(); this.water = g; }
@@ -68,7 +70,7 @@ const Sound = {
   }
 };
 const note = s => { const m = /^([A-G])([#b]?)(\d)$/.exec(s); return { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1]] + (m[2] === "#" ? 1 : m[2] === "b" ? -1 : 0) + 12 * (+m[3] + 1); };
-const CHORDS = Object.fromEntries(Object.entries({ C: "C3 E3 G3", G: "G2 B2 D3", D: "D3 F#3 A3", Em: "E3 G3 B3", Am: "A2 C3 E3", F: "F2 A2 C3", Dm: "D3 F3 A3", Bb: "Bb2 D3 F3", Gm: "G2 Bb2 D3", A: "A2 C#3 E3", E: "E3 G#3 B3" }).map(([k, v]) => [k, v.split(" ").map(note)]));
+const CHORDS = Object.fromEntries(Object.entries({ C: "C3 E3 G3", G: "G2 B2 D3", D: "D3 F#3 A3", Em: "E3 G3 B3", Am: "A2 C3 E3", F: "F2 A2 C3", Dm: "D3 F3 A3", Bb: "Bb2 D3 F3", Gm: "G2 Bb2 D3", A: "A2 C#3 E3", E: "E3 G#3 B3", B: "B2 D#3 F#3" }).map(([k, v]) => [k, v.split(" ").map(note)]));
 const THEMES = {
   // Nova Trento and the journey: a slow waltz
   travel: { bpm: 92, beats: 6, arp: "012121", wave: "triangle", chords: ["C", "Am", "F", "G", "C", "Am", "Dm", "G"], lead: ["E4:2 G4:2 C5:2", "C5:3 B4:1 A4:2", "A4:2 C5:2 F5:2", "E5:1 D5:5", "E5:2 C5:2 G4:2", "A4:3 C5:1 E5:2", "D5:2 F5:1 E5:1 D5:2", "B4:4 r:2"] },
@@ -78,6 +80,8 @@ const THEMES = {
   water: { bpm: 82, beats: 8, arp: "01212121", wave: "triangle", chords: ["Dm", "Bb", "Gm", "A", "Dm", "Bb", "Gm", "A"], lead: ["D5:3 F5:1 E5:2 D5:2", "D5:4 Bb4:2 A4:2", "G4:3 Bb4:1 D5:4", "C#5:4 E5:2 r:2", "F5:3 E5:1 D5:2 A4:2", "Bb4:3 D5:1 F5:4", "G5:2 F5:2 D5:2 Bb4:2", "A4:6 r:2"] },
   // Piazza Duomo: a summer evening with people around
   square: { bpm: 104, beats: 8, arp: "0.12.121", wave: "square", chords: ["Am", "F", "C", "G", "Am", "F", "E", "E"], lead: ["A4:1 C5:1 E5:2 D5:1 C5:1 B4:2", "A4:2 C5:2 F5:3 E5:1", "G5:2 E5:2 C5:2 E5:2", "D5:4 B4:2 r:2", "E5:1 E5:1 A5:2 G5:1 E5:1 C5:2", "F5:2 E5:1 C5:1 A4:4", "B4:2 D5:2 E5:2 G#4:2", "E5:5 r:3"] },
+  // The chase
+  chase: { bpm: 148, beats: 8, arp: "02120212", wave: "square", chords: ["Em", "Em", "C", "D", "Em", "Em", "Am", "B"], lead: ["E5:1 E5:1 G5:1 E5:1 B4:2 r:2", "E5:1 E5:1 G5:1 A5:1 G5:2 E5:2", "C5:1 E5:1 G5:2 E5:1 C5:1 E5:2", "D5:1 F#5:1 A5:2 F#5:2 D5:2", "B5:2 G5:1 E5:1 B4:2 r:2", "G5:1 F#5:1 E5:1 D5:1 E5:3 r:1", "A5:1 G5:1 E5:1 C5:1 A4:2 C5:2", "B4:1 D#5:1 F#5:2 B5:3 r:1"] },
   // The portella: a music box
   pact: { bpm: 76, beats: 8, arp: "01210121", box: true, wave: "sine", chords: ["F", "C", "Dm", "C"], lead: ["C5:2 F5:2 A5:4", "G5:2 E5:2 C5:4", "D5:2 F5:2 A5:2 F5:2", "E5:6 r:2"] }
 };

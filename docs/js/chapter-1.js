@@ -1,14 +1,14 @@
 // Chapter 1: the arrival (station, Piazza Dante) and scene 1, Piazza Duomo. Story in docs/chapter-1-script.md, sources in docs/legends.md.
 const $ = id => document.getElementById(id), SAVE = "sd-tridentum-chapter-1";
-const fresh = () => ({ lang: 0, mute: false, coins: 0, prints: false, witness: false, tourist: 0, milk: false, met: false, eagle: false, opened: false, end: false, place: "platform", way: false, poster: false, dante: false, negrelli: false, trail: false, square: false, friend: false, spilt: false, seen: false, glow: false, spirits: false, awake: false, tale1: false, tale2: false, veil: false, dim: false, sworn: false, months: false, guide: [], galasso: false, x: 0, y: 0 });
-let G = fresh(); try { const s = JSON.parse(localStorage.getItem(SAVE)); if (s && typeof s === "object") G = { ...G, ...s, place: s.place || (s.opened ? "duomo" : "platform") }; if (G.place === "duomo") G.square = true; if (G.end && G.spirits && !G.awake) Object.assign(G, { end: false, awake: true, place: "eagle", x: 500, y: 440 }); if (G.end && !G.friend) Object.assign(G, { end: false, witness: true, milk: true, square: true, place: "duomo", x: 120, y: 366 }); if (!G.square && G.place === "dante" && G.x > 960) G.x = 0; } catch (_) {}
+const fresh = () => ({ lang: 0, mute: false, coins: 0, prints: false, witness: false, tourist: 0, milk: false, met: false, eagle: false, opened: false, end: false, place: "platform", way: false, poster: false, dante: false, negrelli: false, trail: false, square: false, friend: false, spilt: false, seen: false, glow: false, spirits: false, awake: false, tale1: false, tale2: false, veil: false, dim: false, sworn: false, chase: false, two: false, angu: false, bread: false, hunt: 0, fiera: false, months: false, guide: [], galasso: false, x: 0, y: 0 });
+let G = fresh(); try { const s = JSON.parse(localStorage.getItem(SAVE)); if (s && typeof s === "object") G = { ...G, ...s, place: s.place || (s.opened ? "duomo" : "platform") }; if (G.place === "duomo") G.square = true; if (G.end && G.spirits && !G.awake) Object.assign(G, { end: false, awake: true, place: "eagle", x: 500, y: 440 }); if (G.end && G.sworn && !G.fiera) G.end = false; if (G.end && !G.friend) Object.assign(G, { end: false, witness: true, milk: true, square: true, place: "duomo", x: 120, y: 366 }); if (!G.square && G.place === "dante" && G.x > 960) G.x = 0; } catch (_) {}
 if (G.tourist === 2) G.tourist = 3; // he was wandering when the page was closed
 const save = () => { if (scene && !scene.moving && scene.def === PLACES[G.place]) { G.x = Math.round(scene.player.x); G.y = Math.round(scene.player.y); } try { localStorage.setItem(SAVE, JSON.stringify(G)); } catch (_) {} };
 const t = k => (Array.isArray(k) ? k : TEXT[k])[G.lang];
 
 // ---- sound (js/sound.js)
 Sound.muted = G.mute; const bell = () => Sound.bell(), coin = () => Sound.coin(), blip = () => Sound.blip(), found = () => Sound.found();
-const MUSIC = { platform: "station", hall: "station", exterior: "station", duomo: "square", geremia: "square", eagle: "square", belenzani1: "square", belenzani2: "square", belenzani3: "square", belenzani4: "square" };
+const MUSIC = { platform: "station", hall: "station", exterior: "station", duomo: "square", geremia: "square", eagle: "square", belenzani1: "square", belenzani2: "square", belenzani3: "square", belenzani4: "square", garibaldi: "chase", arogno: "chase", vigilio: "chase", bivio: "water", mazzini1: "chase", mazzini2: "chase", mazzini3: "chase", mazzini4: "chase", fiera: "square" };
 
 // ---- dialogue strip: one short line at a time
 const UI = {
@@ -34,7 +34,7 @@ const UI = {
 
 // ---- actions
 const pay = n => { G.coins += n; if (n > 0) coin(); };
-const NOTED = ["prints", "witness", "eagle", "negrelli", "trail", "dante", "galasso", "friend", "spirits", "guide", "tale1", "tale2", "dim", "sworn"];
+const NOTED = ["prints", "witness", "eagle", "negrelli", "trail", "dante", "galasso", "friend", "spirits", "guide", "tale1", "tale2", "dim", "sworn", "two", "angu", "bread", "fiera"];
 let memoOff = 0; const memo = () => { $("memo").classList.add("on"); $("memoText").textContent = t("noted"); Sound.pencil(); clearTimeout(memoOff); memoOff = setTimeout(() => $("memo").classList.remove("on"), 2600); };
 const set = o => { const fresh = NOTED.some(k => k in o && String(o[k]) !== String(G[k]) && o[k]); Object.assign(G, o); hud(); save(); if (fresh) memo(); };
 // The little dog drinks, and Jamie sees who he really is.
@@ -62,7 +62,7 @@ function crack(x, at, w) {
 }
 function swear() {
   UI.say([["jamie", "sw6"], ["veil", "sw7"]], () => { scene.full = { src: P + "eagle-fountain.webp", from: [.42, .1, 1.5], to: [.41, .16, 1.65], drop: .09, secs: 3, dark: "rgb(150,130,200)", over: crack }; crack.t0 = scene.time + .6; UI.panel = true; setTimeout(() => { Sound.stone(); setTimeout(() => Sound.stone(), 700); }, 600);
-    setTimeout(() => { UI.panel = false; UI.say([["jamie", "sw8"], ["salvanel", "sw9"]], () => { scene.full = null; veiled.dir = "front"; Bell.start(n => { veiled.size = 1.12 - n * .2; }, () => UI.say([["veil", "fu1"], ["jamie", "fu2"]], () => { UI.panel = true; Sound.bark(); veiled.speed = 210; veiled.to = 1030; veiled.then = () => { UI.panel = false; UI.say([["salvanel", "fu3"], ["jamie", "fu4"], ["salvanel", "fu5"]], () => { found(); set({ sworn: true, end: true }); setTimeout(() => panel("end"), 1400); }); }; })); }); }, 2600); });
+    setTimeout(() => { UI.panel = false; UI.say([["jamie", "sw8"], ["salvanel", "sw9"]], () => { scene.full = null; veiled.dir = "front"; Bell.start(n => { veiled.size = 1.12 - n * .2; }, () => UI.say([["veil", "fu1"], ["jamie", "fu2"]], () => { UI.panel = true; Sound.bark(); veiled.speed = 210; veiled.to = 1030; veiled.then = () => { UI.panel = false; UI.say([["salvanel", "fu3"], ["jamie", "fu4"], ["salvanel", "fu5"]], () => { found(); set({ sworn: true }); scene.target = { x: 900, y: 490 }; }); }; })); }); }, 2600); });
 }
 function nightingale(x, s) {
   const q = s.time - bird.t; if (!G.awake || G.sworn || (q > 1e3 && !G.veil && !(G.tale1 && G.tale2)) || q < 0) return; const f = Math.min(1, q / 1.6), e = 1 - (1 - f) ** 2, px = 860 + (512 - 860) * e, py = 90 + (207 - 90) * e + Math.sin(f * 9) * 14 * (1 - f), i = s.img("assets/sprites/chapter-1/face-bird.webp"); if (!i.complete) return;
@@ -151,7 +151,7 @@ function drawPrint(x, vw, vh) { const w = 170, h = 210, a = vw / 2 - w / 2, b = 
 // ---- the square
 const P = "assets/plates/", R = P + "road/", wander = (a, dt) => { a.wait = (a.wait || 0) - dt; if (a.wait <= 0) { a.wait = 2 + Math.random() * 4; a.dir = ["front", "left", "right"][Math.floor(Math.random() * 3)]; } };
 const pick = k => { const l = CHATTER[k]; let n; do n = Math.floor(Math.random() * l.length); while (l.length > 1 && l.last === n); l.last = n; return l[n]; };
-const phrase = k => CHATTER[k] ? pick(G.friend && k !== "bSeller" && k !== "bOfficer" && Math.random() < .4 ? "cute" : k) : k;
+const phrase = k => CHATTER[k] ? pick(G.friend && k !== "bSeller" && k !== "bOfficer" && Math.random() < .4 ? (G.chase && !G.fiera && Math.random() < .7 ? "ran" : "cute") : k) : k;
 const gone = { x: 214, y: 362 }, home = { x: 690, y: 402 };
 const barkNear = (a, k, r = 170) => { a.b = (a.b || 1 + Math.random() * 3) - scene.dtBark; if (a.b <= 0) { a.b = 7 + Math.random() * 4; if (Math.hypot(scene.player.x - a.x, scene.player.y - a.y) < r) { const say = phrase(k); if (scene.bark(a, { toString: () => t(say) })) { if (k === "bEagle") Sound.drip(); if (k === "bDog" || k === "bDogman") Sound.bark(); } } } };
 // Citizens strolling: they follow their points back and forth, resting at each end.
@@ -195,16 +195,17 @@ const actors = [
 ];
 // Real Anguane in the Neptune fountain: only the Salvanèl's eyes see them.
 const LADY = ["...hhh.....", "..hhhhh....", "..hhbbh....", ".hhhbbb....", ".hhh.b.....", ".hh.bbbb...", ".hhbbbbbb..", ".h.bbbb.b..", ".h.bbb...b.", "....bb...b.", "...bbbb....", "...bbbb....", "..bbbbbb...", "..bbbbbb...", ".bbbbbbb...", ".bbbbbbbb..", "..bbbbbb...", "...bbbbb...", "....bbb....", ".....bb...."];
+function nymph(x, s, px, py, u, flip, i) { LADY.forEach((r, j) => { const sway = j > 10 ? Math.sin(s.time * 3 + i - j * .45) * (j - 10) * .22 : 0; [...r].forEach((c, k) => { if (c === ".") return; x.fillStyle = c === "h" ? "#5cc3ee" : "#e2fdff"; x.fillRect(px + ((flip ? 10 - k : k) - 5 + sway) * u, py + (j - 10) * u, u + .3, u + .3); }); }); }
 function anguane(x, s) {
   for (let i = 0; i < 5; i++) {
     const w = s.time * (.28 + i * .03) + i * 1.26, front = Math.sin(w) > -.2, u = front ? 2.7 : 2, px = 285 + Math.cos(w) * (130 + (i % 3) * 40), py = 292 + Math.sin(w) * 24 - (i % 2) * 30 + Math.sin(s.time * 1.6 + i) * 4, back = Math.sin(w) > 0 ? -1 : 1;
     s.glow(px, py, 26 * u, front ? .8 : .4); x.globalAlpha = front ? .95 : .45;
-    LADY.forEach((r, j) => { const sway = j > 10 ? Math.sin(s.time * 3 + i - j * .45) * (j - 10) * .22 : 0; [...r].forEach((c, k) => { if (c === ".") return; x.fillStyle = c === "h" ? "#5cc3ee" : "#e2fdff"; x.fillRect(px + ((back > 0 ? k : 10 - k) - 5 + sway) * u, py + (j - 10) * u, u + .3, u + .3); }); }); x.globalAlpha = 1;
+    nymph(x, s, px, py, u, back < 0, i); x.globalAlpha = 1;
   }
 }
 const PIAZZA = {
   secret: (x, s) => { s.glow(100, 345, 34 + Math.sin(s.time * 2) * 3, .7, "255,205,110"); anguane(x, s); },
-  tick: (dt, s) => Sound.stream(s.full ? .15 : Math.max(.12, 1 - Math.hypot(s.player.x - 280, s.player.y - 420) / 520)),
+  tick: (dt, s) => { act4.start(s); Sound.stream(s.full ? .15 : Math.max(.12, 1 - Math.hypot(s.player.x - 280, s.player.y - 420) / 520)); },
   plate: P + "piazza-duomo-large.webp", zoom: 1.25, also: [...["jamie", "lady", "traveller", "seller", "dog"].map(n => "assets/sprites/chapter-1/face-" + n + ".webp")], start: { x: 206, y: 364, dir: "right" }, actors, under,
   scale: y => 40 + (Math.max(355, y) - 355) / 150 * 62,
   strip: x => [x < 700 ? 362 : x < 790 ? 380 : 392, 512],
@@ -305,6 +306,7 @@ const PLACES = { platform: PLATFORM, hall: HALL, exterior: EXTERIOR, dante: DANT
     { id: "up", x: 240, y: 312, box: [190, 230, 300, 330], mark: [240, 262], tall: 40, stand: [242, 316], reach: 24, use: () => go("geremia"), hidden: () => !upstreet() },
     ...crowd(["c19", [[700, 440], [701, 440]]], ["c30", [[660, 446], [610, 470], [680, 480]], 50], ["c09", [[-60, 420], [300, 450], [700, 510], [1010, 520]], 46], [14, [[250, 312], [330, 400], [420, 520]], 50], [27, [[80, 400], [360, 440], [820, 450]], 32]), stroll("mother", 1, 50, [[300, 420], [700, 480], [1010, 505]], "bMother", 3)] }), tick: (dt, s) => Sound.stream(Math.max(.1, 1 - Math.hypot(s.player.x - 517, s.player.y - 420) / 400) * .7) },
   duomo: PIAZZA };
+PIAZZA.actors.push(runner, way("right", [934, 454], [930, 404], () => go("garibaldi"), () => !G.chase)); Object.assign(PLACES, chasePlaces());
 PLACES.eagle.secret = (x, s) => { s.glow(517, 390, 60, .3); if (G.spirits) s.glow(514, 222, 16 + Math.sin(s.time * 3) * 3, .9, "255,200,80"); };
 for (const a of PLACES.eagle.actors) if (["c30", "p14", "c19", "p27", "mother"].includes(a.sprite)) a.hidden = () => G.awake && !G.sworn; // keep the stage clear
 for (const n of ["geremia", "eagle", "duomo"]) PLACES[n].also = [...PLACES[n].also, "assets/sprites/chapter-1/face-salvanel.webp", ...["front", "back", "left", "right"].flatMap(d => [1, 2, 3].map(f => "assets/sprites/chapter-1/salvanel-" + d + "-" + f + ".webp"))];
@@ -312,14 +314,15 @@ const EAGLE_TOP = { x: 252, y: 330 }; PLACES.eagle.also.push(P + "eagle-fountain
 function go(place, caption, start) {
   const to = PLACES[place], first = place === "duomo" && !G.square;
   UI.panel = false; scene.go(to, start || to.start, caption && t(caption), () => { G.place = place; if (place === "duomo") G.square = true; hud(); Sound.music(MUSIC[place] || "water"); if (place === "platform") { Sound.train(); setTimeout(() => Sound.chime(), 2600); } }).then(() => {
-    save(); if (first) { bell(); scene.target = { x: 610, y: 470 }; } else if (to.walk && !G.square) scene.target = { ...to.walk };
+    save(); if (first) { bell(); scene.target = { x: 610, y: 470 }; } else if (to.walk && (!G.square || to.chase)) scene.target = { ...(to.hide < G.hunt ? { x: to.actors.at(-1).stand[0], y: to.actors.at(-1).stand[1] } : to.walk) };
   });
 }
 let scene = null;
 
 // ---- interface
 const EARLY = { platform: "oExit", hall: "oExit", regione: "oCross", viale: "oCross" };
-const goal = () => EARLY[G.place] ? EARLY[G.place] : G.place === "exterior" ? (G.way ? "oLeft" : "oAsk") : G.place === "dante" ? (G.negrelli ? "oCross" : "oNegrelli") : G.place === "laghetto" ? (G.trail ? "oOn" : "oLake") : !G.square ? "oOn" : G.friend ? (!G.seen ? "oEyes" : !G.glow ? "oShine" : !G.spirits ? "oSpirits" : !G.awake ? "oAwake" : !G.veil ? "oTales" : !G.dim ? "oVeil" : !G.sworn ? "oSwear" : "oFur") : !G.prints ? "oPrints" : !G.witness ? "oWitness" : G.milk ? "oPortella" : G.coins ? "oMilk" : "oCoin";
+const chaseGoal = () => { const d = PLACES[G.place]; return G.place === "duomo" ? "oTower" : G.place === "fiera" ? "oMask" : G.place === "bivio" ? (!G.two ? "oFork" : "oDull") : G.place === "mazzini1" && !G.bread ? "oBread" : d.hide >= G.hunt ? "oHide" : "oRun"; };
+const goal = () => EARLY[G.place] ? EARLY[G.place] : G.place === "exterior" ? (G.way ? "oLeft" : "oAsk") : G.place === "dante" ? (G.negrelli ? "oCross" : "oNegrelli") : G.place === "laghetto" ? (G.trail ? "oOn" : "oLake") : !G.square ? "oOn" : G.friend ? (!G.seen ? "oEyes" : !G.glow ? "oShine" : !G.spirits ? "oSpirits" : !G.awake ? "oAwake" : !G.veil ? "oTales" : !G.dim ? "oVeil" : !G.sworn ? "oSwear" : !G.chase ? "oFur" : chaseGoal()) : !G.prints ? "oPrints" : !G.witness ? "oWitness" : G.milk ? "oPortella" : G.coins ? "oMilk" : "oCoin";
 function hud() {
   document.documentElement.lang = G.lang ? "en" : "it"; document.title = "SD Tridentum — " + t("title");
   $("goal").textContent = t(opening >= 0 ? OPENING[opening].title : goal()); $("coins").textContent = G.coins; $("skip").textContent = t("skip");
@@ -337,7 +340,7 @@ function panel(kind) {
   if (kind === "end") { add("h1", t("endTitle")); add("p", t("endText")); button("explore", () => { G.end = false; save(); panel(null); scene.full = null; hud(); }); button("restart", again); }
   if (kind === "book") {
     const pic = add("div", "", "writing"); pic.setAttribute("aria-hidden", "true"); add("h1", t("notebook")); const note = (k, s) => { const p = add("p", t(k)); if (s) { p.appendChild(document.createElement("br")); const a = document.createElement("a"); a.href = s[1]; a.target = "_blank"; a.rel = "noopener"; a.textContent = t("source") + ": " + s[0]; p.appendChild(a); } };
-    if (G.negrelli) { note("nNegrelli", SRC.negrelli); note("nGuane", SRC.guane); note("nAdige", SRC.adige); } if (G.trail) note("nPond", SRC.pond); if (G.months) note("nMonths"); if (G.trail) note("nTrail"); if (G.dante) note("nDante", SRC.dante); if (G.galasso) note("nGalasso", SRC.galasso); if (G.prints) note("nPrints"); if (G.eagle) note("nEagle"); if (G.friend) note("nSalvanel", SRC.salvanel); if (G.spirits) note("nLight"); if (G.tale1) note("nTale1", SRC.eagle); if (G.tale2) note("nTale2", SRC.eagle); if (G.dim) note("nDim"); if (G.sworn) { note("nBell"); note("nFur"); } if (G.witness) { note("nWitness"); note("nAve", SRC.ave); note("nPortella", SRC.viv); } if (!G.prints && !G.witness && !G.eagle && !G.dante && !G.negrelli && !G.galasso && !G.guide.length) add("p", t("empty")); if (G.guide.length) { add("h1", t("guideTitle") + " " + G.guide.length + "/" + Object.keys(GUIDE).length); for (const id of G.guide) { const g = GUIDE[id], p = add("p", ""), h = document.createElement("b"); h.textContent = g.name[G.lang] + ". "; p.append(h, (G.lang ? g.en : g.it).join(" "), document.createElement("br")); const a = document.createElement("a"); a.href = g.src[1]; a.target = "_blank"; a.rel = "noopener"; a.textContent = t("source") + ": " + g.src[0]; p.appendChild(a); } }
+    if (G.negrelli) { note("nNegrelli", SRC.negrelli); note("nGuane", SRC.guane); note("nAdige", SRC.adige); } if (G.trail) note("nPond", SRC.pond); if (G.months) note("nMonths"); if (G.trail) note("nTrail"); if (G.dante) note("nDante", SRC.dante); if (G.galasso) note("nGalasso", SRC.galasso); if (G.prints) note("nPrints"); if (G.eagle) note("nEagle"); if (G.friend) note("nSalvanel", SRC.salvanel); if (G.spirits) note("nLight"); if (G.tale1) note("nTale1", SRC.eagle); if (G.tale2) note("nTale2", SRC.eagle); if (G.dim) note("nDim"); if (G.sworn) { note("nBell"); note("nFur"); } if (G.two) note("nTwo"); if (G.angu) note("nAngu", SRC.viv); if (G.bread) note("nBread", SRC.viv); if (G.fiera) note("nFiera"); if (G.witness) { note("nWitness"); note("nAve", SRC.ave); note("nPortella", SRC.viv); } if (!G.prints && !G.witness && !G.eagle && !G.dante && !G.negrelli && !G.galasso && !G.guide.length) add("p", t("empty")); if (G.guide.length) { add("h1", t("guideTitle") + " " + G.guide.length + "/" + Object.keys(GUIDE).length); for (const id of G.guide) { const g = GUIDE[id], p = add("p", ""), h = document.createElement("b"); h.textContent = g.name[G.lang] + ". "; p.append(h, (G.lang ? g.en : g.it).join(" "), document.createElement("br")); const a = document.createElement("a"); a.href = g.src[1]; a.target = "_blank"; a.rel = "noopener"; a.textContent = t("source") + ": " + g.src[0]; p.appendChild(a); } }
     button("close", () => panel(null));
   }
   const f = b.querySelector("button"); if (f) f.focus(); b.scrollTop = 0;
@@ -358,4 +361,4 @@ addEventListener("keydown", e => { if (e.key.toLowerCase() === "q" && !e.repeat 
 $("book").onclick = () => { if (!UI.queue.length && !UI.choice) panel(open === "book" ? null : open || "book"); };
 addEventListener("keydown", e => { if (e.key === "Escape" && open === "book") panel(null); });
 addEventListener("pagehide", save);
-if (G.friend) scene.joined("salvanel"); hud(); if (G.end) { scene.full = { src: P + "eagle-fountain.webp", from: [.42, .1, 1.5], drop: .09, dark: "rgb(150,130,200)", over: crack }; crack.t0 = -9; panel("end"); } else panel("start");
+if (G.friend) scene.joined("salvanel"); hud(); if (G.end) panel("end"); else panel("start");

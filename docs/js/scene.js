@@ -21,7 +21,7 @@ class Scene {
   joined(sprite, at) { const p = this.player; this.friend = { sprite, size: .66, dir: p.dir, step: 0, moving: false, x: at ? at.x : p.x - 8, y: at ? at.y : p.y - 1 }; }
   follow(dt) {
     const f = this.friend, p = this.player, h = this.scale(p.y), gap = 10 + h * .5, dx = p.x - f.x, dy = p.y - f.y, d = Math.hypot(dx, dy * 1.5); f.moving = false; if (this.ui.busy() || d < gap) { if (!p.moving && Math.abs(dx) > 6) f.dir = dx < 0 ? "left" : "right"; return; }
-    const v = Math.min(d - gap + 1, (this.def.walk ? 40 + h * 1.25 : 130 + h * 1.7) * dt), m = Math.hypot(dx, dy); [f.x, f.y] = this.ground(f.x + dx / m * v, f.y + dy / m * v); f.moving = true; f.step += dt * 11; f.dir = Math.abs(dx) > Math.abs(dy) * .9 ? (dx < 0 ? "left" : "right") : (dy < 0 ? "back" : "front");
+    const v = Math.min(d - gap + 1, (this.def.walk && !this.def.chase ? 40 + h * 1.25 : 130 + h * 1.7) * dt), m = Math.hypot(dx, dy); [f.x, f.y] = this.ground(f.x + dx / m * v, f.y + dy / m * v); f.moving = true; f.step += dt * 11; f.dir = Math.abs(dx) > Math.abs(dy) * .9 ? (dx < 0 ? "left" : "right") : (dy < 0 ? "back" : "front");
   }
   // Everything is downloaded before playing, so nobody blinks at the first step.
   preload(d) {
@@ -106,14 +106,14 @@ class Scene {
         else { dx = t.path[0][0] - p.x; dy = t.path[0][1] - p.y; stop = Math.hypot(dx, dy); }
       }
       if (dx || dy) {
-        const m = Math.hypot(dx, dy), v = Math.min(stop, (this.def.walk ? 34 + this.scale(p.y) * 1.1 : 115 + this.scale(p.y) * 1.5) * dt), ox = p.x, oy = p.y;
+        const m = Math.hypot(dx, dy), v = Math.min(stop, (this.def.walk && !this.def.chase ? 34 + this.scale(p.y) * 1.1 : 115 + this.scale(p.y) * 1.5) * dt), ox = p.x, oy = p.y;
         [p.x, p.y] = this.ground(p.x + dx / m * v, p.y + dy / m * v);
         if (stop === 1e9 && Math.hypot(p.x - ox, p.y - oy) < v * .35) { const s = dy && Math.abs(dy) >= Math.abs(dx) && !(dy < 0 && p.y <= this.def.strip(p.x)[0] + 1) && !(dy > 0 && p.y >= this.def.strip(p.x)[1] - 1) ? (p.x < 270 ? -1 : 1) : 0; if (s) [p.x, p.y] = this.ground(p.x + s * v * .8, p.y); }
         p.moving = Math.hypot(p.x - ox, p.y - oy) > v * .1; { const f = Math.floor(p.step / 2); p.step += dt * 9; if (p.moving && Math.floor(p.step / 2) !== f && this.ui.step) this.ui.step(f); } p.dir = Math.abs(dx) > Math.abs(dy) * .9 ? (dx < 0 ? "left" : "right") : (dy < 0 ? "back" : "front");
       }
     }
     if (this.friend) this.follow(dt);
-    const want = Math.max(0, Math.min(this.W - this.vw, p.x - this.vw / 2)); const wantY = Math.max(0, Math.min(this.H - this.vh, p.y - this.vh * .7));
+    const eye = this.watch || p, want = Math.max(0, Math.min(this.W - this.vw, eye.x - this.vw / 2)); const wantY = Math.max(0, Math.min(this.H - this.vh, p.y - this.vh * .7));
     if (this.cam === null) { this.cam = want; this.camY = wantY; } else { const e = Math.min(1, dt * 6); this.cam += (want - this.cam) * e; this.camY += (wantY - this.camY) * e; }
     this.barks = this.barks.filter(b => (b.t -= dt) > 0);
   }

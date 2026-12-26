@@ -157,21 +157,25 @@ Whenever something enters the notebook, a drawing of Jamie writing appears.
 
 ## Scene 4 - The chase, from Piazza Duomo to Piazza Fiera
 
-Existing walk animation, with Jamie and the little dog only: Alice has not
-been met yet. Plates are tinted to match the dusk of Piazza Duomo.
-Four stops are played, the other eight can be skipped.
+Nine painted streets at dusk. Alice has not been met yet. Code: `js/chase.js`.
 
-1. **Via Garibaldi.** Switch to the Salvanèl's view to find the prints.
-2. **Crossing in Via San Vigilio.** Two trails: one of water, one of water
-   and boot treads. Choosing the wrong one leads to a real Anguana, who sends
-   Jamie back with a gift line:
+1. **Piazza Duomo.** She runs across the square, small and wet, and turns behind
+   the tower. From here on there are prints and tufts of fur on the ground.
+2. **Via Garibaldi, behind the cathedral, Via San Vigilio.** Jamie runs by
+   himself; passers-by say what they have seen. Guide: Palazzo Pretorio, Duomo.
+3. **The crossing.** Two trails. Through the Salvanèl's eyes only one shines: the
+   dull one is hers. The other leads to a dark archway and a real Anguana *(optional)*:
    IT: Noi non lasciamo impronte così pesanti.
    EN: We do not leave such heavy footprints.
-3. **Via Mazzini.** The old lady with the shopping bag.
-   IT: Lascio il pane nella portella ogni sera. Da una settimana sparisce tutto. Pure la ciotola.
-   EN: I leave bread in the portella every evening. For a week now everything has vanished. Even the bowl.
-   *(clue 3)*
-4. **Arrival in Piazza Fiera.** Lights, drums, people in costume.
+4. **Via Mazzini, the lady with the bread** *(clue 3, optional)*.
+   IT: Da una settimana sparisce tutto. Pure la ciotola!
+   EN: For a week now everything has vanished. Even the bowl!
+5. **Hide and seek, three streets.** She peeks out of one of three corners. A
+   wrong one costs nothing; the Salvanèl says left, right or close.
+6. **Piazza Fiera.** Drums: the rehearsal for the Disfida. She slips into the
+   crowd. Guide: Torrione Madruzziano.
+
+[INV]: the meeting with the Anguana, portelle in the city, bowls left clean.
 
 ## Scene 5 - Piazza Fiera, the unmasking [L2, L8; the disguise is INV]
 
