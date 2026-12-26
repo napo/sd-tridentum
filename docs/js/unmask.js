@@ -60,9 +60,17 @@ const act5 = {
   face() { UI.say([["veil", "st2"], ["jamie", "st3"], ["salvanel", "st4"]], () => Unmask.start(() => {
     set({ mask: true }); scene.player.dir = "right"; UI.say([["jamie", "rv1"], ["salvanel", "rv2"], ["brego", "rv3"], ["gobj", "rv4"], ["brego", "rv5"]], () => { set({ end: true }); setTimeout(() => panel("end"), 1500); }); })); }
 };
-// Who stands in Piazza Fiera for the rehearsal. The pot is a layer, so people pass in front and behind.
+// Who is in Piazza Fiera for the rehearsal: the circle of the Gobj round the pot, the Ciusi waiting, three against three at the rope.
+// The pot and the rope are layers, so people pass in front and behind.
+const TUG = { src: "assets/sprites/chapter-1/tug.webp", y: 440, x: 60, top: 0, w: 300, h: 0 };
+function tug(s) { TUG.h = TUG.w * 189 / 720; const i = s.img(TUG.src); if (i.naturalWidth) TUG.h = TUG.w * i.naturalHeight / i.naturalWidth; TUG.x = 72 + Math.sin(s.time * .7) * 9 + Math.sin(s.time * 5.5) * 1.6; TUG.top = TUG.y - TUG.h + Math.max(0, Math.sin(s.time * 5.5)) * -1.2; }
 function fieraPeople() {
-  const still = (id, sprite, size, x, y, use, bark, dir) => ({ id, sprite, size, x, y, dir, face: true, reach: 58, step: 0, hidden: () => !G.fiera, use, tick() { barkNear(this, bark, 260); } });
-  return [{ ...still("strozzera", "strozzera", 1, 660, 438, act5.pot, "strozzera"), stand: [640, 474], reach: 40, first: () => !G.pot }, still("gobj1", "gobj", 1.02, 590, 462, act5.gobj, "gobj", "left"), still("gobj2", "gobj", 1.05, 732, 468, act5.gobj, "gobj", "right"), still("gobj3", "gobj", .98, 716, 432, act5.gobj, "gobj", "front"),
-    still("ciuso1", "ciuso", 1, 466, 440, act5.ciuso, "ciuso", "right"), still("ciuso2", "ciuso", 1.04, 410, 474, act5.ciuso, "ciuso", "right"), thief, { ...still("brego", "brego", .74, 800, 478, act5.brego, "brego", "front"), hidden: () => !G.mask }];
+  const near = {}, still = (id, sprite, size, x, y, use, bark, dir) => ({ id, sprite, size, x, y, dir, face: true, reach: 46, step: 0, hidden: () => !G.fiera, use, tick(dt) { near[bark] = (near[bark] || 0) - dt; if (near[bark] <= 0) barkNear(this, bark, 260); if (this.b > 6.9) near[bark] = 3; } });
+  const gobj = (n, x, y, dir) => still("gobj" + n, "gobo" + n, PEOPLE["gobo" + n].size, x, y, act5.gobj, "gobj", dir), ciuso = (n, x, y, dir) => still("ciuso" + n, "ciuso" + n, PEOPLE["ciuso" + n].size, x, y, act5.ciuso, "ciuso", dir);
+  const walk = (n, pts, v) => { const a = crowd([n, pts, v])[0]; a.hidden = () => !G.fiera; return a; };
+  return [{ ...still("strozzera", "strozzera", 1.36, 660, 434, act5.pot, "strozzera"), face: false, dir: "front", stand: [644, 476], reach: 38, first: () => !G.pot },
+    gobj("03", 600, 444, "left"), gobj("08", 566, 428, "left"), gobj("02", 616, 418, "back"), gobj("05", 704, 418, "back"), gobj("04", 738, 444, "right"), gobj("12", 744, 474, "right"),
+    ciuso("04", 470, 424, "right"), ciuso("11", 436, 452, "right"), ciuso("09", 488, 462, "right"), ciuso("02", 408, 492, "right"), ciuso("12", 470, 498, "right"),
+    walk("ciuso05", [[380, 470], [460, 400], [540, 372]], 60), walk("ciuso08", [[300, 512], [400, 516], [520, 514]], 42), walk("gobo01", [[700, 392], [790, 422], [860, 438]], 44), walk("gobo06", [[560, 392], [640, 382], [700, 392]], 30), walk("gobo11", [[936, 500], [900, 452], [936, 440]], 38),
+    thief, { ...still("brego", "brego", .74, 800, 478, act5.brego, "brego", "front"), hidden: () => !G.mask }];
 }

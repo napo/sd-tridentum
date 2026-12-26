@@ -235,8 +235,7 @@ Jamie leaves alone by bike, the Salvanèl in the basket. End of chapter 1.
 | Piazza Duomo, eagle close-up, Piazza Fiera, 12 street plates | Ready, sources to verify |
 | Jamie, dog, Salvanèl, old lady, Bregostana (both) | Ready |
 | Prints, nightingale, stone crack, sensor | Made in code |
-| Ciuso | Ready |
-| Gobj, Strozzera | **Provisional**, made from other sprites |
+| Ciusi (12), Gobj (12), Strozzera, tug of war | Ready |
 | Bike with Jamie alone | Ready, drop Alice's sprite |
 
 ## Done when
