@@ -29,8 +29,8 @@ const Chain = {
   },
   man(x, who, dir, px, py, h, step) { const i = scene.sprite(who, dir, step); if (!i) return; const w = h * i.width / i.height; x.fillStyle = "rgba(10,5,30,.4)"; x.beginPath(); x.ellipse(px, py, h * .2, h * .055, 0, 0, 7); x.fill(); x.drawImage(i, px - w / 2, py - h, w, h); },
   draw(x, vw, vh) {
-    const C = Chain, T = scene.time, bg = scene.img("assets/plates/walk/duomo-fiera-11.webp"), tall = vh > vw, H = tall ? 80 : 98, rx = Math.min(vw * .5 - (tall ? 36 : 90), 225), ry = tall ? 122 : 104, cx = vw / 2, cy = tall ? vh * .56 : vh * .62, TAU = Math.PI * 2;
-    if (bg.complete && bg.naturalWidth) { const u = bg.naturalWidth / 960, k = Math.max(vw / 420, vh / 112); x.drawImage(bg, 230 * u, 424 * u, vw / k * u, vh / k * u, 0, 0, vw, vh); } x.fillStyle = "rgba(34,18,66,.45)"; x.fillRect(0, 0, vw, vh); scene.glow(cx, cy, rx * 1.1, .4, "255,170,90");
+    const C = Chain, T = scene.time, bg = scene.img("assets/plates/piazza-fiera-ring.webp"), tall = vh > vw, H = tall ? 80 : 98, rx = Math.min(vw * .5 - (tall ? 36 : 90), 225), ry = tall ? 122 : 104, cx = vw / 2, cy = tall ? vh * .56 : vh * .62, TAU = Math.PI * 2;
+    if (bg.complete && bg.naturalWidth) { const u = bg.naturalWidth / 960, k = Math.max(vw / 420, vh / 112); x.drawImage(bg, 270 * u, 410 * u, vw / k * u, vh / k * u, 0, 0, vw, vh); } x.fillStyle = "rgba(34,18,66,.45)"; x.fillRect(0, 0, vw, vh); scene.glow(cx, cy, rx * 1.1, .4, "255,170,90");
     const at = (a, r = 1) => [cx + Math.cos(a) * rx * r, cy + Math.sin(a) * ry * r], ang = i => (i + .5) / C.N * TAU, mid = k => (k + 1) / C.N * TAU, face = (a, inward) => { const c = Math.cos(a) * (inward ? -1 : 1), s = Math.sin(a) * (inward ? -1 : 1); return Math.abs(c) > .75 ? (c < 0 ? "left" : "right") : s < 0 ? "back" : "front"; };
     C.geo = C.links.map((_, k) => { const [a, b] = at(mid(k)); return [a, b - H * .36]; }); const list = [];
     // the links: each one leans out where the chain is being pulled

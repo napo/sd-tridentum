@@ -3,7 +3,7 @@
 const area = a => (a.box[2] - a.box[0]) * (a.box[3] - a.box[1]);
 class Scene {
   constructor(canvas, def, ui) {
-    this.c = canvas; this.x = canvas.getContext("2d"); this.def = def; this.ui = ui; this.W = def.width || 960; this.H = 540; this.fade = 0; this.caption = ""; this.friend = null; this.eyes = false; this.arrived = 0;
+    this.c = canvas; this.x = canvas.getContext("2d"); this.def = def; this.ui = ui; this.W = def.width || 960; this.H = 540; this.fade = 0; this.caption = ""; this.friend = null; this.eyes = false; this.arrived = 0; this.quiet = 0; this.found = null; this.foundAt = -9; this.pointer = null;
     this.player = { ...def.player, dir: "front", step: 0, moving: false }; this.actors = def.actors; this.keys = {}; this.target = null; this.held = false;
     this.time = 0; this.last = 0; this.cam = null; this.camY = 0; this.vw = this.W; this.vh = this.H; this.barks = []; this.closeup = null; this.full = null; this.images = {}; this.tints = {};
     this.input(); this.ready = this.preload(def); this.resize(); addEventListener("resize", () => this.resize());
@@ -15,7 +15,7 @@ class Scene {
   async go(def, player, caption, ready) {
     this.moving = true; this.target = null; this.keys = {}; this.held = false; this.barks = []; if (typeof Sound === "object") Sound.stream(0); const wait = ms => new Promise(ok => setTimeout(ok, ms)), to = async v => { while (this.fade !== v) { this.fade = v ? Math.min(1, this.fade + .08) : Math.max(0, this.fade - .08); await wait(25); } };
     await to(1); this.caption = caption || ""; await Promise.all([this.preload(def), wait(caption ? 1900 : 150)]);
-    this.caption = ""; this.full = null; this.def = def; this.W = def.width || 960; this.actors = def.actors; this.tints = {}; this.player = { dir: "front", step: 0, moving: false, ...player }; if (this.friend) this.joined(this.friend.sprite); this.resize(); if (ready) ready(); await to(0); this.moving = false; this.arrived = this.time;
+    this.caption = ""; this.full = null; this.def = def; this.W = def.width || 960; this.actors = def.actors; this.tints = {}; this.player = { dir: "front", step: 0, moving: false, ...player }; if (this.friend) this.joined(this.friend.sprite); this.resize(); if (ready) ready(); await to(0); this.moving = false; this.arrived = this.time; this.quiet = 0; this.found = null;
   }
   // A companion who walks behind the player.
   joined(sprite, at) { const p = this.player; this.friend = { sprite, size: .66, dir: p.dir, step: 0, moving: false, x: at ? at.x : p.x - 8, y: at ? at.y : p.y - 1 }; }
@@ -57,20 +57,31 @@ class Scene {
     this.c.addEventListener("pointerdown", e => {
       if (this.moving) return; if (this.ui.busy()) return this.ui.advance();
       const [x, y] = at(e); let a = this.actors.filter(a => this.shown(a) && a.use && this.hit(a, x, y)).sort((p, q) => (q.first && q.first() ? 1 : 0) - (p.first && p.first() ? 1 : 0) || (p.info ? 1 : 0) - (q.info ? 1 : 0) || (p.info ? area(p) - area(q) : q.y - p.y))[0]; // of two notes the smaller wins: a detail on a palace
-      const arrow = this.actors.find(q => q.auto && this.shown(q) && Math.hypot(...this.markAt(q).map((v, i) => v - [x, y][i])) < 26); if (arrow) a = arrow; // the arrows can be tapped, also at the edge of the screen
+      if (e.pointerType === "touch" && a && a.info && this.found !== a) { this.found = a; this.foundAt = this.time; a = null; } // no hover on a phone: the first tap finds the sign, the second reads it
+      const arrow = this.actors.find(q => q.auto && this.shown(q) && Math.hypot(...(this.lost() ? this.markAt(q) : q.mark || this.markAt(q)).map((v, i) => v - [x, y][i])) < 26); if (arrow) a = arrow; // the arrows can be tapped, also at the edge of the screen
       if (!a || a.info) { const who = this.actors.find(q => q.chat && this.shown(q) && Math.abs(x - q.x) < this.scale(q.y) * .35 && y < q.y + 6 && y > q.y - this.scale(q.y) * (q.size || 1)); if (who) { who.chat(); a = null; } } // they talk, and Jamie keeps walking
+      if (a && a.known && a.known()) { this.found = a; this.foundAt = this.time; if (a.far || a.info) return; } // already read: only its name
       if (a && a.far) return this.use(a); // signs and posters can be read from a distance
       this.target = a ? { actor: a } : { x, y }; this.held = !a; if (!a) try { this.c.setPointerCapture(e.pointerId); } catch (_) {}
     });
+    this.c.addEventListener("pointermove", e => { if (e.pointerType !== "touch") this.pointer = e; });
+    this.c.addEventListener("pointerleave", () => this.pointer = null); this.toWorld = at;
     this.c.addEventListener("pointermove", e => { if (this.held && !this.ui.busy()) { const [x, y] = at(e); if (this.target && !this.target.actor) { this.target.x = x; this.target.y = y; } else this.target = { x, y }; } });
     for (const n of ["pointerup", "pointercancel"]) this.c.addEventListener(n, () => this.held = false);
+  }
+  // Nobody is led by the hand: the way out is pointed at only after 20 seconds in the same place, or when the pointer passes over it.
+  lost() { return this.quiet > 20; }
+  // What the pointer is passing over: a way out, or something to know about the place.
+  over() {
+    if (!this.pointer) return null; const [x, y] = this.toWorld(this.pointer), hit = this.actors.filter(a => (a.auto || a.info || (a.known && a.known())) && this.shown(a) && (this.hit(a, x, y) || (a.auto && Math.hypot(...this.markAt(a).map((v, i) => v - [x, y][i])) < 44)));
+    return hit.find(a => a.auto) || hit.sort((p, q) => area(p) - area(q))[0] || null;
   }
   shown(a) { return !a.hidden || !a.hidden(); }
   scale(y) { return this.def.scale(y); }
   hit(a, x, y) { if (a.box) return x > a.box[0] && x < a.box[2] && y > a.box[1] && y < a.box[3]; const h = a.tall || this.scale(a.y) * (a.size || 1), w = a.wide || h * .7; return Math.abs(x - a.x) < Math.max(30, w / 2 + 8) && y > a.y - Math.max(h, 50) - 8 && y < a.y + 22; }
   spot(a) { return a.stand || [a.x, a.y]; }
   near() { const p = this.player; let b = null, bd = 1e9; for (const a of this.actors) if (a.use && this.shown(a)) { const [x, y] = this.spot(a), d = Math.hypot(p.x - x, (p.y - y) * 1.5); if (d < (a.reach || 62) && d < bd) { b = a; bd = d; } } return b; }
-  use(a) { this.target = null; this.keys = {}; this.held = false; this.player.moving = false; const dx = a.x - this.player.x, dy = a.y - this.player.y; this.player.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? "left" : "right") : (dy < 0 ? "back" : "front"); if (a.face) a.dir = Math.abs(dx) > 14 ? (dx > 0 ? "left" : "right") : "front"; a.use(); }
+  use(a) { if (a.known && a.known()) { this.target = null; this.found = a; this.foundAt = this.time; return; } this.target = null; this.keys = {}; this.held = false; this.player.moving = false; const dx = a.x - this.player.x, dy = a.y - this.player.y; this.player.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? "left" : "right") : (dy < 0 ? "back" : "front"); if (a.face) a.dir = Math.abs(dx) > 14 ? (dx > 0 ? "left" : "right") : "front"; a.use(); }
   // Keep a point on the ground: outside solid ellipses and inside the walkable strip.
   ground(x, y) {
     for (let n = 0; n < 3; n++) {
@@ -93,7 +104,7 @@ class Scene {
   update(dt) {
     if (this.def.tick && !this.moving) this.def.tick(dt, this);
     for (const a of this.actors) if (a.tick) a.tick(dt, this);
-    const p = this.player; p.moving = false;
+    const p = this.player; p.moving = false; if (!this.moving && !this.ui.busy()) this.quiet += dt;
     if (!this.moving && !this.ui.busy()) {
       const way = this.actors.find(a => a.auto && this.shown(a) && Math.hypot(a.stand[0] - p.x, a.stand[1] - p.y) < 20 && (!this.target || this.target.actor === a || (!this.target.actor && Math.hypot(a.stand[0] - this.target.x, a.stand[1] - this.target.y) < 45))); if (way) return this.use(way);
       let dx = (this.keys.r || 0) - (this.keys.l || 0), dy = (this.keys.d || 0) - (this.keys.u || 0), stop = 1e9;
@@ -122,7 +133,9 @@ class Scene {
   body(o, name, h) {
     const x = this.x, dir = o.only || o.dir || "front", i = this.sprite(name, dir, o.moving ? Math.floor(o.step) : 0); if (!i) return; const w = h * i.width / i.height;
     x.fillStyle = "rgba(10,5,30,.4)"; x.beginPath(); x.ellipse(o.x, o.y, w * .4, Math.max(2, h * .05), 0, 0, 7); x.fill();
-    x.save(); x.translate(o.x, o.y + h * .02); if (o.flip) x.scale(-1, 1); x.drawImage(i, -w / 2, -h, w, h); x.restore();
+    x.save(); x.translate(o.x, o.y + h * .02); if (o.flip) x.scale(-1, 1);
+    if (!o.moving) { if (o.pulse === undefined) o.pulse = Math.random() * 9; const T = this.time + o.pulse, hop = (T * .23) % 1; x.transform(1, 0, Math.sin(T * 1.25) * .018, 1 + Math.sin(T * 2.7) * .016, 0, hop < .05 ? -Math.sin(hop / .05 * Math.PI) * h * .025 : 0); } // nobody is a statue: they breathe, sway, shift their weight
+    x.drawImage(i, -w / 2, -h, w, h); x.restore();
   }
   draw() {
     const x = this.x, bg = this.img(this.def.plate); x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = "#120e24"; x.fillRect(0, 0, this.c.width, this.c.height);
@@ -143,7 +156,9 @@ class Scene {
     if (this.def.behind && this.def.behind(this.player)) { x.globalAlpha = .4; this.body(this.player, "jamie", this.scale(this.player.y)); x.globalAlpha = 1; } // still visible behind the fountain
     if (this.target && !this.target.actor && !this.held && this.target.goal) { x.strokeStyle = "#ffd96a"; x.lineWidth = 2; x.beginPath(); x.ellipse(...this.target.goal, 10, 4, 0, 0, 7); x.stroke(); }
     if (!this.ui.busy() && this.time - this.arrived < 4) { const p = this.player, y = p.y - this.scale(p.y) - 14 + Math.sin(this.time * 6) * 2; x.fillStyle = "#7fe0b0"; x.strokeStyle = "#14102a"; x.lineWidth = 2; x.beginPath(); x.moveTo(p.x - 7, y - 8); x.lineTo(p.x + 7, y - 8); x.lineTo(p.x, y + 3); x.closePath(); x.fill(); x.stroke(); } // here is Jamie
-    if (!this.ui.busy()) { const n = this.near(); if (n) this.mark(n); for (const a of this.actors) { if (a.auto && a !== n && this.shown(a)) this.mark(a); if (a.info) this.badge(a); } for (const b of this.barks) if (this.shown(b.a)) this.balloon(b.a, String(b.text)); }
+    if (!this.ui.busy()) { const n = this.near(); const h = this.over(), goal = this.lost() && this.aim && this.aim(); if (goal && goal !== n && !goal.auto) this.mark(goal); if (n) this.mark(n); for (const a of this.actors) if (a.auto && a !== n && this.shown(a) && (this.lost() || a === h)) this.mark(a);
+      if (this.found && this.time - this.foundAt > 5) this.found = null; const below = this.actors.filter(a => a.info && Math.abs(a.mark[0] - this.player.x) < 34).sort((a, b) => Math.abs(a.mark[0] - this.player.x) - Math.abs(b.mark[0] - this.player.x))[0]; // Jamie walks under it
+      for (const a of new Set([h && !h.auto ? h : null, this.found, below])) if (a) this.badge(a); this.c.style.cursor = h ? "pointer" : "";  for (const b of this.barks) if (this.shown(b.a)) this.balloon(b.a, String(b.text)); }
     if (this.full) this.picture(x, typeof this.full === "string" ? { src: this.full } : this.full);
     if (this.closeup) { x.setTransform(this.k, 0, 0, this.k, 0, 0); this.closeup(x, this.vw, this.vh); }
     if (this.fade) { x.setTransform(this.k, 0, 0, this.k, 0, 0); x.fillStyle = "rgba(13,11,26," + this.fade + ")"; x.fillRect(0, 0, this.vw, this.vh); if (this.caption) { x.fillStyle = "#fff8e6"; x.font = "600 20px system-ui, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(this.caption, this.vw / 2, this.vh / 2); } }
@@ -164,12 +179,15 @@ class Scene {
   top(a) { return a.y - (a.tall || this.scale(a.y) * (a.size || 1)); }
   markAt(a) { const m = a.mark || [a.x, this.top(a) - 16]; return [Math.max(this.cam + 16, Math.min(this.cam + this.vw - 16, m[0])), Math.max(this.camY + 74, m[1])]; }
   mark(a) {
+    if (a.known && a.known()) return this.badge(a);
     const x = this.x, b = Math.sin(this.time * 5) * 2, [px, py] = this.markAt(a);
     x.save(); x.translate(px, py); x.rotate(a.point === "left" ? Math.PI / 2 : a.point === "right" ? -Math.PI / 2 : 0); x.translate(0, b); const s = a.auto ? 1.5 : 1; x.scale(s, s);
     x.fillStyle = "#f4c542"; x.strokeStyle = "#221836"; x.lineWidth = 2; x.beginPath(); x.moveTo(-9, -9); x.lineTo(9, -9); x.lineTo(0, 4); x.closePath(); x.fill(); x.stroke(); x.restore();
   }
   // Small "i": something to know about this place.
-  badge(a) { const x = this.x, [px, py] = a.mark; if (px < this.cam + 8 || px > this.cam + this.vw - 8) return; const y = Math.max(this.camY + 74, py); x.fillStyle = "rgba(20,16,42,.85)"; x.strokeStyle = "#8fd8ff"; x.lineWidth = 2; x.beginPath(); x.arc(px, y, 10, 0, 7); x.fill(); x.stroke(); x.fillStyle = "#8fd8ff"; x.font = "italic 700 14px Georgia, serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("i", px, y + .5); }
+  badge(a) { const x = this.x, [px, py] = a.mark; if (px < this.cam + 8 || px > this.cam + this.vw - 8) return; const y = Math.max(this.camY + 74, py);
+    if (a.known && a.known()) { const n = a.name(); x.font = "700 14px system-ui, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; const w = x.measureText(n).width + 20, cx = Math.max(this.cam + w / 2 + 6, Math.min(this.cam + this.vw - w / 2 - 6, px)); x.fillStyle = "rgba(20,16,42,.88)"; x.strokeStyle = "#8fd8ff"; x.lineWidth = 1.5; x.beginPath(); x.roundRect(cx - w / 2, y - 12, w, 24, 8); x.fill(); x.stroke(); x.fillStyle = "#dff3ff"; x.fillText(n, cx, y + .5); return; }
+    x.fillStyle = "rgba(20,16,42,.85)"; x.strokeStyle = "#8fd8ff"; x.lineWidth = 2; x.beginPath(); x.arc(px, y, 10, 0, 7); x.fill(); x.stroke(); x.fillStyle = "#8fd8ff"; x.font = "italic 700 14px Georgia, serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("i", px, y + .5); }
   balloon(a, text) {
     const x = this.x, max = Math.min(this.vw - 24, 210); x.font = "600 14px system-ui, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; const lines = [""]; for (const word of text.split(" ")) { const l = lines[lines.length - 1], n = l ? l + " " + word : word; if (l && x.measureText(n).width > max) lines.push(word); else lines[lines.length - 1] = n; }
     const w = Math.max(...lines.map(l => x.measureText(l).width)) + 18, h = 8 + lines.length * 17, y = Math.max(this.camY + 60 + h / 2, this.top(a) - 18 - h / 2), cx = Math.max(this.cam + w / 2 + 4, Math.min(this.cam + this.vw - w / 2 - 4, a.x)), tip = Math.max(cx - w / 2 + 10, Math.min(cx + w / 2 - 10, a.x));

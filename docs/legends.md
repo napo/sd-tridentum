@@ -77,11 +77,17 @@ Book: Foches, *Leggende delle Anguane*.
 Small mischievous sprite dressed in red, guardian of the woods, steals milk
 from the stables at night.
 
+The red jacket: a boy asks for work at a farm at Sténeghi, keeps the sheep and
+teaches how to make butter, cheese and ricotta. Given a red jacket, he runs off
+full of joy: he was the Salvanèl. The farm falls to ruin.
+
 In the game: Jamie's companion. The offering in the portella should include
-milk.
+milk. He tells the story of the jacket himself. That he regrets leaving, and
+stays with Jamie because of it, is our own invention.
 
 Sources: Visit Trentino, as above (Read),
-[Wikipedia](https://it.wikipedia.org/wiki/Salvan%C3%A8l) (Excerpt).
+[Wikipedia](https://it.wikipedia.org/wiki/Salvan%C3%A8l) (Excerpt),
+[Visit Trento, The Salvanel's Red Jacket](https://www.visittrento.it/en/leggende/the-legend-the-salvanel-s-red-jacket) (Read).
 
 ## 6. The Devil's Palace (Tradition)
 

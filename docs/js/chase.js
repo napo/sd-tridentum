@@ -7,8 +7,7 @@ const runner = { id: "runner", sprite: "veiled", size: .55, x: 0, y: 0, step: 0,
     this.x += dx / d * v; this.y += dy / d * v; this.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? "left" : "right") : (dy < 0 ? "back" : "front"); } };
 // Wet fur on the ground: a pale print and a brown tuft. Through the Salvanèl's eyes it stays dull.
 function tuft(x, a, b, k, i) { x.lineCap = "round"; for (const [c, w, o] of [["rgba(40,20,20,.55)", 2.6, 1], ["#c98f52", 1.6, 0]]) { x.strokeStyle = c; x.lineWidth = w * k; for (let n = -2; n < 3; n++) { x.beginPath(); x.moveTo(a, b + o * k); x.quadraticCurveTo(a + n * 3 * k, b - 5 * k + o, a + (n * 4.4 + (i % 2 ? 2 : -2)) * k, b - (8 - Math.abs(n) * 1.6) * k + o); x.stroke(); } } }
-const steps = (from, to, scale, f, count = 11) => { for (let i = 0; i < count; i++) { const p = (i + .4) / count, a = from[0] + (to[0] - from[0]) * p + (i % 2 ? 5 : -5) * (1 - p), b = from[1] + (to[1] - from[1]) * p; f(a, b, Math.max(.3, scale(b) / 78), i); } };
-const furry = (from, to, scale) => x => steps(from, to, scale, (a, b, k, i) => { if (i % 2) return tuft(x, a, b, k, i); const e = scene.eyes; scene.eyes = false; sole(x, a, b, 1.5 * k, .75 * k, e ? .12 : .4, i % 4); scene.eyes = e; });
+const furry = (from, to, scale) => { let list = null; return x => (list = list || footsteps([from, to], y => Math.max(.2, scale(y) / 76), 30)).forEach(([a, b, k, turn, left], i) => { if (i % 3 === 2) tuft(x, a, b, k, i); const e = scene.eyes; scene.eyes = false; sole(x, a, b, k, turn, e ? .16 : .55, left); scene.eyes = e; }); };
 
 // ---- hide and seek: three doors or corners in each street, she peeks out of one of them
 const Hide = { k: -1, at: 0, wait: 0 };
@@ -41,7 +40,7 @@ const act4 = {
   },
   arrive(s) {
     if (G.fiera || s.moving || UI.busy() || runner.path || s.player.y > 494) return; UI.panel = true;
-    s.watch = runner; runner.run([[520, 440], [600, 372], [672, 346]], () => { scene.watch = null; UI.panel = false; UI.say([["jamie", "fi1"], ["salvanel", "fi2"], ["jamie", "fi3"], ["salvanel", "fi4"]], () => { found(); set({ fiera: true }); }); });
+    s.watch = runner; runner.run([[560, 450], [548, 392], [530, 334]], () => { scene.watch = null; UI.panel = false; UI.say([["jamie", "fi1"], ["salvanel", "fi2"], ["jamie", "fi3"], ["salvanel", "fi4"]], () => { found(); set({ fiera: true }); }); });
   }
 };
 
@@ -53,11 +52,11 @@ function chasePlaces() {
     garibaldi: lane("02", [470, 522], [398, 422], [398, 422], 372, .75, [[0, 527], [270, 526], [362, 414], [430, 414], [560, 464], [700, 490], [760, 527], [960, 527]], () => go("arogno"), { actors: [
       info("pretorio", [500, 60, 960, 440], [620, 180]), ...crowd(["c19", [[380, 470], [381, 470]]], ["p04", [[392, 420], [480, 470], [600, 520]], 40], ["c17", [[404, 420], [400, 470], [330, 524]], 56], ["c03", [[640, 524], [470, 450], [396, 418]], 90])] }),
     arogno: lane("03", [260, 522], [222, 312], [222, 312], 262, .55, [[0, 430], [100, 324], [165, 306], [290, 306], [430, 340], [640, 434], [800, 500], [860, 527], [960, 527]], () => go("vigilio"), { actors: [
-      info("cattedrale", [825, 0, 960, 380], [880, 150]), stroll("girl2", .8, 88, [[240, 318], [330, 400], [520, 520]], "bGirl", 1), ...crowd(["c26", [[430, 400], [600, 470], [700, 520]], 46], ["c07", [[200, 316], [150, 400], [60, 510]], 44], ["p24", [[560, 440], [561, 440]]])] }),
+      info("cattedrale", [825, 0, 960, 380], [880, 150]), ...crowd(["p20", [[240, 318], [330, 400], [520, 520]], 88]), ...crowd(["c26", [[430, 400], [600, 470], [700, 520]], 46], ["c07", [[200, 316], [150, 400], [60, 510]], 44], ["p24", [[560, 440], [561, 440]]])] }),
     vigilio: lane("04", [470, 522], [400, 334], [400, 334], 283, .62, [[0, 527], [140, 526], [290, 402], [360, 326], [440, 326], [470, 366], [600, 396], [760, 502], [830, 527], [960, 527]], () => go("bivio"), { actors: [
       ...crowd(["c14", [[380, 420], [300, 470], [301, 470]], 40], ["c08", [[410, 338], [480, 430], [640, 520]], 50], ["c23", [[420, 344], [380, 440], [560, 510]], 76], ["p15", [[600, 440], [601, 440]]])] }),
     bivio: lane("05", [444, 522], [384, 366], [446, 440], 318, .75, [[0, 527], [130, 526], [300, 377], [360, 354], [400, 354], [430, 366], [550, 368], [640, 434], [720, 460], [800, 526], [960, 527]], act4.fork, { hidden: () => false,
-      under: scale => { const a = furry([440, 520], [384, 366], scale); return (x, s) => { a(x, s); steps([476, 508], [688, 466], scale, (p, q, k, i) => sole(x, p, q, 1.5 * k, .75 * k, .55, i % 2), 9); }; },
+      under: scale => { const a = furry([440, 520], [384, 366], scale); const b = footsteps([[476, 508], [688, 466]], y => scale(y) / 76, 30); return (x, s) => { a(x, s); wet(x, s, b); }; },
       tick(dt, s) { Sound.stream(Math.max(.05, 1 - Math.hypot(s.player.x - 690, s.player.y - 460) / 400) * .5); if (s.eyes && !G.two && !UI.busy() && !s.moving) UI.say([["jamie", "fk2"], ["salvanel", "fk3"]], () => { found(); set({ two: true }); }); },
       actors: [{ id: "arch", x: 697, y: 456, box: [662, 250, 730, 460], mark: [697, 240], stand: [684, 468], reach: 56, use: act4.arch, tick() { if (!G.angu) barkNear(this, "bEagle", 500); } }, ...crowd(["c05", [[390, 360], [330, 420], [180, 520]], 52])] }),
     mazzini1: lane("07", [480, 522], [488, 316], [520, 440], 270, .6, [[0, 527], [290, 526], [330, 432], [440, 332], [478, 306], [500, 306], [560, 362], [700, 432], [790, 502], [820, 527], [960, 527]], () => go("mazzini2"), { actors: [
@@ -65,24 +64,26 @@ function chasePlaces() {
     mazzini2: seek(0, "08", [420, 522], [392, 306], [420, 420], 262, .6, [[0, 527], [165, 526], [235, 397], [350, 304], [385, 294], [420, 296], [600, 356], [800, 400], [960, 424]], () => go("mazzini3"), [
       { clip: [742, 250, 56, 130], feet: [770, 376], side: 1, box: [730, 235, 786, 385], mark: [768, 226], stand: [744, 402], no: "hw2" },
       { clip: [230, 256, 32, 138], feet: [246, 392], side: 1, box: [205, 245, 270, 400], mark: [246, 236], stand: [262, 408], no: "hw1" },
-      { clip: [867, 256, 28, 146], feet: [881, 401], side: -1, box: [850, 250, 912, 408], mark: [881, 240], stand: [882, 430], no: "hw3" }], { lead: [[520, 400], [392, 300]], actors: crowd(["c22", [[560, 380], [561, 380]]], ["c13", [[400, 300], [470, 380], [700, 510]], 44]) }),
+      { clip: [867, 256, 28, 146], feet: [881, 401], side: -1, box: [850, 250, 912, 408], mark: [881, 240], stand: [882, 430], no: "hw3" }], { lead: [[520, 400], [392, 300]], actors: crowd(["c22", [[560, 380], [561, 380]]], ["c15", [[400, 300], [470, 380], [700, 510]], 44]) }),
     mazzini3: seek(1, "09", [480, 522], [378, 306], [440, 430], 265, .58, [[0, 527], [215, 526], [292, 440], [330, 330], [360, 294], [395, 294], [500, 322], [700, 366], [830, 410], [960, 428]], () => go("mazzini4"), [
       { clip: [286, 372, 60, 92], feet: [284, 456], side: 1, box: [225, 325, 330, 466], mark: [270, 318], stand: [320, 456], no: "hw4" },
       { clip: [690, 246, 62, 110], feet: [720, 354], side: 1, box: [684, 240, 760, 362], mark: [720, 230], stand: [712, 380], no: "hw3" },
       { clip: [787, 258, 62, 146], feet: [818, 401], side: -1, box: [780, 250, 860, 410], mark: [818, 240], stand: [806, 420], no: "hw2" }], { lead: [[460, 400], [378, 300]], actors: crowd(["p21", [[382, 304], [500, 400], [760, 510]], 44], ["c11", [[390, 304], [420, 400], [560, 524]], 100]) }),
-    mazzini4: seek(2, "10", [240, 522], [336, 300], [270, 440], 250, .56, [[0, 412], [180, 330], [270, 290], [400, 290], [412, 345], [420, 466], [490, 474], [500, 527], [960, 527]], () => go("fiera"), [
+    mazzini4: seek(2, "10", [240, 522], [336, 300], [270, 440], 250, .56, [[0, 412], [180, 330], [270, 290], [400, 290], [412, 345], [420, 466], [490, 474], [500, 527], [960, 527]], () => go("tower"), [
       { clip: [366, 370, 52, 92], feet: [424, 455], side: -1, box: [408, 345, 490, 462], mark: [448, 340], stand: [396, 462], no: "hw4" },
       { clip: [143, 236, 28, 90], feet: [157, 325], side: 1, box: [128, 225, 182, 332], mark: [156, 216], stand: [180, 344], no: "hw1" },
-      { clip: [769, 250, 52, 146], feet: [795, 394], side: -1, box: [756, 236, 832, 400], mark: [795, 226], stand: [476, 490], no: "hw2" }], { sides: [14, 490], lead: [[380, 440], [336, 294]], actors: [info("torrione", [425, 60, 530, 230], [480, 96]), ...crowd(["p28", [[340, 296], [280, 400], [120, 500]], 44])] }),
-    fiera: { ...lane("11", [420, 522], [640, 366], [536, 488], 296, .56, [[0, 440], [200, 398], [440, 348], [560, 336], [700, 338], [722, 404], [960, 434]], () => {}, { hidden: () => true, tick(dt, s) { if ((last.t -= dt) < 0) { last.t = 1.9; Sound.drums(); } tug(s); act4.arrive(s); act7.tick(dt, s); }, actors: [runner, { ...way("left", [34, 474], [36, 420], () => go("duomo"), () => !G.fiera), id: "back" }, ...fieraPeople(), info("torrione", [755, 0, 960, 230], [810, 120]),
-      stroll("boy1", .8, 90, [[560, 344], [540, 396], [330, 500]], "bBoy", 1), stroll("girl2", .8, 90, [[600, 344], [560, 400], [360, 514]], "bGirl", 1), stroll("dogman", 1.02, 50, [[250, 400], [420, 412], [540, 372]], "bDogman", 3),
-      ...crowd(["p28", [[620, 372], [621, 372]]], ["c16", [[660, 362], [661, 362]]], ["c18", [[584, 364], [585, 364]]], ["c24", [[690, 380], [691, 380]]], ["p16", [[880, 442], [881, 442]]], ["p21", [[-40, 470], [300, 450], [520, 392]], 44], ["c27", [[1000, 452], [790, 420], [600, 384]], 40])] }) }
+      { clip: [769, 250, 52, 146], feet: [795, 394], side: -1, box: [756, 236, 832, 400], mark: [795, 226], stand: [476, 490], no: "hw2" }], { sides: [14, 490], lead: [[380, 440], [336, 294]], actors: [info("torrione", [425, 60, 530, 230], [480, 96]), ...crowd(["c29", [[340, 296], [280, 400], [120, 500]], 44])] }),
+    // Under the Torrione: the square opens up behind it, and the drums are heard already.
+    tower: lane("11", [420, 522], [588, 350], [588, 350], 296, .56, [[0, 440], [200, 398], [440, 348], [560, 336], [700, 338], [722, 404], [960, 434]], () => go("fiera"), { tick(dt) { if ((last.t -= dt) < 0) { last.t = 1.9; Sound.drums(); } }, actors: [info("torrione", [755, 0, 960, 230], [810, 120]), ...crowd(["c22", [[560, 344], [540, 396], [330, 500]], 90], ["p19", [[600, 344], [560, 400], [360, 514]], 90], ["c24", [[690, 380], [691, 380]]], ["p21", [[-40, 470], [300, 450], [520, 392]], 44])] }),
+    // The square of the Disfida: the ring of benches, the pot in the middle.
+    fiera: { ...lane("11", [420, 522], [477, 370], [500, 482], 276, .5, [[0, 420], [120, 390], [285, 354], [385, 350], [405, 318], [555, 318], [580, 350], [700, 350], [800, 352], [960, 396]], () => {}, { hidden: () => true, tick(dt, s) { if ((last.t -= dt) < 0) { last.t = 1.9; Sound.drums(); } tug(s); act4.arrive(s); act7.tick(dt, s); }, actors: [runner, { ...way("left", [34, 474], [36, 420], () => go("duomo"), () => !G.fiera), id: "back" }, ...fieraPeople(),
+      ...crowd(["c10", [[120, 400], [220, 372], [280, 362]], 50], ["p28", [[640, 372], [641, 372]]], ["c16", [[676, 366], [677, 366]]], ["c18", [[320, 366], [321, 366]]], ["p16", [[850, 412], [851, 412]]], ["c27", [[1000, 452], [820, 400], [690, 384]], 40])] }), plate: P + "piazza-fiera-ring.webp", scale: y => 16 + Math.max(0, y - 276) * .48 }
   };
   const faces = n => n.map(f => "assets/sprites/chapter-1/face-" + f + ".webp"), dog = ["front", "back", "left", "right"].flatMap(d => [1, 2, 3].map(f => "assets/sprites/chapter-1/salvanel-" + d + "-" + f + ".webp"));
   for (const p of Object.values(places)) p.also = [...p.also, ...dog, ...faces(["salvanel", "veil", "guide"])];
   places.bivio.also.push(NYMPH, ...faces(["anguana"])); places.mazzini1.also.push(...faces(["baker"]));
-  places.fiera.also.push(...["ciuso07", "gobo07", "gobo09", "gobo10"].map(n => "assets/sprites/people/" + n + ".webp"), ...faces(["gobj", "ciuso", "strozzera", "brego"]), ...["bregostana-veil", "bregostana-ears", "bregostana-revealed", "portion", "sensor"].map(n => "assets/sprites/chapter-1/" + n + ".webp"), ...["banished", "hunger", "bread"].map(n => P + "shadow-" + n + ".webp"), ...["fersina-1", "fersina-2", "fersina-3", "riverside"].map(n => P + "ride/" + n + ".webp"), ...["face-alice", "alice-tall", "jamie-tall", "sensor-placed", ...["bike-side", "bike-front", "alice-front"].flatMap(n => [1, 2, 3].map(f => n + "-" + f))].map(n => "assets/sprites/chapter-1/" + n + ".webp")); places.fiera.solids = [{ x: 660, y: 456, rx: 48, ry: 12 }, { x: 222, y: 440, rx: 160, ry: 14 }];
-  places.fiera.layers = [{ src: "assets/sprites/chapter-1/pot.webp", y: 458, x: 616, top: 380, w: 88, h: 81 }, TUG];
-  places.bivio.secret = (x, s) => { s.glow(697, 420, 70 + Math.sin(s.time * 2) * 4, .8); nymph(x, s, 720, 412 + Math.sin(s.time * 1.6) * 3, 3.6, false, 1); };
+  places.fiera.also.push(...["ciuso07", "gobo07", "gobo09", "gobo10"].map(n => "assets/sprites/people/" + n + ".webp"), ...faces(["gobj", "ciuso", "strozzera", "brego"]), ...["bregostana-veil", "bregostana-ears", "bregostana-revealed", "portion", "sensor"].map(n => "assets/sprites/chapter-1/" + n + ".webp"), ...["banished", "hunger", "bread"].map(n => P + "shadow-" + n + ".webp"), ...["fersina-1", "fersina-2", "fersina-3", "riverside"].map(n => P + "ride/" + n + ".webp"), ...["face-alice", "alice-tall", "jamie-tall", "sensor-placed", ...["bike-side", "bike-front", "alice-front"].flatMap(n => [1, 2, 3].map(f => n + "-" + f))].map(n => "assets/sprites/chapter-1/" + n + ".webp")); places.fiera.solids = [{ x: 477, y: 342, rx: 32, ry: 8 }, { x: 190, y: 450, rx: 150, ry: 12 }];
+  places.fiera.layers = [{ src: "assets/sprites/chapter-1/pot.webp", y: 344, x: 448, top: 293, w: 58, h: 53 }, TUG];
+  places.bivio.secret = (x, s) => { s.glow(697, 420, 70 + Math.sin(s.time * 2) * 4, .8); nymph(x, s, 720, 412 + Math.sin(s.time * 1.6) * 3, 3.6, 1, 1); };
   return places;
 }

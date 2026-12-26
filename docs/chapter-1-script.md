@@ -113,7 +113,7 @@ shows up when Jamie carries the milk.
 - **Look at the prints** - IT: Ma guarda bene: è la suola di uno scarpone.
   EN: But look closely: that is the sole of a hiking boot.
   *(clue 1)*
-- **Old lady** (she returns in scenes 3 and 4) - IT: Ho visto una donna d'acqua vicino alla fontana. Bellissima. E di fretta.
+- **Old lady** (she returns in scene 4) - IT: Ho visto una donna d'acqua vicino alla fontana. Bellissima. E di fretta.
   EN: I saw a woman of water by the fountain. Beautiful. And in a hurry.
 - **Eagle Fountain**, at the corner of Via Belenzani, behind the Neptune: the
   woman of water stopped there. A click opens the large picture.
@@ -156,7 +156,8 @@ Salvanèl licks it up and teases Jamie; his hint in scene 5 will be vaguer.
 
 Corner of Via Belenzani, right after the eagle opens one eye.
 
-1. **Two tales**, in any order. The old lady tells the guilty version, the child
+1. **Two tales**, in any order. The lady with the big hat, seen here for the first time and only once the
+   eagle has opened its eye, tells the guilty version, the child
    the innocent one. The first contains a murder: told plainly.
    - **Jamie** - IT: Due storie opposte. Ma in tutte e due l'aquila dice la verità.
      EN: Two opposite tales. But in both the eagle tells the truth.
@@ -278,3 +279,13 @@ Code: `js/ride.js`. Pictures from the bicycle and sensor prototypes.
 - It works on a phone held upright.
 - It is fully playable in Italian and in English.
 - Closing the page and coming back resumes from the last scene.
+
+## Exploring, not following
+
+- Ways out and the next thing to do are pointed at only after 20 seconds in the
+  same place, or when the pointer passes over them. Asking for help shows them too.
+- The blue (i) shows only under the pointer, or when Jamie walks below it. On a
+  phone the first tap finds it, the second reads it.
+- A note already read is not read again: only the name of the place shows, the
+  text stays in the notebook.
+- Nobody noticeable appears in more than one place without a reason.
