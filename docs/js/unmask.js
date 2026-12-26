@@ -56,12 +56,12 @@ const act5 = {
   gobj() { UI.say(G.mask ? [["gobj", "gb4"]] : [["gobj", "gb1"], ["jamie", "gb2"], ["gobj", "gb3"]]); },
   ciuso() { if (G.pot) return UI.ask("ciuso", "ch8", [["chYes", () => Chain.start(act5.held)], ["chNo", () => {}]]); UI.say([["ciuso", "cs1"], ["ciuso", "cs2"]]); },
   held(all, then) { UI.say([["gobj", all ? "ch4" : "ch5"]], () => { if (all && !G.chain) { pay(1); set({ chain: true }); } if (then) then(); }); },
-  pot() { UI.say(G.mask ? [["strozzera", "sz6"]] : G.pot ? [["strozzera", "sz5"]] : [["strozzera", "sz1"], ["strozzera", "sz7"], ["jamie", "sz2"], ["ciuso", "ch1"], ["strozzera", "ch2"], ["gobj", "ch3"]], () => { if (!G.pot) Chain.start(all => act5.held(all, act5.missing)); }); },
+  pot() { UI.say(G.mask ? [["strozzera", G.choice === "bread" ? "sz8" : "sz6"]] : G.pot ? [["strozzera", "sz5"]] : [["strozzera", "sz1"], ["strozzera", "sz7"], ["jamie", "sz2"], ["ciuso", "ch1"], ["strozzera", "ch2"], ["gobj", "ch3"]], () => { if (!G.pot) Chain.start(all => act5.held(all, act5.missing)); }); },
   // The circle held, yet a portion is gone: somebody small went under the legs.
   missing() { UI.say([["strozzera", "sz3"], ["jamie", "ch6"], ["salvanel", "ch7"], ["strozzera", "sz4"]], () => { found(); thief.x = 990; set({ pot: true }); }); },
-  brego() { UI.say([["brego", "rv6"]]); },
+  brego() { if (!G.told) return act6.tell(); if (!G.choice) return act6.ask(); UI.say([["brego", "rv6"]]); },
   face() { UI.say([["veil", "st2"], ["jamie", "st3"], ["salvanel", "st4"]], () => Unmask.start(() => {
-    set({ mask: true }); scene.player.dir = "right"; UI.say([["jamie", "rv1"], ["salvanel", "rv2"], ["brego", "rv3"], ["gobj", "rv4"], ["brego", "rv5"]], () => { set({ end: true }); setTimeout(() => panel("end"), 1500); }); })); }
+    set({ mask: true }); scene.player.dir = "right"; UI.say([["jamie", "rv1"], ["salvanel", "rv2"], ["brego", "rv3"], ["gobj", "rv4"], ["brego", "rv5"]], () => { hud(); }); })); }
 };
 // Who is in Piazza Fiera for the rehearsal: the circle of the Gobj round the Strozzera and her pot, the Ciusi waiting, three against three at the rope.
 // The pot and the rope are layers, so people pass in front and behind.
@@ -75,5 +75,5 @@ function fieraPeople() {
     gobj("03", 600, 444, "left"), gobj("08", 586, 480, "left"), gobj("02", 616, 418, "back"), gobj("05", 704, 418, "back"), gobj("04", 738, 444, "right"), gobj("12", 734, 482, "right"),
     ciuso("04", 470, 424, "right"), ciuso("11", 436, 452, "right"), ciuso("09", 488, 462, "right"), ciuso("02", 408, 492, "right"), ciuso("12", 470, 498, "right"),
     walk("ciuso05", [[380, 470], [460, 400], [540, 372]], 60), walk("ciuso08", [[300, 512], [400, 516], [520, 514]], 42), walk("gobo01", [[700, 392], [790, 422], [860, 438]], 44), walk("gobo06", [[560, 392], [640, 382], [700, 392]], 30), walk("gobo11", [[936, 500], [900, 452], [936, 440]], 38),
-    thief, { ...still("brego", "brego", .74, 800, 478, act5.brego, "brego", "front"), hidden: () => !G.mask }];
+    thief, { ...still("brego", "brego", .74, 800, 478, act5.brego, "brego", "front"), hidden: () => !G.mask || G.choice === "run", first: () => !G.choice }];
 }

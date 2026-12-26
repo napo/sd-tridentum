@@ -210,20 +210,24 @@ yellow and red waiting. Code: `js/unmask.js`.
 | Photo | Boots (bottom row) | Hiking boots under the dress |
 | Polenta | Hands (middle row, sides) | She grabs it, the disguise falls |
 
-## Scene 6 - What she wanted [L3; the hired sabotage is INV]
+## Scene 6 - What she wanted [L3; the man in the dark suit is INV]
 
-- **Bregostana** - IT: Ci hanno scacciate ai tempi del Concilio. Nelle grotte non c'era niente da mangiare.
-  EN: They drove us out in the days of the Council. There was nothing to eat in the caves.
-- **Bregostana** - IT: Un uomo vestito di scuro mi ha promesso pane tutti i giorni. Dovevo solo farvi odiare le Anguane. E rubare questi.
-  EN: A man in a dark suit promised me bread every day. I only had to make you hate the Anguane. And steal these.
+Told as a shadow theatre, three pictures. Code: `js/choice.js`.
 
-She drops a water sensor with a label: *A. Thomasi - DICAM Mesiano*.
+1. **Banished.** IT: Ai tempi del Concilio ci bandirono tutte.
+   EN: In the days of the Council they banished us all.
+2. **Hunger.** The legend itself says they starved in the cracks of the rock.
+   IT: Tante sono morte di fame. Io no. Io ho imparato a rubare.
+   EN: Many starved. I did not. I learned to steal.
+3. **The bread.** IT: Pane tutti i giorni, se vi facevo odiare le Anguane.
+   EN: Bread every day, if I made you hate the Anguane.
+4. **The sensor**, with a label: *A. Thomasi, DICAM, Mesiano*.
 
-**Choice, with consequences:**
+**Choice.** The Strozzera gives Jamie his own portion; the circle is closed.
 
-- **Give her the polenta.** Costs the portion. She remembers it: she helps in
-  chapter 4.
-- **Let her run.** The portion is kept. In chapter 4 Jamie is on his own.
+- **Give her the polenta** (`choice: "bread"`). She remembers it: she helps in
+  chapter 4. IT: Prima si lascia, poi si chiede. EN: First you leave, then you ask.
+- **Open the circle** (`choice: "run"`). She runs. In chapter 4 Jamie is on his own.
 
 Neither choice is a failure and the game does not comment on it.
 

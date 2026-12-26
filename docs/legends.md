@@ -52,7 +52,8 @@ Sources: [Wikisource, Fiabe e leggende della Valle di Fassa](https://it.wikisour
 ## 3. Banished by the Council of Trent (Tradition, Val di Fassa)
 
 Bregostane and Vivane are said to have been banished at the time of the
-Council of Trent.
+Council of Trent. Sent into the cracks of the rock and up the mountains, they
+found nothing to eat and starved there.
 
 In the game: the link between the valley legends and the city, and the first
 time the pact was broken.
