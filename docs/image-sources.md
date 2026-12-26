@@ -69,9 +69,11 @@ aerial image, or a drawing of our own.
 | `arrival-hall.webp` | | | |
 | `arrival-exterior.webp` | | | |
 | `arrival-from-above.webp` | | | |
-| `arrival-piazza-dante.webp` | | | |
+| `road/negrelli.webp` | | | |
 
 ## To confirm
+
+- [ ] Road from Piazza Dante to Piazza Duomo: all the pictures in `road/`
 
 - [ ] `san-vigilio-08.webp`
 - [ ] `palazzo-fugger-galasso.webp`, `palazzo-fugger-galasso-atrio.webp`,

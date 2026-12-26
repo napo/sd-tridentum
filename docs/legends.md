@@ -131,21 +131,41 @@ Check the costumes on recent photos.
 Sources: [Castelli del Trentino](http://www.castellideltrentino.it/Siti/Torre-Vanga) (Excerpt),
 [Il Trentino dei Bambini](https://www.iltrentinodeibambini.it/cosa-fare-oggi/categoria/al-museo/settimana/2025-03-27/) (Excerpt).
 
-## 10. Piazza Dante: the moved river, Negrelli, Chini (History)
+## 10. Piazza Dante: the moved river, the pond, Negrelli (History)
 
 - Before the square there was the river: the Adige was diverted in the 1800s,
   against floods and to make room for the railway.
-- Luigi Negrelli, from Fiera di Primiero, designed the Suez Canal (opened in
-  1869). Eusebio Chini, from Segno in Val di Non, left for Mexico in 1681.
+- The Adigetto canal marked its original course. It was covered in the 1950s
+  and the pond was made in the same works.
+- Dante, the pond and Chini are south of the central paved area, Negrelli north.
+- Luigi Negrelli, from Fiera di Primiero, designed the Suez Canal (opened 1869).
 - The monument to Dante, by Cesare Zocchi, was unveiled on 11 October 1896
   under the Austro-Hungarian Empire.
+- Unused so far: live eagles were kept in a cage in the gardens from 1926 to
+  1974; the last one was called Beppina.
 
-In the game: where the story starts. Men moved the water, the water comes back.
+In the game: where the story starts. Men covered the water, the water comes back.
 
-Sources: [Il Dolomiti](https://www.ildolomiti.it/cultura/2021/dalle-parole-al-bronzo-una-mostra-letture-e-incontri-per-i-125-della-statua-di-dante-tonezzer-piazza-creata-per-dare-a-trento-un-volto-moderno) (Read),
+Sources: [Trentino Cultura](https://www.cultura.trentino.it/Approfondimenti/Giardini-di-piazza-Dante) (Read),
+[Il Dolomiti](https://www.ildolomiti.it/cultura/2021/dalle-parole-al-bronzo-una-mostra-letture-e-incontri-per-i-125-della-statua-di-dante-tonezzer-piazza-creata-per-dare-a-trento-un-volto-moderno) (Read),
+[Wikipedia](https://it.wikipedia.org/wiki/Piazza_Dante_(Trento)) (Excerpt),
 [Provincia di Trento](https://www.ufficiostampa.provincia.tn.it/Comunicati/Luigi-Negrelli-150-anni-fa-il-Canale-di-Suez) (Excerpt),
-[Visit Trentino](https://www.visittrentino.info/en-us/guide/must-see/museums/museo-padre-eusebio-chini_md_84738259) (Excerpt),
+[Giornale Trentino, the eagles](https://www.giornaletrentino.it/cronaca/trento/da-biglietto-da-visita-per-foresti-a-luogo-dove-riportare-i-cittadini-1.787030) (Excerpt),
 [Pegoretti](https://romatrepress.uniroma3.it/wp-content/uploads/2023/01/15-Anna-Pegoretti.pdf) (Excerpt).
+
+## 11. The Guane of Primiero (Tradition)
+
+The Anguane of the Primiero valley: nymphs living with its streams and lakes.
+In one tale three girls come every summer to sell flowers nobody has ever seen;
+a shepherd, Siror, follows them to the Cismon.
+
+In the game: Luigi Negrelli was born in that valley. He asked the Guane before
+moving the waters; for the Adige nobody asked. The help is invented by us.
+
+Sources: [Il Dolomiti](https://www.ildolomiti.it/societa/2025/dalle-radici-della-tempesta-vaia-nasce-la-guana-di-primiero-la-nuova-scultura-di-marco-martalar-come-simbolo-di-rinascita-e-resilienza) (Excerpt),
+[Caseificio di Primiero](https://www.caseificioprimiero.com/blog/il-territorio/tradizione-leggenda-acque-boschi-fanciulle-ninfe-natura-lontre-bellezza-mistero) (Excerpt).
+To read: *Leggende del Primiero, del Cismon e del Vanoi*, free at
+[Piccoli Musei a Primiero](https://leggere.piccolimuseiaprimiero.it/).
 
 ## Invented by us
 
@@ -153,6 +173,7 @@ No source found so far:
 
 | Element | Keep? |
 |---|---|
+| Negrelli helped by the Guane | Yes, as a tale told by grandma, declared in the notebook |
 | Bregostane disguised as Anguane | Yes, it follows from their opposition |
 | Salvanèl seen as a dog | Yes, dogs are what Bregostane fear |
 | Portelle in the city palaces | Yes, but say it is our story |

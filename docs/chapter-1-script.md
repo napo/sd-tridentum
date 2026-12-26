@@ -49,27 +49,32 @@ Playable, about one minute. Arrows show the way out of each place.
 3. **Station front.** The traffic officer: straight on, on his left, about one
    kilometre to Piazza Duomo. The poster shows the eagle.
 
-## Scene 0 - Piazza Dante, the story starts [L9, L10; the moving basin is INV]
+## Scene 0 - Piazza Dante, the story starts [L9, L10; the moving water is INV]
 
-The place that gives the prints a meaning: a square built where a river was.
+The place that gives the prints a meaning: a park built where a river was.
 
-1. **Negrelli** designed the Suez Canal: one cut, two seas touch. Here too the
-   water was moved: the Adige ran where the square is now.
-2. **Chini**, one line only: from Trentino to the Americas, Jamie comes the
-   other way (link with the emigration theme). The water of his basin rises and falls like a tide.
-3. **The first prints** come out of the basin and head for the centre. Only
+1. **Piazza Dante.** Negrelli (north side, on the left) designed the Suez
+   Canal: a man who moved waters. He came from Primiero, the valley of the
+   Guane [L11]: grandma said he asked them for help [INV], while nobody asked
+   when the Adige was moved. The first hint of the pact. Dante can be looked at too.
+2. **The pond**, in the southern gardens. The Adigetto canal marked the old
+   course of the Adige; it was covered in the 1950s and the pond was made.
+   The water rises and falls by itself.
+3. **The first prints** come out of the pond and head for the centre. Only
    water is noticed here; the boot sole is noticed in Piazza Duomo.
-4. **Dante** (optional).
 
-**The road to Piazza Duomo:** cross the whole square with the station behind,
-then right up to the crossing with Palazzo Galasso, left and at once right into
-Via Belenzani. Jamie enters Piazza Duomo from there, with the eagle beside him.
-Stop at **Palazzo Galasso** [L6, optional]: another pact, a bad one.
-Missing plates: the street towards the palace, Via Belenzani.
+Chini's monument stands near the pond and is seen in the picture, but he is not
+part of the story.
+
+**The road to Piazza Duomo**, 12 views: across the square, along the Palazzo
+della Regione, the gardens with the pond, down to the crossing with **Palazzo
+Galasso** [L6, optional: another pact, a bad one], then Via Belenzani, Palazzo
+Geremia and the corner with the Eagle Fountain. Jamie walks by himself and can
+be stopped at any time.
 
 Kept for chapter 3, from the first prototype: Dante speaking to those who
-honour the pact ("The water you see is not the water that flows"), the lake,
-the reflection of the veiled figure, the cistern under the gardens.
+honour the pact ("The water you see is not the water that flows"), the
+reflection of the veiled figure in the pond, the cistern under the gardens.
 
 ## Scene 1 - Piazza Duomo, the prints
 
@@ -84,7 +89,7 @@ shows up when Jamie carries the milk.
   *(clue 1)*
 - **Old lady** (she returns in scenes 3 and 4) - IT: Ho visto una donna d'acqua vicino alla fontana. Bellissima. E di fretta.
   EN: I saw a woman of water by the fountain. Beautiful. And in a hurry.
-- **Eagle Fountain**, behind the Neptune at the start of Via Belenzani: the
+- **Eagle Fountain**, at the corner of Via Belenzani, behind the Neptune: the
   woman of water stopped there. A click opens the large picture.
 - **Brazilian tourist, a woman with a small dog** - IT: Moço, onde fica a estação? Finalmente uno che mi capisce!
   EN: Moço, onde fica a estação? At last, someone who understands me!
@@ -92,8 +97,8 @@ shows up when Jamie carries the milk.
 ## Scene 2 - The portella [L4, L5; its place in the city is INV]
 
 Jamie buys milk at the stall and leaves it with bread in the small opening of
-Palazzo Geremia, in Via Belenzani: the way in is behind the Neptune, next to
-the Eagle Fountain.
+Palazzo Geremia, in Via Belenzani: from behind the Neptune to the corner with
+the Eagle Fountain, then up the street. The little dog waits there.
 Minigame: set the bowl down without spilling.
 
 - **Jamie** - IT: Nonna diceva: prima si lascia, poi si chiede.

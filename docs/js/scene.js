@@ -72,7 +72,7 @@ class Scene {
   blocked(x, y) { const [a, b] = this.ground(x, y); return Math.hypot(a - x, b - y) > 1.2; }
   // Route on a coarse grid, so a tap behind the fountain walks around it.
   route(sx, sy, tx, ty) {
-    const S = 12, V = 8, key = (i, j) => j * 100 + i, gi = v => Math.round(v / S), gj = v => Math.round(v / V), open = (i, j) => i > 0 && i * S < this.W && j > 38 && j < 67 && !this.blocked(i * S, j * V);
+    const S = 12, V = 8, key = (i, j) => j * 100 + i, gi = v => Math.round(v / S), gj = v => Math.round(v / V), open = (i, j) => i > 0 && i * S < this.W && j > (this.def.far || 38) && j < 67 && !this.blocked(i * S, j * V);
     const snap = (x, y) => { let b = null, bd = 1e9; for (let i = gi(x) - 4; i <= gi(x) + 4; i++) for (let j = gj(y) - 4; j <= gj(y) + 4; j++) if (open(i, j)) { const d = Math.hypot(i * S - x, j * V - y); if (d < bd) { bd = d; b = [i, j]; } } return b; };
     const a = snap(sx, sy), z = snap(tx, ty); if (!a || !z) return [[tx, ty]];
     const cost = { [key(...a)]: 0 }, from = {}, q = [a];
@@ -85,7 +85,7 @@ class Scene {
     for (const a of this.actors) if (a.tick) a.tick(dt, this);
     const p = this.player; p.moving = false;
     if (!this.moving && !this.ui.busy()) {
-      const way = this.actors.find(a => a.auto && this.shown(a) && Math.hypot(a.stand[0] - p.x, a.stand[1] - p.y) < 20); if (way) return this.use(way);
+      const way = this.actors.find(a => a.auto && this.shown(a) && Math.hypot(a.stand[0] - p.x, a.stand[1] - p.y) < 20 && (!this.target || this.target.actor === a || (!this.target.actor && Math.hypot(a.stand[0] - this.target.x, a.stand[1] - this.target.y) < 45))); if (way) return this.use(way);
       let dx = (this.keys.r || 0) - (this.keys.l || 0), dy = (this.keys.d || 0) - (this.keys.u || 0), stop = 1e9;
       if (!dx && !dy && this.target) {
         const t = this.target, goal = t.actor ? this.spot(t.actor) : this.ground(t.x, t.y);
@@ -96,7 +96,7 @@ class Scene {
         else { dx = t.path[0][0] - p.x; dy = t.path[0][1] - p.y; stop = Math.hypot(dx, dy); }
       }
       if (dx || dy) {
-        const m = Math.hypot(dx, dy), v = Math.min(stop, (115 + this.scale(p.y) * 1.5) * dt), ox = p.x, oy = p.y;
+        const m = Math.hypot(dx, dy), v = Math.min(stop, (this.def.walk ? 34 + this.scale(p.y) * 1.1 : 115 + this.scale(p.y) * 1.5) * dt), ox = p.x, oy = p.y;
         [p.x, p.y] = this.ground(p.x + dx / m * v, p.y + dy / m * v);
         if (stop === 1e9 && Math.hypot(p.x - ox, p.y - oy) < v * .35) { const s = dy && Math.abs(dy) >= Math.abs(dx) && !(dy < 0 && p.y <= this.def.strip(p.x)[0] + 1) && !(dy > 0 && p.y >= this.def.strip(p.x)[1] - 1) ? (p.x < 270 ? -1 : 1) : 0; if (s) [p.x, p.y] = this.ground(p.x + s * v * .8, p.y); }
         p.moving = Math.hypot(p.x - ox, p.y - oy) > v * .1; { const f = Math.floor(p.step / 2); p.step += dt * 9; if (p.moving && Math.floor(p.step / 2) !== f && this.ui.step) this.ui.step(f); } p.dir = Math.abs(dx) > Math.abs(dy) * .9 ? (dx < 0 ? "left" : "right") : (dy < 0 ? "back" : "front");
