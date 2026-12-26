@@ -116,6 +116,9 @@ a famine they raid the city's food and are driven out. Today two teams fight
 for the polenta. Gobj (Trento) wear grey and black, Ciusi (Feltre) yellow and
 red.
 
+The tug of war is an optional game of ours; whether a rope is used in the real event is
+to be checked.
+
 The Strozzere, women with big brooms, cook the polenta at the centre of the
 circle; the Gobj defend them and the pot (confirmed by Maurizio Napolitano, who
 knows the event; Visit Trentino calls them the women of the Ciusi instead).

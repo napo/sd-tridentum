@@ -14,13 +14,24 @@ const MUSIC = { platform: "station", hall: "station", exterior: "station", duomo
 const NEAR = { z1: 5, z1b: 4, sv1: 4, sv5: 6, z3: 7, z5: 7, sv7: 0, z6: 4, y2: 0, y4: 0, x2: 0, x4: 7, ve6: 7, ve8: 0 };
 // His own tale, while he tells it: [picture, from, to, from and to on a phone].
 const TOLD = { sv2: ["salvanel-farm", [.42, .5, 1.05], [.45, .62, 1.4], [.38, .5, 1], [.47, .5, 1]], sv3: ["salvanel-jacket", [.4, .5, 1.02], [.66, .6, 1.4], [.4, .5, 1], [.68, .5, 1]] }; TOLD.sv4 = TOLD.sv3;
+// The two tales of the eagle: a fresco for the lady with the hat, a crayon drawing for the child.
+Object.assign(TOLD, {
+  ta1: ["eagle-tale-a1", [.38, .55, 1.12], [.52, .56, 1.45], [.3, .5, 1], [.62, .5, 1]], ta2: ["eagle-tale-a2", [.45, .62, 1.5], [.6, .42, 1.3], [.47, .5, 1], [.67, .5, 1]],
+  ta3: ["eagle-tale-a3", [.53, .5, 1.6], [.56, .32, 2.1], [.5, .55, 1.15], [.56, .4, 1.4], petrify], ta4: ["eagle-tale-a3", [.56, .32, 2.1], [.5, .55, 1.25], [.56, .4, 1.4], [.42, .5, 1]],
+  tb1: ["eagle-tale-b1", [.5, .6, 1.1], [.46, .6, 1.4], [.47, .5, 1], [.47, .55, 1.1]], tb2: ["eagle-tale-b1", [.46, .6, 1.4], [.56, .3, 1.35], [.47, .55, 1.1], [.6, .4, 1.1]], tb3: ["eagle-tale-b2", [.5, .16, 2], [.5, .42, 1.12], [.5, .2, 1.5], [.45, .5, 1]]
+});
+// He swears, and stone climbs up the eagle from her feet: the living bird is drawn over the stone one, and covered from below.
+function petrify(x, at, w) {
+  const i = scene.img("assets/sprites/chapter-1/eagle-alive.webp"), f = scene.full; if (!i.complete || !i.naturalWidth || !f) return; const q = Math.max(0, Math.min(1, (scene.time - f.t0 - 2.6) / 2.6)), [a, b] = at(836 / 1600, 158 / 900), u = w / 1600, W = 151 * u, H = 164 * u, h = Math.round((1 - q) * 164); if (q > 0 && !f.cracked) { f.cracked = true; Sound.stone(); }
+  if (h > 0) { x.imageSmoothingEnabled = true; x.drawImage(i, 0, 0, 151, h, a, b, W, h * u); } if (q > 0 && q < 1) { x.fillStyle = "rgba(235,230,245,.8)"; for (let n = 0; n < 16; n++) { const z = (n * .618 + scene.time * 1.7) % 1; x.fillRect(a + W * (.12 + .76 * ((n * .37) % 1)), b + h * u + z * H * .3, 3 * u, 3 * u); } }
+}
 // ---- dialogue strip: one short line at a time
 const UI = {
   near: null, tale: "",
   // Before each line: his face, or a picture of the tale.
   stage(k) {
     if (k in NEAR) this.near = { f: NEAR[k], t0: this.near ? this.near.t0 : scene.time }; else if (this.near) this.near.f = -1; // somebody else speaks: he listens
-    const p = TOLD[k]; if (p && this.tale !== p[0]) { const tall = scene.vh > scene.vw; this.tale = p[0]; scene.full = { src: P + p[0] + ".webp", from: p[tall ? 3 : 1], to: p[tall ? 4 : 2], secs: 7, up: true }; } else if (!p && this.tale) { this.tale = ""; scene.full = null; }
+    const p = TOLD[k]; if (p && this.tale !== p) { const tall = scene.vh > scene.vw; this.tale = p; scene.full = { src: P + p[0] + ".webp", from: p[tall ? 3 : 1], to: p[tall ? 4 : 2], secs: 7, up: !p[0].startsWith("eagle"), over: p[5] }; } else if (!p && this.tale) { this.tale = ""; scene.full = null; }
   },
   portrait(x, vw, vh) {
     const n = this.near, i = scene.img("assets/sprites/chapter-1/salvanel-talk.webp"); if (!n || !i.complete || !i.naturalWidth) return; const T = scene.time, tall = vh > vw, up = $("talk").classList.contains("up"), h = tall ? Math.min(vh * .4, 230) : vh * .56, w = h * .57, left = (scene.player.x - scene.cam) > vw / 2, e = Math.min(1, (T - n.t0) / .3), z = 1 - (1 - e) ** 3;
@@ -397,7 +408,7 @@ PIAZZA.actors.push(runner, way("right", [934, 454], [930, 404], () => go("gariba
 PLACES.eagle.secret = (x, s) => { s.glow(517, 390, 60, .3); if (G.spirits) s.glow(514, 222, 16 + Math.sin(s.time * 3) * 3, .9, "255,200,80"); };
 for (const a of PLACES.eagle.actors) if (["c30", "p14", "c19", "p27", "mother"].includes(a.sprite)) a.hidden = () => G.awake && !G.sworn; // keep the stage clear
 for (const n of ["geremia", "eagle", "duomo"]) PLACES[n].also = [...PLACES[n].also, "assets/sprites/chapter-1/face-salvanel.webp", ...["front", "back", "left", "right"].flatMap(d => [1, 2, 3].map(f => "assets/sprites/chapter-1/salvanel-" + d + "-" + f + ".webp"))];
-const EAGLE_TOP = { x: 252, y: 330 }; PLACES.eagle.also.push(P + "eagle-fountain.webp", EAGLE_HEAD, "assets/sprites/chapter-1/nightingale.webp", "assets/sprites/chapter-1/bell.webp", ...["showy", "child", "bird", "veil"].map(n => "assets/sprites/chapter-1/face-" + n + ".webp")); PLACES.duomo.also.push(P + "portella-door.webp", "assets/sprites/chapter-1/bowl.webp", DANCE, P + "salvanel-farm.webp", P + "salvanel-jacket.webp", "assets/sprites/chapter-1/salvanel-talk.webp"); PLACES.eagle.also.push("assets/sprites/chapter-1/salvanel-talk.webp");
+const EAGLE_TOP = { x: 252, y: 330 }; PLACES.eagle.also.push(P + "eagle-fountain.webp", EAGLE_HEAD, "assets/sprites/chapter-1/nightingale.webp", "assets/sprites/chapter-1/bell.webp", ...["showy", "child", "bird", "veil"].map(n => "assets/sprites/chapter-1/face-" + n + ".webp")); PLACES.duomo.also.push(P + "portella-door.webp", "assets/sprites/chapter-1/bowl.webp", DANCE, P + "salvanel-farm.webp", P + "salvanel-jacket.webp", "assets/sprites/chapter-1/salvanel-talk.webp"); PLACES.eagle.also.push("assets/sprites/chapter-1/salvanel-talk.webp", "assets/sprites/chapter-1/eagle-alive.webp", ...["a1", "a2", "a3", "b1", "b2"].map(n => P + "eagle-tale-" + n + ".webp"));
 function go(place, caption, start) {
   const to = PLACES[place], first = place === "duomo" && !G.square;
   UI.panel = false; scene.go(to, start || to.start, caption && t(caption), () => { G.place = place; if (!G.been.includes(place)) G.been.push(place); if (place === "duomo") G.square = true; hud(); Sound.music(MUSIC[place] || "water"); if (place === "platform") { Sound.train(); setTimeout(() => Sound.chime(), 2600); } }).then(() => {
