@@ -34,9 +34,13 @@ const Sound = {
   chime() { [659, 784, 988].forEach((f, i) => this.tone(f, .9, .06, i * .28, "sine")); },
   train() { this.noise(700, 2.4, .16, 0, 120, .7); [0, .16, .5, .66, 1.1, 1.26].forEach(a => this.noise(240, .07, .22, a, 120, 2)); },
   bird() { const f = 2400 + Math.random() * 900; for (let i = 0; i < 3; i++) this.tone(f, .07, .018, i * .11, "sine", f * 1.35); },
+  slurp() { [0, .22, .44, .7, .92].forEach(a => this.noise(520, .13, .16, a, 1500, 5)); },
+  magic() { [587, 740, 880, 1175, 1480].forEach((f, i) => this.tone(f, .5, .05, i * .07, "sine")); },
+  sight(on) { this.tone(on ? 260 : 780, .35, .07, 0, "sine", on ? 1040 : 260); },
+  stone() { this.noise(160, .5, .3, 0, 70, 1.2); this.noise(900, .12, .12, .08, 300, 2); },
   shutter() { this.noise(500, .3, .14, 0, 160, 4); },
   // One short note while the letters appear, a different pitch for each character.
-  voice(who, n) { const f = { jamie: 370, grandma: 494, lady: 523, traveller: 587, officer: 196, seller: 440, dog: 294 }[who] || 370; this.tone(f * [1, 1.06, .94, 1.12][n % 4], .045, .028, 0, "square"); },
+  voice(who, n) { const f = { jamie: 370, grandma: 494, lady: 523, traveller: 587, officer: 196, salvanel: 659, guide: 415, seller: 440, dog: 294 }[who] || 370; this.tone(f * [1, 1.06, .94, 1.12][n % 4], .045, .028, 0, "square"); },
   // Running water, louder when near: v from 0 to 1.
   stream(v) {
     if (!this.ac || this.muted) return; if (!this.water) { if (v <= 0) return; const s = this.ac.createBufferSource(), b = this.ac.createBiquadFilter(), g = this.ac.createGain(); s.buffer = this.noiseBuf; s.loop = true; b.type = "bandpass"; b.frequency.value = 1500; b.Q.value = .5; g.gain.value = 0; s.connect(b).connect(g).connect(this.out); s.start(); this.water = g; }

@@ -45,9 +45,11 @@ listened to the water and said the pact was broken. Jamie leaves for Trento.
 Playable, about one minute. Arrows show the way out of each place.
 
 1. **Platform.** Jamie gets off the train. The "Trento" sign can be read.
-2. **Hall.** The Feste Vigiliane totem: Jamie remembers grandma's stories.
-3. **Station front.** The traffic officer: straight on, on his left, about one
-   kilometre to Piazza Duomo. The poster shows the eagle.
+2. **Hall.** The Feste Vigiliane totem: Jamie remembers grandma's stories. The
+   mosaics on the wall [L12] are the first clue to the Cycle of the Months: he
+   only notices that they look like a calendar.
+3. **Station front.** The traffic officer: cross the square, then right and
+   straight on, about one kilometre to Piazza Duomo. The poster shows the eagle.
 
 ## Scene 0 - Piazza Dante, the story starts [L9, L10; the moving water is INV]
 
@@ -63,14 +65,20 @@ The place that gives the prints a meaning: a park built where a river was.
 3. **The first prints** come out of the pond and head for the centre. Only
    water is noticed here; the boot sole is noticed in Piazza Duomo.
 
-Chini's monument stands near the pond and is seen in the picture, but he is not
-part of the story.
+Chini's monument stands near the pond (the stele with the pre-Columbian head);
+Negrelli's is the "Egyptian" one, two pillars with water between them.
 
-**The road to Piazza Duomo**, 12 views: across the square, along the Palazzo
-della Regione, the gardens with the pond, down to the crossing with **Palazzo
-Galasso** [L6, optional: another pact, a bad one], then Via Belenzani, Palazzo
-Geremia and the corner with the Eagle Fountain. Jamie walks by himself and can
-be stopped at any time.
+**The road to Piazza Duomo:** across the square, along the Palazzo della
+Regione, the gardens with the pond, down to the crossing. There **Palazzo
+Galasso** [L6, optional] can be seen on the left, but the prints go right; then
+Via Belenzani, Palazzo Geremia and the corner with the Eagle Fountain. Jamie
+walks by himself and can be stopped at any time.
+
+**The guide.** The game is also a guide to Trento: a small "i" marks the places
+with two quick notes, collected in the notebook with their source.
+
+**The people.** 60 passers-by plus the main cast, each kind with ten phrases
+picked at random (`js/chatter.js`, `js/people.js`). Tap them to hear one.
 
 Kept for chapter 3, from the first prototype: Dante speaking to those who
 honour the pact ("The water you see is not the water that flows"), the
@@ -96,10 +104,9 @@ shows up when Jamie carries the milk.
 
 ## Scene 2 - The portella [L4, L5; its place in the city is INV]
 
-Jamie buys milk at the stall and leaves it with bread in the small opening of
-Palazzo Geremia, in Via Belenzani: from behind the Neptune to the corner with
-the Eagle Fountain, then up the street. The little dog waits there.
-Minigame: set the bowl down without spilling.
+Jamie buys milk at the stall and leaves it with bread at the small opening of
+the arched door behind the Neptune, in Piazza Duomo. The little dog waits there.
+Minigame: keep the bowl level until it is on the doorstep.
 
 - **Jamie** - IT: Nonna diceva: prima si lascia, poi si chiede.
   EN: Grandma used to say: first you leave something, then you ask.
@@ -110,11 +117,22 @@ Minigame: set the bowl down without spilling.
 - **Salvanèl** - IT: Perché le Bregostane hanno paura solo dei cani.
   EN: Because dogs are the only thing Bregostane fear.
 
-**New ability:** double view. Jamie's eyes or the Salvanèl's eyes. Through the
-Salvanèl the prints glow and real water spirits shine.
+**New ability:** double view (the eye button, or Q). Jamie's eyes or the
+Salvanèl's eyes. Through the Salvanèl the city goes dark and what is magic
+shines. "Milk for eyes: I lend you mine."
 
-If the milk spills: no retry screen. The Salvanèl licks it up and teases
-Jamie; the hint he gives in scene 5 is vaguer.
+How it is used in this scene:
+
+1. **The prints** shine, but little: "Like a dying light bulb" *(quiet clue:
+   they do not come from a real Anguana)*.
+2. **The Neptune**: real Anguane swim in the fountain, much brighter. With his
+   own eyes Jamie sees only water.
+3. **The Eagle Fountain**: the stone eagle opens one eye. "It wakes only when
+   somebody is about to swear falsely" [INV, from L1]. End of the scene.
+
+Passers-by see only a cute little red dog. The bowl minigame lasts eight
+seconds and cannot be lost: if the milk spills there is no retry screen, the
+Salvanèl licks it up and teases Jamie; his hint in scene 5 will be vaguer.
 
 ## Scene 3 - The petrified eagle [L1]
 

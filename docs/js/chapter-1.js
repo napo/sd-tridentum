@@ -1,10 +1,10 @@
 // Chapter 1: the arrival (station, Piazza Dante) and scene 1, Piazza Duomo. Story in docs/chapter-1-script.md, sources in docs/legends.md.
 const $ = id => document.getElementById(id), SAVE = "sd-tridentum-chapter-1";
-const fresh = () => ({ lang: 0, mute: false, coins: 0, prints: false, witness: false, tourist: 0, milk: false, met: false, eagle: false, opened: false, end: false, place: "platform", way: false, poster: false, dante: false, negrelli: false, trail: false, square: false, galasso: false, x: 0, y: 0 });
-let G = fresh(); try { const s = JSON.parse(localStorage.getItem(SAVE)); if (s && typeof s === "object") G = { ...G, ...s, place: s.place || (s.opened ? "duomo" : "platform") }; if (G.place === "duomo") G.square = true; if (!G.square && G.place === "dante" && G.x > 960) G.x = 0; } catch (_) {}
+const fresh = () => ({ lang: 0, mute: false, coins: 0, prints: false, witness: false, tourist: 0, milk: false, met: false, eagle: false, opened: false, end: false, place: "platform", way: false, poster: false, dante: false, negrelli: false, trail: false, square: false, friend: false, spilt: false, seen: false, glow: false, spirits: false, months: false, guide: [], galasso: false, x: 0, y: 0 });
+let G = fresh(); try { const s = JSON.parse(localStorage.getItem(SAVE)); if (s && typeof s === "object") G = { ...G, ...s, place: s.place || (s.opened ? "duomo" : "platform") }; if (G.place === "duomo") G.square = true; if (G.end && !G.friend) Object.assign(G, { end: false, witness: true, milk: true, square: true, place: "duomo", x: 120, y: 366 }); if (!G.square && G.place === "dante" && G.x > 960) G.x = 0; } catch (_) {}
 if (G.tourist === 2) G.tourist = 3; // he was wandering when the page was closed
 const save = () => { if (scene && !scene.moving && scene.def === PLACES[G.place]) { G.x = Math.round(scene.player.x); G.y = Math.round(scene.player.y); } try { localStorage.setItem(SAVE, JSON.stringify(G)); } catch (_) {} };
-const t = k => TEXT[k][G.lang];
+const t = k => (Array.isArray(k) ? k : TEXT[k])[G.lang];
 
 // ---- sound (js/sound.js)
 Sound.muted = G.mute; const bell = () => Sound.bell(), coin = () => Sound.coin(), blip = () => Sound.blip(), found = () => Sound.found();
@@ -35,8 +35,22 @@ const UI = {
 // ---- actions
 const pay = n => { G.coins += n; if (n > 0) coin(); };
 const set = o => { Object.assign(G, o); hud(); save(); };
+// The little dog drinks, and Jamie sees who he really is.
+const DOG = { x: 74, y: 368 };
+function drink() {
+  scene.full = null; UI.panel = true; Sound.slurp(); setTimeout(() => { Sound.magic(); set({ friend: true }); scene.joined("salvanel", DOG); scene.friend.dir = "right"; scene.player.dir = "left"; scene.sparkle = scene.time; }, 1300);
+  setTimeout(() => { UI.panel = false; UI.say([["salvanel", "z1"], ...(G.spilt ? [["salvanel", "z1b"]] : []), ["jamie", "z2"], ["salvanel", "z3"], ["jamie", "z4"], ["salvanel", "z5"], ["salvanel", "z6"]], () => { found(); hud(); save(); }); }, 2300);
+}
+// Guide to Trento: two quick lines, then the note stays in the notebook.
+function guide(id, before = []) { const g = GUIDE[id]; UI.say([...before, ...g.it.map((v, i) => ["guide", [v, g.en[i]]])], () => { if (!G.guide.includes(id)) { found(); set({ guide: [...G.guide, id], months: G.months || id === "mosaics" }); } }); }
+const info = (id, box, mark, more = {}) => ({ id: "info-" + id, info: true, far: true, x: (box[0] + box[2]) / 2, y: box[3], box, mark, stand: [-900, -900], use: () => guide(id), ...more });
+// Double view: Jamie's eyes or the Salvanèl's eyes.
+function look(on) {
+  if (!G.friend || UI.busy() || scene.moving) return; scene.eyes = on; Sound.sight(on); hud();
+  if (on && !G.seen) UI.say([["jamie", "y1"], ["salvanel", "y2"]], () => { found(); set({ seen: true }); });
+}
 const act = {
-  prints() { scene.closeup = drawPrint; const first = !G.prints; UI.say(first ? [["jamie", "p0"], ["jamie", "p2"], ["jamie", "p3"]] : [["jamie", "p4"]], () => { scene.closeup = null; if (first) { found(); set({ prints: true }); } }); },
+  prints() { if (G.friend && !G.glow && scene.eyes) return act.shine(); scene.closeup = drawPrint; const first = !G.prints; UI.say(first ? [["jamie", "p0"], ["jamie", "p2"], ["jamie", "p3"]] : [["jamie", "p4"]], () => { scene.closeup = null; if (first) { found(); set({ prints: true }); } }); },
   witness() { UI.say(G.witness ? [["lady", "w5"]] : [["lady", "w1"], ["lady", "w2"], ["lady", "w3"], ["jamie", "w4"], ["lady", "w5"]], () => { if (!G.witness) { found(); set({ witness: true }); } }); },
   tourist() {
     if (G.tourist === 3) return UI.say([["traveller", "tBack"], ["jamie", "tSorry"], ["traveller", "tOne"]], () => { pay(1); set({ tourist: 1 }); });
@@ -49,8 +63,9 @@ const act = {
     UI.say([["seller", "s1"], ["seller", "s2"], ["seller", "s3"]], () => { pay(-1); found(); set({ milk: true }); });
   },
   portella() {
-    if (!G.milk) { scene.full = P + "portella.webp"; return UI.say([["jamie", "e1"], ["jamie", "e2"]], () => { scene.full = null; set({ met: true }); }); }
-    scene.full = P + "portella.webp"; Sound.music("pact"); Sound.shutter(); UI.say([["jamie", "e3"], ["dog", "d3"]], () => { set({ end: true }); panel("end"); });
+    if (!G.milk) { scene.full = { src: P + "portella-door.webp", from: [.448, .62, 1.3] }; return UI.say([["jamie", "e1"], ["jamie", "e2"]], () => { scene.full = null; set({ met: true }); }); }
+    Sound.music("pact"); Sound.shutter(); scene.full = { src: P + "portella-door.webp", from: [.43, .9, 1.9], over: Bowl.draw };
+    UI.say([["jamie", "e3"], ["jamie", "e4"]], () => Bowl.start(spilt => { found(); G.spilt = spilt; UI.say([["jamie", spilt ? "e6" : "e5"], ["dog", "d3"]], drink); }));
   },
   dog() { UI.say([["dog", "d1"], ["jamie", "d2"], ["dog", "d3"]]); },
   sign() { UI.say([["jamie", "g1"]]); },
@@ -58,15 +73,23 @@ const act = {
   poster2() { scene.full = { src: P + "arrival-exterior.webp", from: [.42, .5, 1.5], to: [.41, .47, 3.6], secs: 3 }; UI.say([["jamie", "v3"], ["jamie", "v4"]], () => { scene.full = null; }); },
   officer() { UI.say(G.way ? [["officer", "o5"]] : [["jamie", "o1"], ["officer", "o2"], ["officer", "o3"], ["jamie", "o4"]], () => { if (!G.way) { found(); set({ way: true }); } }); },
   // Piazza Dante starts the story: the man who moved the waters, the covered river, the pond that moves by itself.
-  negrelli() { scene.full = { src: R + "negrelli.webp", from: [.5, .8, 1.2], to: [.5, .3, 1.35], secs: 6 }; UI.say([["jamie", "k1"], ["jamie", "k2"], ["jamie", "k3"], ["jamie", "k4"]], () => { scene.full = null; if (!G.negrelli) { found(); set({ negrelli: true }); } }); },
+  negrelli() { scene.full = { src: R + "negrelli.webp", from: [.6, .25, 1.35], to: [.6, 1, 1.1], secs: 7, up: true }; UI.say([["jamie", "k1"], ["jamie", "k2"], ["jamie", "k3"], ["jamie", "k4"]], () => { scene.full = null; if (!G.negrelli) { found(); set({ negrelli: true }); } }); },
   lake() {
     if (G.trail) return UI.say([["jamie", "c5"]]);
     scene.full = { src: R + "laghetto.webp", from: [.6, .6, 1.3], to: [.88, .56, 2.6], secs: 7 };
     UI.say([["jamie", "l1"], ["jamie", "l2"], ["jamie", "c3"], ["jamie", "c4"]], () => { scene.full = null; scene.closeup = drawPrint; UI.say([["jamie", "p1"], ["jamie", "p5"], ["jamie", "p6"]], () => { scene.closeup = null; found(); trailAt = scene.time; Sound.drip(); set({ trail: true }); }); });
   },
-  galasso() { scene.full = { src: P + "arrival-palazzo-galasso.webp", from: [.4, .8, 1.5], to: [.32, .3, 1.7], secs: 6 }; UI.say([["jamie", "q1"], ["jamie", "q2"], ["jamie", "q3"]], () => { scene.full = null; if (!G.galasso) { found(); set({ galasso: true }); } }); },
+  galasso() { scene.full = { src: P + "arrival-palazzo-galasso.webp", from: [.4, .8, 1.5], to: [.32, .3, 1.7], secs: 6 }; UI.say([["jamie", "q1"], ["jamie", "q2"], ["jamie", "q3"], ["jamie", "q0"]], () => { scene.full = null; if (!G.galasso) { found(); set({ galasso: true }); } }); },
   dante() { scene.full = { src: R + "dante.webp", from: [.7, .75, 1.4], to: [.7, .25, 1.9], secs: 6 }; UI.say([["jamie", "m1"], ["jamie", "m2"]], () => { scene.full = null; if (!G.dante) { found(); set({ dante: true }); } }); },
-  eagle() { scene.full = { src: P + "eagle-fountain.webp", from: [.44, .78, 1], to: [.44, .2, 1.05], secs: 6 }; UI.say([["jamie", "a1"], ["jamie", "a2"], ["jamie", "a3"]], () => { scene.full = null; if (!G.eagle) { found(); set({ eagle: true }); } }); }, neptune() { UI.say([["jamie", "n1"]]); }
+  eagle() {
+    if (G.spirits && !scene.eyes) return UI.say([["jamie", "x5"]]);
+    if (G.spirits) { let open = 0; scene.full = { src: P + "eagle-fountain.webp", from: [.44, .5, 1], to: [.4, .1, 1.7], drop: .09, secs: 5, dark: "rgb(84,72,170)", over: (x, at, w) => { open = Math.min(1, open + .006); if (open < .55) return; const [a, b] = at(.378, .0505), k = (open - .55) / .45; scene.glow(a, b, w * .05 * k, .8 * k, "255,196,70"); x.fillStyle = "#ffd75e"; x.beginPath(); x.ellipse(a, b, w * .0075, w * .0065 * k, 0, 0, 7); x.fill(); x.fillStyle = "#1a1030"; x.beginPath(); x.ellipse(a, b, w * .0024, w * .0055 * k, 0, 0, 7); x.fill(); } };
+      Sound.stone(); return UI.say([["jamie", "q4"], ["salvanel", "q5"], ["jamie", "q6"]], () => { set({ end: true }); panel("end"); }); }
+    scene.full = { src: P + "eagle-fountain.webp", from: [.44, .78, 1], to: [.44, .2, 1.05], secs: 6 }; UI.say([["jamie", "a1"], ["jamie", "a2"], ["jamie", "a3"]], () => { scene.full = null; if (!G.eagle) { found(); set({ eagle: true }); } }); }, neptune() {
+    if (!G.glow || G.spirits) return guide("neptune"); if (!scene.eyes) return UI.say([["jamie", "x0"]]);
+    UI.say([["jamie", "x1"], ["salvanel", "x2"], ["jamie", "x3"], ["salvanel", "x4"]], () => { found(); set({ spirits: true }); });
+  },
+  shine() { UI.say([["jamie", "y3"], ["salvanel", "y4"]], () => { found(); set({ glow: true }); }); }
 };
 
 // ---- opening: three pictures, one tap each
@@ -84,18 +107,20 @@ function openingEnd() { if (opening < 0) return; opening = -1; UI.queue = []; UI
 
 // ---- the wet print: pixel shape used on the ground and in the close-up
 const SOLE = ["..####..", ".######.", "########", "#.##.##.", "########", "##.##.##", "########", ".######.", "..####..", "..####..", ".######.", ".#.##.#.", ".######.", "..####.."];
-function sole(x, px, py, s, sy, alpha, flip) { x.fillStyle = "rgba(150,226,255," + alpha + ")"; SOLE.forEach((r, j) => [...r].forEach((c, i) => { if (c === "#") x.fillRect(px + ((flip ? 7 - i : i) - 4) * s, py + (j - 7) * sy, s + .2, sy + .2); })); }
+function sole(x, px, py, s, sy, alpha, flip) { if (scene.eyes) { scene.glow(px, py, 9 * s, .16); alpha = .5; } x.fillStyle = "rgba(150,226,255," + alpha + ")"; SOLE.forEach((r, j) => [...r].forEach((c, i) => { if (c === "#") x.fillRect(px + ((flip ? 7 - i : i) - 4) * s, py + (j - 7) * sy, s + .2, sy + .2); })); }
 const TRAIL = [[420, 456], [452, 450], [486, 455], [518, 445], [549, 440], [574, 424], [583, 405], [572, 387], [548, 375], [518, 368], [486, 366], [456, 363], [150, 366], [176, 363]].reverse(); // from Via Belenzani, round the Neptune
 function under(x, s) { TRAIL.forEach(([a, b], i) => sole(x, a, b, 1.5, .75, (.42 + .16 * Math.sin(s.time * 1.6 - i * .6)).toFixed(2), i % 2)); }
 function drawPrint(x, vw, vh) { const w = 170, h = 210, a = vw / 2 - w / 2, b = $("talk").classList.contains("up") ? vh - h - 16 : 60; x.fillStyle = "#1b2140"; x.strokeStyle = "#f4c542"; x.lineWidth = 3; x.beginPath(); x.roundRect(a, b, w, h, 10); x.fill(); x.stroke(); for (let j = 0; j < 7; j++) for (let i = 0; i < 6; i++) { x.fillStyle = (i + j) % 2 ? "#3a3558" : "#443d64"; x.beginPath(); x.roundRect(a + 7 + i * 26 + (j % 2 ? 2 : 0), b + 8 + j * 28, 24, 25, 4); x.fill(); } sole(x, vw / 2, b + h / 2, 13, 13, .92, false); }
 
 // ---- the square
 const P = "assets/plates/", R = P + "road/", wander = (a, dt) => { a.wait = (a.wait || 0) - dt; if (a.wait <= 0) { a.wait = 2 + Math.random() * 4; a.dir = ["front", "left", "right"][Math.floor(Math.random() * 3)]; } };
+const pick = k => { const l = CHATTER[k]; let n; do n = Math.floor(Math.random() * l.length); while (l.length > 1 && l.last === n); l.last = n; return l[n]; };
+const phrase = k => CHATTER[k] ? pick(G.friend && k !== "bSeller" && k !== "bOfficer" && Math.random() < .4 ? "cute" : k) : k;
 const gone = { x: 214, y: 362 }, home = { x: 690, y: 402 };
-const barkNear = (a, k, r = 170) => { a.b = (a.b || 1 + Math.random() * 3) - scene.dtBark; if (a.b <= 0) { a.b = 7 + Math.random() * 4; if (Math.hypot(scene.player.x - a.x, scene.player.y - a.y) < r) { if (scene.bark(a, { toString: () => t(k) })) { if (k === "bEagle") Sound.drip(); if (k === "bDog" || k === "bDogman") Sound.bark(); } } } };
+const barkNear = (a, k, r = 170) => { a.b = (a.b || 1 + Math.random() * 3) - scene.dtBark; if (a.b <= 0) { a.b = 7 + Math.random() * 4; if (Math.hypot(scene.player.x - a.x, scene.player.y - a.y) < r) { const say = phrase(k); if (scene.bark(a, { toString: () => t(say) })) { if (k === "bEagle") Sound.drip(); if (k === "bDog" || k === "bDogman") Sound.bark(); } } } };
 // Citizens strolling: they follow their points back and forth, resting at each end.
 function stroll(sprite, size, speed, pts, bark, start = 0, more = {}) {
-  return { ...more, id: more.id || sprite, sprite, size, x: pts[0][0], y: pts[0][1], step: 0, n: 1, way: 1, rest: start, tick(dt) {
+  let this_; return this_ = { ...more, chat: () => { const say = phrase(bark); scene.barks = scene.barks.filter(b => b.a.sprite !== sprite); scene.bark(this_, { toString: () => t(say) }); }, id: more.id || sprite, sprite, size, x: pts[0][0], y: pts[0][1], step: 0, n: 1, way: 1, rest: start, tick(dt) {
     if (bark && !(more.quiet && more.quiet())) barkNear(this, bark, 150);
     if (UI.busy()) { this.moving = false; return; } if (this.use && Math.hypot(scene.player.x - this.x, scene.player.y - this.y) < 95) { this.moving = false; this.dir = "front"; return; }
     if ((this.rest -= dt) > 0) { if (this.moving) this.dir = "front"; this.moving = false; return; }
@@ -104,14 +129,17 @@ function stroll(sprite, size, speed, pts, bark, start = 0, more = {}) {
     this.x += dx / d * v; this.y += dy / d * v; this.moving = true; this.step += dt * speed / 9; this.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? "left" : "right") : (dy < 0 ? "back" : "front");
   } };
 }
+// A crowd: [person, points, speed]. Everybody starts somewhere along the way. The same point twice means waiting there.
+const crowd = (...list) => list.map(([n, pts, speed = 48], i) => { const who = typeof n === "string" ? n : "p" + String(n).padStart(2, "0"), P = PEOPLE[who], a = stroll(who, P.size, speed, pts, P.says, (i * 1.7) % 5), k = (i * 3 + 1) % pts.length; a.x = pts[k][0]; a.y = pts[k][1]; a.n = Math.min(k + 1, pts.length - 1); return a; });
 const actors = [
   stroll("showy", 1.04, 46, [[800, 396], [660, 374], [560, 368]], "bShowy"),
+  ...crowd(["c20", [[745, 388], [746, 388]]], ["c07", [[1010, 470], [620, 480], [-60, 486]], 46], ["c22", [[600, 400], [690, 440], [740, 410]], 74], ["c23", [[780, 440], [720, 470], [800, 490]], 58], ["c12", [[-60, 500], [420, 508], [1010, 508]], 105], [28, [[620, 366], [700, 380], [1010, 420]], 44], [4, [[500, 364], [600, 380], [780, 450], [1010, 480]], 30], [17, [[1010, 500], [640, 492], [380, 500], [-60, 508]], 58], ["c13", [[640, 372], [740, 392], [1010, 404]], 40]),
   stroll("dogman", 1.02, 62, [[1010, 503], [700, 500], [560, 462], [330, 470], [-60, 500]], "bDogman", 3),
   stroll("mother", 1, 54, [[-60, 478], [180, 470], [420, 456], [560, 420], [640, 380]], "bMother", 1),
   stroll("boy1", .8, 96, [[1000, 440], [760, 470], [520, 504], [-50, 508]], "bBoy", 6),
   stroll("girl2", .8, 96, [[1040, 446], [800, 478], [560, 510], [-10, 511]], "bGirl", 6),
   stroll("boy2", .86, 58, [[600, 372], [560, 410], [590, 470], [760, 500], [1000, 506]], "bBoy2", 9),
-  { id: "prints", x: 556, y: 440, tall: 14, box: [440, 428, 600, 464], reach: 66, mark: [580, 398], use: act.prints, hidden: () => false },
+  { id: "prints", x: 556, y: 440, tall: 14, box: [440, 428, 600, 464], reach: 66, mark: [580, 398], first: () => G.seen && !G.glow, use: act.prints, hidden: () => false },
   stroll("lady", .92, 34, [[452, 486], [330, 478], [500, 500], [585, 494]], "bWitness", 1, { id: "witness", face: true, use: act.witness, quiet: () => G.witness }),
   { id: "tourist", ...home, sprite: "traveller", face: true, step: 0, get use() { return G.tourist === 0 || G.tourist === 3 ? act.tourist : null; }, hidden() { return (G.tourist === 1 || G.tourist === 2) && this.away; },
     tick(dt) {
@@ -123,10 +151,23 @@ const actors = [
       else if (leaving && to === gone) this.away = true; else if (to !== home) this.x = leaving ? 589 : 581; else { this.away = false; wander(this, dt); if (this.use) barkNear(this, "bTourist"); }
     } },
   { id: "seller", x: 893, y: 459, sprite: "seller", only: "front", stand: [885, 488], reach: 66, use: act.seller, tick() { if (!G.milk) barkNear(this, "bSeller"); } },
+  { id: "portella", x: 100, y: 358, tall: 48, wide: 60, stand: [104, 366], reach: 34, use: act.portella, hidden: () => !G.witness || G.friend },
+  { id: "dog", x: 58, y: 368, sprite: "dog", only: "right", size: .5, use: act.dog, reach: 26, hidden: () => !G.milk || G.friend, tick() { barkNear(this, "bDog", 200); } },
+  info("cazuffi", [400, 110, 640, 290], [560, 165]),
   { id: "corner", x: 190, y: 362, box: [146, 292, 262, 370], mark: [190, 292], stand: [206, 365], reach: 34, use: () => go("eagle", null, { x: 880, y: 500, dir: "left" }), tick() { if (!G.eagle) barkNear(this, "bEagle", 420); }, tall: 62 }, // to the Eagle Fountain and Via Belenzani
-  { id: "neptune", x: 285, y: 440, box: [225, 120, 385, 300], mark: [300, 120], stand: [285, 452], reach: 44, use: act.neptune }
+  { id: "neptune", x: 285, y: 440, box: [225, 120, 385, 300], mark: [300, 120], stand: [285, 452], reach: 44, first: () => G.glow && !G.spirits, use: act.neptune }
 ];
+// Real Anguane in the Neptune fountain: only the Salvanèl's eyes see them.
+const LADY = ["...hhh.....", "..hhhhh....", "..hhbbh....", ".hhhbbb....", ".hhh.b.....", ".hh.bbbb...", ".hhbbbbbb..", ".h.bbbb.b..", ".h.bbb...b.", "....bb...b.", "...bbbb....", "...bbbb....", "..bbbbbb...", "..bbbbbb...", ".bbbbbbb...", ".bbbbbbbb..", "..bbbbbb...", "...bbbbb...", "....bbb....", ".....bb...."];
+function anguane(x, s) {
+  for (let i = 0; i < 5; i++) {
+    const w = s.time * (.28 + i * .03) + i * 1.26, front = Math.sin(w) > -.2, u = front ? 2.7 : 2, px = 285 + Math.cos(w) * (130 + (i % 3) * 40), py = 292 + Math.sin(w) * 24 - (i % 2) * 30 + Math.sin(s.time * 1.6 + i) * 4, back = Math.sin(w) > 0 ? -1 : 1;
+    s.glow(px, py, 26 * u, front ? .8 : .4); x.globalAlpha = front ? .95 : .45;
+    LADY.forEach((r, j) => { const sway = j > 10 ? Math.sin(s.time * 3 + i - j * .45) * (j - 10) * .22 : 0; [...r].forEach((c, k) => { if (c === ".") return; x.fillStyle = c === "h" ? "#5cc3ee" : "#e2fdff"; x.fillRect(px + ((back > 0 ? k : 10 - k) - 5 + sway) * u, py + (j - 10) * u, u + .3, u + .3); }); }); x.globalAlpha = 1;
+  }
+}
 const PIAZZA = {
+  secret: (x, s) => { s.glow(100, 345, 34 + Math.sin(s.time * 2) * 3, .7, "255,205,110"); anguane(x, s); },
   tick: (dt, s) => Sound.stream(s.full ? .15 : Math.max(.12, 1 - Math.hypot(s.player.x - 280, s.player.y - 420) / 520)),
   plate: P + "piazza-duomo-large.webp", zoom: 1.25, also: [...["jamie", "lady", "traveller", "seller", "dog"].map(n => "assets/sprites/chapter-1/face-" + n + ".webp")], start: { x: 206, y: 364, dir: "right" }, actors, under,
   scale: y => 40 + (Math.max(355, y) - 355) / 150 * 62,
@@ -143,15 +184,17 @@ const way = (point, stand, mark, to, hidden) => ({ id: "exit", auto: true, point
 const DAY = "rgba(70,40,60,.08)", edge = f => { const g = line(...f); return x => [g(x), 520]; };
 const PLATFORM = {
   plate: P + "arrival-platform.webp", zoom: 1.12, light: DAY, start: { x: 792, y: 404 }, also: [...OPENING.map(o => o.src), ...["jamie", "grandma"].map(n => "assets/sprites/chapter-1/face-" + n + ".webp")],
-  scale: y => 8 + (y - 345) * .72, sides: [612, 935], strip: edge([[600, 519], [640, 497], [775, 402], [862, 402], [868, 494], [960, 494]]), solids: [], layers: [],
-  actors: [{ id: "sign", far: true, x: 462, y: 290, box: [430, 250, 494, 300], mark: [462, 248], stand: [650, 505], reach: 70, use: act.sign }, way("right", [922, 508], [930, 440], () => go("hall"))]
+  scale: y => 8 + (y - 345) * .72, sides: [590, 935], strip: edge([[600, 519], [640, 497], [775, 402], [862, 402], [868, 494], [960, 494]]), solids: [], layers: [],
+  actors: [{ id: "sign", far: true, x: 462, y: 290, box: [430, 245, 512, 305], mark: [478, 248], stand: [650, 505], reach: 70, use: act.sign },
+    ...crowd([1, [[846, 456], [856, 446]], 20], [22, [[848, 400], [862, 420], [858, 486], [850, 516]], 44], [27, [[858, 408], [862, 470], [900, 515]], 34], [20, [[640, 512], [700, 500], [760, 512]], 50], [8, [[840, 402], [856, 440], [820, 515]], 62], [28, [[676, 498], [677, 498]]], [2, [[700, 512], [780, 470], [846, 404]], 50], [18, [[852, 396], [860, 430], [861, 430]], 50], [14, [[880, 516], [858, 470], [846, 400]], 46]), way("right", [922, 508], [930, 440], () => go("hall"))]
 };
 const HALL = {
   plate: P + "arrival-hall.webp", zoom: 1.12, light: "rgba(30,34,110,.24)", start: { x: 70, y: 500 }, also: ["assets/sprites/chapter-1/face-jamie.webp", P + "arrival-from-above.webp"],
   scale: y => 10 + (y - 300) * .66, sides: [20, 862], strip: edge([[0, 446], [262, 428], [270, 490], [655, 490], [664, 372], [786, 372], [794, 498], [960, 498]]), solids: [], layers: [],
   actors: [
+    { ...info("mosaics", [0, 0, 480, 190], [285, 200]), use: () => guide("mosaics", G.months ? [] : [["jamie", "g3"], ["jamie", "g4"]]) },
     { id: "poster", far: true, x: 555, y: 405, box: [522, 245, 580, 410], mark: [552, 240], stand: [672, 432], reach: 60, use: act.poster },
-    stroll("mother", 1, 44, [[690, 378], [700, 440], [735, 505], [600, 512]], "bMother", 2),
+    ...crowd([17, [[700, 376], [715, 420], [745, 500], [820, 512]], 64], [3, [[760, 376], [770, 440], [700, 500], [300, 505], [-60, 512]], 54], [4, [[180, 440], [181, 440]]], [15, [[-60, 505], [250, 500], [560, 508], [780, 500]], 32], [30, [[730, 380], [700, 440], [660, 505], [420, 512]], 66], [9, [[-70, 498], [300, 494], [640, 498], [790, 508]], 56], [29, [[690, 402], [691, 402]]], [24, [[715, 378], [690, 392], [680, 440], [690, 500]], 48], [21, [[770, 380], [745, 460], [600, 500], [330, 508]], 46], [16, [[232, 432], [233, 432]]], [23, [[745, 374], [760, 420], [720, 512], [120, 515], [-60, 516]], 66], [12, [[700, 372], [740, 400], [780, 470]], 48], [7, [[-60, 516], [420, 514], [800, 516]], 60], [1, [[660, 480], [700, 470]], 18]),
     way("right", [846, 508], [858, 440], () => { scene.full = { src: P + "arrival-from-above.webp", from: [.12, .7, 1], to: [.75, .5, 1], secs: 7 }; UI.say([["jamie", "g2"]], () => go("exterior")); })]
 };
 const EXTERIOR = {
@@ -161,6 +204,9 @@ const EXTERIOR = {
   actors: [
     { id: "poster", far: true, x: 392, y: 314, box: [360, 205, 424, 318], mark: [392, 200], stand: [392, 332], reach: 44, use: act.poster2 },
     { id: "officer", x: 440, y: 404, sprite: "officer", face: true, use: act.officer, tick(dt) { if (UI.busy()) return; if (G.way) this.dir = "left"; else { wander(this, dt); barkNear(this, "bOfficer", 260); } } },
+    info("station", [440, 195, 700, 300], [500, 190]),
+    ...crowd([11, [[600, 328], [560, 380], [330, 430], [-60, 450]], 56], [26, [[540, 328], [545, 329]]], [6, [[480, 328], [500, 420], [700, 490], [1010, 500]], 64], [18, [[620, 330], [580, 400], [560, 516]], 54], ["c11", [[-60, 500], [300, 470], [640, 500], [1010, 515]], 110], ["c03", [[1010, 470], [660, 430], [600, 330]], 66], [5, [[330, 335], [250, 400], [120, 430], [-60, 440]], 32], [19, [[590, 330], [540, 390], [340, 440], [-60, 470]], 62]),
+    stroll("dogman", 1.02, 58, [[1000, 500], [620, 470], [350, 430], [330, 340]], "bDogman", 0), stroll("boy1", .8, 92, [[480, 328], [560, 440], [1000, 506]], "bBoy", 3), stroll("girl2", .8, 92, [[450, 328], [520, 440], [1030, 512]], "bGirl", 3),
     stroll("showy", 1.04, 46, [[930, 470], [660, 440], [560, 340], [480, 330]], "bShowy", 2), stroll("boy2", .82, 58, [[-40, 480], [300, 470], [560, 490], [990, 512]], "bBoy2", 1),
     way("left", [30, 440], [34, 390], () => go("dante"), () => !G.way)]
 };
@@ -178,6 +224,8 @@ const DANTE = {
   actors: [
     { id: "negrelli", x: 40, y: 430, box: [0, 330, 110, 470], mark: [34, 380], point: "left", auto: true, stand: [30, 430], reach: 60, use: act.negrelli, hidden: () => G.negrelli },
     { id: "dante", x: 660, y: 415, box: [560, 75, 800, 420], mark: [665, 70], stand: [560, 474], reach: 70, use: act.dante },
+    ...crowd(["c20", [[640, 508], [641, 508]]], ["c21", [[-60, 440], [200, 420], [350, 395]], 40], [27, [[300, 394], [240, 450], [-60, 500]], 32], ["c06", [[420, 410], [470, 460], [560, 520]], 54], ["c22", [[180, 470], [260, 440], [120, 430]], 74], ["c08", [[1010, 524], [620, 500], [400, 420]], 48]),
+    stroll("mother", 1, 48, [[380, 394], [420, 440], [700, 516], [1010, 522]], "bMother", 2), stroll("showy", 1.04, 44, [[-50, 440], [180, 430], [330, 400]], "bShowy", 5),
     stroll("dogman", 1.02, 62, [[-60, 470], [300, 480], [620, 512], [1010, 522]], "bDogman", 1), stroll("boy1", .8, 90, [[380, 392], [330, 440], [200, 522]], "bBoy", 3), stroll("girl2", .8, 90, [[350, 392], [300, 440], [140, 522]], "bGirl", 3),
     way("down", [352, 398], [352, 366], () => go("regione"), () => !G.negrelli)]
 };
@@ -185,40 +233,44 @@ const LAGHETTO = {
   plate: R + "laghetto.webp", zoom: 1.12, under: pond, tick(dt, s) { birds(dt); Sound.stream(Math.max(.1, 1 - Math.hypot(s.player.x - 830, s.player.y - 330) / 500) * .6); }, light: "rgba(30,40,80,.18)", start: { x: 60, y: 480, dir: "right" }, also: ["assets/sprites/chapter-1/face-jamie.webp"],
   scale: deep(258, .62), sides: [14, 946], strip: edge([[0, 408], [130, 360], [180, 330], [255, 325], [330, 350], [420, 370], [690, 370], [715, 326], [770, 326], [960, 366]]), solids: [], layers: [],
   actors: [
+    info("chini", [470, 135, 610, 345], [540, 128]),
     { id: "lake", x: 850, y: 300, box: [700, 245, 960, 345], mark: [840, 250], stand: [800, 352], reach: 70, tall: 40, use: act.lake, tick() { if (!G.trail) barkNear(this, "bEagle", 900); } },
     stroll("mother", 1, 50, [[250, 330], [200, 400], [330, 470], [700, 500], [1010, 510]], "bMother", 2),
-    way("right", [932, 446], [930, 396], () => go("incrocio"), () => !G.trail)]
+    way("right", [932, 446], [930, 396], () => go("incrocio"), () => !G.trail), ...crowd([26, [[240, 330], [300, 380], [560, 400]], 30], [28, [[90, 420], [91, 420]]], ["c23", [[260, 330], [340, 420], [300, 500], [200, 440]], 60], ["c27", [[330, 360], [420, 440], [700, 510]], 44])]
 };
 // The road to Piazza Duomo: Jamie walks by himself, but can be stopped and moved at any time.
 function road(name, from, to, far, border, next, more = {}) {
   const dx = to[0] - from[0], dy = to[1] - from[1], down = more.point || "down", trail = more.trail !== false, scale = deep(far, more.k || .75), arrow = { left: [22, -46], right: [-22, -46], down: [0, -34] }[down];
   return { plate: R + name + ".webp", zoom: 1.12, light: more.light || "rgba(52,34,96,.18)", start: { x: from[0], y: from[1], dir: "back" }, walk: { x: to[0], y: to[1] }, far: Math.floor(Math.min(...border.map(b => b[1])) / 8) - 1, also: ["assets/sprites/chapter-1/face-jamie.webp"], tick: more.tick,
     under: trail ? (x, s) => { for (let i = 0; i < 11; i++) { const p = 1 - (1 - i / 11) ** 1.0, a = from[0] + dx * p + (i % 2 ? 5 : -5) * (1 - p), b = from[1] + dy * p; print(x, s, a, b, i, Math.max(.25, scale(b) / 70)); } } : null,
-    scale, sides: more.sides || [14, 946], strip: edge(border), solids: [], layers: [], actors: [...(more.actors || []), way(down, to, [to[0] + arrow[0], to[1] + arrow[1]], next, more.hidden)] };
+    scale, sides: more.sides || [14, 946], strip: edge(border), solids: [], layers: [], actors: [...(more.actors || []), way(down, to, more.mark || [to[0] + arrow[0], to[1] + arrow[1]], next, more.hidden)] };
 }
 const upstreet = () => G.square; // coming back from Piazza Duomo
 const PLACES = { platform: PLATFORM, hall: HALL, exterior: EXTERIOR, dante: DANTE,
-  regione: road("regione", [420, 522], [612, 402], 366, [[0, 527], [190, 440], [205, 388], [620, 388], [645, 404], [960, 458]], () => go("viale"), { trail: false, tick: dt => birds(dt) }),
-  viale: road("viale", [560, 524], [541, 386], 368, [[0, 527], [230, 526], [460, 396], [485, 378], [600, 378], [700, 424], [960, 484]], () => go("laghetto"), { trail: false, tick: dt => birds(dt) }),
+  regione: road("regione", [420, 522], [612, 402], 366, [[0, 527], [190, 440], [205, 388], [620, 388], [645, 404], [960, 458]], () => go("viale"), { trail: false, tick: dt => birds(dt), actors: [...crowd(["c05", [[330, 396], [480, 430], [1010, 480]], 62], [29, [[620, 395], [520, 460], [260, 524]], 54], [16, [[250, 440], [251, 440]]], ["c12", [[-60, 500], [300, 450], [600, 400]], 100]), info("regione", [235, 262, 480, 372], [360, 254]), stroll("girl2", .8, 86, [[600, 400], [400, 440], [120, 524]], "bGirl", 0), stroll("dogman", 1.02, 56, [[230, 400], [560, 420], [1010, 500]], "bDogman", 1)] }),
+  viale: road("viale", [560, 524], [541, 386], 368, [[0, 527], [230, 526], [460, 396], [485, 378], [600, 378], [700, 424], [960, 484]], () => go("laghetto"), { trail: false, tick: dt => birds(dt), actors: crowd(["c09", [[560, 388], [600, 440], [760, 520]], 48], ["c28", [[500, 386], [440, 430], [330, 520]], 54]) }),
   laghetto: LAGHETTO,
-  incrocio: road("incrocio", [480, 524], [496, 384], 366, [[0, 522], [230, 446], [475, 374], [515, 374], [640, 458], [960, 522]], () => go("discesa"), { tick: dt => birds(dt) }),
-  discesa: road("discesa", [480, 524], [498, 390], 362, [[0, 526], [470, 380], [520, 380], [840, 526], [960, 527]], () => go("vicolo")),
-  vicolo: road("vicolo", [500, 524], [478, 420], 384, [[0, 527], [130, 526], [400, 412], [560, 412], [900, 526], [960, 527]], () => go("svolta")),
-  svolta: road("svolta", [760, 520], [204, 432], 372, [[0, 442], [180, 426], [480, 462], [960, 527]], () => go("galasso"), { point: "left" }),
-  galasso: { ...road("galasso", [566, 524], [756, 477], 463, [[470, 526], [600, 509], [700, 486], [768, 472]], () => go("belenzani1"), { k: 1.45, sides: [520, 768], actors: [{ id: "galasso", x: 400, y: 530, box: [300, 0, 470, 540], mark: [545, 400], stand: [540, 524], reach: 34, use: act.galasso }] }), plate: P + "arrival-palazzo-galasso.webp", walk: null },
-  belenzani1: road("belenzani-1", [480, 524], [628, 318], 292, [[0, 462], [240, 388], [600, 308], [640, 306], [690, 318], [860, 526], [960, 527]], () => go("belenzani2"), { k: .62, actors: [stroll("showy", 1.04, 46, [[660, 330], [560, 420], [300, 500]], "bShowy", 1)] }),
-  belenzani2: road("belenzani-2", [330, 524], [206, 388], 342, [[0, 502], [165, 472], [185, 374], [225, 370], [420, 458], [640, 524], [960, 527]], () => go("geremia"), { k: .7, sides: [20, 640] }),
-  geremia: road("geremia", [470, 522], [40, 408], 368, [[0, 380], [100, 398], [290, 440], [560, 512], [700, 527], [960, 527]], () => G.square ? go("eagle", null, EAGLE_TOP) : go("belenzani3"), { point: "left", actors: [
-    { id: "portella", x: 527, y: 450, box: [500, 375, 556, 456], mark: [527, 374], tall: 60, stand: [500, 502], reach: 44, use: act.portella, hidden: () => !G.witness },
-    { id: "dog", x: 425, y: 494, sprite: "dog", only: "right", size: .5, use: act.dog, reach: 40, hidden: () => !G.milk, tick() { barkNear(this, "bDog", 260); } }] }),
-  belenzani3: road("belenzani-3", [520, 524], [486, 316], 268, [[0, 527], [350, 526], [466, 306], [502, 306], [560, 400], [660, 524], [960, 527]], () => go("belenzani4"), { k: .58, sides: [350, 660] }),
-  belenzani4: road("belenzani-4", [690, 524], [706, 336], 288, [[0, 527], [410, 526], [600, 388], [680, 332], [735, 326], [770, 352], [900, 500], [960, 527]], () => go("eagle"), { k: .6, sides: [410, 940], actors: [stroll("dogman", 1.02, 60, [[704, 345], [680, 430], [600, 520]], "bDogman", 0)] }),
+  incrocio: road("incrocio", [480, 524], [496, 384], 366, [[0, 522], [230, 446], [475, 374], [515, 374], [640, 458], [960, 522]], () => go("discesa"), { tick: dt => birds(dt), actors: crowd(["c04", [[700, 480], [560, 410], [512, 380]], 66], ["c10", [[-60, 510], [230, 470], [470, 384]], 46]) }),
+  discesa: road("discesa", [480, 524], [498, 390], 362, [[0, 526], [470, 380], [520, 380], [840, 526], [960, 527]], () => go("vicolo"), { actors: [...crowd(["c16", [[520, 392], [620, 450], [800, 524]], 56]), stroll("boy2", .86, 60, [[150, 500], [420, 400]], "bBoy2", 0)] }),
+  vicolo: road("vicolo", [500, 524], [478, 420], 384, [[0, 527], [130, 526], [400, 412], [560, 412], [900, 526], [960, 527]], () => go("svolta"), { actors: crowd(["c01", [[440, 416], [400, 450], [300, 520]], 50], ["c14", [[540, 416], [640, 480], [760, 526]], 46], [7, [[520, 418], [600, 470], [680, 524]], 54]) }),
+  svolta: road("svolta", [470, 506], [930, 525], 372, [[0, 442], [180, 426], [480, 462], [960, 527]], () => go("belenzani1"), { point: "right", mark: [926, 468], actors: [
+    { id: "toGalasso", auto: true, x: 204, y: 432, point: "left", stand: [200, 432], mark: [226, 386], tall: 60, wide: 60, reach: 40, use: () => go("galasso") }, stroll("showy", 1.04, 46, [[240, 436], [520, 478], [820, 520]], "bShowy", 1), ...crowd(["c13", [[700, 505], [701, 505]]], ["c17", [[190, 432], [430, 470], [960, 527]], 52], ["c02", [[960, 527], [560, 490], [200, 436]], 54])] }),
+  galasso: { ...road("galasso", [650, 512], [540, 526], 463, [[470, 526], [600, 509], [700, 486], [768, 472]], () => go("svolta", null, { x: 270, y: 446, dir: "right" }), { k: 1.45, trail: false, point: "left", mark: [540, 470], sides: [520, 768], actors: [{ id: "galasso", x: 400, y: 530, box: [150, 0, 590, 440], mark: [470, 280], stand: [585, 518], reach: 26, use: act.galasso }] }), plate: P + "arrival-palazzo-galasso.webp", walk: null },
+  belenzani1: road("belenzani-1", [480, 524], [628, 318], 292, [[0, 462], [240, 388], [600, 308], [640, 306], [690, 318], [860, 526], [960, 527]], () => go("belenzani2"), { k: .62, actors: [...crowd([12, [[620, 312], [540, 400], [380, 520]], 46], ["c18", [[650, 316], [660, 420], [700, 520]], 56], ["c29", [[610, 312], [480, 380], [160, 500]], 62], [5, [[120, 470], [420, 370], [600, 316]], 32]), stroll("showy", 1.04, 46, [[660, 330], [560, 420], [300, 500]], "bShowy", 1)] }),
+  belenzani2: road("belenzani-2", [330, 524], [206, 388], 342, [[0, 502], [165, 472], [185, 374], [225, 370], [420, 458], [640, 524], [960, 527]], () => go("geremia"), { k: .7, sides: [20, 640], actors: crowd(["c15", [[200, 380], [260, 450], [420, 520]], 48], ["c02", [[230, 372], [430, 462], [620, 524]], 52], [30, [[220, 376], [300, 430], [470, 520]], 58]) }),
+  geremia: road("geremia", [470, 522], [40, 408], 368, [[0, 380], [100, 398], [290, 440], [560, 512], [700, 527], [960, 527]], () => G.square ? go("eagle", null, EAGLE_TOP) : go("belenzani3"), { point: "left", actors: [...crowd(["c24", [[250, 440], [251, 440]]], ["c25", [[30, 395], [200, 430], [360, 470]], 30], ["c05", [[640, 526], [300, 470], [30, 400]], 60]),
+    info("geremia", [250, 130, 540, 400], [400, 190])] }),
+  belenzani3: road("belenzani-3", [520, 524], [486, 316], 268, [[0, 527], [350, 526], [466, 306], [502, 306], [560, 400], [660, 524], [960, 527]], () => go("belenzani4"), { k: .58, sides: [350, 660], actors: crowd(["c14", [[492, 320], [560, 420], [600, 516]], 48]) }),
+  belenzani4: road("belenzani-4", [690, 524], [706, 336], 288, [[0, 527], [410, 526], [600, 388], [680, 332], [735, 326], [770, 352], [900, 500], [960, 527]], () => go("eagle"), { k: .6, sides: [410, 940], actors: [...crowd(["c26", [[700, 340], [760, 430], [820, 520]], 46]), stroll("dogman", 1.02, 60, [[704, 345], [680, 430], [600, 520]], "bDogman", 0)] }),
   eagle: { ...road("aquila", [240, 312], [924, 492], 280, [[0, 382], [130, 338], [222, 304], [262, 304], [330, 352], [420, 410], [620, 420], [960, 434]], () => go("duomo", null, null), { point: "right", k: .56, actors: [
+    info("cazuffi", [570, 60, 900, 230], [730, 90]), stroll("boy1", .8, 88, [[330, 380], [600, 470], [1010, 490]], "bBoy", 5), stroll("girl2", .8, 88, [[300, 380], [560, 480], [1040, 500]], "bGirl", 5),
     { id: "eagle", x: 517, y: 398, box: [476, 210, 560, 402], mark: [517, 206], stand: [500, 428], reach: 60, tall: 180, use: act.eagle, tick() { if (!G.eagle) barkNear(this, "bEagle", 700); } },
     { id: "up", x: 240, y: 312, box: [190, 230, 300, 330], mark: [240, 262], tall: 40, stand: [242, 316], reach: 24, use: () => go("geremia"), hidden: () => !upstreet() },
-    stroll("mother", 1, 50, [[300, 420], [700, 480], [1010, 505]], "bMother", 3)] }), tick: (dt, s) => Sound.stream(Math.max(.1, 1 - Math.hypot(s.player.x - 517, s.player.y - 420) / 400) * .7) },
+    ...crowd(["c19", [[700, 440], [701, 440]]], ["c30", [[660, 446], [610, 470], [680, 480]], 50], ["c09", [[-60, 420], [300, 450], [700, 510], [1010, 520]], 46], [14, [[250, 312], [330, 400], [420, 520]], 50], [27, [[80, 400], [360, 440], [820, 450]], 32]), stroll("mother", 1, 50, [[300, 420], [700, 480], [1010, 505]], "bMother", 3)] }), tick: (dt, s) => Sound.stream(Math.max(.1, 1 - Math.hypot(s.player.x - 517, s.player.y - 420) / 400) * .7) },
   duomo: PIAZZA };
-const EAGLE_TOP = { x: 252, y: 330 }; PLACES.eagle.also.push(P + "eagle-fountain.webp"); PLACES.geremia.also.push(P + "portella.webp", "assets/sprites/chapter-1/face-dog.webp");
+PLACES.eagle.secret = (x, s) => { s.glow(517, 390, 60, .3); if (G.spirits) s.glow(514, 222, 16 + Math.sin(s.time * 3) * 3, .9, "255,200,80"); };
+for (const n of ["geremia", "eagle", "duomo"]) PLACES[n].also = [...PLACES[n].also, "assets/sprites/chapter-1/face-salvanel.webp", ...["front", "back", "left", "right"].flatMap(d => [1, 2, 3].map(f => "assets/sprites/chapter-1/salvanel-" + d + "-" + f + ".webp"))];
+const EAGLE_TOP = { x: 252, y: 330 }; PLACES.eagle.also.push(P + "eagle-fountain.webp"); PLACES.duomo.also.push(P + "portella-door.webp", "assets/sprites/chapter-1/bowl.webp");
 function go(place, caption, start) {
   const to = PLACES[place], first = place === "duomo" && !G.square;
   UI.panel = false; scene.go(to, start || to.start, caption && t(caption), () => { G.place = place; if (place === "duomo") G.square = true; hud(); Sound.music(MUSIC[place] || "water"); if (place === "platform") { Sound.train(); setTimeout(() => Sound.chime(), 2600); } }).then(() => {
@@ -229,13 +281,14 @@ let scene = null;
 
 // ---- interface
 const EARLY = { platform: "oExit", hall: "oExit", regione: "oCross", viale: "oCross" };
-const goal = () => EARLY[G.place] ? EARLY[G.place] : G.place === "exterior" ? (G.way ? "oLeft" : "oAsk") : G.place === "dante" ? (G.negrelli ? "oCross" : "oNegrelli") : G.place === "laghetto" ? (G.trail ? "oOn" : "oLake") : !G.square ? "oOn" : !G.prints ? "oPrints" : !G.witness ? "oWitness" : G.milk ? "oPortella" : G.coins ? "oMilk" : "oCoin";
+const goal = () => EARLY[G.place] ? EARLY[G.place] : G.place === "exterior" ? (G.way ? "oLeft" : "oAsk") : G.place === "dante" ? (G.negrelli ? "oCross" : "oNegrelli") : G.place === "laghetto" ? (G.trail ? "oOn" : "oLake") : !G.square ? "oOn" : G.friend ? (!G.seen ? "oEyes" : !G.glow ? "oShine" : !G.spirits ? "oSpirits" : "oAwake") : !G.prints ? "oPrints" : !G.witness ? "oWitness" : G.milk ? "oPortella" : G.coins ? "oMilk" : "oCoin";
 function hud() {
   document.documentElement.lang = G.lang ? "en" : "it"; document.title = "SD Tridentum — " + t("title");
   $("goal").textContent = t(opening >= 0 ? OPENING[opening].title : goal()); $("coins").textContent = G.coins; $("skip").textContent = t("skip");
+  $("eyes").hidden = !G.friend; $("eyes").classList.toggle("on", !!scene && scene.eyes); $("eyes").classList.toggle("call", G.friend && !G.seen); $("eyes").setAttribute("aria-label", t("eyes"));
   $("lang").textContent = G.lang ? "IT" : "EN"; $("sound").textContent = G.mute ? "🔇" : "🔊"; $("sound").setAttribute("aria-label", t("mute")); $("book").setAttribute("aria-label", t("notebook")); $("more").setAttribute("aria-label", t("next")); $("full").setAttribute("aria-label", t("full"));
 }
-const SRC = { guane: ["Il Dolomiti, La Guàna di Primiero", "https://www.ildolomiti.it/societa/2025/dalle-radici-della-tempesta-vaia-nasce-la-guana-di-primiero-la-nuova-scultura-di-marco-martalar-come-simbolo-di-rinascita-e-resilienza"], pond: ["Trentino Cultura, Giardini di piazza Dante", "https://www.cultura.trentino.it/Approfondimenti/Giardini-di-piazza-Dante"], galasso: ["Italia.it, Palazzo Fugger Galassio", "https://www.italia.it/it/trentino/trento/palazzo-fugger-galassio"], negrelli: ["Provincia di Trento, Luigi Negrelli, 150 anni fa il Canale di Suez", "https://www.ufficiostampa.provincia.tn.it/Comunicati/Luigi-Negrelli-150-anni-fa-il-Canale-di-Suez"], adige: ["Il Dolomiti, Dalle parole al bronzo", "https://www.ildolomiti.it/cultura/2021/dalle-parole-al-bronzo-una-mostra-letture-e-incontri-per-i-125-della-statua-di-dante-tonezzer-piazza-creata-per-dare-a-trento-un-volto-moderno"], dante: ["Anna Pegoretti, Il monumento a Dante nella Trento irredenta", "https://romatrepress.uniroma3.it/wp-content/uploads/2023/01/15-Anna-Pegoretti.pdf"], ave: ["Le bregostane e l Conzil de Trent, Wikisource", "https://wikisource.org/wiki/Le_bregostane_e_l_Conzil_de_Trent"], viv: ["Visit Trentino, Salvan, Vivane e Bregostane", "https://www.visittrentino.info/it/articoli/dolomiti/leggende-salvan-vivane-bregostane"] };
+const SRC = { salvanel: ["Visit Trentino, Salvan, Vivane e Bregostane", "https://www.visittrentino.info/it/articoli/dolomiti/leggende-salvan-vivane-bregostane"], guane: ["Il Dolomiti, La Guàna di Primiero", "https://www.ildolomiti.it/societa/2025/dalle-radici-della-tempesta-vaia-nasce-la-guana-di-primiero-la-nuova-scultura-di-marco-martalar-come-simbolo-di-rinascita-e-resilienza"], pond: ["Trentino Cultura, Giardini di piazza Dante", "https://www.cultura.trentino.it/Approfondimenti/Giardini-di-piazza-Dante"], galasso: ["Italia.it, Palazzo Fugger Galassio", "https://www.italia.it/it/trentino/trento/palazzo-fugger-galassio"], negrelli: ["Provincia di Trento, Luigi Negrelli, 150 anni fa il Canale di Suez", "https://www.ufficiostampa.provincia.tn.it/Comunicati/Luigi-Negrelli-150-anni-fa-il-Canale-di-Suez"], adige: ["Il Dolomiti, Dalle parole al bronzo", "https://www.ildolomiti.it/cultura/2021/dalle-parole-al-bronzo-una-mostra-letture-e-incontri-per-i-125-della-statua-di-dante-tonezzer-piazza-creata-per-dare-a-trento-un-volto-moderno"], dante: ["Anna Pegoretti, Il monumento a Dante nella Trento irredenta", "https://romatrepress.uniroma3.it/wp-content/uploads/2023/01/15-Anna-Pegoretti.pdf"], ave: ["Le bregostane e l Conzil de Trent, Wikisource", "https://wikisource.org/wiki/Le_bregostane_e_l_Conzil_de_Trent"], viv: ["Visit Trentino, Salvan, Vivane e Bregostane", "https://www.visittrentino.info/it/articoli/dolomiti/leggende-salvan-vivane-bregostane"] };
 let open = null;
 function panel(kind) {
   if (kind === "book") Sound.page(); open = kind; UI.panel = !!kind; $("panel").classList.toggle("on", !!kind); if (!kind) return; const b = $("box"); b.innerHTML = "";
@@ -243,12 +296,13 @@ function panel(kind) {
   const again = () => { const l = G.lang, m = G.mute; G = { ...fresh(), lang: l, mute: m }; try { localStorage.setItem(SAVE, JSON.stringify(G)); } catch (_) {} location.reload(); };
   if (kind === "start") { add("h1", t("title")); add("p", t("help")); const old = G.opened || G.prints || G.witness || G.coins || G.tourist; const bar = add("div", "", "bar"), fill = document.createElement("div"); fill.id = "load"; bar.appendChild(fill); let gone = false;
     scene.ready.then(() => { if (open !== "start" || gone || !bar.isConnected) return; gone = true; bar.remove(); button(old ? "resume" : "start", () => { panel(null); fullscreen(true); if (!G.opened) openingStep(0); else { Sound.music(MUSIC[G.place] || "water"); if (G.place === "duomo") bell(); } }); if (old) button("restart", again); b.querySelector("button").focus(); }); }
-  if (kind === "end") { add("h1", t("endTitle")); add("p", t("endText")); button("restart", again); }
+  if (kind === "end") { add("h1", t("endTitle")); add("p", t("endText")); button("explore", () => { G.end = false; save(); panel(null); scene.full = null; hud(); }); button("restart", again); }
   if (kind === "book") {
     add("h1", t("notebook")); const note = (k, s) => { const p = add("p", t(k)); if (s) { p.appendChild(document.createElement("br")); const a = document.createElement("a"); a.href = s[1]; a.target = "_blank"; a.rel = "noopener"; a.textContent = t("source") + ": " + s[0]; p.appendChild(a); } };
-    if (G.negrelli) { note("nNegrelli", SRC.negrelli); note("nGuane", SRC.guane); note("nAdige", SRC.adige); } if (G.trail) note("nPond", SRC.pond); if (G.trail) note("nTrail"); if (G.dante) note("nDante", SRC.dante); if (G.galasso) note("nGalasso", SRC.galasso); if (G.prints) note("nPrints"); if (G.eagle) note("nEagle"); if (G.witness) { note("nWitness"); note("nAve", SRC.ave); note("nPortella", SRC.viv); } if (!G.prints && !G.witness && !G.eagle && !G.dante && !G.negrelli && !G.galasso) add("p", t("empty")); button("close", () => panel(null));
+    if (G.negrelli) { note("nNegrelli", SRC.negrelli); note("nGuane", SRC.guane); note("nAdige", SRC.adige); } if (G.trail) note("nPond", SRC.pond); if (G.months) note("nMonths"); if (G.trail) note("nTrail"); if (G.dante) note("nDante", SRC.dante); if (G.galasso) note("nGalasso", SRC.galasso); if (G.prints) note("nPrints"); if (G.eagle) note("nEagle"); if (G.friend) note("nSalvanel", SRC.salvanel); if (G.spirits) note("nLight"); if (G.witness) { note("nWitness"); note("nAve", SRC.ave); note("nPortella", SRC.viv); } if (!G.prints && !G.witness && !G.eagle && !G.dante && !G.negrelli && !G.galasso && !G.guide.length) add("p", t("empty")); if (G.guide.length) { add("h1", t("guideTitle") + " " + G.guide.length + "/" + Object.keys(GUIDE).length); for (const id of G.guide) { const g = GUIDE[id], p = add("p", ""), h = document.createElement("b"); h.textContent = g.name[G.lang] + ". "; p.append(h, (G.lang ? g.en : g.it).join(" "), document.createElement("br")); const a = document.createElement("a"); a.href = g.src[1]; a.target = "_blank"; a.rel = "noopener"; a.textContent = t("source") + ": " + g.src[0]; p.appendChild(a); } }
+    button("close", () => panel(null));
   }
-  const f = b.querySelector("button"); if (f) f.focus();
+  const f = b.querySelector("button"); if (f) f.focus(); b.scrollTop = 0;
 }
 // Full screen: asked at start, and with the button at the top. iPhone browsers do not allow it.
 const canFull = !!(document.documentElement.requestFullscreen && document.fullscreenEnabled);
@@ -261,7 +315,9 @@ $("talk").onclick = e => { if (!e.target.closest("#options")) UI.advance(); };
 $("lang").onclick = () => { G.lang = 1 - G.lang; hud(); UI.refresh(); if (open) panel(open); save(); $("lang").blur(); };
 $("sound").onclick = () => { G.mute = !G.mute; Sound.mute(G.mute); hud(); save(); $("sound").blur(); };
 $("skip").onclick = openingEnd;
+$("eyes").onclick = () => { look(!scene.eyes); $("eyes").blur(); };
+addEventListener("keydown", e => { if (e.key.toLowerCase() === "q" && !e.repeat && !e.ctrlKey && !e.metaKey) look(!scene.eyes); });
 $("book").onclick = () => { if (!UI.queue.length && !UI.choice) panel(open === "book" ? null : open || "book"); };
 addEventListener("keydown", e => { if (e.key === "Escape" && open === "book") panel(null); });
 addEventListener("pagehide", save);
-hud(); if (G.end) { scene.full = P + "portella.webp"; panel("end"); } else panel("start");
+if (G.friend) scene.joined("salvanel"); hud(); if (G.end) { scene.full = { src: P + "eagle-fountain.webp", from: [.4, .1, 1.7], drop: .09, dark: "rgb(84,72,170)" }; panel("end"); } else panel("start");

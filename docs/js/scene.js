@@ -2,7 +2,7 @@
 // World units are those of the plate (960x540). The scene fills the screen and the camera follows the player.
 class Scene {
   constructor(canvas, def, ui) {
-    this.c = canvas; this.x = canvas.getContext("2d"); this.def = def; this.ui = ui; this.W = def.width || 960; this.H = 540; this.fade = 0; this.caption = "";
+    this.c = canvas; this.x = canvas.getContext("2d"); this.def = def; this.ui = ui; this.W = def.width || 960; this.H = 540; this.fade = 0; this.caption = ""; this.friend = null; this.eyes = false; this.arrived = 0;
     this.player = { ...def.player, dir: "front", step: 0, moving: false }; this.actors = def.actors; this.keys = {}; this.target = null; this.held = false;
     this.time = 0; this.last = 0; this.cam = null; this.camY = 0; this.vw = this.W; this.vh = this.H; this.barks = []; this.closeup = null; this.full = null; this.images = {}; this.tints = {};
     this.input(); this.ready = this.preload(def); this.resize(); addEventListener("resize", () => this.resize());
@@ -14,21 +14,28 @@ class Scene {
   async go(def, player, caption, ready) {
     this.moving = true; this.target = null; this.keys = {}; this.held = false; this.barks = []; if (typeof Sound === "object") Sound.stream(0); const wait = ms => new Promise(ok => setTimeout(ok, ms)), to = async v => { while (this.fade !== v) { this.fade = v ? Math.min(1, this.fade + .08) : Math.max(0, this.fade - .08); await wait(25); } };
     await to(1); this.caption = caption || ""; await Promise.all([this.preload(def), wait(caption ? 1900 : 150)]);
-    this.caption = ""; this.full = null; this.def = def; this.W = def.width || 960; this.actors = def.actors; this.tints = {}; this.player = { dir: "front", step: 0, moving: false, ...player }; this.resize(); if (ready) ready(); await to(0); this.moving = false;
+    this.caption = ""; this.full = null; this.def = def; this.W = def.width || 960; this.actors = def.actors; this.tints = {}; this.player = { dir: "front", step: 0, moving: false, ...player }; if (this.friend) this.joined(this.friend.sprite); this.resize(); if (ready) ready(); await to(0); this.moving = false; this.arrived = this.time;
+  }
+  // A companion who walks behind the player.
+  joined(sprite, at) { const p = this.player; this.friend = { sprite, size: .66, dir: p.dir, step: 0, moving: false, x: at ? at.x : p.x - 8, y: at ? at.y : p.y - 1 }; }
+  follow(dt) {
+    const f = this.friend, p = this.player, h = this.scale(p.y), gap = 10 + h * .5, dx = p.x - f.x, dy = p.y - f.y, d = Math.hypot(dx, dy * 1.5); f.moving = false; if (this.ui.busy() || d < gap) { if (!p.moving && Math.abs(dx) > 6) f.dir = dx < 0 ? "left" : "right"; return; }
+    const v = Math.min(d - gap + 1, (this.def.walk ? 40 + h * 1.25 : 130 + h * 1.7) * dt), m = Math.hypot(dx, dy); [f.x, f.y] = this.ground(f.x + dx / m * v, f.y + dy / m * v); f.moving = true; f.step += dt * 11; f.dir = Math.abs(dx) > Math.abs(dy) * .9 ? (dx < 0 ? "left" : "right") : (dy < 0 ? "back" : "front");
   }
   // Everything is downloaded before playing, so nobody blinks at the first step.
   preload(d) {
     const list = [d.plate, ...d.layers.map(l => l.src), ...(d.also || [])], base = "assets/sprites/chapter-1/";
-    for (const [n, dirs] of [["jamie", null], ...d.actors.filter(a => a.sprite).map(a => [a.sprite, a.only ? [a.only] : null])]) for (const dir of dirs || ["front", "back", "left", "right"]) for (const f of [1, 2, 3]) list.push(base + n + "-" + dir + "-" + f + ".webp");
+    for (const [n, dirs] of [["jamie", null], ...d.actors.filter(a => a.sprite && !PEOPLE[a.sprite]).map(a => [a.sprite, a.only ? [a.only] : null])]) for (const dir of dirs || ["front", "back", "left", "right"]) for (const f of [1, 2, 3]) list.push(base + n + "-" + dir + "-" + f + ".webp");
+    for (const a of d.actors) if (PEOPLE[a.sprite]) list.push("assets/sprites/people/" + a.sprite + ".webp");
     let done = 0; const all = [...new Set(list)];
     return Promise.all(all.map(src => new Promise(ok => { const i = this.img(src), end = () => { done++; if (this.ui.progress) this.ui.progress(done / all.length); ok(); }; if (i.complete && i.naturalWidth) end(); else { i.addEventListener("load", end, { once: true }); i.addEventListener("error", end, { once: true }); } })));
   }
   // Sprites are tinted once to belong to the dusk light.
-  tint(src) {
-    if (this.tints[src]) return this.tints[src];
-    const i = this.img(src); if (!i.complete || !i.naturalWidth) return null;
-    const o = document.createElement("canvas"); o.width = i.naturalWidth; o.height = i.naturalHeight; const g = o.getContext("2d");
-    g.drawImage(i, 0, 0); g.globalCompositeOperation = "source-atop"; g.fillStyle = this.def.light || "rgba(52,34,96,.22)"; g.fillRect(0, 0, o.width, o.height); return this.tints[src] = o;
+  tint(src, col, row) {
+    const id = src + (row === undefined ? "" : "#" + col + row); if (this.tints[id]) return this.tints[id];
+    const i = this.img(src); if (!i.complete || !i.naturalWidth) return null; const w = row === undefined ? i.naturalWidth : i.naturalWidth / 3, h = row === undefined ? i.naturalHeight : i.naturalHeight / 4;
+    const o = document.createElement("canvas"); o.width = w; o.height = h; const g = o.getContext("2d");
+    g.drawImage(i, (col || 0) * w, (row || 0) * h, w, h, 0, 0, w, h); g.globalCompositeOperation = "source-atop"; g.fillStyle = this.def.light || "rgba(52,34,96,.22)"; g.fillRect(0, 0, w, h); return this.tints[id] = o;
   }
   resize() {
     const r = this.c.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1, Math.sqrt(1600 * 900 / Math.max(1, r.width * r.height))); if (!r.width || !r.height) return; // the plate has no more detail than this
@@ -48,7 +55,9 @@ class Scene {
     const at = e => { const r = this.c.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * this.vw + this.cam, (e.clientY - r.top) / r.height * this.vh + this.camY]; };
     this.c.addEventListener("pointerdown", e => {
       if (this.moving) return; if (this.ui.busy()) return this.ui.advance();
-      const [x, y] = at(e), a = this.actors.filter(a => this.shown(a) && a.use && this.hit(a, x, y)).sort((p, q) => q.y - p.y)[0];
+      const [x, y] = at(e); let a = this.actors.filter(a => this.shown(a) && a.use && this.hit(a, x, y)).sort((p, q) => (q.first && q.first() ? 1 : 0) - (p.first && p.first() ? 1 : 0) || (p.info ? 1 : 0) - (q.info ? 1 : 0) || q.y - p.y)[0];
+      const arrow = this.actors.find(q => q.auto && this.shown(q) && Math.hypot(...this.markAt(q).map((v, i) => v - [x, y][i])) < 26); if (arrow) a = arrow; // the arrows can be tapped, also at the edge of the screen
+      if (!a || a.info) { const who = this.actors.find(q => q.chat && this.shown(q) && Math.abs(x - q.x) < this.scale(q.y) * .35 && y < q.y + 6 && y > q.y - this.scale(q.y) * (q.size || 1)); if (who) { who.chat(); a = null; } } // they talk, and Jamie keeps walking
       if (a && a.far) return this.use(a); // signs and posters can be read from a distance
       this.target = a ? { actor: a } : { x, y }; this.held = !a; if (!a) try { this.c.setPointerCapture(e.pointerId); } catch (_) {}
     });
@@ -102,12 +111,13 @@ class Scene {
         p.moving = Math.hypot(p.x - ox, p.y - oy) > v * .1; { const f = Math.floor(p.step / 2); p.step += dt * 9; if (p.moving && Math.floor(p.step / 2) !== f && this.ui.step) this.ui.step(f); } p.dir = Math.abs(dx) > Math.abs(dy) * .9 ? (dx < 0 ? "left" : "right") : (dy < 0 ? "back" : "front");
       }
     }
+    if (this.friend) this.follow(dt);
     const want = Math.max(0, Math.min(this.W - this.vw, p.x - this.vw / 2)); const wantY = Math.max(0, Math.min(this.H - this.vh, p.y - this.vh * .7));
     if (this.cam === null) { this.cam = want; this.camY = wantY; } else { const e = Math.min(1, dt * 6); this.cam += (want - this.cam) * e; this.camY += (wantY - this.camY) * e; }
     this.barks = this.barks.filter(b => (b.t -= dt) > 0);
   }
-  bark(a, text, t = 3) { if (!this.moving && !this.ui.busy() && !this.barks.some(b => b.a === a || Math.abs(b.a.x - a.x) < 170)) return this.barks.push({ a, text, t }); }
-  sprite(name, dir, step) { return this.tint("assets/sprites/chapter-1/" + name + "-" + dir + "-" + [1, 2, 1, 3][step % 4] + ".webp"); }
+  bark(a, text, t = 3) { if (!this.moving && !this.ui.busy() && this.barks.length < 2 && !this.barks.some(b => b.a === a || Math.abs(b.a.x - a.x) < 170)) return this.barks.push({ a, text, t }); }
+  sprite(name, dir, step) { if (PEOPLE[name]) return this.tint("assets/sprites/people/" + name + ".webp", [0, 1, 0, 2][step % 4], ["front", "back", "left", "right"].indexOf(dir)); return this.tint("assets/sprites/chapter-1/" + name + "-" + dir + "-" + [1, 2, 1, 3][step % 4] + ".webp"); }
   body(o, name, h) {
     const x = this.x, dir = o.only || o.dir || "front", i = this.sprite(name, dir, o.moving ? Math.floor(o.step) : 0); if (!i) return; const w = h * i.width / i.height;
     x.fillStyle = "rgba(10,5,30,.4)"; x.beginPath(); x.ellipse(o.x, o.y, w * .4, Math.max(2, h * .05), 0, 0, 7); x.fill();
@@ -117,32 +127,50 @@ class Scene {
     const x = this.x, bg = this.img(this.def.plate); x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = "#120e24"; x.fillRect(0, 0, this.c.width, this.c.height);
     if (!bg.complete || !bg.naturalWidth) return;
     x.setTransform(this.k, 0, 0, this.k, -this.cam * this.k, -this.camY * this.k); x.drawImage(bg, 0, 0, this.W, this.H);
-    if (this.def.under) this.def.under(x, this);
+    if (this.def.under && !this.eyes) this.def.under(x, this);
     const list = this.actors.filter(a => this.shown(a) && a.sprite).map(a => ({ y: a.y, f: () => this.body(a, a.sprite, this.scale(a.y) * (a.size || 1)) }));
     for (const l of this.def.layers) list.push({ y: l.y, f: () => { const i = this.img(l.src); if (i.complete && i.naturalWidth) x.drawImage(i, l.x, l.top, l.w, l.h); } });
-    list.push({ y: this.player.y, f: () => this.body(this.player, "jamie", this.scale(this.player.y)) }); list.sort((a, b) => a.y - b.y).forEach(o => o.f());
+    const us = [{ y: this.player.y, f: () => this.body(this.player, "jamie", this.scale(this.player.y)) }]; if (this.friend) us.push({ y: this.friend.y, f: () => this.body(this.friend, this.friend.sprite, this.scale(this.friend.y) * this.friend.size) });
+    const paint = l => l.sort((a, b) => a.y - b.y).forEach(o => o.f());
+    if (!this.eyes) paint(list.concat(us));
+    else { // through the eyes of the companion: the world goes dark, what is magic shines
+      paint(list); x.globalCompositeOperation = "multiply"; x.fillStyle = "rgb(62,52,150)"; x.fillRect(this.cam - 1, this.camY - 1, this.vw + 2, this.vh + 2); x.globalCompositeOperation = "source-over";
+      if (this.def.under) this.def.under(x, this); if (this.def.secret) this.def.secret(x, this); if (this.friend) this.glow(this.friend.x, this.friend.y - this.scale(this.friend.y) * .3, this.scale(this.friend.y) * .7, .35, "255,190,90"); paint(us);
+    }
+    if (this.sparkle && this.time - this.sparkle < 1.6 && this.friend) { const q = this.time - this.sparkle, f = this.friend; this.glow(f.x, f.y - 24, 70 * (1.2 - q * .5), Math.max(0, 1 - q / 1.4), "255,235,170"); x.fillStyle = "#fff3b8"; for (let i = 0; i < 18; i++) { const an = i * 2.4, d = q * (30 + i * 3); x.globalAlpha = Math.max(0, 1 - q / 1.6); x.fillRect(f.x + Math.cos(an) * d, f.y - 24 + Math.sin(an) * d * .8, 3, 3); } x.globalAlpha = 1; }
     if (this.def.behind && this.def.behind(this.player)) { x.globalAlpha = .4; this.body(this.player, "jamie", this.scale(this.player.y)); x.globalAlpha = 1; } // still visible behind the fountain
     if (this.target && !this.target.actor && !this.held && this.target.goal) { x.strokeStyle = "#ffd96a"; x.lineWidth = 2; x.beginPath(); x.ellipse(...this.target.goal, 10, 4, 0, 0, 7); x.stroke(); }
-    if (!this.ui.busy()) { const n = this.near(); if (n) this.mark(n); for (const a of this.actors) if (a.auto && a !== n && this.shown(a)) this.mark(a); for (const b of this.barks) if (this.shown(b.a)) this.balloon(b.a, String(b.text)); }
+    if (!this.ui.busy() && this.time - this.arrived < 4) { const p = this.player, y = p.y - this.scale(p.y) - 14 + Math.sin(this.time * 6) * 2; x.fillStyle = "#7fe0b0"; x.strokeStyle = "#14102a"; x.lineWidth = 2; x.beginPath(); x.moveTo(p.x - 7, y - 8); x.lineTo(p.x + 7, y - 8); x.lineTo(p.x, y + 3); x.closePath(); x.fill(); x.stroke(); } // here is Jamie
+    if (!this.ui.busy()) { const n = this.near(); if (n) this.mark(n); for (const a of this.actors) { if (a.auto && a !== n && this.shown(a)) this.mark(a); if (a.info) this.badge(a); } for (const b of this.barks) if (this.shown(b.a)) this.balloon(b.a, String(b.text)); }
     if (this.full) this.picture(x, typeof this.full === "string" ? { src: this.full } : this.full);
     if (this.closeup) { x.setTransform(this.k, 0, 0, this.k, 0, 0); this.closeup(x, this.vw, this.vh); }
     if (this.fade) { x.setTransform(this.k, 0, 0, this.k, 0, 0); x.fillStyle = "rgba(13,11,26," + this.fade + ")"; x.fillRect(0, 0, this.vw, this.vh); if (this.caption) { x.fillStyle = "#fff8e6"; x.font = "600 20px system-ui, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(this.caption, this.vw / 2, this.vh / 2); } }
+  }
+  // Soft light, drawn once and reused.
+  glow(px, py, r, alpha, rgb = "160,235,255") {
+    this.lights = this.lights || {}; let c = this.lights[rgb]; if (!c) { c = this.lights[rgb] = document.createElement("canvas"); c.width = c.height = 64; const g = c.getContext("2d"), d = g.createRadialGradient(32, 32, 0, 32, 32, 32); d.addColorStop(0, "rgba(" + rgb + ",1)"); d.addColorStop(.35, "rgba(" + rgb + ",.45)"); d.addColorStop(1, "rgba(" + rgb + ",0)"); g.fillStyle = d; g.fillRect(0, 0, 64, 64); }
+    const x = this.x, a = x.globalAlpha; x.globalAlpha = alpha; x.drawImage(c, px - r, py - r, r * 2, r * 2); x.globalAlpha = a;
   }
   // Full picture, with an optional slow move. from/to: [centre x, centre y, zoom], centre from 0 to 1.
   picture(x, f) {
     const i = this.img(f.src); x.setTransform(1, 0, 0, 1, 0, 0); if (!i.complete || !i.naturalWidth) return; if (f.t0 === undefined) f.t0 = this.time;
     const a = f.from || [.5, .5, 1], b = f.to || a, p = Math.min(1, (this.time - f.t0) / (f.secs || 1)), e = p * p * (3 - 2 * p), [cx, cy, z] = a.map((v, n) => v + (b[n] - v) * e), W = this.c.width, H = this.c.height;
     const s = Math.max(W / i.naturalWidth, H / i.naturalHeight) * z, w = i.naturalWidth * s, h = i.naturalHeight * s;
-    x.drawImage(i, Math.min(0, Math.max(W - w, W / 2 - cx * w)), Math.min(0, Math.max(H - h, H / 2 - cy * h)), w, h);
+    const left = Math.min(0, Math.max(W - w, W / 2 - cx * w)), top = Math.min(0, Math.max(H - h, H / 2 - cy * h)) + (f.drop || 0) * H * p; if (top > 0) { x.fillStyle = "#1c1430"; x.fillRect(0, 0, W, H); } x.drawImage(i, left, top, w, h);
+    if (f.dark) { x.globalCompositeOperation = "multiply"; x.fillStyle = f.dark; x.fillRect(0, 0, W, H); x.globalCompositeOperation = "source-over"; } if (f.over) f.over(x, (u, v) => [left + u * w, top + v * h], w, W, H);
   }
   top(a) { return a.y - (a.tall || this.scale(a.y) * (a.size || 1)); }
+  markAt(a) { const m = a.mark || [a.x, this.top(a) - 16]; return [Math.max(this.cam + 16, Math.min(this.cam + this.vw - 16, m[0])), Math.max(this.camY + 74, m[1])]; }
   mark(a) {
-    const x = this.x, m = a.mark || [a.x, this.top(a) - 16], b = Math.sin(this.time * 5) * 2, px = Math.max(this.cam + 16, Math.min(this.cam + this.vw - 16, m[0])), py = Math.max(this.camY + 74, m[1]);
+    const x = this.x, b = Math.sin(this.time * 5) * 2, [px, py] = this.markAt(a);
     x.save(); x.translate(px, py); x.rotate(a.point === "left" ? Math.PI / 2 : a.point === "right" ? -Math.PI / 2 : 0); x.translate(0, b); const s = a.auto ? 1.5 : 1; x.scale(s, s);
     x.fillStyle = "#f4c542"; x.strokeStyle = "#221836"; x.lineWidth = 2; x.beginPath(); x.moveTo(-9, -9); x.lineTo(9, -9); x.lineTo(0, 4); x.closePath(); x.fill(); x.stroke(); x.restore();
   }
+  // Small "i": something to know about this place.
+  badge(a) { const x = this.x, [px, py] = a.mark; if (px < this.cam + 8 || px > this.cam + this.vw - 8) return; const y = Math.max(this.camY + 74, py); x.fillStyle = "rgba(20,16,42,.85)"; x.strokeStyle = "#8fd8ff"; x.lineWidth = 2; x.beginPath(); x.arc(px, y, 10, 0, 7); x.fill(); x.stroke(); x.fillStyle = "#8fd8ff"; x.font = "italic 700 14px Georgia, serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("i", px, y + .5); }
   balloon(a, text) {
-    const x = this.x; x.font = "600 14px system-ui, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; const w = x.measureText(text).width + 18, y = Math.max(this.camY + 60, this.top(a) - 30), cx = Math.max(this.cam + w / 2 + 4, Math.min(this.cam + this.vw - w / 2 - 4, a.x));
-    x.fillStyle = "rgba(255,250,235,.95)"; x.beginPath(); x.roundRect(cx - w / 2, y - 13, w, 24, 8); x.fill(); x.beginPath(); x.moveTo(a.x - 5, y + 10); x.lineTo(a.x + 5, y + 10); x.lineTo(a.x, y + 17); x.fill(); x.fillStyle = "#221836"; x.fillText(text, cx, y);
+    const x = this.x, max = Math.min(this.vw - 24, 210); x.font = "600 14px system-ui, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; const lines = [""]; for (const word of text.split(" ")) { const l = lines[lines.length - 1], n = l ? l + " " + word : word; if (l && x.measureText(n).width > max) lines.push(word); else lines[lines.length - 1] = n; }
+    const w = Math.max(...lines.map(l => x.measureText(l).width)) + 18, h = 8 + lines.length * 17, y = Math.max(this.camY + 60 + h / 2, this.top(a) - 18 - h / 2), cx = Math.max(this.cam + w / 2 + 4, Math.min(this.cam + this.vw - w / 2 - 4, a.x)), tip = Math.max(cx - w / 2 + 10, Math.min(cx + w / 2 - 10, a.x));
+    x.fillStyle = "rgba(255,250,235,.95)"; x.beginPath(); x.roundRect(cx - w / 2, y - h / 2, w, h, 8); x.fill(); x.beginPath(); x.moveTo(tip - 5, y + h / 2 - 1); x.lineTo(tip + 5, y + h / 2 - 1); x.lineTo(tip, y + h / 2 + 7); x.fill(); x.fillStyle = "#221836"; lines.forEach((l, i) => x.fillText(l, cx, y - h / 2 + 13 + i * 17));
   }
 }

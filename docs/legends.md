@@ -167,6 +167,18 @@ Sources: [Il Dolomiti](https://www.ildolomiti.it/societa/2025/dalle-radici-della
 To read: *Leggende del Primiero, del Cismon e del Vanoi*, free at
 [Piccoli Musei a Primiero](https://leggere.piccolimuseiaprimiero.it/).
 
+## 12. The mosaics of the station (History)
+
+Thirteen mosaics made in 1950 by Cesarina Seppi with Romualdo Scarpa and Mario
+Marabini: landscapes, trades and seasons of Trentino. The snowball fight quotes
+the fresco in the Cycle of the Months in Torre Aquila (about 1400).
+
+In the game: the first, silent clue to the lost March.
+
+Sources: [Giornale Trentino](https://www.giornaletrentino.it/cronaca/trento/dalla-stazione-un-nuovo-pezzo-di-citt%C3%A0-1.775854) (Excerpt),
+[Mario Marabini](https://www.mariomarabini.it/mosaici-stazione-trento/) (Read),
+[Luigi Accattoli](http://www.luigiaccattoli.it/blog/tirare-palle-di-neve-a-trento/) (Excerpt).
+
 ## Invented by us
 
 No source found so far:

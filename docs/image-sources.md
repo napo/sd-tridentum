@@ -73,6 +73,7 @@ aerial image, or a drawing of our own.
 
 ## To confirm
 
+- [ ] `portella-door.webp`: the arched door, from the portelle prototype
 - [ ] Road from Piazza Dante to Piazza Duomo: all the pictures in `road/`
 
 - [ ] `san-vigilio-08.webp`
