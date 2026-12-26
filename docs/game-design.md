@@ -28,7 +28,7 @@ dialogue in code.
   Trentino emigrants, nerdy, round glasses, no powers. He returns to Trento
   to restore justice to an ancestor branded a witch.
 - **Alice Thomasi** — same age as Jamie, environmental engineering graduate
-  (DICAM, Mesiano), water-data technician, descendant of the apprentice
+  (UNITN, Mesiano), water-data technician, descendant of the apprentice
   taught to listen to the waters. Not a relative of Jamie: their families
   are linked by the pact, not by blood.
 - **The Salvanèl** — red woodland sprite. Those who honour the pact see him

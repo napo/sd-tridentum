@@ -15,7 +15,7 @@ const act6 = {
   // The sensor she stole, with its label. The writing is real text, so it stays sharp.
   draw(x, vw, vh) {
     const i = scene.img("assets/sprites/chapter-1/sensor.webp"), w = Math.min(vw - 24, 380), h = w * .6, a = (vw - w) / 2, b = Math.max(118, (vh - h) / 2 + 20); x.fillStyle = "rgba(20,12,44,.82)"; x.fillRect(0, 0, vw, vh); scene.glow(vw / 2, b + h / 2, w * .75, .35, "160,235,255"); if (i.complete && i.naturalWidth) { x.imageSmoothingEnabled = false; x.drawImage(i, a, b, w, h); x.imageSmoothingEnabled = true; }
-    x.fillStyle = "#221836"; x.textAlign = "center"; x.textBaseline = "middle"; const cx = a + w * 76 / 120, u = w / 380; [["A. THOMASI", 700, 22, 28], ["DICAM · Mesiano", 600, 15, 36], [t("sensorNo"), 500, 12, 43], [t("sensorCall"), 500, 12, 50]].forEach(([s, f, z, y]) => { x.font = f + " " + z * u + "px system-ui, sans-serif"; x.fillText(s, cx, b + h * y / 72, w * .48); });
+    x.fillStyle = "#221836"; x.textAlign = "center"; x.textBaseline = "middle"; const cx = a + w * 76 / 120, u = w / 380; [["A. THOMASI", 700, 22, 28], ["UNITN · Mesiano", 600, 15, 36], [t("sensorNo"), 500, 12, 43], [t("sensorCall"), 500, 12, 50]].forEach(([s, f, z, y]) => { x.font = f + " " + z * u + "px system-ui, sans-serif"; x.fillText(s, cx, b + h * y / 72, w * .48); });
     if (Math.sin(scene.time * 6) > 0) scene.glow(a + w / 2, b + h * .03, 16 * u, .9, "255,107,94");
   }
 };

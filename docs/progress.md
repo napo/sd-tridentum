@@ -18,7 +18,7 @@
   hand-drawn route measured pixel by pixel, side-view cyclists on the
   bridge then frontal, same size; Alice descends frontally and places her
   water sensor in the awkward expert spot, further south in the current.
-- DICAM Mesiano: aerial arrival, university palace with dome, entrance,
+- UNITN Mesiano: aerial arrival, university palace with dome, entrance,
   classroom with the water-probe diagram on screen, professor behind the
   desk and students to talk to; Trentino bus (white, green/yellow
   mountains) with Alice aboard at normal size, eight-orientation sprite

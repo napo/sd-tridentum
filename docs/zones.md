@@ -16,7 +16,7 @@ Main zones, in story order:
 11. Old Adige course and Torre Verde — the ghost river
 12. Monte Calisio — silver mines and canòpe
 13. Piazza Fiera — Disfida dei Ciusi e Gobj, 26 June
-14. DICAM, Mesiano — environmental engineering campus where Alice graduated
+14. UNITN, Mesiano — environmental engineering campus where Alice graduated
 15. Final Ganzega — place still to decide
 
 Surrounding and global-map places: Piedicastello, Ponte San Lorenzo,

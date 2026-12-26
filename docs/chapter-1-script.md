@@ -221,7 +221,7 @@ Told as a shadow theatre, three pictures. Code: `js/choice.js`.
    EN: Many starved. I did not. I learned to steal.
 3. **The bread.** IT: Pane tutti i giorni, se vi facevo odiare le Anguane.
    EN: Bread every day, if I made you hate the Anguane.
-4. **The sensor**, with a label: *A. Thomasi, DICAM, Mesiano*.
+4. **The sensor**, with a label: *A. Thomasi, UNITN, Mesiano*.
 
 **Choice.** The Strozzera gives Jamie his own portion; the circle is closed.
 
