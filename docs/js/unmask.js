@@ -54,8 +54,11 @@ const thief = { id: "thief", sprite: "veiled", size: .62, x: 990, y: 486, step: 
   tick(dt) { if (!G.pot || G.mask || UI.busy()) { this.moving = false; return; } const d = 800 - this.x; this.moving = Math.abs(d) > 2; if (this.moving) { this.x += Math.sign(d) * Math.min(Math.abs(d), 80 * dt); this.dir = "left"; this.step += dt * 12; if (Math.abs(800 - this.x) <= 2) { this.dir = "front"; UI.say([["salvanel", "st1"]]); } } } };
 const act5 = {
   gobj() { UI.say(G.mask ? [["gobj", "gb4"]] : [["gobj", "gb1"], ["jamie", "gb2"], ["gobj", "gb3"]]); },
-  ciuso() { UI.say(G.mask ? [["ciuso", "cs3"]] : [["ciuso", "cs1"], ["ciuso", "cs2"]]); },
-  pot() { UI.say(G.mask ? [["strozzera", "sz6"]] : G.pot ? [["strozzera", "sz5"]] : [["strozzera", "sz1"], ["strozzera", "sz7"], ["jamie", "sz2"], ["strozzera", "sz3"], ["strozzera", "sz4"]], () => { if (!G.pot) { found(); thief.x = 990; set({ pot: true }); } }); },
+  ciuso() { if (G.pot) return UI.ask("ciuso", "ch8", [["chYes", () => Chain.start(act5.held)], ["chNo", () => {}]]); UI.say([["ciuso", "cs1"], ["ciuso", "cs2"]]); },
+  held(all, then) { UI.say([["gobj", all ? "ch4" : "ch5"]], () => { if (all && !G.chain) { pay(1); set({ chain: true }); } if (then) then(); }); },
+  pot() { UI.say(G.mask ? [["strozzera", "sz6"]] : G.pot ? [["strozzera", "sz5"]] : [["strozzera", "sz1"], ["strozzera", "sz7"], ["jamie", "sz2"], ["ciuso", "ch1"], ["strozzera", "ch2"], ["gobj", "ch3"]], () => { if (!G.pot) Chain.start(all => act5.held(all, act5.missing)); }); },
+  // The circle held, yet a portion is gone: somebody small went under the legs.
+  missing() { UI.say([["strozzera", "sz3"], ["jamie", "ch6"], ["salvanel", "ch7"], ["strozzera", "sz4"]], () => { found(); thief.x = 990; set({ pot: true }); }); },
   brego() { UI.say([["brego", "rv6"]]); },
   face() { UI.say([["veil", "st2"], ["jamie", "st3"], ["salvanel", "st4"]], () => Unmask.start(() => {
     set({ mask: true }); scene.player.dir = "right"; UI.say([["jamie", "rv1"], ["salvanel", "rv2"], ["brego", "rv3"], ["gobj", "rv4"], ["brego", "rv5"]], () => { set({ end: true }); setTimeout(() => panel("end"), 1500); }); })); }

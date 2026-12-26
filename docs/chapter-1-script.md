@@ -188,13 +188,20 @@ yellow and red waiting. Code: `js/unmask.js`.
      EN: We Gobj have defended strozzere and polenta for fifteen centuries!
    - **Ciuso** - IT: E noi Ciusi da quindici secoli abbiamo fame!
      EN: And we Ciusi have been hungry for fifteen centuries!
-2. **The Strozzera** gives Jamie a portion, as bait.
+2. **The final assault.** The Ciusi have fifty seconds (played in half the time)
+   to break the human chain and reach the polenta. Jamie is one of the links: tap
+   the hands that are giving way. It cannot be lost; no breach earns a coin, and
+   it can be played again by talking to a Ciuso. Code: `js/chain.js`.
+   While the chain is watched, the veiled woman slips in **under the legs** *(clue)*.
+   The chain that holds only hand in hand is the image of the pact: it returns in
+   the finale, with Ciusi and Gobj in one circle.
+3. **The Strozzera** gives Jamie a portion, as bait.
    IT: Manca una porzione. E stavolta non sono stati i Ciusi.
    EN: A portion is missing. And this time it was not the Ciusi.
-3. **The encounter.** First person, three tools, nine spots. A wrong pick costs
+4. **The encounter.** First person, three tools, nine spots. A wrong pick costs
    nothing: she laughs and covers that spot for a turn. Every second mistake the
    Salvanèl recalls a clue; the one about the bread only if Jamie found it.
-4. **Unmasked.** She takes the plate. IT: Mi hanno promesso pane tutti i giorni.
+5. **Unmasked.** She takes the plate. IT: Mi hanno promesso pane tutti i giorni.
    EN: They promised me bread every day.
 
 | Tool | Spot | Result |

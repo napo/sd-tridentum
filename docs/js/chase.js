@@ -81,7 +81,7 @@ function chasePlaces() {
   const faces = n => n.map(f => "assets/sprites/chapter-1/face-" + f + ".webp"), dog = ["front", "back", "left", "right"].flatMap(d => [1, 2, 3].map(f => "assets/sprites/chapter-1/salvanel-" + d + "-" + f + ".webp"));
   for (const p of Object.values(places)) p.also = [...p.also, ...dog, ...faces(["salvanel", "veil", "guide"])];
   places.bivio.also.push(...faces(["anguana"])); places.mazzini1.also.push(...faces(["baker"]));
-  places.fiera.also.push(...faces(["gobj", "ciuso", "strozzera", "brego"]), ...["bregostana-veil", "bregostana-ears", "bregostana-revealed", "portion"].map(n => "assets/sprites/chapter-1/" + n + ".webp")); places.fiera.solids = [{ x: 660, y: 456, rx: 48, ry: 12 }, { x: 222, y: 440, rx: 160, ry: 14 }];
+  places.fiera.also.push(...["ciuso07", "gobo07", "gobo09", "gobo10"].map(n => "assets/sprites/people/" + n + ".webp"), ...faces(["gobj", "ciuso", "strozzera", "brego"]), ...["bregostana-veil", "bregostana-ears", "bregostana-revealed", "portion"].map(n => "assets/sprites/chapter-1/" + n + ".webp")); places.fiera.solids = [{ x: 660, y: 456, rx: 48, ry: 12 }, { x: 222, y: 440, rx: 160, ry: 14 }];
   places.fiera.layers = [{ src: "assets/sprites/chapter-1/pot.webp", y: 458, x: 616, top: 380, w: 88, h: 81 }, TUG];
   places.bivio.secret = (x, s) => { s.glow(697, 420, 70 + Math.sin(s.time * 2) * 4, .8); nymph(x, s, 697, 404 + Math.sin(s.time * 1.6) * 4, 3.2, false, 1); };
   return places;
