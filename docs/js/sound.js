@@ -41,11 +41,12 @@ const Sound = {
   jingle(good) { (good ? [1760, 2093, 2637, 2093] : [900, 760]).forEach((f, i) => this.tone(f, good ? .5 : .15, good ? .06 : .05, i * .06, "sine")); },
   sing() { [2093, 2637, 2349, 3136, 2794, 2637].forEach((f, i) => this.tone(f, .14, .035, i * .13, "sine", f * 1.12)); },
   pencil() { [0, .16, .3, .5].forEach(a => this.noise(3800, .1, .05, a, 2600, 3)); },
+  click() { this.noise(3200, .04, .14, 0, 1800, 2); this.noise(1500, .05, .12, .07, 800, 2); },
   dash() { [0, .09, .18, .27, .36].forEach(a => this.noise(1200, .05, .07, a, 500, 2)); },
   drums() { [0, .47, .7, .94, 1.41, 1.53].forEach((a, i) => { this.tone(i % 3 ? 150 : 95, .22, i % 3 ? .07 : .13, a, "sine", 50); this.noise(i % 3 ? 420 : 200, .07, .06, a, 120, 2); }); },
   shutter() { this.noise(500, .3, .14, 0, 160, 4); },
   // One short note while the letters appear, a different pitch for each character.
-  voice(who, n) { const f = { jamie: 370, grandma: 494, lady: 523, traveller: 587, officer: 196, salvanel: 659, guide: 415, veil: 554, child: 622, anguana: 880, baker: 466, bird: 988, seller: 440, dog: 294 }[who] || 370; this.tone(f * [1, 1.06, .94, 1.12][n % 4], .045, .028, 0, "square"); },
+  voice(who, n) { const f = { jamie: 370, grandma: 494, lady: 523, traveller: 587, officer: 196, salvanel: 659, guide: 415, veil: 554, child: 622, anguana: 880, baker: 466, gobj: 175, ciuso: 233, strozzera: 494, brego: 311, bird: 988, seller: 440, dog: 294 }[who] || 370; this.tone(f * [1, 1.06, .94, 1.12][n % 4], .045, .028, 0, "square"); },
   // Running water, louder when near: v from 0 to 1.
   stream(v) {
     if (!this.ac || this.muted) return; if (!this.water) { if (v <= 0) return; const s = this.ac.createBufferSource(), b = this.ac.createBiquadFilter(), g = this.ac.createGain(); s.buffer = this.noiseBuf; s.loop = true; b.type = "bandpass"; b.frequency.value = 1500; b.Q.value = .5; g.gain.value = 0; s.connect(b).connect(g).connect(this.out); s.start(); this.water = g; }

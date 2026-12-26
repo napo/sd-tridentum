@@ -109,12 +109,16 @@ a famine they raid the city's food and are driven out. Today two teams fight
 for the polenta. Gobj (Trento) wear grey and black, Ciusi (Feltre) yellow and
 red.
 
+The Strozzere, women with big brooms, stand by the pot in the final assault.
+Sources differ on whose side they are: check with the Confraternita.
+
 In the game: chapter 5. The false Anguana hides among the costumed players in
 chapter 1.
 
 Sources: [Trentino Cultura](https://www.cultura.trentino.it/Appuntamenti/Mascherada-dei-Ciusi-e-dei-Gobj9) (Excerpt),
 [Giornale Trentino, costume colours](https://www.giornaletrentino.it/cronaca/trento/la-disfida-della-polenta-chi-vince-tra-ciusi-e-gobj-1.709435) (Excerpt).
-Check the costumes on recent photos.
+[Il Dolomiti, 2017](https://www.ildolomiti.it/cultura-e-spettacoli/feste-vigiliane-la-polenta-e-dei-ciusi) (Excerpt, the Strozzere),
+[Visit Trentino](https://old.visittrentino.info/en/articles/art-and-culture/feste-vigiliane) (Excerpt).
 
 ## 9. Torre Vanga, the Adige and the lost March (History)
 

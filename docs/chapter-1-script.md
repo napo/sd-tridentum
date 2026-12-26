@@ -179,27 +179,28 @@ Nine painted streets at dusk. Alice has not been met yet. Code: `js/chase.js`.
 
 ## Scene 5 - Piazza Fiera, the unmasking [L2, L8; the disguise is INV]
 
-Rehearsal for the Disfida. Gobj in grey and black, Ciusi in yellow and red,
-the Strozzere at the cauldron. One figure does not belong.
+Rehearsal for the Disfida: Gobj in grey and black around the pot, Ciusi in
+yellow and red waiting, a Strozzera with her broom. Code: `js/unmask.js`.
 
-- **Gobj** - IT: Noi difendiamo la polenta da millecinquecento anni.
-  EN: We have been defending the polenta for fifteen hundred years.
-- **Ciuso** - IT: E noi da millecinquecento anni abbiamo fame.
-  EN: And we have been hungry for fifteen hundred years.
-- **Strozzera** - IT: Manca una porzione. E stavolta non sono stati i Ciusi.
-  EN: A portion is missing. And this time it was not the Ciusi.
-
-**Encounter.** First-person grid. Three tools, nine spots. A wrong pick costs
-nothing but changes the scene: she moves, laughs, hides that spot for a turn.
-After two mistakes the Salvanèl recalls a clue the player has actually found.
+1. **The people.** Gobj and Ciuso tell the two sides of the story.
+   - **Gobj** - IT: Noi Gobj difendiamo la polenta da quindici secoli!
+     EN: We Gobj have defended the polenta for fifteen centuries!
+   - **Ciuso** - IT: E noi Ciusi da quindici secoli abbiamo fame!
+     EN: And we Ciusi have been hungry for fifteen centuries!
+2. **The Strozzera** gives Jamie a portion, as bait.
+   IT: Manca una porzione. E stavolta non sono stati i Ciusi.
+   EN: A portion is missing. And this time it was not the Ciusi.
+3. **The encounter.** First person, three tools, nine spots. A wrong pick costs
+   nothing: she laughs and covers that spot for a turn. Every second mistake the
+   Salvanèl recalls a clue; the one about the bread only if Jamie found it.
+4. **Unmasked.** She takes the plate. IT: Mi hanno promesso pane tutti i giorni.
+   EN: They promised me bread every day.
 
 | Tool | Spot | Result |
 |---|---|---|
-| Bell | Veil | The veil falls, long furry ears |
-| Photo | Boots | Hiking boots under the dress |
-| Polenta | Hand | A clawed, hungry hand |
-
-Last frame: `bregostana.webp` becomes `bregostana-revealed.webp`.
+| Bell | Veil (top row) | Long furry ears pop out |
+| Photo | Boots (bottom row) | Hiking boots under the dress |
+| Polenta | Hands (middle row, sides) | She grabs it, the disguise falls |
 
 ## Scene 6 - What she wanted [L3; the hired sabotage is INV]
 
@@ -234,7 +235,8 @@ Jamie leaves alone by bike, the Salvanèl in the basket. End of chapter 1.
 | Piazza Duomo, eagle close-up, Piazza Fiera, 12 street plates | Ready, sources to verify |
 | Jamie, dog, Salvanèl, old lady, Bregostana (both) | Ready |
 | Prints, nightingale, stone crack, sensor | Made in code |
-| Gobj, Ciuso, Strozzera | **Missing.** Recoloured sprites until then |
+| Ciuso | Ready |
+| Gobj, Strozzera | **Provisional**, made from other sprites |
 | Bike with Jamie alone | Ready, drop Alice's sprite |
 
 ## Done when

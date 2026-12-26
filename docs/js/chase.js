@@ -41,7 +41,7 @@ const act4 = {
   },
   arrive(s) {
     if (G.fiera || s.moving || UI.busy() || runner.path || s.player.y > 494) return; UI.panel = true;
-    s.watch = runner; runner.run([[520, 440], [600, 372], [672, 346]], () => { scene.watch = null; UI.panel = false; UI.say([["jamie", "fi1"], ["salvanel", "fi2"], ["jamie", "fi3"], ["salvanel", "fi4"]], () => { found(); set({ fiera: true, end: true }); setTimeout(() => panel("end"), 1500); }); });
+    s.watch = runner; runner.run([[520, 440], [600, 372], [672, 346]], () => { scene.watch = null; UI.panel = false; UI.say([["jamie", "fi1"], ["salvanel", "fi2"], ["jamie", "fi3"], ["salvanel", "fi4"]], () => { found(); set({ fiera: true }); }); });
   }
 };
 
@@ -74,13 +74,15 @@ function chasePlaces() {
       { clip: [366, 370, 52, 92], feet: [424, 455], side: -1, box: [408, 345, 490, 462], mark: [448, 340], stand: [396, 462], no: "hw4" },
       { clip: [143, 236, 28, 90], feet: [157, 325], side: 1, box: [128, 225, 182, 332], mark: [156, 216], stand: [180, 344], no: "hw1" },
       { clip: [769, 250, 52, 146], feet: [795, 394], side: -1, box: [756, 236, 832, 400], mark: [795, 226], stand: [476, 490], no: "hw2" }], { sides: [14, 490], lead: [[380, 440], [336, 294]], actors: [info("torrione", [425, 60, 530, 230], [480, 96]), ...crowd(["p28", [[340, 296], [280, 400], [120, 500]], 44])] }),
-    fiera: { ...lane("11", [420, 522], [640, 366], [556, 470], 296, .56, [[0, 440], [200, 398], [440, 348], [560, 336], [700, 338], [722, 404], [960, 434]], () => {}, { hidden: () => true, tick(dt, s) { if ((last.t -= dt) < 0) { last.t = 1.9; Sound.drums(); } act4.arrive(s); }, actors: [runner, { ...way("left", [34, 474], [36, 420], () => go("duomo"), () => !G.fiera), id: "back" }, info("torrione", [755, 0, 960, 230], [810, 120]),
+    fiera: { ...lane("11", [420, 522], [640, 366], [556, 470], 296, .56, [[0, 440], [200, 398], [440, 348], [560, 336], [700, 338], [722, 404], [960, 434]], () => {}, { hidden: () => true, tick(dt, s) { if ((last.t -= dt) < 0) { last.t = 1.9; Sound.drums(); } act4.arrive(s); }, actors: [runner, { ...way("left", [34, 474], [36, 420], () => go("duomo"), () => !G.fiera), id: "back" }, ...fieraPeople(), info("torrione", [755, 0, 960, 230], [810, 120]),
       stroll("boy1", .8, 90, [[560, 344], [480, 420], [300, 500]], "bBoy", 1), stroll("girl2", .8, 90, [[600, 344], [540, 430], [360, 510]], "bGirl", 1), stroll("dogman", 1.02, 50, [[250, 400], [500, 470], [900, 500]], "bDogman", 3),
-      ...crowd(["p28", [[620, 372], [621, 372]]], ["c16", [[660, 362], [661, 362]]], ["c18", [[584, 364], [585, 364]]], ["c24", [[690, 380], [691, 380]]], ["c20", [[550, 380], [551, 380]]], ["c30", [[640, 392], [600, 400], [660, 398]], 50], ["p16", [[720, 420], [721, 420]]], ["c14", [[480, 372], [600, 420], [860, 470]], 44], ["p21", [[-40, 470], [300, 450], [520, 392]], 44], ["c27", [[1000, 480], [760, 460], [560, 400]], 40])] }) }
+      ...crowd(["p28", [[620, 372], [621, 372]]], ["c16", [[660, 362], [661, 362]]], ["c18", [[584, 364], [585, 364]]], ["c24", [[690, 380], [691, 380]]], ["c20", [[550, 380], [551, 380]]], ["c30", [[640, 392], [600, 400], [660, 398]], 50], ["p16", [[880, 442], [881, 442]]], ["c14", [[480, 372], [600, 420], [860, 470]], 44], ["p21", [[-40, 470], [300, 450], [520, 392]], 44], ["c27", [[1000, 480], [760, 460], [560, 400]], 40])] }) }
   };
   const faces = n => n.map(f => "assets/sprites/chapter-1/face-" + f + ".webp"), dog = ["front", "back", "left", "right"].flatMap(d => [1, 2, 3].map(f => "assets/sprites/chapter-1/salvanel-" + d + "-" + f + ".webp"));
   for (const p of Object.values(places)) p.also = [...p.also, ...dog, ...faces(["salvanel", "veil", "guide"])];
   places.bivio.also.push(...faces(["anguana"])); places.mazzini1.also.push(...faces(["baker"]));
+  places.fiera.also.push(...faces(["gobj", "ciuso", "strozzera", "brego"]), ...["bregostana-veil", "bregostana-ears", "bregostana-revealed", "portion"].map(n => "assets/sprites/chapter-1/" + n + ".webp")); places.fiera.solids = [{ x: 660, y: 456, rx: 48, ry: 12 }];
+  places.fiera.layers = [{ src: "assets/sprites/chapter-1/pot.webp", y: 458, x: 616, top: 380, w: 88, h: 81 }];
   places.bivio.secret = (x, s) => { s.glow(697, 420, 70 + Math.sin(s.time * 2) * 4, .8); nymph(x, s, 697, 404 + Math.sin(s.time * 1.6) * 4, 3.2, false, 1); };
   return places;
 }
