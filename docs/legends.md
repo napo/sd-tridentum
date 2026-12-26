@@ -203,6 +203,22 @@ In the game: a note in the guide, on the street sign.
 Sources: [Treccani](https://www.treccani.it/enciclopedia/rodolfo-belenzani_(Dizionario-Biografico)/) (Excerpt),
 [Trentino Cultura](https://www.cultura.trentino.it/eng/La-storia-del-Trentino/I-vescovi-Giorgio-Liechtenstein-e-Alessandro-di-Masovia-mettono-l-alleanza-in-discussione) (Excerpt).
 
+## 14. The walls, Piazza Fiera and the old Fersina (History)
+
+The stretch of walls on Piazza Fiera dates from about 1230 and has 33 swallowtail
+merlons. The Fersina "originally lapped the town to the south" (Bocchi, p. 230); it was
+moved a first time in the early Middle Ages, and in the 1500s the prince-bishops Clesio
+and Madruzzo dug a new bed further from the centre. A "Porta del Fersina" stood at the
+west end of the surviving walls. Exactly where the stream ran along these walls is not
+stated in the sources read so far.
+
+In the game: two notes in the guide, in Piazza Fiera; a link to chapter 2.
+
+Sources: [Il Dolomiti, 2023](https://www.ildolomiti.it/cronaca/2023/ecco-il-colore-originario-delle-mura-duecentesche-di-trento-si-smontano-i-ponteggi) (Excerpt),
+[L'Adige](https://www.ladige.it/territori/trento/mura-duecentesche-di-piazza-fiera-800-mila-euro-per-il-restauro-jk3pkvl7) (Excerpt),
+[R. Bocchi, Studi Trentini, 1979](https://heyjoe.fbk.eu/index.php/sttrar/article/download/945/945) (Read, first part),
+[Fornasari and Rapisarda, 2021](https://ica-proc.copernicus.org/articles/4/32/2021/ica-proc-4-32-2021.pdf) (Read).
+
 ## Invented by us
 
 No source found so far:

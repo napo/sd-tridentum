@@ -16,7 +16,7 @@ const Book = {
   },
   item([, k, src, g]) {
     const p = document.createElement("p"); if (g) { const h = document.createElement("b"); h.textContent = g.name[G.lang]; p.append(h, document.createElement("br"), (G.lang ? g.en : g.it).join(" ")); } else p.textContent = t(k);
-    if (src) { const a = document.createElement("a"); a.href = src[1]; a.target = "_blank"; a.rel = "noopener"; a.draggable = false; a.textContent = t("source") + ": " + src[0]; p.append(document.createElement("br"), a); } return p;
+    if (src) for (const one of Array.isArray(src[0]) ? src : [src]) { const a = document.createElement("a"); a.href = one[1]; a.target = "_blank"; a.rel = "noopener"; a.draggable = false; a.textContent = t("source") + ": " + one[0]; p.append(document.createElement("br"), a); } return p;
   },
   // Notes are measured on the real page: when one does not fit, a new page starts.
   layout() {

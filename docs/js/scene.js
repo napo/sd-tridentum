@@ -131,6 +131,7 @@ class Scene {
   bark(a, text, t = 3) { if (!this.moving && !this.ui.busy() && this.barks.length < 2 && !this.barks.some(b => b.a === a || Math.abs(b.a.x - a.x) < 170)) return this.barks.push({ a, text, t }); }
   sprite(name, dir, step) { if (PEOPLE[name]) return this.tint("assets/sprites/people/" + name + ".webp", [0, 1, 0, 2][step % 4], ["front", "back", "left", "right"].indexOf(dir)); return this.tint("assets/sprites/chapter-1/" + name + "-" + dir + "-" + [1, 2, 1, 3][step % 4] + ".webp"); }
   body(o, name, h) {
+    if (o.paint) return o.paint(this.x, o, h); // drawn in moving pieces
     const x = this.x, dir = o.only || o.dir || "front", i = this.sprite(name, dir, o.moving ? Math.floor(o.step) : 0); if (!i) return; const w = h * i.width / i.height;
     x.fillStyle = "rgba(10,5,30,.4)"; x.beginPath(); x.ellipse(o.x, o.y, w * .4, Math.max(2, h * .05), 0, 0, 7); x.fill();
     x.save(); x.translate(o.x, o.y + h * .02); if (o.flip) x.scale(-1, 1);
