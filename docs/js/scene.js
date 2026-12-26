@@ -106,7 +106,7 @@ class Scene {
     for (const a of this.actors) if (a.tick) a.tick(dt, this);
     const p = this.player; p.moving = false; if (!this.moving && !this.ui.busy()) this.quiet += dt;
     if (!this.moving && !this.ui.busy()) {
-      const way = this.actors.find(a => a.auto && this.shown(a) && Math.hypot(a.stand[0] - p.x, a.stand[1] - p.y) < 20 && (!this.target || this.target.actor === a || (!this.target.actor && Math.hypot(a.stand[0] - this.target.x, a.stand[1] - this.target.y) < 45))); if (way) return this.use(way);
+      const way = this.actors.find(a => a.auto && this.shown(a) && (Math.hypot(a.stand[0] - p.x, a.stand[1] - p.y) < 20 || (((a.point === "right" && this.keys.r) || (a.point === "left" && this.keys.l)) && Math.abs(a.stand[0] - p.x) < 26 && Math.abs(a.stand[1] - p.y) < 40)) && (!this.target || this.target.actor === a || (!this.target.actor && Math.hypot(a.stand[0] - this.target.x, a.stand[1] - this.target.y) < 45))); if (way) return this.use(way);
       let dx = (this.keys.r || 0) - (this.keys.l || 0), dy = (this.keys.d || 0) - (this.keys.u || 0), stop = 1e9;
       if (!dx && !dy && this.target) {
         const t = this.target, goal = t.actor ? this.spot(t.actor) : this.ground(t.x, t.y);

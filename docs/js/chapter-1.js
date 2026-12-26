@@ -243,6 +243,8 @@ const actors = [
   { id: "portella", x: 100, y: 358, tall: 48, wide: 60, stand: [104, 366], reach: 34, use: act.portella, hidden: () => !G.witness || G.friend },
   { id: "dog", x: 58, y: 368, sprite: "dog", only: "right", size: .5, use: act.dog, reach: 26, hidden: () => !G.milk || G.friend, tick() { barkNear(this, "bDog", 200); } },
   info("cazuffi", [400, 110, 640, 290], [560, 165]),
+  // Round the Neptune the other way: from the portella, going right, to the Eagle Fountain. Only for who walks to the right.
+  { id: "passage", auto: true, point: "right", x: 214, y: 364, stand: [214, 364], mark: [206, 326], tall: 60, wide: 50, reach: 26, use: () => go("eagle", null, { x: 70, y: 470, dir: "right" }), hidden: () => scene.player.x > 212 || scene.player.y > 380 || scene.player.dir === "left" },
   { id: "corner", x: 414, y: 361, box: [386, 280, 446, 368], mark: [414, 288], stand: [440, 365], reach: 34, use: () => go("eagle", null, { x: 880, y: 500, dir: "left" }), tick() { if (!G.eagle) barkNear(this, "bEagle", 420); }, tall: 62 }, // to the Eagle Fountain and Via Belenzani
   { id: "neptune", x: 285, y: 440, box: [225, 120, 385, 300], mark: [300, 120], stand: [285, 452], reach: 44, first: () => G.glow && !G.spirits, use: act.neptune, ...named("neptune"), known: () => G.guide.includes("neptune") && !(G.glow && !G.spirits) }
 ];
@@ -279,7 +281,7 @@ const PIAZZA = {
   scale: y => 40 + (Math.max(355, y) - 355) / 150 * 62,
   strip: x => [x < 700 ? 362 : x < 790 ? 380 : 392, 512],
   behind: p => p.y < 400 && p.x > 20 && p.x < 520,
-  solids: [{ x: 272, y: 405, rx: 256, ry: 37 }, { x: 893, y: 464, rx: 66, ry: 16 }],
+  solids: [{ x: 276, y: 405, rx: 248, ry: 37 }, { x: 893, y: 464, rx: 66, ry: 16 }],
   layers: [{ src: P + "duomo-fountain.webp", y: 420, x: 0, top: 0, w: 540, h: 450 }, { src: P + "duomo-eagle.webp", y: 361, x: 398, top: 298, w: 31, h: 63 }, { src: P + "duomo-stall.webp", y: 466, x: 828, top: 358, w: 126, h: 110 }]
 };
 
