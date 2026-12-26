@@ -5,7 +5,7 @@ const TEXT = {
   start: ["Inizia", "Start"], resume: ["Riprendi", "Continue"], restart: ["Ricomincia", "Start again"],
   help: ["Muoviti con frecce o WASD, oppure tocca dove andare. E o tocco per parlare.", "Move with arrows or WASD, or tap where to go. E or tap to talk."],
   notebook: ["Taccuino", "Notebook"], close: ["Chiudi", "Close"], source: ["Fonte", "Source"], empty: ["Ancora nessun appunto.", "No notes yet."],
-  mute: ["Suono acceso o spento", "Sound on or off"], next: ["Avanti", "Next"],
+  mute: ["Suono acceso o spento", "Sound on or off"], next: ["Avanti", "Next"], full: ["Schermo intero", "Full screen"],
   endTitle: ["Fine della prima scena", "End of the first scene"],
   endText: ["Nella prossima, qualcuno berrà quel latte.", "In the next one, somebody will drink that milk."],
   // objectives

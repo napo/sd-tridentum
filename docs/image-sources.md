@@ -12,7 +12,7 @@ only when its starting photo is ours or openly licensed.
 
 | Image | Source |
 |---|---|
-| `piazza-duomo.webp`, `duomo-fountain.webp` | Ours |
+| `piazza-duomo.webp`, `piazza-duomo-large.webp`, `duomo-fountain.webp` | Ours |
 | `duomo-stall.webp` | Ours, drawn in code |
 
 ## To photograph again

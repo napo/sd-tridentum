@@ -1,15 +1,22 @@
 // Exploration scenes: the player walks freely on a painted plate, talks and examines things.
-// World units are those of the plate (960x540). On tall screens the camera follows the player.
+// World units are those of the plate (960x540). The scene fills the screen and the camera follows the player.
 class Scene {
   constructor(canvas, def, ui) {
     this.c = canvas; this.x = canvas.getContext("2d"); this.def = def; this.ui = ui; this.W = 960; this.H = 540;
     this.player = { ...def.player, dir: "front", step: 0, moving: false }; this.actors = def.actors; this.keys = {}; this.target = null; this.held = false;
-    this.time = 0; this.last = 0; this.cam = 0; this.barks = []; this.closeup = null; this.full = null; this.images = {}; this.tints = {};
-    this.input(); this.resize(); addEventListener("resize", () => this.resize());
+    this.time = 0; this.last = 0; this.cam = null; this.camY = 0; this.vw = this.W; this.vh = this.H; this.barks = []; this.closeup = null; this.full = null; this.images = {}; this.tints = {};
+    this.input(); this.ready = this.preload(); this.resize(); addEventListener("resize", () => this.resize());
     const loop = now => { const dt = Math.min(.05, (now - this.last) / 1000 || 0); this.last = now; this.time += dt; this.update(dt); this.draw(); requestAnimationFrame(loop); };
     requestAnimationFrame(loop);
   }
   img(src) { if (!this.images[src]) { const i = new Image(); i.src = src; this.images[src] = i; } return this.images[src]; }
+  // Everything is downloaded before playing, so nobody blinks at the first step.
+  preload() {
+    const d = this.def, list = [d.plate, ...d.layers.map(l => l.src), ...(d.also || [])], base = "assets/sprites/chapter-1/";
+    for (const [n, dirs] of [["jamie", null], ...this.actors.filter(a => a.sprite).map(a => [a.sprite, a.only ? [a.only] : null])]) for (const dir of dirs || ["front", "back", "left", "right"]) for (const f of [1, 2, 3]) list.push(base + n + "-" + dir + "-" + f + ".webp");
+    let done = 0; const all = [...new Set(list)];
+    return Promise.all(all.map(src => new Promise(ok => { const i = this.img(src), end = () => { done++; if (this.ui.progress) this.ui.progress(done / all.length); ok(); }; if (i.complete && i.naturalWidth) end(); else { i.addEventListener("load", end, { once: true }); i.addEventListener("error", end, { once: true }); } })));
+  }
   // Sprites are tinted once to belong to the dusk light.
   tint(src) {
     if (this.tints[src]) return this.tints[src];
@@ -18,8 +25,8 @@ class Scene {
     g.drawImage(i, 0, 0); g.globalCompositeOperation = "source-atop"; g.fillStyle = "rgba(52,34,96,.22)"; g.fillRect(0, 0, o.width, o.height); return this.tints[src] = o;
   }
   resize() {
-    const r = this.c.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); if (!r.width || !r.height) return;
-    this.c.width = Math.round(r.width * d); this.c.height = Math.round(r.height * d); this.k = this.c.height / this.H; this.vw = Math.min(this.W, this.c.width / this.k);
+    const r = this.c.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1, Math.sqrt(1600 * 900 / Math.max(1, r.width * r.height))); if (!r.width || !r.height) return; // the plate has no more detail than this
+    this.c.width = Math.round(r.width * d); this.c.height = Math.round(r.height * d); const wide = r.width > r.height; this.k = Math.max(this.c.width / this.W, this.c.height / this.H) * (wide ? this.def.zoom || 1 : 1); this.vw = this.c.width / this.k; this.vh = this.c.height / this.k; this.cam = null;
   }
   input() {
     const map = { arrowleft: "l", a: "l", arrowright: "r", d: "r", arrowup: "u", w: "u", arrowdown: "d", s: "d" };
@@ -32,13 +39,13 @@ class Scene {
     });
     addEventListener("keyup", e => { const m = map[e.key.toLowerCase()]; if (m) this.keys[m] = 0; });
     addEventListener("blur", () => { this.keys = {}; this.held = false; });
-    const at = e => { const r = this.c.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * this.vw + this.cam, (e.clientY - r.top) / r.height * this.H]; };
+    const at = e => { const r = this.c.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * this.vw + this.cam, (e.clientY - r.top) / r.height * this.vh + this.camY]; };
     this.c.addEventListener("pointerdown", e => {
       if (this.ui.busy()) return this.ui.advance();
       const [x, y] = at(e), a = this.actors.filter(a => this.shown(a) && a.use && this.hit(a, x, y)).sort((p, q) => q.y - p.y)[0];
       this.target = a ? { actor: a } : { x, y }; this.held = !a; if (!a) try { this.c.setPointerCapture(e.pointerId); } catch (_) {}
     });
-    this.c.addEventListener("pointermove", e => { if (this.held && !this.ui.busy()) { const [x, y] = at(e); this.target = { x, y }; } });
+    this.c.addEventListener("pointermove", e => { if (this.held && !this.ui.busy()) { const [x, y] = at(e); if (this.target && !this.target.actor) { this.target.x = x; this.target.y = y; } else this.target = { x, y }; } });
     for (const n of ["pointerup", "pointercancel"]) this.c.addEventListener(n, () => this.held = false);
   }
   shown(a) { return !a.hidden || !a.hidden(); }
@@ -74,23 +81,24 @@ class Scene {
       if (!dx && !dy && this.target) {
         const t = this.target, goal = t.actor ? this.spot(t.actor) : this.ground(t.x, t.y);
         if (t.actor && this.near() === t.actor && Math.hypot(goal[0] - p.x, goal[1] - p.y) < 46) return this.use(t.actor);
-        if (!t.path || Math.hypot(t.goal[0] - goal[0], t.goal[1] - goal[1]) > 10) { t.goal = goal; t.path = this.route(p.x, p.y, ...goal); }
+        if (!t.path || (Math.hypot(t.goal[0] - goal[0], t.goal[1] - goal[1]) > 10 && this.time - t.at > .15)) { t.at = this.time; t.goal = goal; t.path = this.route(p.x, p.y, ...goal); }
         while (t.path.length && Math.hypot(t.path[0][0] - p.x, t.path[0][1] - p.y) < 4) t.path.shift();
         if (!t.path.length) { this.target = null; if (t.actor) return this.use(t.actor); }
         else { dx = t.path[0][0] - p.x; dy = t.path[0][1] - p.y; stop = Math.hypot(dx, dy); }
       }
       if (dx || dy) {
-        const m = Math.hypot(dx, dy), v = Math.min(stop, (90 + this.scale(p.y) * 1.25) * dt), ox = p.x, oy = p.y;
+        const m = Math.hypot(dx, dy), v = Math.min(stop, (115 + this.scale(p.y) * 1.5) * dt), ox = p.x, oy = p.y;
         [p.x, p.y] = this.ground(p.x + dx / m * v, p.y + dy / m * v);
         if (stop === 1e9 && Math.hypot(p.x - ox, p.y - oy) < v * .35) { const s = dy && Math.abs(dy) >= Math.abs(dx) && !(dy < 0 && p.y <= this.def.strip(p.x)[0] + 1) && !(dy > 0 && p.y >= this.def.strip(p.x)[1] - 1) ? (p.x < 270 ? -1 : 1) : 0; if (s) [p.x, p.y] = this.ground(p.x + s * v * .8, p.y); }
-        p.moving = Math.hypot(p.x - ox, p.y - oy) > v * .1; p.step += dt * 8; p.dir = Math.abs(dx) > Math.abs(dy) * .9 ? (dx < 0 ? "left" : "right") : (dy < 0 ? "back" : "front");
+        p.moving = Math.hypot(p.x - ox, p.y - oy) > v * .1; p.step += dt * 9; p.dir = Math.abs(dx) > Math.abs(dy) * .9 ? (dx < 0 ? "left" : "right") : (dy < 0 ? "back" : "front");
       }
     }
-    const want = Math.max(0, Math.min(this.W - this.vw, p.x - this.vw / 2)); this.cam += (want - this.cam) * Math.min(1, dt * 5);
+    const want = Math.max(0, Math.min(this.W - this.vw, p.x - this.vw / 2)); const wantY = Math.max(0, Math.min(this.H - this.vh, p.y - this.vh * .7));
+    if (this.cam === null) { this.cam = want; this.camY = wantY; } else { const e = Math.min(1, dt * 6); this.cam += (want - this.cam) * e; this.camY += (wantY - this.camY) * e; }
     this.barks = this.barks.filter(b => (b.t -= dt) > 0);
   }
   bark(a, text, t = 3) { if (!this.ui.busy() && !this.barks.some(b => b.a === a)) this.barks.push({ a, text, t }); }
-  sprite(name, dir, step) { return this.tint("assets/sprites/chapter-1/" + name + "-" + dir + "-" + (step % 3 + 1) + ".webp"); }
+  sprite(name, dir, step) { return this.tint("assets/sprites/chapter-1/" + name + "-" + dir + "-" + [1, 2, 1, 3][step % 4] + ".webp"); }
   body(o, name, h) {
     const x = this.x, dir = o.only || o.dir || "front", i = this.sprite(name, dir, o.moving ? Math.floor(o.step) : 0); if (!i) return; const w = h * i.width / i.height;
     x.fillStyle = "rgba(10,5,30,.4)"; x.beginPath(); x.ellipse(o.x, o.y, w * .4, Math.max(2, h * .05), 0, 0, 7); x.fill();
@@ -99,7 +107,7 @@ class Scene {
   draw() {
     const x = this.x, bg = this.img(this.def.plate); x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = "#120e24"; x.fillRect(0, 0, this.c.width, this.c.height);
     if (!bg.complete || !bg.naturalWidth) return;
-    x.setTransform(this.k, 0, 0, this.k, -this.cam * this.k, 0); x.drawImage(bg, 0, 0, this.W, this.H);
+    x.setTransform(this.k, 0, 0, this.k, -this.cam * this.k, -this.camY * this.k); x.drawImage(bg, 0, 0, this.W, this.H);
     if (this.def.under) this.def.under(x, this);
     const list = this.actors.filter(a => this.shown(a) && a.sprite).map(a => ({ y: a.y, f: () => this.body(a, a.sprite, this.scale(a.y) * (a.size || 1)) }));
     for (const l of this.def.layers) list.push({ y: l.y, f: () => { const i = this.img(l.src); if (i.complete && i.naturalWidth) x.drawImage(i, l.x, l.top, l.w, l.h); } });
@@ -107,12 +115,12 @@ class Scene {
     if (this.target && !this.target.actor && !this.held && this.target.goal) { x.strokeStyle = "#ffd96a"; x.lineWidth = 2; x.beginPath(); x.ellipse(...this.target.goal, 10, 4, 0, 0, 7); x.stroke(); }
     if (!this.ui.busy()) { const n = this.near(); if (n) this.mark(n); for (const b of this.barks) if (this.shown(b.a)) this.balloon(b.a, String(b.text)); }
     if (this.full) { x.setTransform(1, 0, 0, 1, 0, 0); const i = this.img(this.full), s = Math.max(this.c.width / i.naturalWidth, this.c.height / i.naturalHeight); if (i.complete && i.naturalWidth) x.drawImage(i, (this.c.width - i.naturalWidth * s) / 2, (this.c.height - i.naturalHeight * s) / 2, i.naturalWidth * s, i.naturalHeight * s); }
-    if (this.closeup) { x.setTransform(this.k, 0, 0, this.k, 0, 0); this.closeup(x, this.vw); }
+    if (this.closeup) { x.setTransform(this.k, 0, 0, this.k, 0, 0); this.closeup(x, this.vw, this.vh); }
   }
   top(a) { return a.y - (a.tall || this.scale(a.y) * (a.size || 1)); }
-  mark(a) { const x = this.x, m = a.mark || [a.x, this.top(a) - 16], y = m[1] + Math.sin(this.time * 5) * 2; a = { x: m[0] }; x.fillStyle = "#f4c542"; x.strokeStyle = "#221836"; x.lineWidth = 2; x.beginPath(); x.moveTo(a.x - 9, y - 9); x.lineTo(a.x + 9, y - 9); x.lineTo(a.x, y + 4); x.closePath(); x.fill(); x.stroke(); }
+  mark(a) { const x = this.x, m = a.mark || [a.x, this.top(a) - 16], y = m[1] + Math.sin(this.time * 5) * 2; a = { x: Math.max(this.cam + 16, Math.min(this.cam + this.vw - 16, m[0])) }; x.fillStyle = "#f4c542"; x.strokeStyle = "#221836"; x.lineWidth = 2; x.beginPath(); x.moveTo(a.x - 9, y - 9); x.lineTo(a.x + 9, y - 9); x.lineTo(a.x, y + 4); x.closePath(); x.fill(); x.stroke(); }
   balloon(a, text) {
-    const x = this.x; x.font = "600 14px system-ui, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; const w = x.measureText(text).width + 18, y = this.top(a) - 30, cx = Math.max(this.cam + w / 2 + 4, Math.min(this.cam + this.vw - w / 2 - 4, a.x));
+    const x = this.x; x.font = "600 14px system-ui, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; const w = x.measureText(text).width + 18, y = Math.max(this.camY + 60, this.top(a) - 30), cx = Math.max(this.cam + w / 2 + 4, Math.min(this.cam + this.vw - w / 2 - 4, a.x));
     x.fillStyle = "rgba(255,250,235,.95)"; x.beginPath(); x.roundRect(cx - w / 2, y - 13, w, 24, 8); x.fill(); x.beginPath(); x.moveTo(a.x - 5, y + 10); x.lineTo(a.x + 5, y + 10); x.lineTo(a.x, y + 17); x.fill(); x.fillStyle = "#221836"; x.fillText(text, cx, y);
   }
 }

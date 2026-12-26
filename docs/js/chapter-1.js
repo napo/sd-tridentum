@@ -27,7 +27,8 @@ const UI = {
     $("options").innerHTML = ""; options.forEach(([label, act]) => { const b = document.createElement("button"); b.textContent = t(label); b.onclick = () => { this.choice = null; $("options").innerHTML = ""; this.hide(); act(); }; $("options").appendChild(b); }); },
   hide() { $("talk").classList.remove("on", "ask"); clearInterval(this.timer); },
   // Never cover the people who are talking.
-  place() { $("talk").classList.toggle("up", !scene.full && scene.player.y > 395); },
+  place() { $("talk").classList.toggle("up", !scene.full && (scene.player.y - scene.camY) / scene.vh > .62); },
+  progress(v) { const b = $("load"); if (b) b.style.width = Math.round(v * 100) + "%"; },
   refresh() { if (this.queue.length) { const [who, k] = this.queue[0]; $("who").textContent = t(who); this.text = t(k); this.shown = this.text.length; clearInterval(this.timer); $("line").textContent = this.text; $("line").setAttribute("aria-label", this.text); } else if (this.choice) this.ask(this.choice.who, this.choice.k, this.choice.options); }
 };
 
@@ -60,7 +61,7 @@ const SOLE = ["..####..", ".######.", "########", "#.##.##.", "########", "##.##
 function sole(x, px, py, s, sy, alpha, flip) { x.fillStyle = "rgba(150,226,255," + alpha + ")"; SOLE.forEach((r, j) => [...r].forEach((c, i) => { if (c === "#") x.fillRect(px + ((flip ? 7 - i : i) - 4) * s, py + (j - 7) * sy, s + .2, sy + .2); })); }
 const TRAIL = [[520, 452], [548, 446], [578, 452], [608, 445], [638, 450], [668, 443], [698, 447], [728, 439], [756, 442]];
 function under(x, s) { TRAIL.forEach(([a, b], i) => sole(x, a, b, 1.5, .75, (.42 + .16 * Math.sin(s.time * 1.6 - i * .6)).toFixed(2), i % 2)); }
-function drawPrint(x, vw) { const w = 170, h = 210, a = vw / 2 - w / 2, b = scene.player.y > 395 ? 270 : 60; x.fillStyle = "#1b2140"; x.strokeStyle = "#f4c542"; x.lineWidth = 3; x.beginPath(); x.roundRect(a, b, w, h, 10); x.fill(); x.stroke(); for (let j = 0; j < 7; j++) for (let i = 0; i < 6; i++) { x.fillStyle = (i + j) % 2 ? "#3a3558" : "#443d64"; x.beginPath(); x.roundRect(a + 7 + i * 26 + (j % 2 ? 2 : 0), b + 8 + j * 28, 24, 25, 4); x.fill(); } sole(x, vw / 2, b + h / 2, 13, 13, .92, false); }
+function drawPrint(x, vw, vh) { const w = 170, h = 210, a = vw / 2 - w / 2, b = $("talk").classList.contains("up") ? vh - h - 16 : 60; x.fillStyle = "#1b2140"; x.strokeStyle = "#f4c542"; x.lineWidth = 3; x.beginPath(); x.roundRect(a, b, w, h, 10); x.fill(); x.stroke(); for (let j = 0; j < 7; j++) for (let i = 0; i < 6; i++) { x.fillStyle = (i + j) % 2 ? "#3a3558" : "#443d64"; x.beginPath(); x.roundRect(a + 7 + i * 26 + (j % 2 ? 2 : 0), b + 8 + j * 28, 24, 25, 4); x.fill(); } sole(x, vw / 2, b + h / 2, 13, 13, .92, false); }
 
 // ---- the square
 const P = "assets/plates/", wander = (a, dt) => { a.wait = (a.wait || 0) - dt; if (a.wait <= 0) { a.wait = 2 + Math.random() * 4; a.dir = ["front", "left", "right"][Math.floor(Math.random() * 3)]; } };
@@ -85,7 +86,7 @@ const actors = [
   { id: "neptune", x: 285, y: 440, box: [225, 120, 385, 300], mark: [300, 120], stand: [285, 452], reach: 44, use: act.neptune }
 ];
 const PIAZZA = {
-  plate: P + "piazza-duomo.webp", player: { x: G.x, y: G.y }, actors, under,
+  plate: P + "piazza-duomo-large.webp", zoom: 1.25, also: [P + "portella.webp", ...["jamie", "witness", "tourist", "seller", "dog"].map(n => "assets/sprites/chapter-1/face-" + n + ".webp")], player: { x: G.x, y: G.y }, actors, under,
   scale: y => 40 + (Math.max(355, y) - 355) / 150 * 62,
   strip: x => [x < 700 ? 362 : x < 790 ? 380 : 392, 512],
   solids: [{ x: 272, y: 405, rx: 256, ry: 37 }, { x: 812, y: 418, rx: 32, ry: 11 }, { x: 893, y: 464, rx: 66, ry: 16 }],
@@ -97,7 +98,7 @@ let scene = null;
 function hud() {
   document.documentElement.lang = G.lang ? "en" : "it"; document.title = "SD Tridentum — " + t("title");
   $("goal").textContent = t(!G.prints ? "oPrints" : !G.witness ? "oWitness" : G.milk ? "oPortella" : G.coins ? "oMilk" : "oCoin"); $("coins").textContent = G.coins;
-  $("lang").textContent = G.lang ? "IT" : "EN"; $("sound").textContent = G.mute ? "🔇" : "🔊"; $("sound").setAttribute("aria-label", t("mute")); $("book").setAttribute("aria-label", t("notebook")); $("more").setAttribute("aria-label", t("next"));
+  $("lang").textContent = G.lang ? "IT" : "EN"; $("sound").textContent = G.mute ? "🔇" : "🔊"; $("sound").setAttribute("aria-label", t("mute")); $("book").setAttribute("aria-label", t("notebook")); $("more").setAttribute("aria-label", t("next")); $("full").setAttribute("aria-label", t("full"));
 }
 const SRC = { ave: ["Le bregostane e l Conzil de Trent, Wikisource", "https://wikisource.org/wiki/Le_bregostane_e_l_Conzil_de_Trent"], viv: ["Visit Trentino, Salvan, Vivane e Bregostane", "https://www.visittrentino.info/it/articoli/dolomiti/leggende-salvan-vivane-bregostane"] };
 let open = null;
@@ -105,7 +106,8 @@ function panel(kind) {
   open = kind; UI.panel = !!kind; $("panel").classList.toggle("on", !!kind); if (!kind) return; const b = $("box"); b.innerHTML = "";
   const add = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; b.appendChild(e); return e; }, button = (k, f) => { add("button", t(k)).onclick = f; };
   const again = () => { const l = G.lang, m = G.mute; G = { ...fresh(), lang: l, mute: m }; try { localStorage.setItem(SAVE, JSON.stringify(G)); } catch (_) {} location.reload(); };
-  if (kind === "start") { add("h1", t("title")); add("p", t("help")); const old = G.prints || G.witness || G.coins || G.tourist; button(old ? "resume" : "start", () => { panel(null); bell(); }); if (old) button("restart", again); }
+  if (kind === "start") { add("h1", t("title")); add("p", t("help")); const old = G.prints || G.witness || G.coins || G.tourist; const bar = add("div", "", "bar"), fill = document.createElement("div"); fill.id = "load"; bar.appendChild(fill); let gone = false;
+    scene.ready.then(() => { if (open !== "start" || gone || !bar.isConnected) return; gone = true; bar.remove(); button(old ? "resume" : "start", () => { panel(null); fullscreen(true); bell(); }); if (old) button("restart", again); b.querySelector("button").focus(); }); }
   if (kind === "end") { add("h1", t("endTitle")); add("p", t("endText")); button("restart", again); }
   if (kind === "book") {
     add("h1", t("notebook")); const note = (k, s) => { const p = add("p", t(k)); if (s) { p.appendChild(document.createElement("br")); const a = document.createElement("a"); a.href = s[1]; a.target = "_blank"; a.rel = "noopener"; a.textContent = t("source") + ": " + s[0]; p.appendChild(a); } };
@@ -113,6 +115,10 @@ function panel(kind) {
   }
   const f = b.querySelector("button"); if (f) f.focus();
 }
+// Full screen: asked at start, and with the button at the top. iPhone browsers do not allow it.
+const canFull = !!(document.documentElement.requestFullscreen && document.fullscreenEnabled);
+function fullscreen(on) { if (!canFull) return; const p = on ? (document.fullscreenElement ? null : document.documentElement.requestFullscreen({ navigationUI: "hide" })) : document.exitFullscreen(); if (p && p.catch) p.catch(() => {}); }
+$("full").hidden = !canFull; $("full").onclick = () => { fullscreen(!document.fullscreenElement); $("full").blur(); };
 scene = new Scene($("c"), PIAZZA, UI); scene.dtBark = 1 / 60;
 $("talk").onclick = e => { if (!e.target.closest("#options")) UI.advance(); };
 $("lang").onclick = () => { G.lang = 1 - G.lang; hud(); UI.refresh(); if (open) panel(open); save(); $("lang").blur(); };
