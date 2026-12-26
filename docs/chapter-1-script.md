@@ -179,12 +179,13 @@ Nine painted streets at dusk. Alice has not been met yet. Code: `js/chase.js`.
 
 ## Scene 5 - Piazza Fiera, the unmasking [L2, L8; the disguise is INV]
 
-Rehearsal for the Disfida: Gobj in grey and black around the pot, Ciusi in
-yellow and red waiting, a Strozzera with her broom. Code: `js/unmask.js`.
+Rehearsal for the Disfida: Gobj in grey and black in a circle, at its centre
+a Strozzera cooking the polenta, broom in hand, and the Ciusi in
+yellow and red waiting. Code: `js/unmask.js`.
 
 1. **The people.** Gobj and Ciuso tell the two sides of the story.
-   - **Gobj** - IT: Noi Gobj difendiamo la polenta da quindici secoli!
-     EN: We Gobj have defended the polenta for fifteen centuries!
+   - **Gobj** - IT: Noi Gobj difendiamo strozzere e polenta da quindici secoli!
+     EN: We Gobj have defended strozzere and polenta for fifteen centuries!
    - **Ciuso** - IT: E noi Ciusi da quindici secoli abbiamo fame!
      EN: And we Ciusi have been hungry for fifteen centuries!
 2. **The Strozzera** gives Jamie a portion, as bait.

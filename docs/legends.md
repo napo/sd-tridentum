@@ -109,8 +109,9 @@ a famine they raid the city's food and are driven out. Today two teams fight
 for the polenta. Gobj (Trento) wear grey and black, Ciusi (Feltre) yellow and
 red.
 
-The Strozzere, women with big brooms, stand by the pot in the final assault.
-Sources differ on whose side they are: check with the Confraternita.
+The Strozzere, women with big brooms, cook the polenta at the centre of the
+circle; the Gobj defend them and the pot (confirmed by Maurizio Napolitano, who
+knows the event; Visit Trentino calls them the women of the Ciusi instead).
 
 In the game: chapter 5. The false Anguana hides among the costumed players in
 chapter 1.
