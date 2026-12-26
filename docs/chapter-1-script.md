@@ -55,11 +55,17 @@ The place that gives the prints a meaning: a square built where a river was.
 
 1. **Negrelli** designed the Suez Canal: one cut, two seas touch. Here too the
    water was moved: the Adige ran where the square is now.
-2. **Chini** went from Trentino to the Americas; Jamie comes the other way.
-   The water of his basin rises and falls like a tide.
+2. **Chini**, one line only: from Trentino to the Americas, Jamie comes the
+   other way (link with the emigration theme). The water of his basin rises and falls like a tide.
 3. **The first prints** come out of the basin and head for the centre. Only
    water is noticed here; the boot sole is noticed in Piazza Duomo.
 4. **Dante** (optional).
+
+**The road to Piazza Duomo:** cross the whole square with the station behind,
+then right up to the crossing with Palazzo Galasso, left and at once right into
+Via Belenzani. Jamie enters Piazza Duomo from there, with the eagle beside him.
+Stop at **Palazzo Galasso** [L6, optional]: another pact, a bad one.
+Missing plates: the street towards the palace, Via Belenzani.
 
 Kept for chapter 3, from the first prototype: Dante speaking to those who
 honour the pact ("The water you see is not the water that flows"), the lake,
@@ -79,13 +85,15 @@ shows up when Jamie carries the milk.
 - **Old lady** (she returns in scenes 3 and 4) - IT: Ho visto una donna d'acqua vicino alla fontana. Bellissima. E di fretta.
   EN: I saw a woman of water by the fountain. Beautiful. And in a hurry.
 - **Eagle Fountain**, behind the Neptune at the start of Via Belenzani: the
-  prints stop there. A click opens the large picture.
+  woman of water stopped there. A click opens the large picture.
 - **Brazilian tourist, a woman with a small dog** - IT: Moço, onde fica a estação? Finalmente uno che mi capisce!
   EN: Moço, onde fica a estação? At last, someone who understands me!
 
 ## Scene 2 - The portella [L4, L5; its place in the city is INV]
 
-Jamie buys milk at the stall and leaves it with bread in the small opening.
+Jamie buys milk at the stall and leaves it with bread in the small opening of
+Palazzo Geremia, in Via Belenzani: the way in is behind the Neptune, next to
+the Eagle Fountain.
 Minigame: set the bowl down without spilling.
 
 - **Jamie** - IT: Nonna diceva: prima si lascia, poi si chiede.

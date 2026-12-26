@@ -12,7 +12,7 @@ class Scene {
   img(src) { if (!this.images[src]) { const i = new Image(); i.src = src; this.images[src] = i; } return this.images[src]; }
   // Change place: dark, optional caption, wait for the pictures, light again.
   async go(def, player, caption, ready) {
-    this.moving = true; this.target = null; this.keys = {}; this.held = false; this.barks = []; const wait = ms => new Promise(ok => setTimeout(ok, ms)), to = async v => { while (this.fade !== v) { this.fade = v ? Math.min(1, this.fade + .08) : Math.max(0, this.fade - .08); await wait(25); } };
+    this.moving = true; this.target = null; this.keys = {}; this.held = false; this.barks = []; if (typeof Sound === "object") Sound.stream(0); const wait = ms => new Promise(ok => setTimeout(ok, ms)), to = async v => { while (this.fade !== v) { this.fade = v ? Math.min(1, this.fade + .08) : Math.max(0, this.fade - .08); await wait(25); } };
     await to(1); this.caption = caption || ""; await Promise.all([this.preload(def), wait(caption ? 1900 : 150)]);
     this.caption = ""; this.full = null; this.def = def; this.W = def.width || 960; this.actors = def.actors; this.tints = {}; this.player = { dir: "front", step: 0, moving: false, ...player }; this.resize(); if (ready) ready(); await to(0); this.moving = false;
   }
@@ -81,6 +81,7 @@ class Scene {
     const path = []; let c = z; while (c && !(c[0] === a[0] && c[1] === a[1])) { path.unshift([c[0] * S, c[1] * V]); c = from[key(...c)]; } if (!this.blocked(tx, ty)) path.push([tx, ty]); return path.length ? path : [[tx, ty]];
   }
   update(dt) {
+    if (this.def.tick && !this.moving) this.def.tick(dt, this);
     for (const a of this.actors) if (a.tick) a.tick(dt, this);
     const p = this.player; p.moving = false;
     if (!this.moving && !this.ui.busy()) {
@@ -98,14 +99,14 @@ class Scene {
         const m = Math.hypot(dx, dy), v = Math.min(stop, (115 + this.scale(p.y) * 1.5) * dt), ox = p.x, oy = p.y;
         [p.x, p.y] = this.ground(p.x + dx / m * v, p.y + dy / m * v);
         if (stop === 1e9 && Math.hypot(p.x - ox, p.y - oy) < v * .35) { const s = dy && Math.abs(dy) >= Math.abs(dx) && !(dy < 0 && p.y <= this.def.strip(p.x)[0] + 1) && !(dy > 0 && p.y >= this.def.strip(p.x)[1] - 1) ? (p.x < 270 ? -1 : 1) : 0; if (s) [p.x, p.y] = this.ground(p.x + s * v * .8, p.y); }
-        p.moving = Math.hypot(p.x - ox, p.y - oy) > v * .1; p.step += dt * 9; p.dir = Math.abs(dx) > Math.abs(dy) * .9 ? (dx < 0 ? "left" : "right") : (dy < 0 ? "back" : "front");
+        p.moving = Math.hypot(p.x - ox, p.y - oy) > v * .1; { const f = Math.floor(p.step / 2); p.step += dt * 9; if (p.moving && Math.floor(p.step / 2) !== f && this.ui.step) this.ui.step(f); } p.dir = Math.abs(dx) > Math.abs(dy) * .9 ? (dx < 0 ? "left" : "right") : (dy < 0 ? "back" : "front");
       }
     }
     const want = Math.max(0, Math.min(this.W - this.vw, p.x - this.vw / 2)); const wantY = Math.max(0, Math.min(this.H - this.vh, p.y - this.vh * .7));
     if (this.cam === null) { this.cam = want; this.camY = wantY; } else { const e = Math.min(1, dt * 6); this.cam += (want - this.cam) * e; this.camY += (wantY - this.camY) * e; }
     this.barks = this.barks.filter(b => (b.t -= dt) > 0);
   }
-  bark(a, text, t = 3) { if (!this.moving && !this.ui.busy() && !this.barks.some(b => b.a === a)) this.barks.push({ a, text, t }); }
+  bark(a, text, t = 3) { if (!this.moving && !this.ui.busy() && !this.barks.some(b => b.a === a || Math.abs(b.a.x - a.x) < 170)) return this.barks.push({ a, text, t }); }
   sprite(name, dir, step) { return this.tint("assets/sprites/chapter-1/" + name + "-" + dir + "-" + [1, 2, 1, 3][step % 4] + ".webp"); }
   body(o, name, h) {
     const x = this.x, dir = o.only || o.dir || "front", i = this.sprite(name, dir, o.moving ? Math.floor(o.step) : 0); if (!i) return; const w = h * i.width / i.height;

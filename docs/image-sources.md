@@ -6,6 +6,9 @@ only when its starting photo is ours or openly licensed.
 - **Ours**: redrawn from a photo taken by the author.
 - **Google**: redrawn from Google Street View or Google Maps. Provisional, not
   covered by CC-BY-4.0, to be redrawn from our own photos before version 1.0.
+- **Web**: redrawn from photos found on Wikipedia and elsewhere. Author, page
+  and licence must be recorded. Photos under CC BY-SA require credit and the same
+  licence for the redrawn image, so these are not covered by CC-BY-4.0.
 - **To confirm**: starting photo not recorded yet.
 
 ## Ready
@@ -58,15 +61,24 @@ aerial image, or a drawing of our own.
 - [ ] Mesiano: the Mesiano prototypes
 - [ ] Railway station: `station-hall-kiosk.webp`
 
+## From the web: author, page and licence to fill in
+
+| Image | Page | Author | Licence |
+|---|---|---|---|
+| `arrival-platform.webp` | | | |
+| `arrival-hall.webp` | | | |
+| `arrival-exterior.webp` | | | |
+| `arrival-from-above.webp` | | | |
+| `arrival-piazza-dante.webp` | | | |
+
 ## To confirm
 
 - [ ] `san-vigilio-08.webp`
-- [ ] `palazzo-fugger-galasso.webp`, `palazzo-fugger-galasso-atrio.webp`
+- [ ] `palazzo-fugger-galasso.webp`, `palazzo-fugger-galasso-atrio.webp`,
+  `arrival-palazzo-galasso.webp`
 - [ ] `muse-exterior.webp`, `muse-interior.webp`
 - [ ] `torre-verde.webp`, `torre-verde-door.webp`
 - [ ] Eagle Fountain: `duomo-eagle.webp`, `eagle-fountain.webp`
-- [ ] Arrival: `arrival-platform.webp`, `arrival-hall.webp`,
-  `arrival-exterior.webp`, `arrival-from-above.webp`, `arrival-piazza-dante.webp`
 - [ ] Map of the train journey: `opening-train-map.webp`
 - [ ] Piazza Dante and Via Belenzani in the prototypes
 - [ ] Nova Trento: `prologue-nova-trento.webp`, `prologue-bench-grandmother.webp`

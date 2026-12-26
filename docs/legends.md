@@ -87,7 +87,8 @@ Sources: Visit Trentino, as above (Read),
 Palazzo Fugger Galasso: the banker Georg Fugger is said to have sold his soul
 to the devil to have it built in one night, to marry Elena Madruzzo.
 
-In the game: the model for Engelmar, who builds fast on a bad pact.
+In the game: Jamie passes by it on the way to Piazza Duomo (chapter 1). The
+model for Engelmar, who builds fast on a bad pact.
 
 Sources: [italia.it](https://www.italia.it/it/trentino/trento/palazzo-fugger-galassio) (Read),
 [Ambrosi, 1881, Wikisource](https://it.wikisource.org/wiki/Pagina:Francesco_Ambrosi,_Trento_e_il_suo_circondario_descritti_al_viaggiatore,_1881.djvu/71) (Read).

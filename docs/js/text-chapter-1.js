@@ -11,7 +11,7 @@ const TEXT = {
   // objectives
   oPrints: ["Guarda le impronte", "Look at the prints"], oWitness: ["Parla con la signora", "Talk to the old lady"],
   oCoin: ["Trova un fiorino per il latte", "Earn a fiorino for the milk"], oMilk: ["Compra il latte al banco", "Buy milk at the stall"],
-  oPortella: ["Porta tutto alla portella, dietro la fontana", "Take it to the portella, behind the fountain"],
+  oPortella: ["Porta tutto alla portella, in via Belenzani", "Take it to the portella, in Via Belenzani"],
   // names
   jamie: ["Jamie", "Jamie"], lady: ["Signora", "Old lady"], traveller: ["Turista", "Tourist"], officer: ["Vigile", "Traffic officer"], seller: ["Venditrice", "Stall keeper"], dog: ["Cagnolino", "Little dog"],
   // opening
@@ -24,7 +24,7 @@ const TEXT = {
   i5: ["Arrivo giusto per le Feste Vigiliane.", "I arrive just in time for the Feste Vigiliane."],
   // arrival
   oExit: ["Esci dalla stazione", "Leave the station"], oAsk: ["Chiedi la strada al vigile", "Ask the officer the way"], oLeft: ["Vai a sinistra, verso il centro", "Go left, towards the centre"], oNegrelli: ["Guarda il monumento bianco", "Look at the white monument"], oChini: ["Un gocciolio: guarda la vasca a sinistra", "A dripping sound: look at the basin on the left"], oOn: ["Segui le impronte, verso il centro", "Follow the prints, towards the centre"],
-  later: ["Un chilometro dopo...", "One kilometre later..."],
+  toGalasso: ["Oltre i giardini, poi a destra...", "Past the gardens, then right..."], toDuomo: ["Lungo via Belenzani...", "Down Via Belenzani..."],
   g1: ["Trento. Ci sono davvero, nonna.", "Trento. I am really here, grandma."],
   g2: ["Quanto verde! E il centro, dove sarà?", "So much green! And where is the centre?"],
   v1: ["Le Feste Vigiliane! La festa di san Vigilio, il patrono.", "The Feste Vigiliane! The feast of Saint Vigilius, the patron."],
@@ -41,16 +41,19 @@ const TEXT = {
   k1: ["Luigi Negrelli, trentino. Progettò il canale di Suez.", "Luigi Negrelli, from Trentino. He designed the Suez Canal."],
   k2: ["Un taglio nella terra, e due mari si toccano.", "One cut in the land, and two seas touch."],
   k3: ["Anche qui spostarono l'acqua: l'Adige passava di qua.", "They moved the water here too: the Adige ran right here."],
-  c1: ["Padre Eusebio Chini. Partì per il Messico, disegnava mappe.", "Father Eusebio Chini. He left for Mexico and drew maps."],
-  c2: ["Lui dal Trentino alle Americhe. Io al contrario.", "He went from Trentino to the Americas. I came back."],
+  c1: ["Padre Chini andò dal Trentino alle Americhe. Io al contrario.", "Father Chini went from Trentino to the Americas. I came back."],
   c3: ["Un momento. L'acqua della vasca si muove da sola.", "Wait. The water in the basin is moving by itself."],
   c4: ["Sale e scende, come una marea. E qualcosa ne è uscito.", "Up and down, like a tide. And something came out of it."],
   c5: ["Adesso è ferma. Chi è uscito, se n'è andato.", "It is still now. Whoever came out has gone."],
+  q1: ["Palazzo Galasso. Nonna lo chiamava il palazzo del Diavolo.", "Palazzo Galasso. Grandma called it the Devil's palace."],
+  q2: ["Costruito in una notte sola, per un patto.", "Built in a single night, because of a pact."],
+  q3: ["Un altro patto. Quanti ne ha fatti, questa città?", "Another pact. How many has this city made?"],
   bOfficer: ["Circolare, prego!", "Move along, please!"],
   nNegrelli: ["Luigi Negrelli, di Fiera di Primiero, progettò il canale di Suez, che unisce il Mediterraneo al Mar Rosso. Aprì nel 1869.", "Luigi Negrelli, from Fiera di Primiero, designed the Suez Canal, joining the Mediterranean and the Red Sea. It opened in 1869."],
   nAdige: ["Dove ora c'è piazza Dante passava l'Adige. Nell'Ottocento lo deviarono, contro le alluvioni e per far posto alla ferrovia.", "The Adige once ran where Piazza Dante is now. In the 1800s it was diverted, against floods and to make room for the railway."],
   nChini: ["Eusebio Chini, nato a Segno in val di Non nel 1645, andò missionario in Messico nel 1681.", "Eusebio Chini, born in Segno, Val di Non, in 1645, went to Mexico as a missionary in 1681."],
   nTrail: ["Indizio: qualcuno fatto d'acqua è uscito dalla vasca di Chini, diretto in centro.", "Clue: somebody made of water came out of Chini's basin, heading for the centre."],
+  nGalasso: ["Palazzo Fugger Galasso, del 1602. Si racconta che il banchiere Georg Fugger vendette l'anima al Diavolo per averlo in una notte e sposare Elena Madruzzo.", "Palazzo Fugger Galasso, from 1602. They tell that the banker Georg Fugger sold his soul to the Devil to have it in one night and marry Elena Madruzzo."],
   nDante: ["Il monumento a Dante, di Cesare Zocchi, fu inaugurato l'11 ottobre 1896, sotto l'Impero austro-ungarico, in onore della lingua italiana.", "The monument to Dante, by Cesare Zocchi, was unveiled on 11 October 1896, under the Austro-Hungarian Empire, in honour of the Italian language."],
   // prints
   p1: ["Impronte bagnate. Ma non piove da tre giorni.", "Wet footprints. But it has not rained for three days."],
@@ -58,14 +61,14 @@ const TEXT = {
   p6: ["Vanno verso il centro. Le seguo.", "They head for the centre. I will follow them."],
   p0: ["Eccole. Le stesse impronte di piazza Dante.", "Here they are. The same prints as in Piazza Dante."],
   p2: ["Ma guarda bene: è la suola di uno scarpone.", "But look closely: that is the sole of a hiking boot."],
-  p3: ["Girano dietro il Nettuno, verso via Belenzani.", "They go round the Neptune, towards Via Belenzani."],
+  p3: ["Arrivano da via Belenzani e girano intorno al Nettuno.", "They come from Via Belenzani and go round the Neptune."],
   p4: ["La suola è troppo pesante, per una creatura d'acqua.", "That sole is too heavy for a creature of water."],
   // witness
   w1: ["L'hai vista anche tu? Una donna d'acqua, bellissima.", "Did you see her too? A woman of water, beautiful."],
   w2: ["È passata di corsa quando è suonata l'Ave Maria.", "She ran past when the Ave Maria bell rang."],
   w3: ["Mia nonna, a quell'ora, chiudeva gli scuri.", "At that hour my grandma used to close the shutters."],
   w4: ["La mia invece lasciava pane e latte alla portella.", "Mine left bread and milk at the portella instead."],
-  w5: ["Ce n'è una là dietro, oltre il Nettuno.", "There is one back there, past the Neptune."],
+  w5: ["Ce n'è una in via Belenzani, dietro il Nettuno.", "There is one in Via Belenzani, behind the Neptune."],
   // tourist: the first line stays in Portuguese on purpose
   t1: ["Moço, onde fica a estação?", "Moço, onde fica a estação?"],
   t2: ["Uma brasileira! Eu sou de Nova Trento!", "Uma brasileira! Eu sou de Nova Trento!"],
@@ -85,17 +88,17 @@ const TEXT = {
   bShowy: ["Che serata, tesoro!", "What a night, darling!"], bDogman: ["Buono, Argo!", "Easy, Argo!"], bMother: ["Shh... dorme.", "Shh... sleeping."],
   bBoy: ["Io tifo per i Ciusi!", "I cheer for the Ciusi!"], bGirl: ["E io per i Gobj!", "And I for the Gobj!"], bBoy2: ["Dov'è la polenta?", "Where is the polenta?"],
   // portella and dog
-  e1: ["Una portella negli scuri. Vuota.", "A small opening in the shutter. Empty."],
+  e1: ["Palazzo Geremia. Una portella negli scuri, vuota.", "Palazzo Geremia. A small opening in the shutter, empty."],
   e2: ["Non posso bussare a mani vuote.", "I cannot knock with empty hands."],
   e3: ["Nonna diceva: prima si lascia, poi si chiede.", "Grandma used to say: first you leave, then you ask."],
   d1: ["Bau.", "Woof."], d2: ["Un cagnolino rosso. Con una piuma?", "A little red dog. With a feather?"], d3: ["Bau! (Guarda il latte.)", "Woof! (He stares at the milk.)"],
-  a1: ["Una fontanella, nascosta dietro il Nettuno.", "A little fountain, hidden behind the Neptune."], a2: ["Le impronte arrivano qui e poi basta.", "The prints reach this spot, then nothing."], a3: ["E quell'aquila di pietra... sembra che ascolti.", "And that stone eagle... it seems to be listening."],
+  a1: ["Una fontanella, nascosta dietro il Nettuno.", "A little fountain, hidden behind the Neptune."], a2: ["Qui si è fermata. C'è una pozza proprio sotto l'aquila.", "She stopped here. There is a puddle right under the eagle."], a3: ["E quell'aquila di pietra... sembra che ascolti.", "And that stone eagle... it seems to be listening."],
   n1: ["Il Nettuno. L'acqua qui non si ferma mai.", "The Neptune. The water here never stops."],
   // remarks over the head
   bTourist: ["Estação... estação...", "Estação... estação..."], bSeller: ["Latte! Pane!", "Milk! Bread!"], bWitness: ["Era d'acqua, giuro!", "She was water, I swear!"], bDog: ["Bau!", "Woof!"], bEagle: ["Plic... plic...", "Drip... drip..."],
   // notebook
   nPrints: ["Indizio: impronte d'acqua con la suola di uno scarpone.", "Clue: prints of water with the sole of a hiking boot."],
-  nEagle: ["La Fontana dell'Aquila, all'inizio di via Belenzani. Le impronte finiscono lì.", "The Eagle Fountain, at the start of Via Belenzani. The prints end there."],
+  nEagle: ["La Fontana dell'Aquila, all'inizio di via Belenzani. La donna d'acqua si è fermata proprio lì.", "The Eagle Fountain, at the start of Via Belenzani. The woman of water stopped right there."],
   nWitness: ["Una donna d'acqua è fuggita al suono dell'Ave Maria.", "A woman of water fled when the Ave Maria bell rang."],
   nAve: ["In Val di Fassa si racconta che, dopo l'Ave Maria della sera, nessuno osasse uscire di casa per paura delle Bregostane.", "In Val di Fassa they tell that nobody dared to leave home after the evening Ave Maria, for fear of the Bregostane."],
   nPortella: ["Negli scuri delle vecchie case c'è un'apertura: da lì si lasciava da mangiare alle Vivane, per ringraziarle dell'aiuto. In città, invece, l'abbiamo immaginata noi.", "Old houses have a small opening in the shutters: people left food there for the Vivane, to thank them. The one in the city is our own invention."]
