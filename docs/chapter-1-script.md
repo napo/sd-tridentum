@@ -36,8 +36,8 @@ blocked.
 
 ## Opening [Orsola and Jamie are INV]
 
-Nine short pictures, can be skipped. Grandma and Jamie on the bench, *Nova
-Trento, Brazil, June 2026*:
+Ten short pictures, can be skipped. *Brazil, June 2026*: a map of Brazil with Nova
+Trento, then grandma and Jamie on the bench.
 
 1. **Why Nova Trento.** Its people came from the Trento area in 1875 and still
    speak the dialect (source: IBGE). They packed little: dialect, polenta, stories.
@@ -50,8 +50,9 @@ Trento, Brazil, June 2026*:
    leaves that evening with her wooden bowl, the one used at the portella.
 5. Plane, map of the train journey, train. *Trento, 26 June 2026.*
 
-The pictures `opening-ship`, `opening-vivane`, `opening-bregostane` and
-`opening-orsola` are provisional (shadow theatre): the drawn ones take the same names.
+Orsola listens to the water at Torre Verde, where the Adige used to run [L9]. In
+`opening-vivane` the two women of water are redrawn in code, provisional. The
+picture of the Bregostane is framed low, to leave out the modern sanctuary.
 
 **Help for the player.** Tapping the objective explains what to do; after a minute
 on the same one a question mark appears. The menu goes back to the start of the

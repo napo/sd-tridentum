@@ -129,22 +129,23 @@ const act = {
 };
 
 // ---- opening: three pictures, one tap each
-// The prologue. The four pictures of the tales (ship, vivane, bregostane, orsola) are provisional: shadow theatre until the drawn ones arrive, same names.
+// The prologue. from/to: camera on a wide screen; tall: on a phone held upright.
 const BENCH = "assets/plates/opening-bench-grandmother.webp", tale = n => "assets/plates/opening-" + n + ".webp";
 const OPENING = [
+  { src: tale("map-brazil"), title: "oOpening", where: "wBrazil", from: [.5, .44, 1], to: [.52, .64, 1.15], tall: [[.42, .5, 1], [.42, .62, 1.1]], secs: 7, up: true, lines: [["jamie", "pr0"], ["jamie", "pr0b"]] },
   { src: BENCH, title: "oOpening", where: "wNova", from: [.62, .3, 1], to: [.78, .84, 2.3], secs: 8, up: true, lines: [["grandma", "pr1"], ["jamie", "pr2"]] },
-  { src: tale("ship"), title: "oOpening", where: "wShip", from: [.3, .5, 1.05], to: [.5, .5, 1.05], secs: 9, up: true, lines: [["grandma", "pr3"], ["grandma", "pr4"]] },
-  { src: tale("vivane"), title: "oOpening", where: "wStream", from: [.36, .5, 1.02], to: [.6, .5, 1.1], secs: 8, up: true, lines: [["grandma", "pr5"], ["grandma", "pr6"]] },
-  { src: tale("bregostane"), title: "oOpening", from: [.7, .6, 1.1], to: [.34, .6, 1.1], secs: 8, up: true, lines: [["grandma", "pr7"], ["grandma", "pr8"]] },
-  { src: tale("orsola"), title: "oOpening", where: "wOrsola", from: [.74, .6, 1.1], to: [.32, .6, 1.15], secs: 8, up: true, lines: [["grandma", "pr9"], ["grandma", "pr10"]] },
-  { src: BENCH, title: "oOpening", from: [.78, .84, 2.2], to: [.84, .9, 3], secs: 9, up: true, lines: [["grandma", "pr11"], ["grandma", "pr12"], ["jamie", "pr13"], ["jamie", "pr14"], ["grandma", "pr15"]] },
+  { src: tale("ship"), title: "oOpening", where: "wShip", from: [.62, .5, 1.02], to: [.48, .72, 1.35], tall: [[.86, .5, 1], [.52, .6, 1.1]], secs: 9, up: true, lines: [["grandma", "pr3"], ["grandma", "pr4"]] },
+  { src: tale("vivane"), title: "oOpening", where: "wStream", from: [.42, .62, 1.3], to: [.6, .5, 1.3], tall: [[.33, .6, 1.05], [.65, .5, 1.1]], secs: 13, up: true, lines: [["grandma", "pr5"], ["grandma", "pr6"]] },
+  { src: tale("bregostane"), title: "oOpening", from: [.4, .72, 1.75], to: [.76, .74, 1.75], tall: [[.36, .72, 1.5], [.76, .72, 1.5]], secs: 9, up: true, lines: [["grandma", "pr7"], ["grandma", "pr8"]] },
+  { src: tale("orsola"), title: "oOpening", where: "wOrsola", from: [.3, .3, 1.15], to: [.46, .72, 1.5], tall: [[.25, .5, 1], [.46, .6, 1.15]], secs: 9, up: true, lines: [["grandma", "pr9"], ["grandma", "pr10"]] },
+  { src: BENCH, title: "oOpening", from: [.78, .84, 2.2], to: [.84, .9, 3], tall: [[.87, .88, 2], [.765, .84, 2.2]], secs: 9, up: true, lines: [["grandma", "pr11"], ["grandma", "pr12"], ["jamie", "pr13"], ["jamie", "pr14"], ["grandma", "pr15"]] },
   { src: "assets/plates/opening-flight.webp", title: "oFlight", from: [.3, .5, 1.15], to: [.42, .5, 1], secs: 6, lines: [["jamie", "i4"], ["jamie", "pr16"]] },
   { src: "assets/plates/opening-train-map.webp", title: "oTrain", from: [.52, 1, 1.7], to: [.52, 0, 1.7], secs: 8, lines: [["jamie", "i6"]] },
   { src: "assets/plates/opening-train.webp", title: "oTrain", where: "wTrain", from: [.36, .5, 1], to: [.45, .5, 1.12], secs: 6, lines: [["jamie", "i5"]] }];
 let opening = -1;
 function openingStep(n) {
   if (n >= OPENING.length) return openingEnd();
-  opening = n; const o = OPENING[n]; scene.full = { ...o, secs: o.secs * (scene.vh > scene.vw ? .55 : 1) }; Sound.music("travel"); $("skip").hidden = false; $("skip").classList.toggle("low", !!o.up); $("where").textContent = o.where ? t(o.where) : ""; $("where").classList.toggle("on", !!o.where); $("where").classList.toggle("low", !!o.up); hud(); UI.say(o.lines, () => openingStep(n + 1));
+  opening = n; const o = OPENING[n]; const tall = scene.vh > scene.vw; scene.full = { ...o, ...(tall && o.tall ? { from: o.tall[0], to: o.tall[1] } : {}), secs: o.secs * (tall ? .55 : .8) }; Sound.music("travel"); $("skip").hidden = false; $("skip").classList.toggle("low", !!o.up); $("where").textContent = o.where ? t(o.where) : ""; $("where").classList.toggle("on", !!o.where); $("where").classList.toggle("low", !!o.up); hud(); UI.say(o.lines, () => openingStep(n + 1));
 }
 function openingEnd() { if (opening < 0) return; opening = -1; $("where").classList.remove("on"); UI.queue = []; UI.done = null; UI.hide(); $("skip").hidden = true; set({ opened: true }); go("platform", "wTrento"); }
 
