@@ -1,6 +1,6 @@
 # Chapter 1 - Wet footprints / Impronte bagnate
 
-Script for `chapter-1.html`. Numbers like [L1] point to the entries in
+Script for `index.html`, the game. Numbers like [L1] point to the entries in
 `legends.md`; [INV] marks what is invented by us.
 
 **In one line:** Jamie follows wet footprints from Piazza Dante to Piazza
@@ -50,8 +50,7 @@ Trento, then grandma and Jamie on the bench.
    leaves that evening with her wooden bowl, the one used at the portella.
 5. Plane, map of the train journey, train. *Trento, 26 June 2026.*
 
-Orsola listens to the water at Torre Verde, where the Adige used to run [L9]. In
-`opening-vivane` the two women of water are redrawn in code, provisional. The
+Orsola listens to the water at Torre Verde, where the Adige used to run [L9]. The
 picture of the Bregostane is framed low, to leave out the modern sanctuary.
 
 **Help for the player.** Tapping the objective explains what to do; after a minute

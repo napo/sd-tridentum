@@ -209,8 +209,9 @@ const actors = [
   { id: "neptune", x: 285, y: 440, box: [225, 120, 385, 300], mark: [300, 120], stand: [285, 452], reach: 44, first: () => G.glow && !G.spirits, use: act.neptune }
 ];
 // Real Anguane in the Neptune fountain: only the Salvanèl's eyes see them.
-const LADY = ["...hhh.....", "..hhhhh....", "..hhbbh....", ".hhhbbb....", ".hhh.b.....", ".hh.bbbb...", ".hhbbbbbb..", ".h.bbbb.b..", ".h.bbb...b.", "....bb...b.", "...bbbb....", "...bbbb....", "..bbbbbb...", "..bbbbbb...", ".bbbbbbb...", ".bbbbbbbb..", "..bbbbbb...", "...bbbbb...", "....bbb....", ".....bb...."];
-function nymph(x, s, px, py, u, flip, i) { LADY.forEach((r, j) => { const sway = j > 10 ? Math.sin(s.time * 3 + i - j * .45) * (j - 10) * .22 : 0; [...r].forEach((c, k) => { if (c === ".") return; x.fillStyle = c === "h" ? "#5cc3ee" : "#e2fdff"; x.fillRect(px + ((flip ? 10 - k : k) - 5 + sway) * u, py + (j - 10) * u, u + .3, u + .3); }); }); }
+// She looks to the left; flip turns her round.
+const NYMPH = "assets/sprites/chapter-1/anguana.webp";
+function nymph(x, s, px, py, u, flip, i) { const p = s.img(NYMPH); if (!p.complete || !p.naturalWidth) return; const h = 23 * u, w = h * p.naturalWidth / p.naturalHeight; x.save(); x.translate(px, py + 11 * u); if (flip) x.scale(-1, 1); x.rotate(Math.sin(s.time * 1.4 + i * 1.7) * .035); x.drawImage(p, -w * .52, -h, w, h); x.restore(); }
 function anguane(x, s) {
   for (let i = 0; i < 5; i++) {
     const w = s.time * (.28 + i * .03) + i * 1.26, front = Math.sin(w) > -.2, u = front ? 2.7 : 2, px = 285 + Math.cos(w) * (130 + (i % 3) * 40), py = 292 + Math.sin(w) * 24 - (i % 2) * 30 + Math.sin(s.time * 1.6 + i) * 4, back = Math.sin(w) > 0 ? -1 : 1;
@@ -326,7 +327,7 @@ PIAZZA.actors.push(runner, way("right", [934, 454], [930, 404], () => go("gariba
 PLACES.eagle.secret = (x, s) => { s.glow(517, 390, 60, .3); if (G.spirits) s.glow(514, 222, 16 + Math.sin(s.time * 3) * 3, .9, "255,200,80"); };
 for (const a of PLACES.eagle.actors) if (["c30", "p14", "c19", "p27", "mother"].includes(a.sprite)) a.hidden = () => G.awake && !G.sworn; // keep the stage clear
 for (const n of ["geremia", "eagle", "duomo"]) PLACES[n].also = [...PLACES[n].also, "assets/sprites/chapter-1/face-salvanel.webp", ...["front", "back", "left", "right"].flatMap(d => [1, 2, 3].map(f => "assets/sprites/chapter-1/salvanel-" + d + "-" + f + ".webp"))];
-const EAGLE_TOP = { x: 252, y: 330 }; PLACES.eagle.also.push(P + "eagle-fountain.webp", ...["lady", "child", "bird", "veil"].map(n => "assets/sprites/chapter-1/face-" + n + ".webp")); PLACES.duomo.also.push(P + "portella-door.webp", "assets/sprites/chapter-1/bowl.webp");
+const EAGLE_TOP = { x: 252, y: 330 }; PLACES.eagle.also.push(P + "eagle-fountain.webp", ...["lady", "child", "bird", "veil"].map(n => "assets/sprites/chapter-1/face-" + n + ".webp")); PLACES.duomo.also.push(P + "portella-door.webp", "assets/sprites/chapter-1/bowl.webp", NYMPH);
 function go(place, caption, start) {
   const to = PLACES[place], first = place === "duomo" && !G.square;
   UI.panel = false; scene.go(to, start || to.start, caption && t(caption), () => { G.place = place; if (!G.been.includes(place)) G.been.push(place); if (place === "duomo") G.square = true; hud(); Sound.music(MUSIC[place] || "water"); if (place === "platform") { Sound.train(); setTimeout(() => Sound.chime(), 2600); } }).then(() => {

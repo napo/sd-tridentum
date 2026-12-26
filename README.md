@@ -3,6 +3,8 @@
 An SD Snatcher-like adventure set in present-day Trento, Italy, during the
 Feste Vigiliane.
 
+**Play chapter 1 in the browser: <https://napo.github.io/sd-tridentum/>**
+
 Jamie Spring Montibeller, a Brazilian descendant of Trentino emigrants from
 Nova Trento, returns to Trento to restore justice to an ancestor who was
 branded a witch because nobody believed her warnings. Jamie has no powers:
