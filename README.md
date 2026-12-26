@@ -1,5 +1,5 @@
 # SD Tridentum
-
+ 
 An SD Snatcher-like adventure set in present-day Trento, Italy, during the
 Feste Vigiliane.
 
