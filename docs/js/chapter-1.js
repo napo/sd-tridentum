@@ -37,7 +37,7 @@ const pay = n => { G.coins += n; if (n > 0) coin(); };
 const set = o => { Object.assign(G, o); hud(); save(); };
 const act = {
   prints() { scene.closeup = drawPrint; const first = !G.prints; UI.say(first ? [["jamie", "p1"], ["jamie", "p2"], ["jamie", "p3"]] : [["jamie", "p4"]], () => { scene.closeup = null; if (first) { found(); set({ prints: true }); } }); },
-  witness() { UI.say(G.witness ? [["witness", "w5"]] : [["witness", "w1"], ["witness", "w2"], ["witness", "w3"], ["jamie", "w4"], ["witness", "w5"]], () => { if (!G.witness) { found(); set({ witness: true }); } }); },
+  witness() { UI.say(G.witness ? [["lady", "w5"]] : [["lady", "w1"], ["lady", "w2"], ["lady", "w3"], ["jamie", "w4"], ["lady", "w5"]], () => { if (!G.witness) { found(); set({ witness: true }); } }); },
   tourist() {
     if (G.tourist === 3) return UI.say([["tourist", "tBack"], ["jamie", "tSorry"], ["tourist", "tOne"]], () => { pay(1); set({ tourist: 1 }); });
     const ask = () => UI.ask("tourist", "t3", [["tB", wrong], ["tA", right], ["tC", wrong]]), wrong = () => UI.say([["tourist", "tGo"]], () => set({ tourist: 2 })), right = () => UI.say([["tourist", "tOk"]], () => { pay(2); set({ tourist: 1 }); });
@@ -52,7 +52,7 @@ const act = {
     if (!G.milk) return UI.say([["jamie", "e1"], ["jamie", "e2"]], () => set({ met: true }));
     scene.full = "assets/plates/portella.webp"; UI.say([["jamie", "e3"], ["dog", "d3"]], () => { set({ end: true }); panel("end"); });
   },
-  dog() { UI.say(G.milk ? [["dog", "d3"]] : [["dog", "d1"], ["jamie", "d2"]]); },
+  dog() { UI.say([["dog", "d1"], ["jamie", "d2"], ["dog", "d3"]]); },
   eagle() { UI.say([["jamie", "a1"]]); }, neptune() { UI.say([["jamie", "n1"]]); }
 };
 
@@ -69,7 +69,7 @@ const gone = { x: 806, y: 392 }, home = { x: 690, y: 402 };
 const barkNear = (a, k, r = 170) => { a.b = (a.b || 1 + Math.random() * 3) - scene.dtBark; if (a.b <= 0) { a.b = 7 + Math.random() * 4; if (Math.hypot(scene.player.x - a.x, scene.player.y - a.y) < r) scene.bark(a, { toString: () => t(k) }); } };
 const actors = [
   { id: "prints", x: 610, y: 448, tall: 14, wide: 230, reach: 70, mark: [728, 418], use: act.prints, hidden: () => false },
-  { id: "witness", x: 452, y: 486, sprite: "witness", face: true, use: act.witness, tick(dt) { if (!UI.busy()) wander(this, dt); if (!G.witness) barkNear(this, "bWitness"); } },
+  { id: "witness", x: 452, y: 486, sprite: "lady", size: .92, face: true, use: act.witness, tick(dt) { if (!UI.busy()) wander(this, dt); if (!G.witness) barkNear(this, "bWitness"); } },
   { id: "tourist", ...home, sprite: "tourist", face: true, step: 0, get use() { return G.tourist === 0 || G.tourist === 3 ? act.tourist : null; }, hidden() { return (G.tourist === 1 || G.tourist === 2) && this.away; },
     tick(dt) {
       const leaving = G.tourist === 1 || G.tourist === 2, to = leaving ? gone : home; if (this.away === undefined) { this.away = G.tourist === 1; if (this.away) Object.assign(this, gone); }
@@ -81,12 +81,12 @@ const actors = [
     } },
   { id: "seller", x: 893, y: 459, sprite: "seller", only: "front", stand: [885, 488], reach: 66, use: act.seller, tick() { if (!G.milk) barkNear(this, "bSeller"); } },
   { id: "portella", x: 100, y: 358, tall: 36, wide: 60, stand: [104, 366], reach: 40, use: act.portella },
-  { id: "dog", x: 58, y: 368, sprite: "dog", only: "right", size: .5, use: act.dog, reach: 34, tick() { barkNear(this, "bDog", 110); } },
+  { id: "dog", x: 58, y: 368, sprite: "dog", only: "right", size: .5, use: act.dog, reach: 34, hidden: () => !G.milk, tick() { barkNear(this, "bDog", 110); } },
   { id: "eagle", x: 812, y: 418, tall: 96, wide: 40, stand: [812, 434], reach: 40, use: act.eagle },
   { id: "neptune", x: 285, y: 440, box: [225, 120, 385, 300], mark: [300, 120], stand: [285, 452], reach: 44, use: act.neptune }
 ];
 const PIAZZA = {
-  plate: P + "piazza-duomo-large.webp", zoom: 1.25, also: [P + "portella.webp", ...["jamie", "witness", "tourist", "seller", "dog"].map(n => "assets/sprites/chapter-1/face-" + n + ".webp")], player: { x: G.x, y: G.y }, actors, under,
+  plate: P + "piazza-duomo-large.webp", zoom: 1.25, also: [P + "portella.webp", ...["jamie", "lady", "tourist", "seller", "dog"].map(n => "assets/sprites/chapter-1/face-" + n + ".webp")], player: { x: G.x, y: G.y }, actors, under,
   scale: y => 40 + (Math.max(355, y) - 355) / 150 * 62,
   strip: x => [x < 700 ? 362 : x < 790 ? 380 : 392, 512],
   solids: [{ x: 272, y: 405, rx: 256, ry: 37 }, { x: 812, y: 418, rx: 32, ry: 11 }, { x: 893, y: 464, rx: 66, ry: 16 }],

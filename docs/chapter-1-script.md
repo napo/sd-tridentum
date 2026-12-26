@@ -37,13 +37,15 @@ blocked.
 ## Scene 1 - Piazza Duomo, the prints
 
 Bells ring. Wet prints cross the dry porphyry. The player moves freely.
+Jamie is alone: Alice is met only in scene 7, by phone, and the little dog
+shows up when Jamie carries the milk.
 
 - **Jamie** - IT: Le impronte sono bagnate. Ma non piove da tre giorni.
   EN: The footprints are wet. But it has not rained for three days.
 - **Look at the prints** - IT: Un piede d'acqua... con la suola di uno scarpone?
   EN: A foot made of water... with the sole of a hiking boot?
   *(clue 1)*
-- **Witness** - IT: Ho visto una donna d'acqua vicino alla fontana. Bellissima. E di fretta.
+- **Old lady** (she returns in scenes 3 and 4) - IT: Ho visto una donna d'acqua vicino alla fontana. Bellissima. E di fretta.
   EN: I saw a woman of water by the fountain. Beautiful. And in a hurry.
 - **Brazilian tourist** - IT: Moço, onde fica a estação? Finalmente uno che mi capisce!
   EN: Moço, onde fica a estação? At last, someone who understands me!

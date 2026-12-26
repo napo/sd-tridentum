@@ -9,11 +9,11 @@ const TEXT = {
   endTitle: ["Fine della prima scena", "End of the first scene"],
   endText: ["Nella prossima, qualcuno berrà quel latte.", "In the next one, somebody will drink that milk."],
   // objectives
-  oPrints: ["Guarda le impronte", "Look at the prints"], oWitness: ["Parla con chi ha visto", "Find a witness"],
+  oPrints: ["Guarda le impronte", "Look at the prints"], oWitness: ["Parla con la signora", "Talk to the old lady"],
   oCoin: ["Trova un fiorino per il latte", "Earn a fiorino for the milk"], oMilk: ["Compra il latte al banco", "Buy milk at the stall"],
   oPortella: ["Porta tutto alla portella, dietro la fontana", "Take it to the portella, behind the fountain"],
   // names
-  jamie: ["Jamie", "Jamie"], witness: ["Ragazza", "Young woman"], tourist: ["Turista", "Tourist"], seller: ["Venditrice", "Stall keeper"], dog: ["Cagnolino", "Little dog"],
+  jamie: ["Jamie", "Jamie"], lady: ["Signora", "Old lady"], tourist: ["Turista", "Tourist"], seller: ["Venditrice", "Stall keeper"], dog: ["Cagnolino", "Little dog"],
   // prints
   p1: ["Impronte bagnate. Ma non piove da tre giorni.", "Wet footprints. But it has not rained for three days."],
   p2: ["Un piede d'acqua... con la suola di uno scarpone?", "A foot made of water... with a hiking boot's sole?"],
