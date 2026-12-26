@@ -15,6 +15,8 @@ button:focus-visible,a:focus-visible{outline:3px solid #f4c542;outline-offset:2p
 #face{width:56px;height:56px;flex:none;object-fit:contain;background:#3a3160;border-radius:8px}
 #say{flex:1;min-width:0}#who{color:#f4c542;font-weight:800;font-size:14px}#line{margin:2px 0 0;font-size:18px;line-height:1.3;min-height:1.3em}
 #more{flex:none;background:none;border:0;color:#f4c542;font-size:20px;min-width:44px;min-height:44px;cursor:pointer}#more[hidden]{display:none}
+#memo{z-index:2;position:absolute;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));display:flex;align-items:flex-end;gap:8px;opacity:0;transform:translateY(20px);transition:.25s;pointer-events:none}#memo.on{opacity:1;transform:none}#memoText{background:#fff8e6;color:#221836;border-radius:8px;padding:6px 10px;font-weight:700;font-size:15px;margin-bottom:12px}
+.writing{width:132px;height:132px;flex:none;background:url(assets/sprites/chapter-1/jamie-writing.webp) 0 0/200% 100%;animation:write .7s steps(2,jump-none) infinite}@keyframes write{to{background-position:100% 0}}#box .writing{float:right;width:96px;height:96px;margin:-6px 0 4px 8px}@media (prefers-reduced-motion:reduce){.writing{animation:none}}
 #options{display:flex;flex-wrap:wrap;gap:6px}#options:not(:empty){margin-top:6px}
 #options button,#box button{border:0;border-radius:8px;background:#f4c542;color:#221836;font:inherit;font-weight:700;font-size:16px;padding:10px 14px;min-height:44px;cursor:pointer}
 #panel{z-index:4;position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#0d0b1a99;padding:16px}#panel.on{display:flex}
@@ -28,8 +30,9 @@ button:focus-visible,a:focus-visible{outline:3px solid #f4c542;outline-offset:2p
  <div id="hud"><span id="goal" aria-live="polite"></span><span id="gap"></span><span>🪙&nbsp;<b id="coins">0</b></span><button id="eyes" hidden>👁</button><button id="book">📓</button><button id="sound">🔊</button><button id="lang">EN</button><button id="full">⛶</button></div>
  <canvas id="c"></canvas>
  <div id="talk"><img id="face" alt=""><div id="say"><div id="who"></div><p id="line" aria-live="polite"></p><div id="options"></div></div><button id="more">▼</button></div>
+ <div id="memo" aria-live="polite"><div class="writing"></div><span id="memoText"></span></div>
  <button id="skip" hidden>Salta</button>
  <div id="panel"><div id="box" role="dialog" aria-modal="true"></div></div>
 </div>
-<script src="js/text-chapter-1.js"></script><script src="js/chatter.js"></script><script src="js/people.js"></script><script src="js/sound.js"></script><script src="js/bowl.js"></script><script src="js/scene.js"></script><script src="js/chapter-1.js"></script>
+<script src="js/text-chapter-1.js"></script><script src="js/chatter.js"></script><script src="js/people.js"></script><script src="js/sound.js"></script><script src="js/bowl.js"></script><script src="js/bell.js"></script><script src="js/scene.js"></script><script src="js/chapter-1.js"></script>
 </body></html>

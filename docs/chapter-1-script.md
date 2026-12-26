@@ -134,29 +134,26 @@ Passers-by see only a cute little red dog. The bowl minigame lasts eight
 seconds and cannot be lost: if the milk spills there is no retry screen, the
 Salvanèl licks it up and teases Jamie; his hint in scene 5 will be vaguer.
 
-## Scene 3 - The petrified eagle [L1]
+## Scene 3 - The petrified eagle [L1; the false oath is INV]
 
-Two people argue in front of the fountain. The player hears both, in any order.
+Corner of Via Belenzani, right after the eagle opens one eye.
 
-- **Old woman** - IT: Lo Scanda aveva ucciso la moglie. Giurò il falso, e l'aquila diventò di pietra. Così seppero che mentiva.
-  EN: Scanda had killed his wife. He swore falsely, and the eagle turned to stone. That is how they knew he was lying.
-- **Child** - IT: No! Era innocente! L'aquila è diventata di pietra per salvarlo!
-  EN: No! He was innocent! The eagle turned to stone to save him!
-- **Jamie** - IT: Due storie opposte. Ma in tutte e due l'aquila dice la verità.
-  EN: Two opposite stories. But in both of them the eagle tells the truth.
+1. **Two tales**, in any order. The old lady tells the guilty version, the child
+   the innocent one. The first contains a murder: told plainly.
+   - **Jamie** - IT: Due storie opposte. Ma in tutte e due l'aquila dice la verità.
+     EN: Two opposite tales. But in both the eagle tells the truth.
+2. **The nightingale** lands on the eagle. IT: Chi giura il falso, qui, si fa sentire.
+   EN: Whoever swears falsely here will be heard.
+3. **The veiled woman** says she is an Anguana and wants people driven from the
+   river. Through the Salvanèl's eyes she does not shine. Three questions: the
+   first two show she does not know her river and wants polenta *(clue)*; the
+   third makes her swear.
+4. **The oath.** The stone cracks. Bell minigame: ring three times when the
+   circle closes; it cannot be lost. She shrinks *(clue 2)* and runs away.
+   - **Salvanèl** - IT: Hai sentito la pietra? Quella non è acqua. È pelo bagnato.
+     EN: Did you hear the stone? That is not water. That is wet fur.
 
-A nightingale lands on the eagle and sings. The veiled figure is there.
-
-- **Nightingale** - IT: Chi giura il falso, qui, si fa sentire.
-  EN: Whoever swears falsely here will be heard.
-- **Veiled figure** - IT: Sono un'Anguana! Lo giuro sull'acqua! Gli uomini hanno rotto il patto, scacciateli dal fiume!
-  EN: I am an Anguana! I swear it on the water! Men broke the pact, drive them from the river!
-
-The stone cracks. The Salvanèl shakes his bell: she shrinks *(clue 2)* and
-runs away towards Via Garibaldi.
-
-- **Salvanèl** - IT: Hai sentito la pietra? Quella non è acqua. È pelo bagnato.
-  EN: Did you hear the stone? That is not water. That is wet fur.
+Whenever something enters the notebook, a drawing of Jamie writing appears.
 
 ## Scene 4 - The chase, from Piazza Duomo to Piazza Fiera
 

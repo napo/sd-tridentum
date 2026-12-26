@@ -179,6 +179,18 @@ Sources: [Giornale Trentino](https://www.giornaletrentino.it/cronaca/trento/dall
 [Mario Marabini](https://www.mariomarabini.it/mosaici-stazione-trento/) (Read),
 [Luigi Accattoli](http://www.luigiaccattoli.it/blog/tirare-palle-di-neve-a-trento/) (Excerpt).
 
+## 13. Rodolfo Belenzani (History)
+
+Nobleman of Trento. He led the revolt of February 1407 against prince-bishop
+George of Liechtenstein and became captain of the people; mortally wounded on 5
+July 1409. The same bishop commissioned the Cycle of the Months: a link for the
+chapter on the lost March. Another pact, the city charter, given and taken back.
+
+In the game: a note in the guide, on the street sign.
+
+Sources: [Treccani](https://www.treccani.it/enciclopedia/rodolfo-belenzani_(Dizionario-Biografico)/) (Excerpt),
+[Trentino Cultura](https://www.cultura.trentino.it/eng/La-storia-del-Trentino/I-vescovi-Giorgio-Liechtenstein-e-Alessandro-di-Masovia-mettono-l-alleanza-in-discussione) (Excerpt).
+
 ## Invented by us
 
 No source found so far:

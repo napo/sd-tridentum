@@ -1,5 +1,6 @@
 // Exploration scenes: the player walks freely on a painted plate, talks and examines things.
 // World units are those of the plate (960x540). The scene fills the screen and the camera follows the player.
+const area = a => (a.box[2] - a.box[0]) * (a.box[3] - a.box[1]);
 class Scene {
   constructor(canvas, def, ui) {
     this.c = canvas; this.x = canvas.getContext("2d"); this.def = def; this.ui = ui; this.W = def.width || 960; this.H = 540; this.fade = 0; this.caption = ""; this.friend = null; this.eyes = false; this.arrived = 0;
@@ -55,7 +56,7 @@ class Scene {
     const at = e => { const r = this.c.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * this.vw + this.cam, (e.clientY - r.top) / r.height * this.vh + this.camY]; };
     this.c.addEventListener("pointerdown", e => {
       if (this.moving) return; if (this.ui.busy()) return this.ui.advance();
-      const [x, y] = at(e); let a = this.actors.filter(a => this.shown(a) && a.use && this.hit(a, x, y)).sort((p, q) => (q.first && q.first() ? 1 : 0) - (p.first && p.first() ? 1 : 0) || (p.info ? 1 : 0) - (q.info ? 1 : 0) || q.y - p.y)[0];
+      const [x, y] = at(e); let a = this.actors.filter(a => this.shown(a) && a.use && this.hit(a, x, y)).sort((p, q) => (q.first && q.first() ? 1 : 0) - (p.first && p.first() ? 1 : 0) || (p.info ? 1 : 0) - (q.info ? 1 : 0) || (p.info ? area(p) - area(q) : q.y - p.y))[0]; // of two notes the smaller wins: a detail on a palace
       const arrow = this.actors.find(q => q.auto && this.shown(q) && Math.hypot(...this.markAt(q).map((v, i) => v - [x, y][i])) < 26); if (arrow) a = arrow; // the arrows can be tapped, also at the edge of the screen
       if (!a || a.info) { const who = this.actors.find(q => q.chat && this.shown(q) && Math.abs(x - q.x) < this.scale(q.y) * .35 && y < q.y + 6 && y > q.y - this.scale(q.y) * (q.size || 1)); if (who) { who.chat(); a = null; } } // they talk, and Jamie keeps walking
       if (a && a.far) return this.use(a); // signs and posters can be read from a distance
@@ -138,6 +139,7 @@ class Scene {
       if (this.def.under) this.def.under(x, this); if (this.def.secret) this.def.secret(x, this); if (this.friend) this.glow(this.friend.x, this.friend.y - this.scale(this.friend.y) * .3, this.scale(this.friend.y) * .7, .35, "255,190,90"); paint(us);
     }
     if (this.sparkle && this.time - this.sparkle < 1.6 && this.friend) { const q = this.time - this.sparkle, f = this.friend; this.glow(f.x, f.y - 24, 70 * (1.2 - q * .5), Math.max(0, 1 - q / 1.4), "255,235,170"); x.fillStyle = "#fff3b8"; for (let i = 0; i < 18; i++) { const an = i * 2.4, d = q * (30 + i * 3); x.globalAlpha = Math.max(0, 1 - q / 1.6); x.fillRect(f.x + Math.cos(an) * d, f.y - 24 + Math.sin(an) * d * .8, 3, 3); } x.globalAlpha = 1; }
+    if (this.def.over) this.def.over(x, this);
     if (this.def.behind && this.def.behind(this.player)) { x.globalAlpha = .4; this.body(this.player, "jamie", this.scale(this.player.y)); x.globalAlpha = 1; } // still visible behind the fountain
     if (this.target && !this.target.actor && !this.held && this.target.goal) { x.strokeStyle = "#ffd96a"; x.lineWidth = 2; x.beginPath(); x.ellipse(...this.target.goal, 10, 4, 0, 0, 7); x.stroke(); }
     if (!this.ui.busy() && this.time - this.arrived < 4) { const p = this.player, y = p.y - this.scale(p.y) - 14 + Math.sin(this.time * 6) * 2; x.fillStyle = "#7fe0b0"; x.strokeStyle = "#14102a"; x.lineWidth = 2; x.beginPath(); x.moveTo(p.x - 7, y - 8); x.lineTo(p.x + 7, y - 8); x.lineTo(p.x, y + 3); x.closePath(); x.fill(); x.stroke(); } // here is Jamie
