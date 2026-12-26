@@ -42,3 +42,36 @@
 - Upload binary sprites and the travel prototype (connector size limits).
 - Set up the definitive Rust + React project and integrate the scenes
   into one playable game, only after explicit go-ahead.
+
+## Update 2026-12-26
+
+- Buonconsiglio plates: exterior with Torre Augusta (round) and Torre
+  Aquila (square, park side), entrance, Cortile dei Leoni, park pergola,
+  wall walk, corridor, spiral stair, Cycle of the Months room.
+- Monte Calisio: canopa entrance, silver gallery, Canopa delle Acque,
+  Argentario well (Villamontagna/Montevaccino route).
+- Torre Vanga exterior and Museo Alpini interior; Torre Verde exterior,
+  half-buried door zoom, keyhole views (Jamie sees darkness, Salvanèl
+  sees the hidden river); MUSE exterior and atrium with map case.
+- Story chain: MUSE visit (moved Adige, no combat), Cycle missing-month
+  puzzle rewards which portella (Palazzo Geremia, Via Belenzani),
+  mechanical crow steals the sheet, crow downed in Via Belenzani,
+  explosion reveals robot, engraved initials prove the conspiracy,
+  sheet points to Torre Verde, Salvanèl reads the Torre Vanga passage.
+- Station kiosk minigames discovered via crying child in Piazza Duomo:
+  Connect Four for MUSE ticket, Buonconsiglio pinball (100 points,
+  Cycle bell wins Torre Aquila entry), classic AI, guaranteed win in
+  15-20 attempts. Rock-paper-scissors with a child in Piazza Fiera for
+  the labyrinth torch: win three times, lose at most three fiorini.
+- Fiorini earned by helping citizens (old lady with shopping in Via
+  Mazzini near a portella, Brazilian tourist directions), portelle,
+  minigames and clues. Fail states on wrong choices, retry from pact
+  point.
+- Underground mirror labyrinth inspired by Roman Tridentum: 14 rooms,
+  intersecting choices, single entrance from Torre Vanga, single exit
+  at Adige river level.
+- Music themes (Jamie, Alice, Orsola song, Bregostane) and sound
+  effects: water, portella, bell, sensor, mirror, crow and explosion,
+  combat, bike, bus, car, footsteps, crowd.
+- Binary plates and audio stay local for now: connector pushes text
+  only.
