@@ -289,3 +289,13 @@ Code: `js/ride.js`. Pictures from the bicycle and sensor prototypes.
 - A note already read is not read again: only the name of the place shows, the
   text stays in the notebook.
 - Nobody noticeable appears in more than one place without a reason.
+
+## Life along the Fersina
+
+Grey heron (photographed on the urban stretch of the Fersina), mallards, barbels
+under the surface, and a dipper, which lives only on clean running water: it is the
+last to fly away, when the river stops. That the dipper is found on the Fersina
+itself is still to be checked.
+Sources: [Maiolini, 2008](https://openpub.fmach.it/retrieve/e1dbfeaa-600d-4ac9-e053-1705fe0a1c61/2008%20NA%20Oss%20-%20Maiolini.pdf),
+[Il Dolomiti, i barbi](https://www.ildolomiti.it/blog/sergio-ferrari/i-barbi-venivano-cucinati-i-malati-e-ora-sono-cacciati-dagli-aironi-delle-dame),
+[ilmeteo.net, il merlo acquaiolo](https://www.ilmeteo.net/notizie/scienza/sorprendenti-abilita-merlo-acquaiolo-tuffatore-provetto-nei-nostri-corsi-d-acqua.html).

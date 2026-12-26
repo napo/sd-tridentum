@@ -3,9 +3,9 @@ const act6 = {
   tell() {
     const tall = scene.vh > scene.vw, show = (n, wide, narrow, lines, next) => { const [from, to] = tall ? narrow : wide; scene.full = { src: P + "shadow-" + n + ".webp", secs: tall ? 5 : 8, from, to, up: true }; UI.say(lines, next); };
     UI.say([["jamie", "bs1"], ["brego", "bs2"]], () => { Sound.music("pact");
-      show("banished", [[.3, .5, 1.2], [.7, .4, 1.2]], [[.42, .5, 1.05], [.72, .5, 1.05]], [["brego", "bs3"], ["brego", "bs4"]], () =>
-        show("hunger", [[.5, .3, 1], [.48, .8, 1.35]], [[.5, .5, 1], [.47, .7, 1.1]], [["brego", "bs5"], ["brego", "bs6"]], () =>
-          show("bread", [[.6, .4, 1.05], [.38, .7, 1.35]], [[.3, .5, 1], [.41, .5, 1]], [["brego", "bs7"], ["brego", "bs8"], ["brego", "bs9"]], act6.sensor))); });
+      show("banished", [[.3, .6, 1.2], [.62, .5, 1.2]], [[.18, .5, 1], [.62, .5, 1]], [["brego", "bs3"], ["brego", "bs4"]], () =>
+        show("hunger", [[.5, .3, 1], [.5, .8, 1.4]], [[.5, .5, 1], [.52, .7, 1.15]], [["brego", "bs5"], ["brego", "bs6"]], () =>
+          show("bread", [[.6, .4, 1.05], [.4, .75, 1.35]], [[.3, .5, 1], [.46, .5, 1]], [["brego", "bs7"], ["brego", "bs8"], ["brego", "bs9"]], act6.sensor))); });
   },
   sensor() { scene.full = null; scene.closeup = act6.draw; Sound.thud(); UI.say([["jamie", "bs10"], ["salvanel", "bs11"], ["jamie", "bs12"], ["brego", "bs13"]], () => { scene.closeup = null; found(); set({ told: true }); UI.say([["strozzera", "bs14"], ["ciuso", "bs15"], ["gobj", "bs16"]], act6.ask); }); },
   ask() { UI.ask("jamie", "bs17", [["chGive", act6.give], ["chRun", act6.run]]); },

@@ -30,7 +30,7 @@ const act4 = {
   bread() { UI.say(G.bread ? [["baker", "pn6"]] : [["baker", "pn1"], ["baker", "pn2"], ["jamie", "pn3"], ["baker", "pn4"], ["baker", "pn5"]], () => { if (!G.bread) { found(); set({ bread: true }); } }); },
   arch() {
     if (G.angu) return UI.say([["anguana", "ng7"]]); if (!scene.eyes) { Sound.drip(); return UI.say([["jamie", "ng0"]]); }
-    Sound.magic(); UI.say([["jamie", "ng1"], ["anguana", "ng2"], ["anguana", "ng3"], ["anguana", "ng4"], ["salvanel", "ng5"], ["anguana", "ng6"]], () => { found(); set({ angu: true }); });
+    Sound.magic(); scene.closeup = nymphNear; UI.say([["jamie", "ng1"], ["anguana", "ng2"], ["anguana", "ng3"], ["anguana", "ng4"], ["salvanel", "ng5"], ["anguana", "ng6"]], () => { scene.closeup = null; found(); set({ angu: true }); });
   },
   fork() { if (!G.two) return UI.say([["salvanel", "fk1"]], () => { scene.target = { x: 446, y: 440 }; }); scene.eyes = false; go("mazzini1"); },
   // Piazza Duomo, coming from the eagle: she crosses the square and runs behind the tower.
@@ -82,8 +82,8 @@ function chasePlaces() {
   const faces = n => n.map(f => "assets/sprites/chapter-1/face-" + f + ".webp"), dog = ["front", "back", "left", "right"].flatMap(d => [1, 2, 3].map(f => "assets/sprites/chapter-1/salvanel-" + d + "-" + f + ".webp"));
   for (const p of Object.values(places)) p.also = [...p.also, ...dog, ...faces(["salvanel", "veil", "guide"])];
   places.bivio.also.push(NYMPH, ...faces(["anguana"])); places.mazzini1.also.push(...faces(["baker"]));
-  places.fiera.also.push(...["ciuso07", "gobo07", "gobo09", "gobo10"].map(n => "assets/sprites/people/" + n + ".webp"), ...faces(["gobj", "ciuso", "strozzera", "brego"]), ...["bregostana-veil", "bregostana-ears", "bregostana-revealed", "portion", "sensor"].map(n => "assets/sprites/chapter-1/" + n + ".webp"), ...["banished", "hunger", "bread"].map(n => P + "shadow-" + n + ".webp"), ...["fersina-1", "fersina-2", "fersina-3", "riverside"].map(n => P + "ride/" + n + ".webp"), ...["face-alice", "alice-tall", "jamie-tall", "sensor-placed", ...["bike-side", "bike-front", "alice-front"].flatMap(n => [1, 2, 3].map(f => n + "-" + f))].map(n => "assets/sprites/chapter-1/" + n + ".webp")); places.fiera.solids = [{ x: 477, y: 342, rx: 32, ry: 8 }, { x: 190, y: 450, rx: 150, ry: 12 }];
+  places.fiera.also.push(...["ciuso07", "gobo07", "gobo09", "gobo10"].map(n => "assets/sprites/people/" + n + ".webp"), ...faces(["gobj", "ciuso", "strozzera", "brego"]), ...["bregostana-veil", "bregostana-ears", "bregostana-revealed", "portion", "sensor"].map(n => "assets/sprites/chapter-1/" + n + ".webp"), ...["banished", "hunger", "bread"].map(n => P + "shadow-" + n + ".webp"), ...["fersina-1", "fersina-2", "fersina-3", "riverside"].map(n => P + "ride/" + n + ".webp"), ...["face-alice", "alice-phone", "jamie-phone", "bell", "bird-heron", "bird-mallards", "bird-dipper", "fish-barbel", "sensor-placed", ...["bike-side", "bike-front", "alice-front"].flatMap(n => [1, 2, 3].map(f => n + "-" + f))].map(n => "assets/sprites/chapter-1/" + n + ".webp")); places.fiera.solids = [{ x: 477, y: 342, rx: 32, ry: 8 }, { x: 190, y: 450, rx: 150, ry: 12 }];
   places.fiera.layers = [{ src: "assets/sprites/chapter-1/pot.webp", y: 344, x: 448, top: 293, w: 58, h: 53 }, TUG];
-  places.bivio.secret = (x, s) => { s.glow(697, 420, 70 + Math.sin(s.time * 2) * 4, .8); nymph(x, s, 720, 412 + Math.sin(s.time * 1.6) * 3, 3.6, 1, 1); };
+  places.bivio.secret = (x, s) => { s.glow(697, 420, 70 + Math.sin(s.time * 2) * 4, .8); nymph(x, s, 716, 456 + Math.sin(s.time * 1.6) * 3, 104); };
   return places;
 }

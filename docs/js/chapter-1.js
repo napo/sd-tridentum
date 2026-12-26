@@ -53,23 +53,22 @@ const bird = { t: -99 }, veiled = { id: "veiled", sprite: "veiled", size: 1.12, 
   tick(dt) { if (scene.shown(this)) for (const q of scene.actors) if (q.id === "teller1" || q.id === "teller2") q.dir = this.x > q.x ? "right" : "left"; // everybody looks at her
     if (G.veil && !G.sworn && !this.to && this.x > 720) this.x = 690; if (!this.to) { this.moving = false; return; } const d = this.to - this.x; this.moving = true; this.dir = d < 0 ? "left" : "right"; this.step += dt * 9; this.x += Math.sign(d) * Math.min(Math.abs(d), this.speed * dt); if (Math.abs(d) < 1) { this.to = null; this.moving = false; if (this.x < 900) this.dir = "front"; if (this.then) { const f = this.then; this.then = null; f(); } } } };
 function enter() { UI.panel = true; veiled.x = 1000; veiled.size = 1.12; veiled.speed = 95; veiled.to = 690; veiled.here = true; veiled.then = () => { UI.panel = false; scene.player.dir = "right"; UI.say([["veil", "ve1"], ["veil", "ve2"], ["showy", "ve3"], ["salvanel", "ve6"]], () => set({ veil: true })); }; }
-const jagged = (pts, seed, depth = 3) => { let l = pts, r = seed; for (let d = 0; d < depth; d++) l = l.flatMap((p, i) => { if (!i) return [p]; const o = l[i - 1], dx = p[0] - o[0], dy = p[1] - o[1]; r = (r * 9301 + 49297) % 233280; const k = (r / 233280 - .5) * .7; return [[(o[0] + p[0]) / 2 - dy * k, (o[1] + p[1]) / 2 + dx * k], p]; }); return l; };
-const CRACK = [[0, jagged([[.392, .08], [.418, .15], [.405, .23], [.43, .31]], 7)], [.3, jagged([[.41, .125], [.45, .145], [.475, .135]], 21, 2)], [.5, jagged([[.414, .175], [.385, .2], [.368, .235]], 5, 2)], [.65, jagged([[.41, .225], [.45, .245], [.47, .29]], 11, 2)]];
-function crack(x, at, w) {
-  const q = Math.max(0, Math.min(1, (scene.time - crack.t0) / 1.6)); if (q <= 0) return; x.lineCap = x.lineJoin = "round";
-  for (const [c, wd, o] of [["rgba(255,170,80,.25)", .014, 0], ["#0d0718", .0048, 0], ["rgba(225,215,250,.55)", .0011, .0028]]) for (const [from, pts] of CRACK) {
-    const n = (q - from) / (1 - from) * (pts.length - 1); if (n <= 0) continue; x.strokeStyle = c; const P = pts.map(p => at(...p));
-    for (let i = 1; i <= Math.ceil(n); i++) { const f = Math.min(1, n - i + 1), a = P[i - 1], b = P[i]; x.lineWidth = w * wd * (from ? .6 : 1) * (1.25 - i / pts.length); x.beginPath(); x.moveTo(a[0] + w * o, a[1]); x.lineTo(a[0] + (b[0] - a[0]) * f + w * o, a[1] + (b[1] - a[1]) * f); x.stroke(); }
-  }
-  const [a, b] = at(.378, .0505); scene.glow(a, b, w * .05, .9, "255,120,70"); x.fillStyle = "#ffb03a"; x.beginPath(); x.ellipse(a, b, w * .0075, w * .0065, 0, 0, 7); x.fill(); x.fillStyle = "#1a1030"; x.beginPath(); x.ellipse(a, b, w * .0024, w * .0055, 0, 0, 7); x.fill();
+// The eagle's head, close up, in a panel over the picture: four frames for the eye that opens, four for the crack. f: 0 to 7.
+const EAGLE_HEAD = "assets/sprites/chapter-1/eagle-head.webp";
+function eagleHead(x, W, H, f, show, shake = 0) {
+  const i = scene.img(EAGLE_HEAD); if (!i.complete || !i.naturalWidth || show <= 0) return; const z = Math.min(H * .66, W * .9), px = (W - z) / 2, py = H * .5 - z / 2 + (1 - show) * z * .08, n = Math.min(7, Math.floor(f)), part = (k, a) => { x.globalAlpha = show * a; x.drawImage(i, k % 4 * 400 + 14, Math.floor(k / 4) * 400 + 4, 366, 362, px + Math.sin(scene.time * 60) * shake * z * .012, py, z, z * 362 / 366); };
+  x.fillStyle = "rgba(14,8,34," + .6 * show + ")"; x.fillRect(0, 0, W, H); x.save(); x.globalAlpha = show; x.beginPath(); x.roundRect(px, py, z, z * .985, z * .03); const g = x.createRadialGradient(W / 2, py + z * .4, z * .05, W / 2, py + z * .5, z * .75); g.addColorStop(0, f >= 5 ? "#8a4a5c" : "#6a4a9c"); g.addColorStop(1, "#1a1036"); x.fillStyle = g; x.fill(); x.clip(); x.imageSmoothingEnabled = true;
+  part(n, 1); if (f > n && n < 7) part(n + 1, f - n); x.globalAlpha = 1; const e = Math.max(0, Math.min(1, (f - .6) / 2)); if (e) scene.glow(px + z * .345, py + z * .325, z * .16 * e, .45 * e * show, "255,196,70"); if (f > 6) scene.glow(px + z * .52, py + z * .62, z * .42, (f - 6) * .5 * show, "255,170,60"); x.restore();
+  x.globalAlpha = show; x.strokeStyle = "#f4c542"; x.lineWidth = Math.max(3, z * .008); x.beginPath(); x.roundRect(px, py, z, z * .985, z * .03); x.stroke(); x.globalAlpha = 1;
 }
+function crack(x, at, w, W, H) { const q = scene.time - crack.t0; eagleHead(x, W, H, 4 + Math.max(0, Math.min(3, q / .55)), Math.max(0, Math.min(1, (q + .55) / .35)), q > 0 && q < 1.8 ? 1 - q / 1.8 : 0); }
 function swear() {
   UI.say([["jamie", "sw6"], ["veil", "sw7"]], () => { scene.full = { src: P + "eagle-fountain.webp", from: [.42, .1, 1.5], to: [.41, .16, 1.65], drop: .09, secs: 3, dark: "rgb(150,130,200)", over: crack }; crack.t0 = scene.time + .6; UI.panel = true; setTimeout(() => { Sound.stone(); setTimeout(() => Sound.stone(), 700); }, 600);
     setTimeout(() => { UI.panel = false; UI.say([["jamie", "sw8"], ["salvanel", "sw9"]], () => { scene.full = null; veiled.dir = "front"; Bell.start(n => { veiled.size = 1.12 - n * .2; }, () => UI.say([["veil", "fu1"], ["jamie", "fu2"]], () => { UI.panel = true; Sound.bark(); veiled.speed = 210; veiled.to = 1030; veiled.then = () => { UI.panel = false; UI.say([["salvanel", "fu3"], ["jamie", "fu4"], ["salvanel", "fu5"]], () => { found(); set({ sworn: true }); scene.target = { x: 900, y: 490 }; }); }; })); }); }, 2600); });
 }
 function nightingale(x, s) {
-  const q = s.time - bird.t; if (!G.awake || G.sworn || (q > 1e3 && !G.veil && !(G.tale1 && G.tale2)) || q < 0) return; const f = Math.min(1, q / 1.6), e = 1 - (1 - f) ** 2, px = 860 + (512 - 860) * e, py = 90 + (207 - 90) * e + Math.sin(f * 9) * 14 * (1 - f), i = s.img("assets/sprites/chapter-1/face-bird.webp"); if (!i.complete) return;
-  x.save(); x.translate(px, py + (f < 1 ? 0 : Math.abs(Math.sin(s.time * 3)) * -1.5)); if (f < 1) x.scale(-1, 1 + Math.sin(s.time * 30) * .12); x.imageSmoothingEnabled = false; x.drawImage(i, -13, -24, 28, 28); x.restore();
+  const q = s.time - bird.t; if (!G.awake || G.sworn || (q > 1e3 && !G.veil && !(G.tale1 && G.tale2)) || q < 0) return; const f = Math.min(1, q / 1.6), e = 1 - (1 - f) ** 2, px = 860 + (512 - 860) * e, py = 90 + (207 - 90) * e + Math.sin(f * 9) * 14 * (1 - f), i = s.img("assets/sprites/chapter-1/nightingale.webp"); if (!i.complete || !i.naturalWidth) return;
+  const sing = f === 1 && (q < 9 || Math.sin(s.time * .7) > .55), k = Math.floor(s.time * (f < 1 ? 13 : sing ? 7 : 1.1)), row = f < 1 ? 0 : sing ? 2 : 1, col = sing ? [0, 1, 2, 3, 2, 1][k % 6] : f < 1 ? k % 4 : [0, 0, 1, 0, 3, 0, 2][k % 7]; x.imageSmoothingEnabled = true; x.drawImage(i, col * 160, row * 160, 160, 160, px - 24, py - (f < 1 ? 28 : 40), 48, 48);
   if (f === 1 && q < 9) { x.fillStyle = "#fff3b8"; x.font = "700 15px system-ui, sans-serif"; for (let k = 0; k < 3; k++) { const u = (s.time * .6 + k / 3) % 1; x.globalAlpha = 1 - u; x.fillText("♪", px - 14 - u * 26 + Math.sin(u * 8 + k) * 5, py - 22 - u * 34); } x.globalAlpha = 1; }
 }
 // Double view: Jamie's eyes or the Salvanèl's eyes.
@@ -122,7 +121,7 @@ const act = {
   eagle() {
     if (G.awake) return UI.say([["jamie", G.sworn ? "a4" : "a5"]]);
     if (G.spirits && !scene.eyes) return UI.say([["jamie", "x5"]]);
-    if (G.spirits) { let open = 0; scene.full = { src: P + "eagle-fountain.webp", from: [.44, .5, 1], to: [.4, .1, 1.7], drop: .09, secs: 5, dark: "rgb(84,72,170)", over: (x, at, w) => { open = Math.min(1, open + .006); if (open < .55) return; const [a, b] = at(.378, .0505), k = (open - .55) / .45; scene.glow(a, b, w * .05 * k, .8 * k, "255,196,70"); x.fillStyle = "#ffd75e"; x.beginPath(); x.ellipse(a, b, w * .0075, w * .0065 * k, 0, 0, 7); x.fill(); x.fillStyle = "#1a1030"; x.beginPath(); x.ellipse(a, b, w * .0024, w * .0055 * k, 0, 0, 7); x.fill(); } };
+    if (G.spirits) { const t0 = scene.time; scene.full = { src: P + "eagle-fountain.webp", from: [.44, .5, 1], to: [.4, .1, 1.7], drop: .09, secs: 3, dark: "rgb(84,72,170)", over: (x, at, w, W, H) => { const q = scene.time - t0; eagleHead(x, W, H, Math.max(0, Math.min(3, (q - 3.2) / .5)), Math.min(1, (q - 2.2) / .5)); } };
       Sound.stone(); return UI.say([["jamie", "q4"], ["salvanel", "q5"], ["jamie", "q6"]], () => { scene.full = null; look(false); UI.say([["jamie", "q7"]], () => set({ awake: true })); }); }
     scene.full = { src: P + "eagle-fountain.webp", from: [.44, .78, 1], to: [.44, .2, 1.05], secs: 6 }; UI.say([["jamie", "a1"], ["jamie", "a2"], ["jamie", "a3"]], () => { scene.full = null; if (!G.eagle) { found(); set({ eagle: true }); } }); }, neptune() {
     if (!G.glow || G.spirits) return guide("neptune"); if (!scene.eyes) return UI.say([["jamie", "x0"]]);
@@ -250,26 +249,25 @@ const actors = [
 ];
 // Real Anguane in the Neptune fountain: only the Salvanèl's eyes see them.
 // She looks to the left; flip turns her round.
-const NYMPH = "assets/sprites/chapter-1/anguana.webp", NYMPH2 = "assets/sprites/chapter-1/anguana-2.webp";
-// Drawn in thin strips, so that hair and dress float like water. turn: 1 looks left, -1 right, in between she is turning round.
-function nymph(x, s, px, py, u, turn, i) {
-  const second = i % 2 === 0 && i > 1, p = s.img(second ? NYMPH2 : NYMPH); if (!p.complete || !p.naturalWidth) return; const H = (second ? 21.5 : 23) * u, W = H * p.naturalWidth / p.naturalHeight, N = 40, T = s.time;
-  const sx = Math.sign(turn || 1) * Math.max(.22, Math.abs(turn)), spin = 1 - Math.abs(sx); x.save(); x.translate(px, py + 11 * u); x.rotate(Math.sin(T * 1.7 + i * 1.7) * .06 * Math.sign(sx)); x.scale(sx, 1); x.imageSmoothingEnabled = true;
-  const o = nymph.sheet = nymph.sheet || document.createElement("canvas"), R = 2.5, cw = Math.ceil(W * 1.7 * R), ch = Math.ceil(H * R); if (o.width < cw || o.height < ch) { o.width = Math.max(o.width, cw); o.height = Math.max(o.height, ch); } const g = o.getContext("2d"); g.clearRect(0, 0, o.width, o.height);
-  for (let n = 0; n < N; n++) { const y0 = Math.round(n / N * ch), y1 = Math.round((n + 1) / N * ch), v = n / N, low = Math.max(0, v - .35), sway = Math.sin(T * 2.6 - v * 4.5 + i * 1.3) * W * .11 * low + Math.sin(T * 1.3 + i) * W * .05 * v, wide = 1 + low * (.10 * Math.sin(T * 2.1 + i) + spin * .5); g.drawImage(p, 0, y0 / ch * p.naturalHeight, p.naturalWidth, (y1 - y0) / ch * p.naturalHeight, (W * .85 - W * .52 * wide + sway) * R, y0, W * wide * R, y1 - y0); } // whole rows, so no seams show
-  x.drawImage(o, 0, 0, cw, ch, -W * .85, -H, cw / R, ch / R);
-  x.restore();
+const NYMPH = "assets/sprites/chapter-1/anguana-archway.webp", DANCE = "assets/sprites/chapter-1/anguana-dance.webp";
+// Drawn in whole rows on a spare canvas, so that hair and dress float like water. h: her height; feet at px, py.
+function nymph(x, s, px, py, h) {
+  const p = s.img(NYMPH); if (!p.complete || !p.naturalWidth) return; const T = s.time, W = h * p.naturalWidth / p.naturalHeight, R = s.k, cw = Math.ceil(W * 1.3 * R), ch = Math.ceil(h * R), N = 48, o = nymph.sheet = nymph.sheet || document.createElement("canvas"); if (o.width < cw || o.height < ch) { o.width = Math.max(o.width, cw); o.height = Math.max(o.height, ch); } const g = o.getContext("2d"); g.clearRect(0, 0, o.width, o.height);
+  for (let n = 0; n < N; n++) { const y0 = Math.round(n / N * ch), y1 = Math.round((n + 1) / N * ch), v = n / N, low = Math.max(0, v - .4), sway = Math.sin(T * 2.2 - v * 5) * W * .07 * low + Math.sin(T * 1.1) * W * .012 * v; g.drawImage(p, 0, y0 / ch * p.naturalHeight, p.naturalWidth, (y1 - y0) / ch * p.naturalHeight, (W * .15 + sway) * R, y0, W * R, y1 - y0); }
+  x.imageSmoothingEnabled = true; x.drawImage(o, 0, 0, cw, ch, px - W * .65, py - h, cw / R, ch / R);
 }
+// She fills the screen while she speaks.
+function nymphNear(x, vw, vh) { x.fillStyle = "rgba(16,10,52,.66)"; x.fillRect(0, 0, vw, vh); const h = Math.min(vh * .7, vw * 1.15), cx = vw / 2, y = vh * .97 + Math.sin(scene.time * 1.5) * 4; scene.glow(cx, y - h * .55, h * .75, .55); nymph(x, scene, cx, y, h); x.fillStyle = "#e6fbff"; for (let n = 0; n < 22; n++) { const q = (scene.time * .22 + n * .618) % 1; x.globalAlpha = Math.sin(q * Math.PI) * .8; x.fillRect(cx + Math.sin(n * 2.4) * h * .5, y - q * h, 2.5, 2.5); } x.globalAlpha = 1; }
 // The round dance: five Anguane circle the Neptune on the water of the basin, one after another, holding a ribbon of water. Now and then one twirls.
 const RING = { x: 285, y: 318, rx: 176, ry: 25, n: 5 };
 function anguane(x, s) {
   const T = s.time, at = w => [RING.x + Math.cos(w) * RING.rx, RING.y + Math.sin(w) * RING.ry], near = w => .5 + Math.sin(w) * .5, turn0 = T * .34, veil = (w, px) => near(w) < .4 && Math.abs(px - RING.x) < 95 ? .12 : 1; // behind the fountain
-  const ribbon = front => { for (let q = 0; q < 150; q++) { const w = q / 150 * Math.PI * 2, d = near(w); if ((d > .5) !== front) continue; const [a, b] = at(w), z = (1.2 + d * 1.6) * (1 + .3 * Math.sin(q * 1.9 + T * 5)); x.globalAlpha = (.25 + d * .6) * veil(w, a); x.fillStyle = q % 4 ? "#8fdcff" : "#f2fdff"; x.fillRect(a - z / 2, b - (12 + d * 14) + Math.sin(w * RING.n * 2 - turn0 * RING.n * 2 + T * 1.5) * (3 + d * 5), z, z); } x.globalAlpha = 1; };
+  const ribbon = front => { for (let q = 0; q < 150; q++) { const w = q / 150 * Math.PI * 2, d = near(w); if ((d > .5) !== front) continue; const [a, b] = at(w), z = (1.2 + d * 1.6) * (1 + .3 * Math.sin(q * 1.9 + T * 5)); x.globalAlpha = (.25 + d * .6) * veil(w, a); x.fillStyle = q % 4 ? "#8fdcff" : "#f2fdff"; x.fillRect(a - z / 2, b - 19.5 * (2.1 + d * .95) + Math.cos((w - turn0) * RING.n) * -(4 + d * 4) + 4, z, z); } x.globalAlpha = 1; };
   const list = Array.from({ length: RING.n }, (_, i) => { const w = turn0 + i / RING.n * Math.PI * 2, [a, b] = at(w); return { i, w, a, b, d: near(w) }; }).sort((p, q) => p.d - q.d);
   const one = o => {
-    const u = 2.1 + o.d * .95, k = (T * .17 + o.i * .2) % 1, twirl = k < .2 ? k / .2 * Math.PI * 2 : 0, face = Math.max(-1, Math.min(1, Math.sin(o.w) * 5)), hop = Math.abs(Math.sin(T * 2.2 + o.i * 1.26)) * 3.5 * u / 2.7, al = veil(o.w, o.a);
+    const u = 2.1 + o.d * .95, hop = Math.abs(Math.sin(T * 2.2 + o.i * 1.26)) * 3.5 * u / 2.7, al = veil(o.w, o.a), across = Math.sin(o.w), side = Math.abs(across) > .5, i = s.img(DANCE), f = Math.floor(T * 2.8 + o.i) % 4; // from the side where she crosses the view, from the front where she comes and goes
     x.globalAlpha = .55 * al * (.4 + o.d * .6); x.strokeStyle = "#c9f4ff"; x.lineWidth = 1.3; for (let n = 0; n < 2; n++) { const q = (T * .7 + n / 2 + o.i * .3) % 1; x.globalAlpha = (1 - q) * .6 * al; x.beginPath(); x.ellipse(o.a, o.b + 1, (6 + q * 20) * u / 2.7, (2 + q * 5) * u / 2.7, 0, 0, 7); x.stroke(); }
-    x.globalAlpha = 1; s.glow(o.a, o.b - 9 * u, 21 * u, (.25 + o.d * .4) * al); x.globalAlpha = (.5 + o.d * .48) * al; nymph(x, s, o.a, o.b - 11 * u - hop, u, face * Math.cos(twirl), o.i); // on the near side they go to the left
+    x.globalAlpha = 1; s.glow(o.a, o.b - 9 * u, 21 * u, (.25 + o.d * .4) * al); x.globalAlpha = (.5 + o.d * .48) * al; if (i.complete && i.naturalWidth) { const h = 31 * u; x.save(); x.translate(o.a, o.b - hop); if (side && across < 0) x.scale(-1, 1); x.imageSmoothingEnabled = true; x.drawImage(i, f * 260, side ? 260 : 0, 260, 260, -h / 2, -h * .93, h, h); x.restore(); } // on the near side they go to the left
     x.fillStyle = "#e6fbff"; for (let n = 0; n < 5; n++) { const q = (T * .8 + n / 5 + o.i * .17) % 1; x.globalAlpha = (1 - q) * .8 * al; x.fillRect(o.a + Math.sin(n * 2.4 + o.i) * 9 * u, o.b - 3 * u - q * 14 * u, 2, 2); } x.globalAlpha = 1;
   };
   list.filter(o => o.d <= .5).forEach(one); ribbon(false); list.filter(o => o.d > .5).forEach(one); ribbon(true);
@@ -382,7 +380,7 @@ PIAZZA.actors.push(runner, way("right", [934, 454], [930, 404], () => go("gariba
 PLACES.eagle.secret = (x, s) => { s.glow(517, 390, 60, .3); if (G.spirits) s.glow(514, 222, 16 + Math.sin(s.time * 3) * 3, .9, "255,200,80"); };
 for (const a of PLACES.eagle.actors) if (["c30", "p14", "c19", "p27", "mother"].includes(a.sprite)) a.hidden = () => G.awake && !G.sworn; // keep the stage clear
 for (const n of ["geremia", "eagle", "duomo"]) PLACES[n].also = [...PLACES[n].also, "assets/sprites/chapter-1/face-salvanel.webp", ...["front", "back", "left", "right"].flatMap(d => [1, 2, 3].map(f => "assets/sprites/chapter-1/salvanel-" + d + "-" + f + ".webp"))];
-const EAGLE_TOP = { x: 252, y: 330 }; PLACES.eagle.also.push(P + "eagle-fountain.webp", ...["showy", "child", "bird", "veil"].map(n => "assets/sprites/chapter-1/face-" + n + ".webp")); PLACES.duomo.also.push(P + "portella-door.webp", "assets/sprites/chapter-1/bowl.webp", NYMPH, NYMPH2);
+const EAGLE_TOP = { x: 252, y: 330 }; PLACES.eagle.also.push(P + "eagle-fountain.webp", EAGLE_HEAD, "assets/sprites/chapter-1/nightingale.webp", "assets/sprites/chapter-1/bell.webp", ...["showy", "child", "bird", "veil"].map(n => "assets/sprites/chapter-1/face-" + n + ".webp")); PLACES.duomo.also.push(P + "portella-door.webp", "assets/sprites/chapter-1/bowl.webp", DANCE);
 function go(place, caption, start) {
   const to = PLACES[place], first = place === "duomo" && !G.square;
   UI.panel = false; scene.go(to, start || to.start, caption && t(caption), () => { G.place = place; if (!G.been.includes(place)) G.been.push(place); if (place === "duomo") G.square = true; hud(); Sound.music(MUSIC[place] || "water"); if (place === "platform") { Sound.train(); setTimeout(() => Sound.chime(), 2600); } }).then(() => {

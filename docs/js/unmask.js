@@ -45,7 +45,7 @@ const Unmask = {
   },
   icon(x, id, cx, cy) {
     if (id === "polenta") { const i = scene.img("assets/sprites/chapter-1/portion.webp"); if (i.complete && i.naturalWidth) { x.imageSmoothingEnabled = false; x.drawImage(i, cx - 17, cy - 13, 34, 25); x.imageSmoothingEnabled = true; } return; }
-    if (id === "bell") { x.fillStyle = "#e8b62f"; x.strokeStyle = "#5b3d0c"; x.lineWidth = 2; x.beginPath(); x.arc(cx, cy, 11, 0, 7); x.fill(); x.stroke(); x.beginPath(); x.moveTo(cx - 8, cy + 3); x.lineTo(cx + 8, cy + 3); x.stroke(); x.fillStyle = "#5b3d0c"; x.beginPath(); x.arc(cx, cy + 6, 2, 0, 7); x.fill(); return; }
+    if (id === "bell") { const i = scene.img("assets/sprites/chapter-1/bell.webp"); if (i.complete && i.naturalWidth) { x.imageSmoothingEnabled = true; x.drawImage(i, 0, 0, 240, 240, cx - 23, cy - 25, 46, 46); } return; }
     x.fillStyle = "#3b3648"; x.strokeStyle = "#0c0a14"; x.lineWidth = 2; x.beginPath(); x.roundRect(cx - 9, cy - 13, 18, 26, 3); x.fill(); x.stroke(); x.fillStyle = "#8fd8ff"; x.fillRect(cx - 6, cy - 9, 12, 16); x.fillStyle = "#fff"; x.beginPath(); x.arc(cx, cy - 1, 4, 0, 7); x.fill();
   }
 };
