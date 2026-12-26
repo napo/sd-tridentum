@@ -1,0 +1,69 @@
+# Image sources
+
+Where each background comes from. An image can be released under CC-BY-4.0
+only when its starting photo is ours or openly licensed.
+
+- **Ours**: redrawn from a photo taken by the author.
+- **Google**: redrawn from Google Street View or Google Maps. Provisional, not
+  covered by CC-BY-4.0, to be redrawn from our own photos before version 1.0.
+- **To confirm**: starting photo not recorded yet.
+
+## Ready
+
+| Image | Source |
+|---|---|
+| `piazza-duomo.webp`, `duomo-fountain.webp` | Ours |
+| `duomo-stall.webp` | Ours, drawn in code |
+
+## To photograph again
+
+Landscape, eye level, middle of the street, no recognisable faces or number
+plates. Keep the same viewpoint, so the characters' paths still fit.
+
+### Walk from Piazza Duomo to Piazza Fiera (Google)
+
+- [ ] 01 Piazza Duomo from above
+- [ ] 02 Via Garibaldi
+- [ ] 03 Via Garibaldi, the small square
+- [ ] 04 Via San Vigilio
+- [ ] 05 Via San Vigilio, the crossing
+- [ ] 06 Via San Vigilio, further on
+- [ ] 07 Via Mazzini
+- [ ] 08 Via Mazzini, the ice cream shop (also `via-mazzini.webp`)
+- [ ] 09 Via Mazzini, towards the tower
+- [ ] 10 Via Mazzini, the tables
+- [ ] 11 Piazza Fiera (also `piazza-fiera.webp`)
+- [ ] 12 Piazza Fiera, the bus stop
+
+### Walk back, from Piazza Fiera to Piazza Duomo (Google)
+
+- [ ] 01 The tower
+- [ ] 02 Via Mazzini, by the walls
+- [ ] 03 Via Mazzini, behind the walls
+- [ ] 04 Via Mazzini, the herbalist
+- [ ] 05 Via Mazzini, the bakery
+- [ ] 06 Via Mazzini, the ice cream shop
+- [ ] 07 Via San Vigilio, start
+- [ ] 08 Via San Vigilio, the red shop window
+- [ ] 09 Via San Vigilio, the bookshop
+- [ ] 10 Via San Vigilio, the bell tower
+- [ ] 11 Piazza Duomo from above
+
+The two views from above need another source: a photo from a tower, an open
+aerial image, or a drawing of our own.
+
+### Other places (Google)
+
+- [ ] Fersina: `fersina.webp` and the Fersina prototypes
+- [ ] Mesiano: the Mesiano prototypes
+- [ ] Railway station: `station-hall-kiosk.webp`
+
+## To confirm
+
+- [ ] `san-vigilio-08.webp`
+- [ ] `palazzo-fugger-galasso.webp`, `palazzo-fugger-galasso-atrio.webp`
+- [ ] `muse-exterior.webp`, `muse-interior.webp`
+- [ ] `torre-verde.webp`, `torre-verde-door.webp`
+- [ ] Eagle Fountain: `duomo-eagle.webp` and its close-up in the vertical slice
+- [ ] Piazza Dante and Via Belenzani in the prototypes
+- [ ] Nova Trento: `prologue-nova-trento.webp`, `prologue-bench-grandmother.webp`
