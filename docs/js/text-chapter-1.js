@@ -13,7 +13,7 @@ const TEXT = {
   oCoin: ["Trova un fiorino per il latte", "Earn a fiorino for the milk"], oMilk: ["Compra il latte al banco", "Buy milk at the stall"],
   oPortella: ["Porta tutto alla portella, dietro la fontana", "Take it to the portella, behind the fountain"],
   // names
-  jamie: ["Jamie", "Jamie"], lady: ["Signora", "Old lady"], tourist: ["Turista", "Tourist"], seller: ["Venditrice", "Stall keeper"], dog: ["Cagnolino", "Little dog"],
+  jamie: ["Jamie", "Jamie"], lady: ["Signora", "Old lady"], traveller: ["Turista", "Tourist"], officer: ["Vigile", "Traffic officer"], seller: ["Venditrice", "Stall keeper"], dog: ["Cagnolino", "Little dog"],
   // opening
   grandma: ["Nonna", "Grandma"], skip: ["Salta", "Skip"], oOpening: ["Nova Trento, Brasile", "Nova Trento, Brazil"], oFlight: ["In volo verso l'Italia", "Flying to Italy"], oTrain: ["Verso Trento", "On the way to Trento"],
   i1: ["Orsola non era una strega. Ascoltava l'acqua.", "Orsola was not a witch. She listened to the water."],
@@ -34,11 +34,11 @@ const TEXT = {
   w5: ["Ce n'è una là dietro, oltre il Nettuno.", "There is one back there, past the Neptune."],
   // tourist: the first line stays in Portuguese on purpose
   t1: ["Moço, onde fica a estação?", "Moço, onde fica a estação?"],
-  t2: ["Um brasileiro! Eu sou de Nova Trento!", "Um brasileiro! Eu sou de Nova Trento!"],
+  t2: ["Uma brasileira! Eu sou de Nova Trento!", "Uma brasileira! Eu sou de Nova Trento!"],
   t3: ["Finalmente! Da dove passo per la stazione?", "At last! Which way to the station?"],
   tA: ["Via Belenzani, poi a sinistra", "Via Belenzani, then left"], tB: ["Via Garibaldi, sempre dritto", "Via Garibaldi, straight on"], tC: ["Via Mazzini, fino in fondo", "Via Mazzini, to the end"],
-  tOk: ["Obrigado! Prendi due fiorini, compatriota.", "Obrigado! Take two fiorini, my friend."],
-  tGo: ["Obrigado! Corro, ho il treno!", "Obrigado! I must run, I have a train!"],
+  tOk: ["Obrigada! Prendi due fiorini, compatriota.", "Obrigada! Take two fiorini, my friend."],
+  tGo: ["Obrigada! Corro, ho il treno!", "Obrigada! I must run, I have a train!"],
   tBack: ["Ho girato in tondo... era Via Belenzani, vero?", "I went in circles... it was Via Belenzani, right?"],
   tSorry: ["Desculpa! Sì, poi a sinistra.", "Desculpa! Yes, then left."],
   tOne: ["Un fiorino, dai. Almeno mi hai fatto ridere.", "One fiorino, then. At least you made me laugh."],
@@ -48,6 +48,14 @@ const TEXT = {
   s2: ["È per una portella? Allora il pane lo offro io.", "Is it for a portella? Then the bread is on me."],
   s3: ["Ormai non lo fa più nessuno.", "Nobody does it any more."],
   s4: ["Attento a non rovesciarlo!", "Careful not to spill it!"],
+  // officer: one hint for each objective
+  h1: ["Quelle impronte? Guardi pure, ma non le calpesti.", "Those prints? Have a look, but do not step on them."],
+  h2: ["La signora con la spesa ha visto tutto.", "The lady with the shopping bag saw everything."],
+  h3: ["C'è una turista che cerca la stazione. Le dia una mano.", "There is a tourist looking for the station. Give her a hand."],
+  h4: ["Il latte? Al banco a strisce, qui a destra.", "Milk? At the striped stall, over on the right."],
+  h5: ["La portella? Dietro il Nettuno, a sinistra.", "The portella? Behind the Neptune, on the left."],
+  bShowy: ["Che serata, tesoro!", "What a night, darling!"], bDogman: ["Buono, Argo!", "Easy, Argo!"], bMother: ["Shh... dorme.", "Shh... sleeping."],
+  bBoy: ["Io tifo per i Ciusi!", "I cheer for the Ciusi!"], bGirl: ["E io per i Gobj!", "And I for the Gobj!"], bBoy2: ["Dov'è la polenta?", "Where is the polenta?"],
   // portella and dog
   e1: ["Una portella negli scuri. Vuota.", "A small opening in the shutter. Empty."],
   e2: ["Non posso bussare a mani vuote.", "I cannot knock with empty hands."],

@@ -39,9 +39,9 @@ const act = {
   prints() { scene.closeup = drawPrint; const first = !G.prints; UI.say(first ? [["jamie", "p1"], ["jamie", "p2"], ["jamie", "p3"]] : [["jamie", "p4"]], () => { scene.closeup = null; if (first) { found(); set({ prints: true }); } }); },
   witness() { UI.say(G.witness ? [["lady", "w5"]] : [["lady", "w1"], ["lady", "w2"], ["lady", "w3"], ["jamie", "w4"], ["lady", "w5"]], () => { if (!G.witness) { found(); set({ witness: true }); } }); },
   tourist() {
-    if (G.tourist === 3) return UI.say([["tourist", "tBack"], ["jamie", "tSorry"], ["tourist", "tOne"]], () => { pay(1); set({ tourist: 1 }); });
-    const ask = () => UI.ask("tourist", "t3", [["tB", wrong], ["tA", right], ["tC", wrong]]), wrong = () => UI.say([["tourist", "tGo"]], () => set({ tourist: 2 })), right = () => UI.say([["tourist", "tOk"]], () => { pay(2); set({ tourist: 1 }); });
-    UI.say([["tourist", "t1"], ["jamie", "t2"]], ask);
+    if (G.tourist === 3) return UI.say([["traveller", "tBack"], ["jamie", "tSorry"], ["traveller", "tOne"]], () => { pay(1); set({ tourist: 1 }); });
+    const ask = () => UI.ask("traveller", "t3", [["tB", wrong], ["tA", right], ["tC", wrong]]), wrong = () => UI.say([["traveller", "tGo"]], () => set({ tourist: 2 })), right = () => UI.say([["traveller", "tOk"]], () => { pay(2); set({ tourist: 1 }); });
+    UI.say([["traveller", "t1"], ["jamie", "t2"]], ask);
   },
   seller() {
     if (G.milk) return UI.say([["seller", "s4"]]);
@@ -53,6 +53,7 @@ const act = {
     scene.full = "assets/plates/portella.webp"; UI.say([["jamie", "e3"], ["dog", "d3"]], () => { set({ end: true }); panel("end"); });
   },
   dog() { UI.say([["dog", "d1"], ["jamie", "d2"], ["dog", "d3"]]); },
+  officer() { UI.say([["officer", { oPrints: "h1", oWitness: "h2", oCoin: "h3", oMilk: "h4", oPortella: "h5" }[goal()]]]); },
   eagle() { UI.say([["jamie", "a1"]]); }, neptune() { UI.say([["jamie", "n1"]]); }
 };
 
@@ -79,10 +80,26 @@ function drawPrint(x, vw, vh) { const w = 170, h = 210, a = vw / 2 - w / 2, b = 
 const P = "assets/plates/", wander = (a, dt) => { a.wait = (a.wait || 0) - dt; if (a.wait <= 0) { a.wait = 2 + Math.random() * 4; a.dir = ["front", "left", "right"][Math.floor(Math.random() * 3)]; } };
 const gone = { x: 806, y: 392 }, home = { x: 690, y: 402 };
 const barkNear = (a, k, r = 170) => { a.b = (a.b || 1 + Math.random() * 3) - scene.dtBark; if (a.b <= 0) { a.b = 7 + Math.random() * 4; if (Math.hypot(scene.player.x - a.x, scene.player.y - a.y) < r) scene.bark(a, { toString: () => t(k) }); } };
+// Citizens strolling: they follow their points back and forth, resting at each end.
+function stroll(sprite, size, speed, pts, bark, start = 0) {
+  return { id: sprite, sprite, size, x: pts[0][0], y: pts[0][1], step: 0, n: 1, way: 1, rest: start, tick(dt) {
+    if (UI.busy()) { this.moving = false; return; } if ((this.rest -= dt) > 0) { this.moving = false; return; }
+    const [tx, ty] = pts[this.n], dx = tx - this.x, dy = ty - this.y, d = Math.hypot(dx, dy), v = speed * (.6 + scene.scale(this.y) / 160) * dt;
+    if (d <= v) { this.x = tx; this.y = ty; if (this.n === 0 || this.n === pts.length - 1) { this.way *= -1; this.rest = 2 + Math.random() * 6; } this.n = Math.max(0, Math.min(pts.length - 1, this.n + this.way)); this.moving = false; return; }
+    this.x += dx / d * v; this.y += dy / d * v; this.moving = true; this.step += dt * speed / 9; this.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? "left" : "right") : (dy < 0 ? "back" : "front"); if (bark) barkNear(this, bark, 150);
+  } };
+}
 const actors = [
+  stroll("showy", 1.04, 46, [[800, 396], [660, 374], [560, 368]], "bShowy"),
+  stroll("dogman", 1.02, 62, [[1010, 503], [700, 500], [560, 462], [330, 470], [-60, 500]], "bDogman", 3),
+  stroll("mother", 1, 54, [[-60, 478], [180, 470], [420, 456], [560, 420], [640, 380]], "bMother", 1),
+  stroll("boy1", .8, 96, [[1000, 440], [760, 470], [520, 504], [-50, 508]], "bBoy", 6),
+  stroll("girl2", .8, 96, [[1040, 446], [800, 478], [560, 510], [-10, 511]], "bGirl", 6),
+  stroll("boy2", .86, 58, [[600, 372], [560, 410], [590, 470], [760, 500], [1000, 506]], "bBoy2", 9),
+  { id: "officer", x: 742, y: 412, sprite: "officer", face: true, use: act.officer, tick(dt) { if (!UI.busy()) wander(this, dt); } },
   { id: "prints", x: 610, y: 448, tall: 14, wide: 230, reach: 70, mark: [728, 418], use: act.prints, hidden: () => false },
   { id: "witness", x: 452, y: 486, sprite: "lady", size: .92, face: true, use: act.witness, tick(dt) { if (!UI.busy()) wander(this, dt); if (!G.witness) barkNear(this, "bWitness"); } },
-  { id: "tourist", ...home, sprite: "tourist", face: true, step: 0, get use() { return G.tourist === 0 || G.tourist === 3 ? act.tourist : null; }, hidden() { return (G.tourist === 1 || G.tourist === 2) && this.away; },
+  { id: "tourist", ...home, sprite: "traveller", face: true, step: 0, get use() { return G.tourist === 0 || G.tourist === 3 ? act.tourist : null; }, hidden() { return (G.tourist === 1 || G.tourist === 2) && this.away; },
     tick(dt) {
       const leaving = G.tourist === 1 || G.tourist === 2, to = leaving ? gone : home; if (this.away === undefined) { this.away = G.tourist === 1; if (this.away) Object.assign(this, gone); }
       if (G.tourist === 2 && this.away) { this.lost = (this.lost || 9) - dt; if (this.lost <= 0) { this.lost = 0; G.tourist = 3; hud(); save(); } }
@@ -98,7 +115,7 @@ const actors = [
   { id: "neptune", x: 285, y: 440, box: [225, 120, 385, 300], mark: [300, 120], stand: [285, 452], reach: 44, use: act.neptune }
 ];
 const PIAZZA = {
-  plate: P + "piazza-duomo-large.webp", zoom: 1.25, also: [P + "portella.webp", ...OPENING.map(o => o.src), ...["jamie", "grandma", "lady", "tourist", "seller", "dog"].map(n => "assets/sprites/chapter-1/face-" + n + ".webp")], player: { x: G.x, y: G.y }, actors, under,
+  plate: P + "piazza-duomo-large.webp", zoom: 1.25, also: [P + "portella.webp", ...OPENING.map(o => o.src), ...["jamie", "grandma", "lady", "traveller", "officer", "seller", "dog"].map(n => "assets/sprites/chapter-1/face-" + n + ".webp")], player: { x: G.x, y: G.y }, actors, under,
   scale: y => 40 + (Math.max(355, y) - 355) / 150 * 62,
   strip: x => [x < 700 ? 362 : x < 790 ? 380 : 392, 512],
   solids: [{ x: 272, y: 405, rx: 256, ry: 37 }, { x: 812, y: 418, rx: 32, ry: 11 }, { x: 893, y: 464, rx: 66, ry: 16 }],
@@ -107,9 +124,10 @@ const PIAZZA = {
 let scene = null;
 
 // ---- interface
+const goal = () => !G.prints ? "oPrints" : !G.witness ? "oWitness" : G.milk ? "oPortella" : G.coins ? "oMilk" : "oCoin";
 function hud() {
   document.documentElement.lang = G.lang ? "en" : "it"; document.title = "SD Tridentum — " + t("title");
-  $("goal").textContent = t(opening >= 0 ? OPENING[opening].title : !G.prints ? "oPrints" : !G.witness ? "oWitness" : G.milk ? "oPortella" : G.coins ? "oMilk" : "oCoin"); $("coins").textContent = G.coins; $("skip").textContent = t("skip");
+  $("goal").textContent = t(opening >= 0 ? OPENING[opening].title : goal()); $("coins").textContent = G.coins; $("skip").textContent = t("skip");
   $("lang").textContent = G.lang ? "IT" : "EN"; $("sound").textContent = G.mute ? "🔇" : "🔊"; $("sound").setAttribute("aria-label", t("mute")); $("book").setAttribute("aria-label", t("notebook")); $("more").setAttribute("aria-label", t("next")); $("full").setAttribute("aria-label", t("full"));
 }
 const SRC = { ave: ["Le bregostane e l Conzil de Trent, Wikisource", "https://wikisource.org/wiki/Le_bregostane_e_l_Conzil_de_Trent"], viv: ["Visit Trentino, Salvan, Vivane e Bregostane", "https://www.visittrentino.info/it/articoli/dolomiti/leggende-salvan-vivane-bregostane"] };

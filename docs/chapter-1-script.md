@@ -53,7 +53,8 @@ shows up when Jamie carries the milk.
   *(clue 1)*
 - **Old lady** (she returns in scenes 3 and 4) - IT: Ho visto una donna d'acqua vicino alla fontana. Bellissima. E di fretta.
   EN: I saw a woman of water by the fountain. Beautiful. And in a hurry.
-- **Brazilian tourist** - IT: Moço, onde fica a estação? Finalmente uno che mi capisce!
+- **Traffic officer** - gives one hint for each objective.
+- **Brazilian tourist, a woman with a small dog** - IT: Moço, onde fica a estação? Finalmente uno che mi capisce!
   EN: Moço, onde fica a estação? At last, someone who understands me!
 
 ## Scene 2 - The portella [L4, L5; its place in the city is INV]
