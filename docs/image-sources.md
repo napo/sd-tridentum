@@ -64,6 +64,9 @@ aerial image, or a drawing of our own.
 - [ ] `palazzo-fugger-galasso.webp`, `palazzo-fugger-galasso-atrio.webp`
 - [ ] `muse-exterior.webp`, `muse-interior.webp`
 - [ ] `torre-verde.webp`, `torre-verde-door.webp`
-- [ ] Eagle Fountain: `duomo-eagle.webp` and its close-up in the vertical slice
+- [ ] Eagle Fountain: `duomo-eagle.webp`, `eagle-fountain.webp`
+- [ ] Arrival: `arrival-platform.webp`, `arrival-hall.webp`,
+  `arrival-exterior.webp`, `arrival-from-above.webp`, `arrival-piazza-dante.webp`
+- [ ] Map of the train journey: `opening-train-map.webp`
 - [ ] Piazza Dante and Via Belenzani in the prototypes
 - [ ] Nova Trento: `prologue-nova-trento.webp`, `prologue-bench-grandmother.webp`

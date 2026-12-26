@@ -2,18 +2,24 @@
 // World units are those of the plate (960x540). The scene fills the screen and the camera follows the player.
 class Scene {
   constructor(canvas, def, ui) {
-    this.c = canvas; this.x = canvas.getContext("2d"); this.def = def; this.ui = ui; this.W = 960; this.H = 540;
+    this.c = canvas; this.x = canvas.getContext("2d"); this.def = def; this.ui = ui; this.W = def.width || 960; this.H = 540; this.fade = 0; this.caption = "";
     this.player = { ...def.player, dir: "front", step: 0, moving: false }; this.actors = def.actors; this.keys = {}; this.target = null; this.held = false;
     this.time = 0; this.last = 0; this.cam = null; this.camY = 0; this.vw = this.W; this.vh = this.H; this.barks = []; this.closeup = null; this.full = null; this.images = {}; this.tints = {};
-    this.input(); this.ready = this.preload(); this.resize(); addEventListener("resize", () => this.resize());
+    this.input(); this.ready = this.preload(def); this.resize(); addEventListener("resize", () => this.resize());
     const loop = now => { const dt = Math.min(.05, (now - this.last) / 1000 || 0); this.last = now; this.time += dt; this.update(dt); this.draw(); requestAnimationFrame(loop); };
     requestAnimationFrame(loop);
   }
   img(src) { if (!this.images[src]) { const i = new Image(); i.src = src; this.images[src] = i; } return this.images[src]; }
+  // Change place: dark, optional caption, wait for the pictures, light again.
+  async go(def, player, caption, ready) {
+    this.moving = true; this.target = null; this.keys = {}; this.held = false; this.barks = []; const wait = ms => new Promise(ok => setTimeout(ok, ms)), to = async v => { while (this.fade !== v) { this.fade = v ? Math.min(1, this.fade + .08) : Math.max(0, this.fade - .08); await wait(25); } };
+    await to(1); this.caption = caption || ""; await Promise.all([this.preload(def), wait(caption ? 1900 : 150)]);
+    this.caption = ""; this.full = null; this.def = def; this.W = def.width || 960; this.actors = def.actors; this.tints = {}; this.player = { dir: "front", step: 0, moving: false, ...player }; this.resize(); if (ready) ready(); await to(0); this.moving = false;
+  }
   // Everything is downloaded before playing, so nobody blinks at the first step.
-  preload() {
-    const d = this.def, list = [d.plate, ...d.layers.map(l => l.src), ...(d.also || [])], base = "assets/sprites/chapter-1/";
-    for (const [n, dirs] of [["jamie", null], ...this.actors.filter(a => a.sprite).map(a => [a.sprite, a.only ? [a.only] : null])]) for (const dir of dirs || ["front", "back", "left", "right"]) for (const f of [1, 2, 3]) list.push(base + n + "-" + dir + "-" + f + ".webp");
+  preload(d) {
+    const list = [d.plate, ...d.layers.map(l => l.src), ...(d.also || [])], base = "assets/sprites/chapter-1/";
+    for (const [n, dirs] of [["jamie", null], ...d.actors.filter(a => a.sprite).map(a => [a.sprite, a.only ? [a.only] : null])]) for (const dir of dirs || ["front", "back", "left", "right"]) for (const f of [1, 2, 3]) list.push(base + n + "-" + dir + "-" + f + ".webp");
     let done = 0; const all = [...new Set(list)];
     return Promise.all(all.map(src => new Promise(ok => { const i = this.img(src), end = () => { done++; if (this.ui.progress) this.ui.progress(done / all.length); ok(); }; if (i.complete && i.naturalWidth) end(); else { i.addEventListener("load", end, { once: true }); i.addEventListener("error", end, { once: true }); } })));
   }
@@ -22,7 +28,7 @@ class Scene {
     if (this.tints[src]) return this.tints[src];
     const i = this.img(src); if (!i.complete || !i.naturalWidth) return null;
     const o = document.createElement("canvas"); o.width = i.naturalWidth; o.height = i.naturalHeight; const g = o.getContext("2d");
-    g.drawImage(i, 0, 0); g.globalCompositeOperation = "source-atop"; g.fillStyle = "rgba(52,34,96,.22)"; g.fillRect(0, 0, o.width, o.height); return this.tints[src] = o;
+    g.drawImage(i, 0, 0); g.globalCompositeOperation = "source-atop"; g.fillStyle = this.def.light || "rgba(52,34,96,.22)"; g.fillRect(0, 0, o.width, o.height); return this.tints[src] = o;
   }
   resize() {
     const r = this.c.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1, Math.sqrt(1600 * 900 / Math.max(1, r.width * r.height))); if (!r.width || !r.height) return; // the plate has no more detail than this
@@ -33,7 +39,7 @@ class Scene {
     addEventListener("keydown", e => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const k = e.key.toLowerCase(), onButton = e.target.closest && e.target.closest("button,a");
-      if (this.ui.busy()) { if (!onButton && (k === "e" || k === " " || k === "enter")) { e.preventDefault(); if (!e.repeat) this.ui.advance(); } return; }
+      if (this.moving) return; if (this.ui.busy()) { if (!onButton && (k === "e" || k === " " || k === "enter")) { e.preventDefault(); if (!e.repeat) this.ui.advance(); } return; }
       if (map[k]) { this.keys[map[k]] = 1; this.target = null; e.preventDefault(); }
       if (!onButton && !e.repeat && (k === "e" || k === " " || k === "enter")) { e.preventDefault(); const t = this.near(); if (t) this.use(t); }
     });
@@ -41,8 +47,9 @@ class Scene {
     addEventListener("blur", () => { this.keys = {}; this.held = false; });
     const at = e => { const r = this.c.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * this.vw + this.cam, (e.clientY - r.top) / r.height * this.vh + this.camY]; };
     this.c.addEventListener("pointerdown", e => {
-      if (this.ui.busy()) return this.ui.advance();
+      if (this.moving) return; if (this.ui.busy()) return this.ui.advance();
       const [x, y] = at(e), a = this.actors.filter(a => this.shown(a) && a.use && this.hit(a, x, y)).sort((p, q) => q.y - p.y)[0];
+      if (a && a.far) return this.use(a); // signs and posters can be read from a distance
       this.target = a ? { actor: a } : { x, y }; this.held = !a; if (!a) try { this.c.setPointerCapture(e.pointerId); } catch (_) {}
     });
     this.c.addEventListener("pointermove", e => { if (this.held && !this.ui.busy()) { const [x, y] = at(e); if (this.target && !this.target.actor) { this.target.x = x; this.target.y = y; } else this.target = { x, y }; } });
@@ -58,14 +65,14 @@ class Scene {
   ground(x, y) {
     for (let n = 0; n < 3; n++) {
       for (const o of this.def.solids) { const dx = (x - o.x) / o.rx, dy = (y - o.y) / o.ry, d = Math.hypot(dx, dy) || .001; if (d < 1) { x = o.x + dx / d * o.rx; y = o.y + dy / d * o.ry; } }
-      const [lo, hi] = this.def.strip(x); x = Math.max(12, Math.min(this.W - 12, x)); y = Math.max(lo, Math.min(hi, y));
+      const [x0, x1] = this.def.sides || [12, this.W - 12]; x = Math.max(x0, Math.min(x1, x)); const [lo, hi] = this.def.strip(x); y = Math.max(lo, Math.min(hi, y));
     }
     return [x, y];
   }
   blocked(x, y) { const [a, b] = this.ground(x, y); return Math.hypot(a - x, b - y) > 1.2; }
   // Route on a coarse grid, so a tap behind the fountain walks around it.
   route(sx, sy, tx, ty) {
-    const S = 12, V = 8, key = (i, j) => j * 100 + i, gi = v => Math.round(v / S), gj = v => Math.round(v / V), open = (i, j) => i > 0 && i < 80 && j > 40 && j < 66 && !this.blocked(i * S, j * V);
+    const S = 12, V = 8, key = (i, j) => j * 100 + i, gi = v => Math.round(v / S), gj = v => Math.round(v / V), open = (i, j) => i > 0 && i * S < this.W && j > 38 && j < 67 && !this.blocked(i * S, j * V);
     const snap = (x, y) => { let b = null, bd = 1e9; for (let i = gi(x) - 4; i <= gi(x) + 4; i++) for (let j = gj(y) - 4; j <= gj(y) + 4; j++) if (open(i, j)) { const d = Math.hypot(i * S - x, j * V - y); if (d < bd) { bd = d; b = [i, j]; } } return b; };
     const a = snap(sx, sy), z = snap(tx, ty); if (!a || !z) return [[tx, ty]];
     const cost = { [key(...a)]: 0 }, from = {}, q = [a];
@@ -76,7 +83,8 @@ class Scene {
   update(dt) {
     for (const a of this.actors) if (a.tick) a.tick(dt, this);
     const p = this.player; p.moving = false;
-    if (!this.ui.busy()) {
+    if (!this.moving && !this.ui.busy()) {
+      const way = this.actors.find(a => a.auto && this.shown(a) && Math.hypot(a.stand[0] - p.x, a.stand[1] - p.y) < 20); if (way) return this.use(way);
       let dx = (this.keys.r || 0) - (this.keys.l || 0), dy = (this.keys.d || 0) - (this.keys.u || 0), stop = 1e9;
       if (!dx && !dy && this.target) {
         const t = this.target, goal = t.actor ? this.spot(t.actor) : this.ground(t.x, t.y);
@@ -97,7 +105,7 @@ class Scene {
     if (this.cam === null) { this.cam = want; this.camY = wantY; } else { const e = Math.min(1, dt * 6); this.cam += (want - this.cam) * e; this.camY += (wantY - this.camY) * e; }
     this.barks = this.barks.filter(b => (b.t -= dt) > 0);
   }
-  bark(a, text, t = 3) { if (!this.ui.busy() && !this.barks.some(b => b.a === a)) this.barks.push({ a, text, t }); }
+  bark(a, text, t = 3) { if (!this.moving && !this.ui.busy() && !this.barks.some(b => b.a === a)) this.barks.push({ a, text, t }); }
   sprite(name, dir, step) { return this.tint("assets/sprites/chapter-1/" + name + "-" + dir + "-" + [1, 2, 1, 3][step % 4] + ".webp"); }
   body(o, name, h) {
     const x = this.x, dir = o.only || o.dir || "front", i = this.sprite(name, dir, o.moving ? Math.floor(o.step) : 0); if (!i) return; const w = h * i.width / i.height;
@@ -112,10 +120,12 @@ class Scene {
     const list = this.actors.filter(a => this.shown(a) && a.sprite).map(a => ({ y: a.y, f: () => this.body(a, a.sprite, this.scale(a.y) * (a.size || 1)) }));
     for (const l of this.def.layers) list.push({ y: l.y, f: () => { const i = this.img(l.src); if (i.complete && i.naturalWidth) x.drawImage(i, l.x, l.top, l.w, l.h); } });
     list.push({ y: this.player.y, f: () => this.body(this.player, "jamie", this.scale(this.player.y)) }); list.sort((a, b) => a.y - b.y).forEach(o => o.f());
+    if (this.def.behind && this.def.behind(this.player)) { x.globalAlpha = .4; this.body(this.player, "jamie", this.scale(this.player.y)); x.globalAlpha = 1; } // still visible behind the fountain
     if (this.target && !this.target.actor && !this.held && this.target.goal) { x.strokeStyle = "#ffd96a"; x.lineWidth = 2; x.beginPath(); x.ellipse(...this.target.goal, 10, 4, 0, 0, 7); x.stroke(); }
-    if (!this.ui.busy()) { const n = this.near(); if (n) this.mark(n); for (const b of this.barks) if (this.shown(b.a)) this.balloon(b.a, String(b.text)); }
+    if (!this.ui.busy()) { const n = this.near(); if (n) this.mark(n); for (const a of this.actors) if (a.auto && a !== n && this.shown(a)) this.mark(a); for (const b of this.barks) if (this.shown(b.a)) this.balloon(b.a, String(b.text)); }
     if (this.full) this.picture(x, typeof this.full === "string" ? { src: this.full } : this.full);
     if (this.closeup) { x.setTransform(this.k, 0, 0, this.k, 0, 0); this.closeup(x, this.vw, this.vh); }
+    if (this.fade) { x.setTransform(this.k, 0, 0, this.k, 0, 0); x.fillStyle = "rgba(13,11,26," + this.fade + ")"; x.fillRect(0, 0, this.vw, this.vh); if (this.caption) { x.fillStyle = "#fff8e6"; x.font = "600 20px system-ui, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(this.caption, this.vw / 2, this.vh / 2); } }
   }
   // Full picture, with an optional slow move. from/to: [centre x, centre y, zoom], centre from 0 to 1.
   picture(x, f) {
@@ -125,7 +135,11 @@ class Scene {
     x.drawImage(i, Math.min(0, Math.max(W - w, W / 2 - cx * w)), Math.min(0, Math.max(H - h, H / 2 - cy * h)), w, h);
   }
   top(a) { return a.y - (a.tall || this.scale(a.y) * (a.size || 1)); }
-  mark(a) { const x = this.x, m = a.mark || [a.x, this.top(a) - 16], y = m[1] + Math.sin(this.time * 5) * 2; a = { x: Math.max(this.cam + 16, Math.min(this.cam + this.vw - 16, m[0])) }; x.fillStyle = "#f4c542"; x.strokeStyle = "#221836"; x.lineWidth = 2; x.beginPath(); x.moveTo(a.x - 9, y - 9); x.lineTo(a.x + 9, y - 9); x.lineTo(a.x, y + 4); x.closePath(); x.fill(); x.stroke(); }
+  mark(a) {
+    const x = this.x, m = a.mark || [a.x, this.top(a) - 16], b = Math.sin(this.time * 5) * 2, px = Math.max(this.cam + 16, Math.min(this.cam + this.vw - 16, m[0])), py = Math.max(this.camY + 74, m[1]);
+    x.save(); x.translate(px, py); x.rotate(a.point === "left" ? Math.PI / 2 : a.point === "right" ? -Math.PI / 2 : 0); x.translate(0, b); const s = a.auto ? 1.5 : 1; x.scale(s, s);
+    x.fillStyle = "#f4c542"; x.strokeStyle = "#221836"; x.lineWidth = 2; x.beginPath(); x.moveTo(-9, -9); x.lineTo(9, -9); x.lineTo(0, 4); x.closePath(); x.fill(); x.stroke(); x.restore();
+  }
   balloon(a, text) {
     const x = this.x; x.font = "600 14px system-ui, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; const w = x.measureText(text).width + 18, y = Math.max(this.camY + 60, this.top(a) - 30), cx = Math.max(this.cam + w / 2 + 4, Math.min(this.cam + this.vw - w / 2 - 4, a.x));
     x.fillStyle = "rgba(255,250,235,.95)"; x.beginPath(); x.roundRect(cx - w / 2, y - 13, w, 24, 8); x.fill(); x.beginPath(); x.moveTo(a.x - 5, y + 10); x.lineTo(a.x + 5, y + 10); x.lineTo(a.x, y + 17); x.fill(); x.fillStyle = "#221836"; x.fillText(text, cx, y);

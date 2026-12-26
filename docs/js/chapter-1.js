@@ -1,9 +1,9 @@
-// Chapter 1, scene 1: Piazza Duomo. Story in docs/chapter-1-script.md, sources in docs/legends.md.
+// Chapter 1: the arrival (station, Piazza Dante) and scene 1, Piazza Duomo. Story in docs/chapter-1-script.md, sources in docs/legends.md.
 const $ = id => document.getElementById(id), SAVE = "sd-tridentum-chapter-1";
-const fresh = () => ({ lang: 0, mute: false, coins: 0, prints: false, witness: false, tourist: 0, milk: false, met: false, opened: false, end: false, x: 610, y: 478 });
-let G = fresh(); try { const s = JSON.parse(localStorage.getItem(SAVE)); if (s && typeof s === "object") G = { ...G, ...s }; } catch (_) {}
+const fresh = () => ({ lang: 0, mute: false, coins: 0, prints: false, witness: false, tourist: 0, milk: false, met: false, eagle: false, opened: false, end: false, place: "platform", way: false, poster: false, dante: false, negrelli: false, chini: false, trail: false, x: 0, y: 0 });
+let G = fresh(); try { const s = JSON.parse(localStorage.getItem(SAVE)); if (s && typeof s === "object") G = { ...G, ...s, place: s.place || (s.opened ? "duomo" : "platform") }; } catch (_) {}
 if (G.tourist === 2) G.tourist = 3; // he was wandering when the page was closed
-const save = () => { if (scene) { G.x = Math.round(scene.player.x); G.y = Math.round(scene.player.y); } try { localStorage.setItem(SAVE, JSON.stringify(G)); } catch (_) {} };
+const save = () => { if (scene && !scene.moving && scene.def === PLACES[G.place]) { G.x = Math.round(scene.player.x); G.y = Math.round(scene.player.y); } try { localStorage.setItem(SAVE, JSON.stringify(G)); } catch (_) {} };
 const t = k => TEXT[k][G.lang];
 
 // ---- sound, synthesized
@@ -36,7 +36,7 @@ const UI = {
 const pay = n => { G.coins += n; if (n > 0) coin(); };
 const set = o => { Object.assign(G, o); hud(); save(); };
 const act = {
-  prints() { scene.closeup = drawPrint; const first = !G.prints; UI.say(first ? [["jamie", "p1"], ["jamie", "p2"], ["jamie", "p3"]] : [["jamie", "p4"]], () => { scene.closeup = null; if (first) { found(); set({ prints: true }); } }); },
+  prints() { scene.closeup = drawPrint; const first = !G.prints; UI.say(first ? [["jamie", "p0"], ["jamie", "p2"], ["jamie", "p3"]] : [["jamie", "p4"]], () => { scene.closeup = null; if (first) { found(); set({ prints: true }); } }); },
   witness() { UI.say(G.witness ? [["lady", "w5"]] : [["lady", "w1"], ["lady", "w2"], ["lady", "w3"], ["jamie", "w4"], ["lady", "w5"]], () => { if (!G.witness) { found(); set({ witness: true }); } }); },
   tourist() {
     if (G.tourist === 3) return UI.say([["traveller", "tBack"], ["jamie", "tSorry"], ["traveller", "tOne"]], () => { pay(1); set({ tourist: 1 }); });
@@ -53,40 +53,54 @@ const act = {
     scene.full = "assets/plates/portella.webp"; UI.say([["jamie", "e3"], ["dog", "d3"]], () => { set({ end: true }); panel("end"); });
   },
   dog() { UI.say([["dog", "d1"], ["jamie", "d2"], ["dog", "d3"]]); },
-  officer() { UI.say([["officer", { oPrints: "h1", oWitness: "h2", oCoin: "h3", oMilk: "h4", oPortella: "h5" }[goal()]]]); },
-  eagle() { UI.say([["jamie", "a1"]]); }, neptune() { UI.say([["jamie", "n1"]]); }
+  sign() { UI.say([["jamie", "g1"]]); },
+  poster() { scene.full = { src: P + "arrival-hall.webp", from: [.575, .55, 1.5], to: [.578, .62, 3.4], secs: 3 }; UI.say([["jamie", "v1"], ["jamie", "v2"]], () => { scene.full = null; if (!G.poster) { found(); set({ poster: true }); } }); },
+  poster2() { scene.full = { src: P + "arrival-exterior.webp", from: [.42, .5, 1.5], to: [.41, .47, 3.6], secs: 3 }; UI.say([["jamie", "v3"], ["jamie", "v4"]], () => { scene.full = null; }); },
+  officer() { UI.say(G.way ? [["officer", "o5"]] : [["jamie", "o1"], ["officer", "o2"], ["officer", "o3"], ["jamie", "o4"]], () => { if (!G.way) { found(); set({ way: true }); } }); },
+  // Piazza Dante starts the story: the man who moved the waters, the river that was moved, the basin that moves by itself.
+  negrelli() { scene.full = { src: P + "arrival-piazza-dante.webp", from: [.8, .8, 2], to: [.8, .56, 2.3], secs: 6 }; UI.say([["jamie", "k1"], ["jamie", "k2"], ["jamie", "k3"]], () => { scene.full = null; if (!G.negrelli) { found(); set({ negrelli: true }); } }); },
+  chini() {
+    scene.full = { src: P + "arrival-piazza-dante.webp", from: [.2, .7, 1.9], to: [.2, .88, 2.6], secs: 6 }; const about = [["jamie", "c1"], ["jamie", "c2"]];
+    if (G.trail || !G.negrelli) return UI.say(G.trail ? [["jamie", "c5"]] : about, () => { scene.full = null; set({ chini: true }); });
+    UI.say([...(G.chini ? [] : about), ["jamie", "c3"], ["jamie", "c4"]], () => { scene.full = null; scene.closeup = drawPrint; UI.say([["jamie", "p1"], ["jamie", "p5"], ["jamie", "p6"]], () => { scene.closeup = null; found(); trailAt = scene.time; set({ chini: true, trail: true }); }); });
+  },
+  dante() { scene.full = { src: P + "arrival-piazza-dante.webp", from: [.43, .8, 1.6], to: [.43, .25, 1.9], secs: 6 }; UI.say([["jamie", "m1"], ["jamie", "m2"]], () => { scene.full = null; if (!G.dante) { found(); set({ dante: true }); } }); },
+  eagle() { scene.full = { src: P + "eagle-fountain.webp", from: [.44, .78, 1], to: [.44, .2, 1.05], secs: 6 }; UI.say([["jamie", "a1"], ["jamie", "a2"], ["jamie", "a3"]], () => { scene.full = null; if (!G.eagle) { found(); set({ eagle: true }); } }); }, neptune() { UI.say([["jamie", "n1"]]); }
 };
 
 // ---- opening: three pictures, one tap each
 const OPENING = [
   { src: "assets/plates/opening-bench-grandmother.webp", title: "oOpening", from: [.62, .3, 1], to: [.78, .84, 2.3], secs: 7, up: true, lines: [["grandma", "i1"], ["grandma", "i2"], ["jamie", "i3"]] },
   { src: "assets/plates/opening-flight.webp", title: "oFlight", from: [.3, .5, 1.15], to: [.42, .5, 1], secs: 6, lines: [["jamie", "i4"]] },
+  { src: "assets/plates/opening-train-map.webp", title: "oTrain", from: [.52, 1, 1.7], to: [.52, 0, 1.7], secs: 8, lines: [["jamie", "i6"]] },
   { src: "assets/plates/opening-train.webp", title: "oTrain", from: [.36, .5, 1], to: [.45, .5, 1.12], secs: 6, lines: [["jamie", "i5"]] }];
 let opening = -1;
 function openingStep(n) {
   if (n >= OPENING.length) return openingEnd();
   opening = n; const o = OPENING[n]; scene.full = { ...o }; $("skip").hidden = false; $("skip").classList.toggle("low", !!o.up); hud(); UI.say(o.lines, () => openingStep(n + 1));
 }
-function openingEnd() { if (opening < 0) return; opening = -1; UI.queue = []; UI.done = null; UI.hide(); scene.full = null; $("skip").hidden = true; set({ opened: true }); bell(); }
+function openingEnd() { if (opening < 0) return; opening = -1; UI.queue = []; UI.done = null; UI.hide(); $("skip").hidden = true; set({ opened: true }); go("platform"); }
 
 // ---- the wet print: pixel shape used on the ground and in the close-up
 const SOLE = ["..####..", ".######.", "########", "#.##.##.", "########", "##.##.##", "########", ".######.", "..####..", "..####..", ".######.", ".#.##.#.", ".######.", "..####.."];
 function sole(x, px, py, s, sy, alpha, flip) { x.fillStyle = "rgba(150,226,255," + alpha + ")"; SOLE.forEach((r, j) => [...r].forEach((c, i) => { if (c === "#") x.fillRect(px + ((flip ? 7 - i : i) - 4) * s, py + (j - 7) * sy, s + .2, sy + .2); })); }
-const TRAIL = [[520, 452], [548, 446], [578, 452], [608, 445], [638, 450], [668, 443], [698, 447], [728, 439], [756, 442]];
+const TRAIL = [[420, 456], [452, 450], [486, 455], [518, 445], [549, 440], [574, 424], [583, 405], [572, 387], [548, 375], [518, 368], [486, 366], [456, 363], [150, 366], [176, 363]];
 function under(x, s) { TRAIL.forEach(([a, b], i) => sole(x, a, b, 1.5, .75, (.42 + .16 * Math.sin(s.time * 1.6 - i * .6)).toFixed(2), i % 2)); }
 function drawPrint(x, vw, vh) { const w = 170, h = 210, a = vw / 2 - w / 2, b = $("talk").classList.contains("up") ? vh - h - 16 : 60; x.fillStyle = "#1b2140"; x.strokeStyle = "#f4c542"; x.lineWidth = 3; x.beginPath(); x.roundRect(a, b, w, h, 10); x.fill(); x.stroke(); for (let j = 0; j < 7; j++) for (let i = 0; i < 6; i++) { x.fillStyle = (i + j) % 2 ? "#3a3558" : "#443d64"; x.beginPath(); x.roundRect(a + 7 + i * 26 + (j % 2 ? 2 : 0), b + 8 + j * 28, 24, 25, 4); x.fill(); } sole(x, vw / 2, b + h / 2, 13, 13, .92, false); }
 
 // ---- the square
 const P = "assets/plates/", wander = (a, dt) => { a.wait = (a.wait || 0) - dt; if (a.wait <= 0) { a.wait = 2 + Math.random() * 4; a.dir = ["front", "left", "right"][Math.floor(Math.random() * 3)]; } };
-const gone = { x: 806, y: 392 }, home = { x: 690, y: 402 };
+const gone = { x: 214, y: 362 }, home = { x: 690, y: 402 };
 const barkNear = (a, k, r = 170) => { a.b = (a.b || 1 + Math.random() * 3) - scene.dtBark; if (a.b <= 0) { a.b = 7 + Math.random() * 4; if (Math.hypot(scene.player.x - a.x, scene.player.y - a.y) < r) scene.bark(a, { toString: () => t(k) }); } };
 // Citizens strolling: they follow their points back and forth, resting at each end.
-function stroll(sprite, size, speed, pts, bark, start = 0) {
-  return { id: sprite, sprite, size, x: pts[0][0], y: pts[0][1], step: 0, n: 1, way: 1, rest: start, tick(dt) {
-    if (UI.busy()) { this.moving = false; return; } if ((this.rest -= dt) > 0) { this.moving = false; return; }
+function stroll(sprite, size, speed, pts, bark, start = 0, more = {}) {
+  return { ...more, id: more.id || sprite, sprite, size, x: pts[0][0], y: pts[0][1], step: 0, n: 1, way: 1, rest: start, tick(dt) {
+    if (bark && !(more.quiet && more.quiet())) barkNear(this, bark, 150);
+    if (UI.busy()) { this.moving = false; return; } if (this.use && Math.hypot(scene.player.x - this.x, scene.player.y - this.y) < 95) { this.moving = false; this.dir = "front"; return; }
+    if ((this.rest -= dt) > 0) { if (this.moving) this.dir = "front"; this.moving = false; return; }
     const [tx, ty] = pts[this.n], dx = tx - this.x, dy = ty - this.y, d = Math.hypot(dx, dy), v = speed * (.6 + scene.scale(this.y) / 160) * dt;
     if (d <= v) { this.x = tx; this.y = ty; if (this.n === 0 || this.n === pts.length - 1) { this.way *= -1; this.rest = 2 + Math.random() * 6; } this.n = Math.max(0, Math.min(pts.length - 1, this.n + this.way)); this.moving = false; return; }
-    this.x += dx / d * v; this.y += dy / d * v; this.moving = true; this.step += dt * speed / 9; this.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? "left" : "right") : (dy < 0 ? "back" : "front"); if (bark) barkNear(this, bark, 150);
+    this.x += dx / d * v; this.y += dy / d * v; this.moving = true; this.step += dt * speed / 9; this.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? "left" : "right") : (dy < 0 ? "back" : "front");
   } };
 }
 const actors = [
@@ -96,52 +110,97 @@ const actors = [
   stroll("boy1", .8, 96, [[1000, 440], [760, 470], [520, 504], [-50, 508]], "bBoy", 6),
   stroll("girl2", .8, 96, [[1040, 446], [800, 478], [560, 510], [-10, 511]], "bGirl", 6),
   stroll("boy2", .86, 58, [[600, 372], [560, 410], [590, 470], [760, 500], [1000, 506]], "bBoy2", 9),
-  { id: "officer", x: 742, y: 412, sprite: "officer", face: true, use: act.officer, tick(dt) { if (!UI.busy()) wander(this, dt); } },
-  { id: "prints", x: 610, y: 448, tall: 14, wide: 230, reach: 70, mark: [728, 418], use: act.prints, hidden: () => false },
-  { id: "witness", x: 452, y: 486, sprite: "lady", size: .92, face: true, use: act.witness, tick(dt) { if (!UI.busy()) wander(this, dt); if (!G.witness) barkNear(this, "bWitness"); } },
+  { id: "prints", x: 556, y: 440, tall: 14, box: [440, 428, 600, 464], reach: 66, mark: [580, 398], use: act.prints, hidden: () => false },
+  stroll("lady", .92, 34, [[452, 486], [330, 478], [500, 500], [585, 494]], "bWitness", 1, { id: "witness", face: true, use: act.witness, quiet: () => G.witness }),
   { id: "tourist", ...home, sprite: "traveller", face: true, step: 0, get use() { return G.tourist === 0 || G.tourist === 3 ? act.tourist : null; }, hidden() { return (G.tourist === 1 || G.tourist === 2) && this.away; },
     tick(dt) {
-      const leaving = G.tourist === 1 || G.tourist === 2, to = leaving ? gone : home; if (this.away === undefined) { this.away = G.tourist === 1; if (this.away) Object.assign(this, gone); }
+      const leaving = G.tourist === 1 || G.tourist === 2; let to = leaving ? gone : home; if (leaving && this.x > 590) to = { x: 585, y: 368 }; else if (!leaving && this.x < 580) to = { x: 585, y: 368 }; if (this.away === undefined) { this.away = G.tourist === 1; if (this.away) Object.assign(this, gone); }
       if (G.tourist === 2 && this.away) { this.lost = (this.lost || 9) - dt; if (this.lost <= 0) { this.lost = 0; G.tourist = 3; hud(); save(); } }
       const dx = to.x - this.x, dy = to.y - this.y, d = Math.hypot(dx, dy); this.moving = false;
       if (UI.busy()) return;
       if (d > 3) { const v = Math.min(d, 85 * dt); this.x += dx / d * v; this.y += dy / d * v; this.moving = true; this.step += dt * 8; this.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? "left" : "right") : (dy < 0 ? "back" : "front"); this.away = false; }
-      else if (leaving) this.away = true; else { this.away = false; wander(this, dt); if (this.use) barkNear(this, "bTourist"); }
+      else if (leaving && to === gone) this.away = true; else if (to !== home) this.x = leaving ? 589 : 581; else { this.away = false; wander(this, dt); if (this.use) barkNear(this, "bTourist"); }
     } },
   { id: "seller", x: 893, y: 459, sprite: "seller", only: "front", stand: [885, 488], reach: 66, use: act.seller, tick() { if (!G.milk) barkNear(this, "bSeller"); } },
   { id: "portella", x: 100, y: 358, tall: 36, wide: 60, stand: [104, 366], reach: 40, use: act.portella },
   { id: "dog", x: 58, y: 368, sprite: "dog", only: "right", size: .5, use: act.dog, reach: 34, hidden: () => !G.milk, tick() { barkNear(this, "bDog", 110); } },
-  { id: "eagle", x: 812, y: 418, tall: 96, wide: 40, stand: [812, 434], reach: 40, use: act.eagle },
+  { id: "eagle", x: 169, y: 362, tall: 62, wide: 34, mark: [169, 292], stand: [172, 366], reach: 34, use: act.eagle, tick() { if (!G.eagle) barkNear(this, "bEagle", 420); } },
   { id: "neptune", x: 285, y: 440, box: [225, 120, 385, 300], mark: [300, 120], stand: [285, 452], reach: 44, use: act.neptune }
 ];
 const PIAZZA = {
-  plate: P + "piazza-duomo-large.webp", zoom: 1.25, also: [P + "portella.webp", ...OPENING.map(o => o.src), ...["jamie", "grandma", "lady", "traveller", "officer", "seller", "dog"].map(n => "assets/sprites/chapter-1/face-" + n + ".webp")], player: { x: G.x, y: G.y }, actors, under,
+  plate: P + "piazza-duomo-large.webp", zoom: 1.25, also: [P + "portella.webp", P + "eagle-fountain.webp", ...["jamie", "lady", "traveller", "seller", "dog"].map(n => "assets/sprites/chapter-1/face-" + n + ".webp")], start: { x: 610, y: 478 }, actors, under,
   scale: y => 40 + (Math.max(355, y) - 355) / 150 * 62,
   strip: x => [x < 700 ? 362 : x < 790 ? 380 : 392, 512],
-  solids: [{ x: 272, y: 405, rx: 256, ry: 37 }, { x: 812, y: 418, rx: 32, ry: 11 }, { x: 893, y: 464, rx: 66, ry: 16 }],
-  layers: [{ src: P + "duomo-fountain.webp", y: 420, x: 0, top: 0, w: 540, h: 450 }, { src: P + "duomo-eagle.webp", y: 420, x: 786, top: 318, w: 50, h: 104 }, { src: P + "duomo-stall.webp", y: 466, x: 828, top: 358, w: 126, h: 110 }]
+  behind: p => p.y < 400 && p.x > 20 && p.x < 520,
+  solids: [{ x: 272, y: 405, rx: 256, ry: 37 }, { x: 893, y: 464, rx: 66, ry: 16 }],
+  layers: [{ src: P + "duomo-fountain.webp", y: 420, x: 0, top: 0, w: 540, h: 450 }, { src: P + "duomo-eagle.webp", y: 361, x: 154, top: 300, w: 30, h: 62 }, { src: P + "duomo-stall.webp", y: 466, x: 828, top: 358, w: 126, h: 110 }]
 };
+
+// ---- the arrival: platform, hall, station front, Piazza Dante
+const line = (...p) => x => { let i = 1; while (i < p.length - 1 && x > p[i][0]) i++; const [a, b] = [p[i - 1], p[i]]; return b[0] === a[0] ? b[1] : a[1] + (b[1] - a[1]) * Math.max(0, Math.min(1, (x - a[0]) / (b[0] - a[0]))); };
+const way = (point, stand, mark, to, hidden) => ({ id: "exit", auto: true, point, x: stand[0], y: stand[1], stand, mark, tall: 90, wide: 70, reach: 40, use: to, hidden });
+const DAY = "rgba(70,40,60,.08)", edge = f => { const g = line(...f); return x => [g(x), 520]; };
+const PLATFORM = {
+  plate: P + "arrival-platform.webp", zoom: 1.12, light: DAY, start: { x: 792, y: 404 }, also: [...OPENING.map(o => o.src), ...["jamie", "grandma"].map(n => "assets/sprites/chapter-1/face-" + n + ".webp")],
+  scale: y => 8 + (y - 345) * .72, sides: [612, 935], strip: edge([[600, 519], [640, 497], [775, 402], [862, 402], [868, 494], [960, 494]]), solids: [], layers: [],
+  actors: [{ id: "sign", far: true, x: 462, y: 290, box: [430, 250, 494, 300], mark: [462, 248], stand: [650, 505], reach: 70, use: act.sign }, way("right", [922, 508], [930, 440], () => go("hall"))]
+};
+const HALL = {
+  plate: P + "arrival-hall.webp", zoom: 1.12, light: "rgba(30,34,110,.24)", start: { x: 70, y: 500 }, also: ["assets/sprites/chapter-1/face-jamie.webp", P + "arrival-from-above.webp"],
+  scale: y => 10 + (y - 300) * .66, sides: [20, 862], strip: edge([[0, 446], [262, 428], [270, 490], [655, 490], [664, 372], [786, 372], [794, 498], [960, 498]]), solids: [], layers: [],
+  actors: [
+    { id: "poster", far: true, x: 555, y: 405, box: [522, 245, 580, 410], mark: [552, 240], stand: [672, 432], reach: 60, use: act.poster },
+    stroll("mother", 1, 44, [[690, 378], [700, 440], [735, 505], [600, 512]], "bMother", 2),
+    way("right", [846, 508], [858, 440], () => { scene.full = { src: P + "arrival-from-above.webp", from: [.12, .7, 1], to: [.75, .5, 1], secs: 7 }; UI.say([["jamie", "g2"]], () => go("exterior")); })]
+};
+const EXTERIOR = {
+  plate: P + "arrival-exterior.webp", zoom: 1.2, light: "rgba(52,34,96,.16)", start: { x: 560, y: 326 }, also: ["jamie", "officer"].map(n => "assets/sprites/chapter-1/face-" + n + ".webp"),
+  scale: y => 54 + (y - 320) * .4, sides: [16, 944], strip: edge([[0, 378], [235, 372], [330, 326], [628, 326], [636, 414], [740, 414], [960, 440]]), solids: [], layers: [],
+  actors: [
+    { id: "poster", far: true, x: 392, y: 314, box: [360, 205, 424, 318], mark: [392, 200], stand: [392, 332], reach: 44, use: act.poster2 },
+    { id: "officer", x: 440, y: 404, sprite: "officer", face: true, use: act.officer, tick(dt) { if (UI.busy()) return; if (G.way) this.dir = "left"; else { wander(this, dt); barkNear(this, "bOfficer", 260); } } },
+    stroll("showy", 1.04, 46, [[930, 470], [660, 440], [560, 340], [480, 330]], "bShowy", 2), stroll("boy2", .82, 58, [[-40, 480], [300, 470], [560, 490], [990, 512]], "bBoy2", 1),
+    way("left", [30, 440], [34, 390], () => go("dante"), () => !G.way)]
+};
+let trailAt = -99; // when the prints came out of the basin
+const TRAIL2 = [[318, 498], [292, 506], [262, 511], [232, 517], [200, 519], [168, 517], [138, 513], [110, 506], [84, 500], [58, 495], [32, 493], [8, 491]];
+function basin(x, s) {
+  if (G.negrelli && !G.trail) for (let n = 0; n < 3; n++) { const p = (s.time * .5 + n / 3) % 1; x.strokeStyle = "rgba(190,235,255," + (.8 * (1 - p)).toFixed(2) + ")"; x.lineWidth = 1.2; x.beginPath(); x.ellipse(224, 477, 4 + p * 26, 1 + p * 5, 0, 0, 7); x.stroke(); }
+  if (G.trail) TRAIL2.forEach(([a, b], i) => { if (s.time - trailAt > i * .3) sole(x, a, b, 1.7, .85, (.62 + .16 * Math.sin(s.time * 1.6 - i * .6)).toFixed(2), i % 2); });
+}
+const DANTE = {
+  plate: P + "arrival-piazza-dante.webp", width: 1136, zoom: 1.2, under: basin, light: "rgba(60,36,70,.12)", start: { x: 1090, y: 500 }, also: ["assets/sprites/chapter-1/face-jamie.webp"],
+  scale: y => 56 + (y - 460) * .8, sides: [14, 1122], strip: edge([[0, 470], [60, 480], [110, 512], [180, 519], [340, 519], [405, 502], [520, 498], [700, 484], [830, 466], [1060, 456], [1136, 450]]), solids: [], layers: [],
+  actors: [
+    { id: "negrelli", x: 905, y: 442, box: [855, 240, 970, 445], mark: [905, 236], stand: [905, 474], reach: 70, use: act.negrelli },
+    { id: "chini", x: 232, y: 490, box: [140, 285, 345, 495], mark: [230, 284], stand: [215, 519], reach: 70, use: act.chini, tick() { if (G.negrelli && !G.trail) barkNear(this, "bEagle", 900); }, tall: 120 },
+    { id: "dante", x: 498, y: 450, box: [430, 80, 570, 455], mark: [490, 78], stand: [500, 506], reach: 70, use: act.dante },
+    stroll("dogman", 1.02, 62, [[-60, 508], [420, 512], [760, 492], [1190, 480]], "bDogman", 1), stroll("boy1", .8, 90, [[1190, 505], [700, 515], [-40, 519]], "bBoy", 4), stroll("girl2", .8, 90, [[1230, 500], [740, 505], [0, 516]], "bGirl", 4),
+    way("left", [28, 500], [32, 440], () => go("duomo", "later"), () => !G.trail)]
+};
+const PLACES = { platform: PLATFORM, hall: HALL, exterior: EXTERIOR, dante: DANTE, duomo: PIAZZA };
+function go(place, caption) { UI.panel = false; scene.go(PLACES[place], PLACES[place].start, caption && t(caption), () => { G.place = place; hud(); }).then(() => { save(); if (place === "duomo") bell(); }); }
 let scene = null;
 
 // ---- interface
-const goal = () => !G.prints ? "oPrints" : !G.witness ? "oWitness" : G.milk ? "oPortella" : G.coins ? "oMilk" : "oCoin";
+const goal = () => G.place === "exterior" ? (G.way ? "oLeft" : "oAsk") : G.place === "dante" ? (G.trail ? "oOn" : G.negrelli ? "oChini" : "oNegrelli") : G.place !== "duomo" ? "oExit" : !G.prints ? "oPrints" : !G.witness ? "oWitness" : G.milk ? "oPortella" : G.coins ? "oMilk" : "oCoin";
 function hud() {
   document.documentElement.lang = G.lang ? "en" : "it"; document.title = "SD Tridentum — " + t("title");
   $("goal").textContent = t(opening >= 0 ? OPENING[opening].title : goal()); $("coins").textContent = G.coins; $("skip").textContent = t("skip");
   $("lang").textContent = G.lang ? "IT" : "EN"; $("sound").textContent = G.mute ? "🔇" : "🔊"; $("sound").setAttribute("aria-label", t("mute")); $("book").setAttribute("aria-label", t("notebook")); $("more").setAttribute("aria-label", t("next")); $("full").setAttribute("aria-label", t("full"));
 }
-const SRC = { ave: ["Le bregostane e l Conzil de Trent, Wikisource", "https://wikisource.org/wiki/Le_bregostane_e_l_Conzil_de_Trent"], viv: ["Visit Trentino, Salvan, Vivane e Bregostane", "https://www.visittrentino.info/it/articoli/dolomiti/leggende-salvan-vivane-bregostane"] };
+const SRC = { negrelli: ["Provincia di Trento, Luigi Negrelli, 150 anni fa il Canale di Suez", "https://www.ufficiostampa.provincia.tn.it/Comunicati/Luigi-Negrelli-150-anni-fa-il-Canale-di-Suez"], adige: ["Il Dolomiti, Dalle parole al bronzo", "https://www.ildolomiti.it/cultura/2021/dalle-parole-al-bronzo-una-mostra-letture-e-incontri-per-i-125-della-statua-di-dante-tonezzer-piazza-creata-per-dare-a-trento-un-volto-moderno"], chini: ["Visit Trentino, Museo Padre Eusebio Chini", "https://www.visittrentino.info/en-us/guide/must-see/museums/museo-padre-eusebio-chini_md_84738259"], dante: ["Anna Pegoretti, Il monumento a Dante nella Trento irredenta", "https://romatrepress.uniroma3.it/wp-content/uploads/2023/01/15-Anna-Pegoretti.pdf"], ave: ["Le bregostane e l Conzil de Trent, Wikisource", "https://wikisource.org/wiki/Le_bregostane_e_l_Conzil_de_Trent"], viv: ["Visit Trentino, Salvan, Vivane e Bregostane", "https://www.visittrentino.info/it/articoli/dolomiti/leggende-salvan-vivane-bregostane"] };
 let open = null;
 function panel(kind) {
   open = kind; UI.panel = !!kind; $("panel").classList.toggle("on", !!kind); if (!kind) return; const b = $("box"); b.innerHTML = "";
   const add = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; b.appendChild(e); return e; }, button = (k, f) => { add("button", t(k)).onclick = f; };
   const again = () => { const l = G.lang, m = G.mute; G = { ...fresh(), lang: l, mute: m }; try { localStorage.setItem(SAVE, JSON.stringify(G)); } catch (_) {} location.reload(); };
   if (kind === "start") { add("h1", t("title")); add("p", t("help")); const old = G.opened || G.prints || G.witness || G.coins || G.tourist; const bar = add("div", "", "bar"), fill = document.createElement("div"); fill.id = "load"; bar.appendChild(fill); let gone = false;
-    scene.ready.then(() => { if (open !== "start" || gone || !bar.isConnected) return; gone = true; bar.remove(); button(old ? "resume" : "start", () => { panel(null); fullscreen(true); if (old || G.opened) bell(); else openingStep(0); }); if (old) button("restart", again); b.querySelector("button").focus(); }); }
+    scene.ready.then(() => { if (open !== "start" || gone || !bar.isConnected) return; gone = true; bar.remove(); button(old ? "resume" : "start", () => { panel(null); fullscreen(true); if (!G.opened) openingStep(0); else if (G.place === "duomo") bell(); }); if (old) button("restart", again); b.querySelector("button").focus(); }); }
   if (kind === "end") { add("h1", t("endTitle")); add("p", t("endText")); button("restart", again); }
   if (kind === "book") {
     add("h1", t("notebook")); const note = (k, s) => { const p = add("p", t(k)); if (s) { p.appendChild(document.createElement("br")); const a = document.createElement("a"); a.href = s[1]; a.target = "_blank"; a.rel = "noopener"; a.textContent = t("source") + ": " + s[0]; p.appendChild(a); } };
-    if (G.prints) note("nPrints"); if (G.witness) { note("nWitness"); note("nAve", SRC.ave); note("nPortella", SRC.viv); } if (!G.prints && !G.witness) add("p", t("empty")); button("close", () => panel(null));
+    if (G.negrelli) { note("nNegrelli", SRC.negrelli); note("nAdige", SRC.adige); } if (G.chini) note("nChini", SRC.chini); if (G.trail) note("nTrail"); if (G.dante) note("nDante", SRC.dante); if (G.prints) note("nPrints"); if (G.eagle) note("nEagle"); if (G.witness) { note("nWitness"); note("nAve", SRC.ave); note("nPortella", SRC.viv); } if (!G.prints && !G.witness && !G.eagle && !G.dante && !G.negrelli && !G.chini) add("p", t("empty")); button("close", () => panel(null));
   }
   const f = b.querySelector("button"); if (f) f.focus();
 }
@@ -149,7 +208,9 @@ function panel(kind) {
 const canFull = !!(document.documentElement.requestFullscreen && document.fullscreenEnabled);
 function fullscreen(on) { if (!canFull) return; const p = on ? (document.fullscreenElement ? null : document.documentElement.requestFullscreen({ navigationUI: "hide" })) : document.exitFullscreen(); if (p && p.catch) p.catch(() => {}); }
 $("full").hidden = !canFull; $("full").onclick = () => { fullscreen(!document.fullscreenElement); $("full").blur(); };
-scene = new Scene($("c"), PIAZZA, UI); scene.dtBark = 1 / 60;
+const here = PLACES[G.place] || PLATFORM; here.player = G.x ? { x: G.x, y: G.y } : here.start; scene = new Scene($("c"), here, UI);
+scene.ready.then(async () => { const list = Object.values(PLACES); for (const p of list.slice(list.indexOf(here) + 1)) await scene.preload(p); }); // the next places arrive while playing
+ scene.dtBark = 1 / 60;
 $("talk").onclick = e => { if (!e.target.closest("#options")) UI.advance(); };
 $("lang").onclick = () => { G.lang = 1 - G.lang; hud(); UI.refresh(); if (open) panel(open); save(); $("lang").blur(); };
 $("sound").onclick = () => { G.mute = !G.mute; hud(); save(); $("sound").blur(); };

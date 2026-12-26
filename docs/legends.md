@@ -130,6 +130,22 @@ Check the costumes on recent photos.
 Sources: [Castelli del Trentino](http://www.castellideltrentino.it/Siti/Torre-Vanga) (Excerpt),
 [Il Trentino dei Bambini](https://www.iltrentinodeibambini.it/cosa-fare-oggi/categoria/al-museo/settimana/2025-03-27/) (Excerpt).
 
+## 10. Piazza Dante: the moved river, Negrelli, Chini (History)
+
+- Before the square there was the river: the Adige was diverted in the 1800s,
+  against floods and to make room for the railway.
+- Luigi Negrelli, from Fiera di Primiero, designed the Suez Canal (opened in
+  1869). Eusebio Chini, from Segno in Val di Non, left for Mexico in 1681.
+- The monument to Dante, by Cesare Zocchi, was unveiled on 11 October 1896
+  under the Austro-Hungarian Empire.
+
+In the game: where the story starts. Men moved the water, the water comes back.
+
+Sources: [Il Dolomiti](https://www.ildolomiti.it/cultura/2021/dalle-parole-al-bronzo-una-mostra-letture-e-incontri-per-i-125-della-statua-di-dante-tonezzer-piazza-creata-per-dare-a-trento-un-volto-moderno) (Read),
+[Provincia di Trento](https://www.ufficiostampa.provincia.tn.it/Comunicati/Luigi-Negrelli-150-anni-fa-il-Canale-di-Suez) (Excerpt),
+[Visit Trentino](https://www.visittrentino.info/en-us/guide/must-see/museums/museo-padre-eusebio-chini_md_84738259) (Excerpt),
+[Pegoretti](https://romatrepress.uniroma3.it/wp-content/uploads/2023/01/15-Anna-Pegoretti.pdf) (Excerpt).
+
 ## Invented by us
 
 No source found so far:

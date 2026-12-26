@@ -3,8 +3,8 @@
 Script for `chapter-1.html`. Numbers like [L1] point to the entries in
 `legends.md`; [INV] marks what is invented by us.
 
-**In one line:** Jamie follows wet footprints from Piazza Duomo to Piazza
-Fiera, unmasks a false Anguana, and finds out she was only hungry.
+**In one line:** Jamie follows wet footprints from Piazza Dante to Piazza
+Duomo and Piazza Fiera, unmasks a false Anguana, and finds out she was only hungry.
 
 **When:** dusk, during the Feste Vigiliane. Bregostane come out after the
 evening Ave Maria [L2].
@@ -37,8 +37,33 @@ blocked.
 ## Opening [Orsola and Jamie are INV]
 
 Three pictures, can be skipped: grandma on the bench in Nova Trento, the
-plane, the train. Grandma tells that Orsola was called a witch because she
+plane, the train (with the map from Verona to Trento). Grandma tells that Orsola was called a witch because she
 listened to the water and said the pact was broken. Jamie leaves for Trento.
+
+## Arrival - the station
+
+Playable, about one minute. Arrows show the way out of each place.
+
+1. **Platform.** Jamie gets off the train. The "Trento" sign can be read.
+2. **Hall.** The Feste Vigiliane totem: Jamie remembers grandma's stories.
+3. **Station front.** The traffic officer: straight on, on his left, about one
+   kilometre to Piazza Duomo. The poster shows the eagle.
+
+## Scene 0 - Piazza Dante, the story starts [L9, L10; the moving basin is INV]
+
+The place that gives the prints a meaning: a square built where a river was.
+
+1. **Negrelli** designed the Suez Canal: one cut, two seas touch. Here too the
+   water was moved: the Adige ran where the square is now.
+2. **Chini** went from Trentino to the Americas; Jamie comes the other way.
+   The water of his basin rises and falls like a tide.
+3. **The first prints** come out of the basin and head for the centre. Only
+   water is noticed here; the boot sole is noticed in Piazza Duomo.
+4. **Dante** (optional).
+
+Kept for chapter 3, from the first prototype: Dante speaking to those who
+honour the pact ("The water you see is not the water that flows"), the lake,
+the reflection of the veiled figure, the cistern under the gardens.
 
 ## Scene 1 - Piazza Duomo, the prints
 
@@ -46,14 +71,15 @@ Bells ring. Wet prints cross the dry porphyry. The player moves freely.
 Jamie is alone: Alice is met only in scene 7, by phone, and the little dog
 shows up when Jamie carries the milk.
 
-- **Jamie** - IT: Le impronte sono bagnate. Ma non piove da tre giorni.
-  EN: The footprints are wet. But it has not rained for three days.
-- **Look at the prints** - IT: Un piede d'acqua... con la suola di uno scarpone?
-  EN: A foot made of water... with the sole of a hiking boot?
+- **Jamie** - IT: Eccole. Le stesse impronte di piazza Dante.
+  EN: Here they are. The same prints as in Piazza Dante.
+- **Look at the prints** - IT: Ma guarda bene: è la suola di uno scarpone.
+  EN: But look closely: that is the sole of a hiking boot.
   *(clue 1)*
 - **Old lady** (she returns in scenes 3 and 4) - IT: Ho visto una donna d'acqua vicino alla fontana. Bellissima. E di fretta.
   EN: I saw a woman of water by the fountain. Beautiful. And in a hurry.
-- **Traffic officer** - gives one hint for each objective.
+- **Eagle Fountain**, behind the Neptune at the start of Via Belenzani: the
+  prints stop there. A click opens the large picture.
 - **Brazilian tourist, a woman with a small dog** - IT: Moço, onde fica a estação? Finalmente uno che mi capisce!
   EN: Moço, onde fica a estação? At last, someone who understands me!
 
