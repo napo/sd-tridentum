@@ -1,0 +1,154 @@
+# Legends and sources
+
+What in the game comes from tradition, what is invented, and where to check it.
+
+Rule: a character may say "they tell that..." only about entries marked
+**Tradition** or **History**. Everything else is our own story.
+
+Check levels:
+
+- **Read**: the web page was read or its relevant text was seen.
+- **Excerpt**: only a search excerpt was seen; read the page before using it.
+- **Book**: still to be checked in print.
+
+## 1. The petrified eagle (Tradition)
+
+Place: Fontana dell'Aquila, Piazza Duomo, corner of Via Belenzani.
+
+Two versions exist, with opposite endings:
+
+- **Guilty.** Gian Giorgio Scanda, a farmer from Sardagna, is friends with an
+  eagle of Monte Bondone. He kills his wife. A nightingale brings him the
+  eagle's message: she will save him if he does not swear falsely. On the
+  scaffold he swears he is innocent and curses her. She turns to stone, which
+  proves he lied.
+- **Innocent.** A man from Sardagna, wrongly condemned, cries that the eagle
+  will turn to stone if he is innocent. It does, and he is freed.
+
+In the game: the eagle reveals who swears falsely.
+Chapter 1: the false Anguana swears at the fountain, the stone cracks, she
+flees. Finale: Engelmar must swear the pact in front of it, sincerely.
+
+Sources: [Wikipedia](https://it.wikipedia.org/wiki/Fontana_dell%27Aquila_(Trento)) (Read),
+[l'Universitario](https://www.luniversitario.it/2020/03/18/la-leggenda-dellaquila-in-piazza-duomo/) (Read).
+Book: Borzaga; Mayr, *Fontane di Trento*; Gorfer, *Trento città del Concilio*
+(cited by Wikipedia for the "innocent" version).
+
+Note: the "guilty" version contains the murder of a wife. Tell it plainly,
+never as a joke.
+
+## 2. Bregostane (Tradition, Val di Fassa)
+
+Hairy, large eyes, long ears, claws. They live in caves, come out after the
+evening Ave Maria, kidnap children. They fear dogs: every village kept one,
+with a spiked collar.
+
+In the game: the creature unmasked in chapter 1. The little red dog is the
+one who finds her.
+
+Sources: [Wikisource, Fiabe e leggende della Valle di Fassa](https://it.wikisource.org/wiki/Fiabe_e_leggende_della_Valle_di_Fassa/6) (Excerpt),
+[Visit Trentino](https://www.visittrentino.info/it/articoli/dolomiti/leggende-salvan-vivane-bregostane) (Read).
+
+## 3. Banished by the Council of Trent (Tradition, Val di Fassa)
+
+Bregostane and Vivane are said to have been banished at the time of the
+Council of Trent.
+
+In the game: the link between the valley legends and the city, and the first
+time the pact was broken.
+
+Source: [Wikisource, Le bregostane e l Conzil de Trent](https://wikisource.org/wiki/Le_bregostane_e_l_Conzil_de_Trent) (Excerpt, in Ladin).
+
+## 4. Vivane / Anguane and the portelle (Tradition)
+
+Kind water beings who help lost travellers and households. In thanks, people
+left them food through small openings in the window shutters, the "portelle
+delle Vivane".
+
+In the game: the pact itself.
+
+Sources: Visit Trentino, as above (Read),
+[franzmagazine](https://franzmagazine.com/2020/03/10/racconti-delle-balie-01) (Excerpt).
+Book: Foches, *Leggende delle Anguane*.
+
+## 5. Salvanèl (Tradition)
+
+Small mischievous sprite dressed in red, guardian of the woods, steals milk
+from the stables at night.
+
+In the game: Jamie's companion. The offering in the portella should include
+milk.
+
+Sources: Visit Trentino, as above (Read),
+[Wikipedia](https://it.wikipedia.org/wiki/Salvan%C3%A8l) (Excerpt).
+
+## 6. The Devil's Palace (Tradition)
+
+Palazzo Fugger Galasso: the banker Georg Fugger is said to have sold his soul
+to the devil to have it built in one night, to marry Elena Madruzzo.
+
+In the game: the model for Engelmar, who builds fast on a bad pact.
+
+Sources: [italia.it](https://www.italia.it/it/trentino/trento/palazzo-fugger-galassio) (Read),
+[Ambrosi, 1881, Wikisource](https://it.wikisource.org/wiki/Pagina:Francesco_Ambrosi,_Trento_e_il_suo_circondario_descritti_al_viaggiatore,_1881.djvu/71) (Read).
+
+## 7. The Tonca and Torre Verde (Tradition)
+
+Condemned people were locked in a cage and thrown into the Adige from Torre
+Verde, when the river ran along the city walls.
+
+In the game: chapter 4, at the half-buried door.
+
+Source: [TrentoToday](https://www.trentotoday.it/social/feste-vigiliane-curiosita.html) (Excerpt).
+
+## 8. Disfida dei Ciusi e dei Gobj (Tradition, living event)
+
+King Theodoric calls people from Feltre to build the walls of Trento. During
+a famine they raid the city's food and are driven out. Today two teams fight
+for the polenta. Gobj (Trento) wear grey and black, Ciusi (Feltre) yellow and
+red.
+
+In the game: chapter 5. The false Anguana hides among the costumed players in
+chapter 1.
+
+Sources: [Trentino Cultura](https://www.cultura.trentino.it/Appuntamenti/Mascherada-dei-Ciusi-e-dei-Gobj9) (Excerpt),
+[Giornale Trentino, costume colours](https://www.giornaletrentino.it/cronaca/trento/la-disfida-della-polenta-chi-vince-tra-ciusi-e-gobj-1.709435) (Excerpt).
+Check the costumes on recent photos.
+
+## 9. Torre Vanga, the Adige and the lost March (History)
+
+- The river ran between Torre Vanga and Torre Verde until it was moved; the
+  works are dated 1854-1858. A historical map signed M. Sandonà gives 1855 as
+  the end: to be checked. The map is not in the repository (rights reserved
+  until its author's work is out of copyright); our own map must be redrawn.
+- A bishop was held in Torre Vanga for about twenty days, then freed by the
+  Count of Tyrol, Frederick IV. **Fix in the game:** the current text says he
+  never got out.
+- March is the only month missing from the Cycle of the Months in Torre
+  Aquila.
+
+Sources: [Castelli del Trentino](http://www.castellideltrentino.it/Siti/Torre-Vanga) (Excerpt),
+[Il Trentino dei Bambini](https://www.iltrentinodeibambini.it/cosa-fare-oggi/categoria/al-museo/settimana/2025-03-27/) (Excerpt).
+
+## Invented by us
+
+No source found so far:
+
+| Element | Keep? |
+|---|---|
+| Bregostane disguised as Anguane | Yes, it follows from their opposition |
+| Salvanèl seen as a dog | Yes, dogs are what Bregostane fear |
+| Portelle in the city palaces | Yes, but say it is our story |
+| Orsola, Jamie, Alice | Yes, original characters |
+| Engelmar Carlesperg | Yes, inspired by the Devil's Palace |
+| Mirror labyrinth | Yes, original place |
+| Mechanical crow | To decide: the nightingale of the eagle legend fits better |
+
+## Books to check
+
+- Giovanna Borzaga, *Le più belle leggende del trentino*, Manfrini, 1980
+- Nepomuceno Bolognini, *Le leggende del trentino*, Forni, 1997
+- Andrea Foches, *Leggende delle Anguane*, Museo degli Usi e Costumi della
+  Gente Trentina / Priuli & Verlucca, 2007
+- Anna Mayr, *Fontane di Trento*, Publiprint, 1989
+- Aldo Gorfer, *Trento città del Concilio*, Edizioni Arca, 1995

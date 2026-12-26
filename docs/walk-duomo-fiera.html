@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SD Tridentum — Piazza Duomo → Piazza Fiera</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d0b1a;color:#fff;font-family:system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:12px}h1{font-size:20px;margin:4px 0 10px}
+canvas{width:100%;display:block;border-radius:12px;background:#1c1636;aspect-ratio:16/9}
+#place{font-size:18px;margin:12px 2px;min-height:1.4em}
+.bar{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-weight:700;padding:12px 16px;border:0;border-radius:10px;background:#f4c542;color:#221;cursor:pointer;min-height:46px}
+button.alt{background:#2e6f7e;color:#fff}button:focus-visible{outline:3px solid #fff}
+</style></head><body><main>
+<h1 id="title"></h1>
+<canvas id="c" width="960" height="540"></canvas>
+<p id="place" aria-live="polite"></p>
+<div class="bar"><button id="view"></button><button class="alt" id="pause"></button><button class="alt" id="skip"></button><button class="alt" id="again"></button><button class="alt" id="lang">IT / EN</button></div>
+</main>
+<script src="js/route-duomo-fiera.js"></script><script src="js/walk.js"></script>
+<script>
+const TXT={it:{title:"Piazza Duomo → Piazza Fiera",see:"Guarda come il Salvanèl",back:"Torna agli occhi di Jamie",pause:"Pausa",go:"Riprendi",skip:"Tappa successiva",again:"Ricomincia",end:"Arrivati in Piazza Fiera."},
+en:{title:"Piazza Duomo → Piazza Fiera",see:"See like the Salvanèl",back:"Back to Jamie's eyes",pause:"Pause",go:"Resume",skip:"Next stop",again:"Start again",end:"Arrived in Piazza Fiera."}};
+let lang="it",paused=false,ended=false;const $=i=>document.getElementById(i);
+const w=new Walk($("c"),ROUTE_DUOMO_FIERA,{onStage:()=>{ended=false;text();},onEnd:()=>{ended=true;text();}});
+function text(){const t=TXT[lang],s=w.route[w.stage];document.documentElement.lang=lang;$("title").textContent=t.title;
+ $("view").textContent=w.view==="jamie"?t.see:t.back;$("pause").textContent=paused?t.go:t.pause;$("skip").textContent=t.skip;$("again").textContent=t.again;
+ $("skip").disabled=ended;$("place").textContent=ended?t.end:s[lang]+" · "+(w.stage+1)+"/"+w.route.length;}
+$("view").onclick=()=>{w.setView(w.view==="jamie"?"salvanel":"jamie");text();};
+$("pause").onclick=()=>{paused=!paused;w.pause(paused);text();};
+$("skip").onclick=()=>w.skip();$("again").onclick=()=>{paused=false;w.pause(false);w.go(0);};
+$("lang").onclick=()=>{lang=lang==="it"?"en":"it";text();};
+w.start();
+</script></body></html>
