@@ -6,8 +6,8 @@ const TEXT = {
   help: ["Muoviti con frecce o WASD, oppure tocca dove andare. E o tocco per parlare.", "Move with arrows or WASD, or tap where to go. E or tap to talk."],
   notebook: ["Taccuino", "Notebook"], close: ["Chiudi", "Close"], source: ["Fonte", "Source"], empty: ["Ancora nessun appunto.", "No notes yet."],
   mute: ["Suono acceso o spento", "Sound on or off"], next: ["Avanti", "Next"], full: ["Schermo intero", "Full screen"],
-  endTitle: ["Fine della sesta scena", "End of the sixth scene"],
-  endText: ["Nella prossima: una telefonata a Mesiano, e una bicicletta.", "Next: a phone call to Mesiano, and a bicycle."],
+  endTitle: ["Fine del capitolo 1", "End of chapter 1"],
+  endText: ["Il fiume si è fermato. Il capitolo 2 comincia da qui: Jamie, Alice e la Fersina.", "The river has stopped. Chapter 2 starts here: Jamie, Alice and the Fersina."],
   // objectives
   oPrints: ["Guarda le impronte", "Look at the prints"], oWitness: ["Parla con la signora", "Talk to the old lady"],
   oCoin: ["Trova un fiorino per il latte", "Earn a fiorino for the milk"], oMilk: ["Compra il latte al banco", "Buy milk at the stall"],
@@ -223,6 +223,14 @@ const TEXT = {
   nBanished: ["Si racconta in Val di Fassa: dal Concilio di Trento furono bandite Bregostane e Vivane, nelle fessure e sui monti, e lì morirono di fame perché non c'era niente da mangiare.", "They tell in Val di Fassa: the Council of Trent banished Bregostane and Vivane to the cracks and the mountains, and there they starved, for there was nothing to eat."],
   nMan: ["Un uomo vestito di scuro le ha promesso pane per far odiare le Anguane. Lui è una nostra invenzione.", "A man in a dark suit promised her bread to make people hate the Anguane. He is our own invention."], nSensor: ["Indizio: un sensore rubato dal fiume, di A. Thomasi, UNITN, Mesiano.", "Clue: a sensor stolen from the river, belonging to A. Thomasi, UNITN, Mesiano."],
   nGave: ["Jamie ha dato la sua polenta alla Bregostana. Lei se lo ricorderà.", "Jamie gave his polenta to the Bregostana. She will remember it."], nRun: ["Jamie ha aperto il cerchio e l'ha lasciata andare.", "Jamie opened the circle and let her go."],
+  // scene 7: the call, the ride, the river
+  alice: ["Alice", "Alice"], oRide: ["Porta il sensore alla Fersina", "Take the sensor to the Fersina"], oRiver: ["Fine del capitolo 1", "End of chapter 1"], ringing: ["Tuu... tuu...", "Ring... ring..."], ding: ["Din din!", "Ding ding!"], rideHelp: ["Tocca: suona e pedala più forte!", "Tap: ring and pedal harder!"],
+  cl1: ["Pronto? Ho trovato un sensore. C'è il suo numero.", "Hello? I found a sensor. It has your number on it."], cl2: ["Chi sei, e perché hai il mio sensore numero 7?", "Who are you, and why do you have my sensor number 7?"], cl3: ["Mi chiamo Jamie. Ce l'aveva... una Bregostana.", "My name is Jamie. It was with... a Bregostana."],
+  cl4: ["Senti, Jamie: io lavoro con i dati, non con le fiabe.", "Listen, Jamie: I work with data, not with fairy tales."], cl5: ["Però stasera i dati sono impazziti. La Fersina sale e scende.", "But tonight the data have gone mad. The Fersina goes up and down."], cl6: ["Come una marea! L'ho visto anch'io, nel laghetto.", "Like a tide! I saw it too, in the pond."],
+  cl7: ["...Il laghetto? E questo chi te l'ha detto?", "...The pond? And who told you that?"], cl8: ["Vieni alla Fersina. Porta il sette. E sbrigati!", "Come to the Fersina. Bring number seven. And hurry!"], cl9: ["Prendi una bici: si fa prima.", "Take a bike: it is faster."], cl10: ["Io sto nel cestino!", "I get the basket!"],
+  ar1: ["Numero sette! Ma dov'eri finito?", "Number seven! Where have you been?"], ar2: ["Piacere, Jamie. E lui è... il mio cane.", "Nice to meet you, I am Jamie. And he is... my dog."], ar3: ["Alice. Bel cane. Attento a dove metti i piedi.", "Alice. Nice dog. Watch your step."],
+  ar4: ["Guarda il livello: cala. E cala ancora. Non ha senso.", "Look at the level: falling. Still falling. It makes no sense."], ar5: ["Ragazzo... ascolta l'acqua.", "Boy... listen to the water."], ar6: ["Non si sente più niente.", "There is nothing to hear."], ar7: ["Il fiume... si è fermato.", "The river... it has stopped."],
+  nAlice: ["Alice Thomasi, UNITN, Mesiano: misura l'acqua della Fersina. Crede ai dati, non alle fiabe.", "Alice Thomasi, UNITN, Mesiano: she measures the water of the Fersina. She trusts data, not fairy tales."], nRiver: ["Stasera la Fersina si è fermata. Questa è una nostra invenzione: quella vera scorre.", "Tonight the Fersina stopped. This is our own invention: the real one is running."],
   // portella and dog
   e1: ["Un portone con la sua portella. Vuota.", "A door with its portella. Empty."],
   e2: ["Non posso bussare a mani vuote.", "I cannot knock with empty hands."],

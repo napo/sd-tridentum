@@ -75,6 +75,7 @@ aerial image, or a drawing of our own.
 
 - [ ] `portella-door.webp`: the arched door, from the portelle prototype
 - [ ] Road from Piazza Dante to Piazza Duomo: all the pictures in `road/`
+- [ ] Ride along the Fersina: the aerial views and the riverside in `ride/`
 
 - [ ] `san-vigilio-08.webp`
 - [ ] `palazzo-fugger-galasso.webp`, `palazzo-fugger-galasso-atrio.webp`,

@@ -38,7 +38,7 @@ labyrinth beneath the gardens, Piazza Duomo and the petrified eagle at the
 start of Via Belenzani, the Vivane portelle, the Fersina sensors, Torre
 Vanga, Castello del Buonconsiglio and Torre Aquila with its lost March,
 the ghost river and Torre Verde, Monte Calisio and its silver mines,
-Piazza Fiera for the Disfida dei Ciusi e Gobj, and the DICAM environmental
+Piazza Fiera for the Disfida dei Ciusi e Gobj, and the UNITN environmental
 engineering campus in Mesiano.
 
 ## Technology

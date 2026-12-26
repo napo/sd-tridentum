@@ -231,14 +231,18 @@ Told as a shadow theatre, three pictures. Code: `js/choice.js`.
 
 Neither choice is a failure and the game does not comment on it.
 
-## Scene 7 - The call
+## Scene 7 - The call, the ride, the river [INV]
 
-Jamie dials the number on the label.
+Code: `js/ride.js`. Pictures from the bicycle and sensor prototypes.
 
-- **Alice** - IT: I miei sensori sulla Fersina stanno impazzendo. E tu chi sei?
-  EN: My sensors on the Fersina are going crazy. And who are you?
-
-Jamie leaves alone by bike, the Salvanèl in the basket. End of chapter 1.
+1. **The call.** Split screen: Jamie in Piazza Fiera, Alice by the river.
+   IT: Chi sei, e perché hai il mio sensore numero 7?
+   EN: Who are you, and why do you have my sensor number 7?
+2. **The ride.** Three aerial views along the Fersina, Jamie alone on the bike with
+   the Salvanèl in the basket. It goes by itself; a tap rings and speeds up.
+3. **The riverside.** Alice comes down the stairs. Guide: the Fersina.
+4. **The river stops.** Silence. IT: Il fiume... si è fermato.
+   EN: The river... it has stopped. End of chapter 1.
 
 ## Assets
 
@@ -248,7 +252,7 @@ Jamie leaves alone by bike, the Salvanèl in the basket. End of chapter 1.
 | Jamie, dog, Salvanèl, old lady, Bregostana (both) | Ready |
 | Prints, nightingale, stone crack, sensor | Made in code |
 | Ciusi (12), Gobj (12), Strozzera, tug of war | Ready |
-| Bike with Jamie alone | Ready, drop Alice's sprite |
+| Bike with Jamie alone, Salvanèl in the basket | Ready |
 
 ## Done when
 

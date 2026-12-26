@@ -43,11 +43,14 @@ const Sound = {
   pencil() { [0, .16, .3, .5].forEach(a => this.noise(3800, .1, .05, a, 2600, 3)); },
   click() { this.noise(3200, .04, .14, 0, 1800, 2); this.noise(1500, .05, .12, .07, 800, 2); },
   thud() { this.noise(130, .16, .26, 0, 60, 1.4); this.tone(120, .14, .1, 0, "sine", 55); },
+  ding() { this.tone(2093, .35, .06, 0, "sine"); this.tone(2093, .4, .06, .16, "sine"); },
+  phone() { [0, .9].forEach(a => [0, .08, .16, .24, .32].forEach(b => this.tone(b * 100 % 16 ? 1175 : 988, .07, .045, a + b, "sine"))); },
+  hush() { this.stream(0); this.noise(900, 1.4, .12, 0, 80, .8); },
   dash() { [0, .09, .18, .27, .36].forEach(a => this.noise(1200, .05, .07, a, 500, 2)); },
   drums() { [0, .47, .7, .94, 1.41, 1.53].forEach((a, i) => { this.tone(i % 3 ? 150 : 95, .22, i % 3 ? .07 : .13, a, "sine", 50); this.noise(i % 3 ? 420 : 200, .07, .06, a, 120, 2); }); },
   shutter() { this.noise(500, .3, .14, 0, 160, 4); },
   // One short note while the letters appear, a different pitch for each character.
-  voice(who, n) { const f = { jamie: 370, grandma: 494, lady: 523, traveller: 587, officer: 196, salvanel: 659, guide: 415, veil: 554, child: 622, anguana: 880, baker: 466, gobj: 175, ciuso: 233, strozzera: 494, brego: 311, bird: 988, seller: 440, dog: 294 }[who] || 370; this.tone(f * [1, 1.06, .94, 1.12][n % 4], .045, .028, 0, "square"); },
+  voice(who, n) { const f = { jamie: 370, grandma: 494, lady: 523, traveller: 587, officer: 196, salvanel: 659, guide: 415, veil: 554, child: 622, anguana: 880, baker: 466, gobj: 175, ciuso: 233, strozzera: 494, alice: 587, brego: 311, bird: 988, seller: 440, dog: 294 }[who] || 370; this.tone(f * [1, 1.06, .94, 1.12][n % 4], .045, .028, 0, "square"); },
   // Running water, louder when near: v from 0 to 1.
   stream(v) {
     if (!this.ac || this.muted) return; if (!this.water) { if (v <= 0) return; const s = this.ac.createBufferSource(), b = this.ac.createBiquadFilter(), g = this.ac.createGain(); s.buffer = this.noiseBuf; s.loop = true; b.type = "bandpass"; b.frequency.value = 1500; b.Q.value = .5; g.gain.value = 0; s.connect(b).connect(g).connect(this.out); s.start(); this.water = g; }

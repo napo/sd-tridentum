@@ -11,11 +11,12 @@ const act6 = {
   ask() { UI.ask("jamie", "bs17", [["chGive", act6.give], ["chRun", act6.run]]); },
   give() { UI.say([["jamie", "gv1"], ["brego", "gv2"], ["jamie", "gv3"], ["brego", "gv4"], ["strozzera", "gv5"]], () => { set({ choice: "bread" }); act6.end(); }); },
   run() { UI.say([["jamie", "lg1"], ["gobj", "lg2"], ["brego", "lg3"], ["jamie", "lg4"]], () => { UI.panel = true; set({ choice: "run" }); runner.sprite = "brego"; runner.size = .74; scene.watch = runner; runner.run([[800, 478], [880, 466], [985, 470]], () => { runner.sprite = "veiled"; runner.size = .55; scene.watch = null; UI.panel = false; UI.say([["salvanel", "lg5"]], act6.end); }); }); },
-  end() { found(); Sound.music("square"); UI.say([["jamie", "bs18"]], () => { set({ end: true }); setTimeout(() => panel("end"), 1200); }); },
+  end() { found(); Sound.music("square"); UI.say([["jamie", "bs18"]], () => hud()); }, // and he calls: js/ride.js
   // The sensor she stole, with its label. The writing is real text, so it stays sharp.
   draw(x, vw, vh) {
-    const i = scene.img("assets/sprites/chapter-1/sensor.webp"), w = Math.min(vw - 24, 380), h = w * .6, a = (vw - w) / 2, b = Math.max(118, (vh - h) / 2 + 20); x.fillStyle = "rgba(20,12,44,.82)"; x.fillRect(0, 0, vw, vh); scene.glow(vw / 2, b + h / 2, w * .75, .35, "160,235,255"); if (i.complete && i.naturalWidth) { x.imageSmoothingEnabled = false; x.drawImage(i, a, b, w, h); x.imageSmoothingEnabled = true; }
-    x.fillStyle = "#221836"; x.textAlign = "center"; x.textBaseline = "middle"; const cx = a + w * 76 / 120, u = w / 380; [["A. THOMASI", 700, 22, 28], ["UNITN · Mesiano", 600, 15, 36], [t("sensorNo"), 500, 12, 43], [t("sensorCall"), 500, 12, 50]].forEach(([s, f, z, y]) => { x.font = f + " " + z * u + "px system-ui, sans-serif"; x.fillText(s, cx, b + h * y / 72, w * .48); });
-    if (Math.sin(scene.time * 6) > 0) scene.glow(a + w / 2, b + h * .03, 16 * u, .9, "255,107,94");
+    const i = scene.img("assets/sprites/chapter-1/sensor.webp"), tall = vh > vw, h = tall ? 300 : Math.min(vh - 150, 330), w = h * 143 / 340, lw = tall ? 122 : 230, u = lw / 230, a = vw / 2 - (w + lw * .92) / 2, b = Math.max(122, (vh - h) / 2 + 30); x.fillStyle = "rgba(20,12,44,.84)"; x.fillRect(0, 0, vw, vh); scene.glow(vw / 2, b + h * .4, h * .8, .35, "160,235,255"); if (i.complete && i.naturalWidth) x.drawImage(i, a, b, w, h);
+    const lx = a + w * .92, ly = b + h * .24, lh = 132 * (tall ? .82 : 1); x.strokeStyle = "#cfc6a8"; x.lineWidth = 2; x.beginPath(); x.moveTo(a + w * .66, b + h * .34); x.lineTo(lx + 9, ly + lh / 2); x.stroke(); x.save(); x.translate(lx + lw / 2, ly + lh / 2); x.rotate(.03 + Math.sin(scene.time * 1.8) * .012); x.fillStyle = "#fffdf4"; x.strokeStyle = "#9a9483"; x.beginPath(); x.roundRect(-lw / 2, -lh / 2, lw, lh, 7); x.fill(); x.stroke(); x.fillStyle = "#3a3160"; x.beginPath(); x.arc(-lw / 2 + 9, 0, 3.5, 0, 7); x.fill();
+    x.fillStyle = "#221836"; x.textAlign = "center"; x.textBaseline = "middle"; [["A. THOMASI", 700, 25, -.31], ["UNITN · Mesiano", 600, 17, -.07], [t("sensorNo"), 500, 14, .15], [t("sensorCall"), 600, 14, .34]].forEach(([s, f, z, y]) => { x.font = f + " " + Math.max(10, z * u) + "px system-ui, sans-serif"; x.fillText(s, 5, lh * y, lw - 26); }); x.restore();
+    if (Math.sin(scene.time * 6) > 0) scene.glow(a + w * .52, b + h * .02, 14, .9, "120,240,255");
   }
 };
