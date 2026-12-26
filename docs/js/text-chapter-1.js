@@ -14,6 +14,13 @@ const TEXT = {
   oPortella: ["Porta tutto alla portella, dietro la fontana", "Take it to the portella, behind the fountain"],
   // names
   jamie: ["Jamie", "Jamie"], lady: ["Signora", "Old lady"], tourist: ["Turista", "Tourist"], seller: ["Venditrice", "Stall keeper"], dog: ["Cagnolino", "Little dog"],
+  // opening
+  grandma: ["Nonna", "Grandma"], skip: ["Salta", "Skip"], oOpening: ["Nova Trento, Brasile", "Nova Trento, Brazil"], oFlight: ["In volo verso l'Italia", "Flying to Italy"], oTrain: ["Verso Trento", "On the way to Trento"],
+  i1: ["Orsola non era una strega. Ascoltava l'acqua.", "Orsola was not a witch. She listened to the water."],
+  i2: ["Disse che il patto era rotto. Nessuno le credette.", "She said the pact was broken. Nobody believed her."],
+  i3: ["Allora vado a Trento, nonna. Glielo devo.", "Then I am going to Trento, grandma. I owe her that."],
+  i4: ["Il viaggio dei miei bisnonni, al contrario.", "My great-grandparents' journey, the other way round."],
+  i5: ["Arrivo per le Vigiliane. Comincio dalla piazza.", "I arrive for the Vigiliane. I start from the square."],
   // prints
   p1: ["Impronte bagnate. Ma non piove da tre giorni.", "Wet footprints. But it has not rained for three days."],
   p2: ["Un piede d'acqua... con la suola di uno scarpone?", "A foot made of water... with a hiking boot's sole?"],

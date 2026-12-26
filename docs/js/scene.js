@@ -114,8 +114,15 @@ class Scene {
     list.push({ y: this.player.y, f: () => this.body(this.player, "jamie", this.scale(this.player.y)) }); list.sort((a, b) => a.y - b.y).forEach(o => o.f());
     if (this.target && !this.target.actor && !this.held && this.target.goal) { x.strokeStyle = "#ffd96a"; x.lineWidth = 2; x.beginPath(); x.ellipse(...this.target.goal, 10, 4, 0, 0, 7); x.stroke(); }
     if (!this.ui.busy()) { const n = this.near(); if (n) this.mark(n); for (const b of this.barks) if (this.shown(b.a)) this.balloon(b.a, String(b.text)); }
-    if (this.full) { x.setTransform(1, 0, 0, 1, 0, 0); const i = this.img(this.full), s = Math.max(this.c.width / i.naturalWidth, this.c.height / i.naturalHeight); if (i.complete && i.naturalWidth) x.drawImage(i, (this.c.width - i.naturalWidth * s) / 2, (this.c.height - i.naturalHeight * s) / 2, i.naturalWidth * s, i.naturalHeight * s); }
+    if (this.full) this.picture(x, typeof this.full === "string" ? { src: this.full } : this.full);
     if (this.closeup) { x.setTransform(this.k, 0, 0, this.k, 0, 0); this.closeup(x, this.vw, this.vh); }
+  }
+  // Full picture, with an optional slow move. from/to: [centre x, centre y, zoom], centre from 0 to 1.
+  picture(x, f) {
+    const i = this.img(f.src); x.setTransform(1, 0, 0, 1, 0, 0); if (!i.complete || !i.naturalWidth) return; if (f.t0 === undefined) f.t0 = this.time;
+    const a = f.from || [.5, .5, 1], b = f.to || a, p = Math.min(1, (this.time - f.t0) / (f.secs || 1)), e = p * p * (3 - 2 * p), [cx, cy, z] = a.map((v, n) => v + (b[n] - v) * e), W = this.c.width, H = this.c.height;
+    const s = Math.max(W / i.naturalWidth, H / i.naturalHeight) * z, w = i.naturalWidth * s, h = i.naturalHeight * s;
+    x.drawImage(i, Math.min(0, Math.max(W - w, W / 2 - cx * w)), Math.min(0, Math.max(H - h, H / 2 - cy * h)), w, h);
   }
   top(a) { return a.y - (a.tall || this.scale(a.y) * (a.size || 1)); }
   mark(a) { const x = this.x, m = a.mark || [a.x, this.top(a) - 16], y = m[1] + Math.sin(this.time * 5) * 2; a = { x: Math.max(this.cam + 16, Math.min(this.cam + this.vw - 16, m[0])) }; x.fillStyle = "#f4c542"; x.strokeStyle = "#221836"; x.lineWidth = 2; x.beginPath(); x.moveTo(a.x - 9, y - 9); x.lineTo(a.x + 9, y - 9); x.lineTo(a.x, y + 4); x.closePath(); x.fill(); x.stroke(); }

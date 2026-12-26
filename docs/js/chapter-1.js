@@ -1,6 +1,6 @@
 // Chapter 1, scene 1: Piazza Duomo. Story in docs/chapter-1-script.md, sources in docs/legends.md.
 const $ = id => document.getElementById(id), SAVE = "sd-tridentum-chapter-1";
-const fresh = () => ({ lang: 0, mute: false, coins: 0, prints: false, witness: false, tourist: 0, milk: false, met: false, end: false, x: 610, y: 478 });
+const fresh = () => ({ lang: 0, mute: false, coins: 0, prints: false, witness: false, tourist: 0, milk: false, met: false, opened: false, end: false, x: 610, y: 478 });
 let G = fresh(); try { const s = JSON.parse(localStorage.getItem(SAVE)); if (s && typeof s === "object") G = { ...G, ...s }; } catch (_) {}
 if (G.tourist === 2) G.tourist = 3; // he was wandering when the page was closed
 const save = () => { if (scene) { G.x = Math.round(scene.player.x); G.y = Math.round(scene.player.y); } try { localStorage.setItem(SAVE, JSON.stringify(G)); } catch (_) {} };
@@ -27,7 +27,7 @@ const UI = {
     $("options").innerHTML = ""; options.forEach(([label, act]) => { const b = document.createElement("button"); b.textContent = t(label); b.onclick = () => { this.choice = null; $("options").innerHTML = ""; this.hide(); act(); }; $("options").appendChild(b); }); },
   hide() { $("talk").classList.remove("on", "ask"); clearInterval(this.timer); },
   // Never cover the people who are talking.
-  place() { $("talk").classList.toggle("up", !scene.full && (scene.player.y - scene.camY) / scene.vh > .62); },
+  place() { $("talk").classList.toggle("up", scene.full ? !!scene.full.up : (scene.player.y - scene.camY) / scene.vh > .62); },
   progress(v) { const b = $("load"); if (b) b.style.width = Math.round(v * 100) + "%"; },
   refresh() { if (this.queue.length) { const [who, k] = this.queue[0]; $("who").textContent = t(who); this.text = t(k); this.shown = this.text.length; clearInterval(this.timer); $("line").textContent = this.text; $("line").setAttribute("aria-label", this.text); } else if (this.choice) this.ask(this.choice.who, this.choice.k, this.choice.options); }
 };
@@ -55,6 +55,18 @@ const act = {
   dog() { UI.say([["dog", "d1"], ["jamie", "d2"], ["dog", "d3"]]); },
   eagle() { UI.say([["jamie", "a1"]]); }, neptune() { UI.say([["jamie", "n1"]]); }
 };
+
+// ---- opening: three pictures, one tap each
+const OPENING = [
+  { src: "assets/plates/opening-bench-grandmother.webp", title: "oOpening", from: [.62, .3, 1], to: [.78, .84, 2.3], secs: 7, up: true, lines: [["grandma", "i1"], ["grandma", "i2"], ["jamie", "i3"]] },
+  { src: "assets/plates/opening-flight.webp", title: "oFlight", from: [.3, .5, 1.15], to: [.42, .5, 1], secs: 6, lines: [["jamie", "i4"]] },
+  { src: "assets/plates/opening-train.webp", title: "oTrain", from: [.36, .5, 1], to: [.45, .5, 1.12], secs: 6, lines: [["jamie", "i5"]] }];
+let opening = -1;
+function openingStep(n) {
+  if (n >= OPENING.length) return openingEnd();
+  opening = n; const o = OPENING[n]; scene.full = { ...o }; $("skip").hidden = false; $("skip").classList.toggle("low", !!o.up); hud(); UI.say(o.lines, () => openingStep(n + 1));
+}
+function openingEnd() { if (opening < 0) return; opening = -1; UI.queue = []; UI.done = null; UI.hide(); scene.full = null; $("skip").hidden = true; set({ opened: true }); bell(); }
 
 // ---- the wet print: pixel shape used on the ground and in the close-up
 const SOLE = ["..####..", ".######.", "########", "#.##.##.", "########", "##.##.##", "########", ".######.", "..####..", "..####..", ".######.", ".#.##.#.", ".######.", "..####.."];
@@ -86,7 +98,7 @@ const actors = [
   { id: "neptune", x: 285, y: 440, box: [225, 120, 385, 300], mark: [300, 120], stand: [285, 452], reach: 44, use: act.neptune }
 ];
 const PIAZZA = {
-  plate: P + "piazza-duomo-large.webp", zoom: 1.25, also: [P + "portella.webp", ...["jamie", "lady", "tourist", "seller", "dog"].map(n => "assets/sprites/chapter-1/face-" + n + ".webp")], player: { x: G.x, y: G.y }, actors, under,
+  plate: P + "piazza-duomo-large.webp", zoom: 1.25, also: [P + "portella.webp", ...OPENING.map(o => o.src), ...["jamie", "grandma", "lady", "tourist", "seller", "dog"].map(n => "assets/sprites/chapter-1/face-" + n + ".webp")], player: { x: G.x, y: G.y }, actors, under,
   scale: y => 40 + (Math.max(355, y) - 355) / 150 * 62,
   strip: x => [x < 700 ? 362 : x < 790 ? 380 : 392, 512],
   solids: [{ x: 272, y: 405, rx: 256, ry: 37 }, { x: 812, y: 418, rx: 32, ry: 11 }, { x: 893, y: 464, rx: 66, ry: 16 }],
@@ -97,7 +109,7 @@ let scene = null;
 // ---- interface
 function hud() {
   document.documentElement.lang = G.lang ? "en" : "it"; document.title = "SD Tridentum — " + t("title");
-  $("goal").textContent = t(!G.prints ? "oPrints" : !G.witness ? "oWitness" : G.milk ? "oPortella" : G.coins ? "oMilk" : "oCoin"); $("coins").textContent = G.coins;
+  $("goal").textContent = t(opening >= 0 ? OPENING[opening].title : !G.prints ? "oPrints" : !G.witness ? "oWitness" : G.milk ? "oPortella" : G.coins ? "oMilk" : "oCoin"); $("coins").textContent = G.coins; $("skip").textContent = t("skip");
   $("lang").textContent = G.lang ? "IT" : "EN"; $("sound").textContent = G.mute ? "🔇" : "🔊"; $("sound").setAttribute("aria-label", t("mute")); $("book").setAttribute("aria-label", t("notebook")); $("more").setAttribute("aria-label", t("next")); $("full").setAttribute("aria-label", t("full"));
 }
 const SRC = { ave: ["Le bregostane e l Conzil de Trent, Wikisource", "https://wikisource.org/wiki/Le_bregostane_e_l_Conzil_de_Trent"], viv: ["Visit Trentino, Salvan, Vivane e Bregostane", "https://www.visittrentino.info/it/articoli/dolomiti/leggende-salvan-vivane-bregostane"] };
@@ -106,8 +118,8 @@ function panel(kind) {
   open = kind; UI.panel = !!kind; $("panel").classList.toggle("on", !!kind); if (!kind) return; const b = $("box"); b.innerHTML = "";
   const add = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; b.appendChild(e); return e; }, button = (k, f) => { add("button", t(k)).onclick = f; };
   const again = () => { const l = G.lang, m = G.mute; G = { ...fresh(), lang: l, mute: m }; try { localStorage.setItem(SAVE, JSON.stringify(G)); } catch (_) {} location.reload(); };
-  if (kind === "start") { add("h1", t("title")); add("p", t("help")); const old = G.prints || G.witness || G.coins || G.tourist; const bar = add("div", "", "bar"), fill = document.createElement("div"); fill.id = "load"; bar.appendChild(fill); let gone = false;
-    scene.ready.then(() => { if (open !== "start" || gone || !bar.isConnected) return; gone = true; bar.remove(); button(old ? "resume" : "start", () => { panel(null); fullscreen(true); bell(); }); if (old) button("restart", again); b.querySelector("button").focus(); }); }
+  if (kind === "start") { add("h1", t("title")); add("p", t("help")); const old = G.opened || G.prints || G.witness || G.coins || G.tourist; const bar = add("div", "", "bar"), fill = document.createElement("div"); fill.id = "load"; bar.appendChild(fill); let gone = false;
+    scene.ready.then(() => { if (open !== "start" || gone || !bar.isConnected) return; gone = true; bar.remove(); button(old ? "resume" : "start", () => { panel(null); fullscreen(true); if (old || G.opened) bell(); else openingStep(0); }); if (old) button("restart", again); b.querySelector("button").focus(); }); }
   if (kind === "end") { add("h1", t("endTitle")); add("p", t("endText")); button("restart", again); }
   if (kind === "book") {
     add("h1", t("notebook")); const note = (k, s) => { const p = add("p", t(k)); if (s) { p.appendChild(document.createElement("br")); const a = document.createElement("a"); a.href = s[1]; a.target = "_blank"; a.rel = "noopener"; a.textContent = t("source") + ": " + s[0]; p.appendChild(a); } };
@@ -123,6 +135,7 @@ scene = new Scene($("c"), PIAZZA, UI); scene.dtBark = 1 / 60;
 $("talk").onclick = e => { if (!e.target.closest("#options")) UI.advance(); };
 $("lang").onclick = () => { G.lang = 1 - G.lang; hud(); UI.refresh(); if (open) panel(open); save(); $("lang").blur(); };
 $("sound").onclick = () => { G.mute = !G.mute; hud(); save(); $("sound").blur(); };
+$("skip").onclick = openingEnd;
 $("book").onclick = () => { if (!UI.queue.length && !UI.choice) panel(open === "book" ? null : open || "book"); };
 addEventListener("keydown", e => { if (e.key === "Escape" && open === "book") panel(null); });
 addEventListener("pagehide", save);

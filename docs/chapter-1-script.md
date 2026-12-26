@@ -34,6 +34,12 @@ blocked.
 | Hint from the stall keeper (scene 5, optional) | | -1 |
 | A portion of polenta (scene 5) | | -1 |
 
+## Opening [Orsola and Jamie are INV]
+
+Three pictures, can be skipped: grandma on the bench in Nova Trento, the
+plane, the train. Grandma tells that Orsola was called a witch because she
+listened to the water and said the pact was broken. Jamie leaves for Trento.
+
 ## Scene 1 - Piazza Duomo, the prints
 
 Bells ring. Wet prints cross the dry porphyry. The player moves freely.

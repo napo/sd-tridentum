@@ -20,6 +20,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #f4c542;outline-offset:2p
 #panel{z-index:4;position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#0d0b1a99;padding:16px}#panel.on{display:flex}
 #box{background:#fff8e6;color:#221836;border-radius:12px;padding:18px 22px;max-width:560px;max-height:100%;overflow:auto;font-size:17px;line-height:1.45}
 #box h1{margin:0 0 8px;font-size:24px}#box p{margin:0 0 12px}#box button{margin:4px 8px 0 0}#box a{color:#7a3b00;font-size:15px}
+#skip{z-index:3;position:absolute;right:max(12px,env(safe-area-inset-right));top:calc(max(10px,env(safe-area-inset-top)) + 54px);border:0;border-radius:8px;background:#14102acc;color:#fff;font:inherit;font-weight:700;font-size:15px;padding:8px 16px;min-height:44px;cursor:pointer}#skip.low{top:auto;bottom:max(12px,env(safe-area-inset-bottom))}#skip[hidden]{display:none}
 .bar{height:10px;border-radius:5px;background:#dccfb0;overflow:hidden;margin:14px 0 4px}#load{height:100%;width:0;background:#c4551f;transition:width .15s}
 @media (max-width:600px){#hud{gap:5px;font-size:13px}#hud>*{padding:5px 8px}#hud button{min-width:42px;padding:4px}#goal{flex:1;line-height:1.2}#gap{display:none}#options button{width:100%}}
 </style></head><body>
@@ -27,6 +28,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #f4c542;outline-offset:2p
  <div id="hud"><span id="goal" aria-live="polite"></span><span id="gap"></span><span>🪙&nbsp;<b id="coins">0</b></span><button id="book">📓</button><button id="sound">🔊</button><button id="lang">EN</button><button id="full">⛶</button></div>
  <canvas id="c"></canvas>
  <div id="talk"><img id="face" alt=""><div id="say"><div id="who"></div><p id="line" aria-live="polite"></p><div id="options"></div></div><button id="more">▼</button></div>
+ <button id="skip" hidden>Salta</button>
  <div id="panel"><div id="box" role="dialog" aria-modal="true"></div></div>
 </div>
 <script src="js/text-chapter-1.js"></script><script src="js/scene.js"></script><script src="js/chapter-1.js"></script>
