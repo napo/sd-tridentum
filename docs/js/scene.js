@@ -159,6 +159,7 @@ class Scene {
     if (!this.ui.busy()) { const n = this.near(); const h = this.over(), goal = this.lost() && this.aim && this.aim(); if (goal && goal !== n && !goal.auto) this.mark(goal); if (n) this.mark(n); for (const a of this.actors) if (a.auto && a !== n && this.shown(a) && (this.lost() || a === h)) this.mark(a);
       if (this.found && this.time - this.foundAt > 5) this.found = null; const below = this.actors.filter(a => a.info && Math.abs(a.mark[0] - this.player.x) < 34).sort((a, b) => Math.abs(a.mark[0] - this.player.x) - Math.abs(b.mark[0] - this.player.x))[0]; // Jamie walks under it
       for (const a of new Set([h && !h.auto ? h : null, this.found, below])) if (a) this.badge(a); this.c.style.cursor = h ? "pointer" : "";  for (const b of this.barks) if (this.shown(b.a)) this.balloon(b.a, String(b.text)); }
+    if (this.ui.near && !this.full && !this.closeup) { x.setTransform(this.k, 0, 0, this.k, 0, 0); this.ui.portrait(x, this.vw, this.vh); }
     if (this.full) this.picture(x, typeof this.full === "string" ? { src: this.full } : this.full);
     if (this.closeup) { x.setTransform(this.k, 0, 0, this.k, 0, 0); this.closeup(x, this.vw, this.vh); }
     if (this.fade) { x.setTransform(this.k, 0, 0, this.k, 0, 0); x.fillStyle = "rgba(13,11,26," + this.fade + ")"; x.fillRect(0, 0, this.vw, this.vh); if (this.caption) { x.fillStyle = "#fff8e6"; x.font = "600 20px system-ui, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(this.caption, this.vw / 2, this.vh / 2); } }

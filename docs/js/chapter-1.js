@@ -10,12 +10,29 @@ const t = k => (Array.isArray(k) ? k : TEXT[k])[G.lang];
 Sound.muted = G.mute; const bell = () => Sound.bell(), coin = () => Sound.coin(), blip = () => Sound.blip(), found = () => Sound.found();
 const MUSIC = { platform: "station", hall: "station", exterior: "station", duomo: "square", geremia: "square", eagle: "square", belenzani1: "square", belenzani2: "square", belenzani3: "square", belenzani4: "square", garibaldi: "chase", arogno: "chase", vigilio: "chase", bivio: "water", mazzini1: "chase", mazzini2: "chase", mazzini3: "chase", mazzini4: "chase", tower: "chase", fiera: "square" };
 
+// The Salvanèl speaks from close by when it matters: which face for which line (0-3 talking, 4 grin, 5 surprised, 6 sad, 7 whisper). Other lines keep the small strip only.
+const NEAR = { z1: 5, z1b: 4, sv1: 4, sv5: 6, z3: 7, z5: 7, sv7: 0, z6: 4, y2: 0, y4: 0, x2: 0, x4: 7, ve6: 7, ve8: 0 };
+// His own tale, while he tells it: [picture, from, to, from and to on a phone].
+const TOLD = { sv2: ["salvanel-farm", [.42, .5, 1.05], [.45, .62, 1.4], [.38, .5, 1], [.47, .5, 1]], sv3: ["salvanel-jacket", [.4, .5, 1.02], [.66, .6, 1.4], [.4, .5, 1], [.68, .5, 1]] }; TOLD.sv4 = TOLD.sv3;
 // ---- dialogue strip: one short line at a time
 const UI = {
+  near: null, tale: "",
+  // Before each line: his face, or a picture of the tale.
+  stage(k) {
+    if (k in NEAR) this.near = { f: NEAR[k], t0: this.near ? this.near.t0 : scene.time }; else if (this.near) this.near.f = -1; // somebody else speaks: he listens
+    const p = TOLD[k]; if (p && this.tale !== p[0]) { const tall = scene.vh > scene.vw; this.tale = p[0]; scene.full = { src: P + p[0] + ".webp", from: p[tall ? 3 : 1], to: p[tall ? 4 : 2], secs: 7, up: true }; } else if (!p && this.tale) { this.tale = ""; scene.full = null; }
+  },
+  portrait(x, vw, vh) {
+    const n = this.near, i = scene.img("assets/sprites/chapter-1/salvanel-talk.webp"); if (!n || !i.complete || !i.naturalWidth) return; const T = scene.time, tall = vh > vw, up = $("talk").classList.contains("up"), h = tall ? Math.min(vh * .4, 230) : vh * .56, w = h * .57, left = (scene.player.x - scene.cam) > vw / 2, e = Math.min(1, (T - n.t0) / .3), z = 1 - (1 - e) ** 3;
+    const px = left ? 22 - (1 - z) * (w + 30) : vw - w - 22 + (1 - z) * (w + 30), py = up ? (tall ? 124 : vh * .29) : tall ? vh * .3 : vh * .14, talking = n.f >= 0 && this.shown < this.text.length, beat = Math.floor(T * 9) % 4, blink = (T % 3.4) < .13;
+    const f = n.f < 0 ? (blink ? 3 : 0) : n.f === 6 || n.f === 7 ? n.f : talking ? [n.f, 1, n.f, 2][beat] : blink ? 3 : n.f; // sad and whispering faces keep their look
+    x.save(); x.beginPath(); x.roundRect(px, py, w, h, 9); const g = x.createLinearGradient(0, py, 0, py + h); g.addColorStop(0, "#2c2360"); g.addColorStop(1, "#7a3a52"); x.fillStyle = g; x.fill(); x.clip(); scene.glow(px + w * .5, py + h * .6, h * .6, .4, "255,190,110"); x.imageSmoothingEnabled = true; const b = Math.sin(T * 2.1) * h * .008 - (talking && n.f !== 6 ? Math.abs(Math.sin(T * 9)) * h * .012 : 0); x.drawImage(i, f % 4 * 290, Math.floor(f / 4) * 525, 290, 525, px, py + h * .012 + b, w, w * 525 / 290);
+    x.restore(); x.strokeStyle = "#f4c542"; x.lineWidth = 2.5; x.beginPath(); x.roundRect(px, py, w, h, 9); x.stroke();
+  },
   queue: [], done: null, choice: null, text: "", shown: 0, timer: 0, panel: false,
   busy() { return this.panel || !!this.queue.length || !!this.choice; },
   say(lines, done) { this.queue = lines.slice(); this.done = done || null; this.line(); },
-  line() { const [who, k] = this.queue[0]; $("face").src = "assets/sprites/chapter-1/face-" + who + ".webp"; $("who").textContent = t(who); this.text = t(k); this.shown = 0; $("options").innerHTML = ""; $("more").hidden = false; this.place(); $("talk").classList.add("on"); $("line").setAttribute("aria-label", this.text); clearInterval(this.timer); this.timer = setInterval(() => this.type(), 18); this.type(); },
+  line() { const [who, k] = this.queue[0]; $("face").src = "assets/sprites/chapter-1/face-" + who + ".webp"; $("who").textContent = t(who); this.text = t(k); this.shown = 0; $("options").innerHTML = ""; $("more").hidden = false; this.stage(k); this.place(); $("talk").classList.add("on"); $("line").setAttribute("aria-label", this.text); clearInterval(this.timer); this.timer = setInterval(() => this.type(), 18); this.type(); },
   type() { this.shown = Math.min(this.text.length, this.shown + 1); $("line").textContent = this.text.slice(0, this.shown); if (this.shown % 3 === 1 && this.queue.length) Sound.voice(this.queue[0][0], this.shown); if (this.shown >= this.text.length) clearInterval(this.timer); },
   advance() {
     if (this.panel || !this.queue.length) return;
@@ -24,7 +41,7 @@ const UI = {
   },
   ask(who, k, options) { this.choice = { who, k, options }; $("face").src = "assets/sprites/chapter-1/face-" + who + ".webp"; $("who").textContent = t(who); $("line").textContent = t(k); $("line").setAttribute("aria-label", t(k)); $("more").hidden = true; $("talk").classList.add("ask"); this.place(); $("talk").classList.add("on");
     $("options").innerHTML = ""; options.forEach(([label, act]) => { const b = document.createElement("button"); b.textContent = t(label); b.onclick = () => { this.choice = null; $("options").innerHTML = ""; this.hide(); act(); }; $("options").appendChild(b); }); },
-  hide() { $("talk").classList.remove("on", "ask"); clearInterval(this.timer); },
+  hide() { $("talk").classList.remove("on", "ask"); clearInterval(this.timer); this.near = null; if (this.tale) { this.tale = ""; scene.full = null; } },
   // Never cover the people who are talking.
   place() { $("talk").classList.toggle("up", scene.full ? !!scene.full.up : (scene.player.y - scene.camY) / scene.vh > .62); },
   step(n) { Sound.step(n); },
@@ -380,7 +397,7 @@ PIAZZA.actors.push(runner, way("right", [934, 454], [930, 404], () => go("gariba
 PLACES.eagle.secret = (x, s) => { s.glow(517, 390, 60, .3); if (G.spirits) s.glow(514, 222, 16 + Math.sin(s.time * 3) * 3, .9, "255,200,80"); };
 for (const a of PLACES.eagle.actors) if (["c30", "p14", "c19", "p27", "mother"].includes(a.sprite)) a.hidden = () => G.awake && !G.sworn; // keep the stage clear
 for (const n of ["geremia", "eagle", "duomo"]) PLACES[n].also = [...PLACES[n].also, "assets/sprites/chapter-1/face-salvanel.webp", ...["front", "back", "left", "right"].flatMap(d => [1, 2, 3].map(f => "assets/sprites/chapter-1/salvanel-" + d + "-" + f + ".webp"))];
-const EAGLE_TOP = { x: 252, y: 330 }; PLACES.eagle.also.push(P + "eagle-fountain.webp", EAGLE_HEAD, "assets/sprites/chapter-1/nightingale.webp", "assets/sprites/chapter-1/bell.webp", ...["showy", "child", "bird", "veil"].map(n => "assets/sprites/chapter-1/face-" + n + ".webp")); PLACES.duomo.also.push(P + "portella-door.webp", "assets/sprites/chapter-1/bowl.webp", DANCE);
+const EAGLE_TOP = { x: 252, y: 330 }; PLACES.eagle.also.push(P + "eagle-fountain.webp", EAGLE_HEAD, "assets/sprites/chapter-1/nightingale.webp", "assets/sprites/chapter-1/bell.webp", ...["showy", "child", "bird", "veil"].map(n => "assets/sprites/chapter-1/face-" + n + ".webp")); PLACES.duomo.also.push(P + "portella-door.webp", "assets/sprites/chapter-1/bowl.webp", DANCE, P + "salvanel-farm.webp", P + "salvanel-jacket.webp", "assets/sprites/chapter-1/salvanel-talk.webp"); PLACES.eagle.also.push("assets/sprites/chapter-1/salvanel-talk.webp");
 function go(place, caption, start) {
   const to = PLACES[place], first = place === "duomo" && !G.square;
   UI.panel = false; scene.go(to, start || to.start, caption && t(caption), () => { G.place = place; if (!G.been.includes(place)) G.been.push(place); if (place === "duomo") G.square = true; hud(); Sound.music(MUSIC[place] || "water"); if (place === "platform") { Sound.train(); setTimeout(() => Sound.chime(), 2600); } }).then(() => {
