@@ -34,7 +34,11 @@ canvas{background:#456;border:4px solid #fc3;border-radius:10px;max-width:100%}
 "use strict";
 let lang="it", fiorini=0, torch=false, notes=[], sceneIdx=0, attempts={c4:0,pin:0};
 const $=id=>document.getElementById(id);
-const T=(it,en)=>lang==="it"?it:en;
+// T() keeps both languages and resolves when shown; J() joins pieces the same way.
+const T=(it,en)=>({toString:()=>lang==="it"?it:en});
+const J=(...parts)=>({toString:()=>parts.join("")});
+let lastSay=null,labels=[];
+const label=t=>'<span data-l="'+(labels.push(t)-1)+'">'+t+"</span>";
 // ---------- WebAudio: themes + effects synthesized in code ----------
 let AC=null;
 function ac(){if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();return AC;}
@@ -60,12 +64,15 @@ function addFiorini(n){fiorini=Math.max(0,fiorini+n);hud();if(n>0)sfx.coin();}
 function note(it,en){notes.push(T(it,en));renderNotebook();}
 function renderNotebook(){$("notebook").textContent="📓 "+T("Taccuino","Notebook")+"\n"+(notes.join("\n")||"—");}
 function toggleNotebook(){const n=$("notebook");n.style.display=n.style.display==="block"?"none":"block";renderNotebook();}
-function toggleLang(){lang=lang==="it"?"en":"it";show(sceneIdx);}
-function say(speaker,text,choices){$("speaker").textContent=speaker;$("text").innerHTML=text;
+function toggleLang(){lang=lang==="it"?"en":"it";document.documentElement.lang=lang;
+// Redraw texts only: the running scene or minigame keeps its state.
+$("place").textContent=T(...scenes[sceneIdx].place);if(lastSay)say(...lastSay);
+document.querySelectorAll("[data-l]").forEach(e=>e.textContent=labels[e.dataset.l]);renderNotebook();}
+function say(speaker,text,choices){lastSay=[speaker,text,choices];$("speaker").textContent=speaker;$("text").innerHTML=text;
 const c=$("choices");c.innerHTML="";(choices||[]).forEach(ch=>{const b=document.createElement("button");
 b.textContent=ch[0];if(ch[2])b.className="alt";b.onclick=ch[1];c.appendChild(b);});}
-function fail(msg,retry){sfx.fail();say(T("Fallimento","Failure"),'<span class="fail">'+msg+"</span><br>"+
-T("Si riprova dall'ultimo punto del patto, senza perdere tutto.","Retry from the last pact point, without losing everything."),
+function fail(msg,retry){sfx.fail();say(T("Fallimento","Failure"),J('<span class="fail">',msg,"</span><br>",
+T("Si riprova dall'ultimo punto del patto, senza perdere tutto.","Retry from the last pact point, without losing everything.")),
 [[T("Riprova","Retry"),retry]]);}
 function next(){sceneIdx++;show(sceneIdx);}
 // ---------- story scenes ----------
@@ -183,7 +190,7 @@ const scenes=[
  [[T("Fine — rigioca","End — play again"),()=>{fiorini=0;torch=false;notes=[];attempts={c4:0,pin:0};hud();sceneIdx=0;show(0);}]]);}}
 ];
 function show(i){sceneIdx=i;const s=scenes[i];$("game").innerHTML="";
-$("place").textContent=s.place[lang==="it"?0:1];
+stopPinball();labels=[];$("place").textContent=T(...s.place);
 const img=$("plate");if(s.img){img.src=s.img;img.style.display="block";}else img.style.display="none";
 cast(i);hud();s.run();}
 // ---------- crow cutscene sequence ----------
@@ -202,9 +209,9 @@ function crowSequence(){sfx.crow();sfx.crowd();
  step();}
 // ---------- Connect Four: player red, classic AI, guaranteed win 15-20 attempts (simplified) ----------
 function connect4(){attempts.c4++;let B=Array.from({length:6},()=>Array(7).fill(0)),over=false;
- const g=$("game");g.innerHTML='<div style="text-align:center"><h3>'+T("Forza Quattro — tu sei i ROSSI, biglietto MUSE","Connect Four — you are RED, MUSE ticket")+
+ const g=$("game");g.innerHTML='<div style="text-align:center"><h3>'+label(T("Forza Quattro — tu sei i ROSSI, biglietto MUSE","Connect Four — you are RED, MUSE ticket"))+
  '</h3><table class="c4" id="c4"></table></div>';
- say(T("Custode del chiosco","Kiosk keeper"),T("Tu sei i rossi, Jamie. Vinci e il biglietto MUSE è tuo. Tentativo ","You are red, Jamie. Win and the MUSE ticket is yours. Attempt ")+attempts.c4,[]);
+ say(T("Custode del chiosco","Kiosk keeper"),J(T("Tu sei i rossi, Jamie. Vinci e il biglietto MUSE è tuo. Tentativo ","You are red, Jamie. Win and the MUSE ticket is yours. Attempt "),attempts.c4),[]);
  function draw(){$("c4").innerHTML=B.map(r=>"<tr>"+r.map((c,x)=>'<td data-x="'+x+'" class="'+(c===1?"r":c===2?"y":"")+'"></td>').join("")+"</tr>").join("");
   document.querySelectorAll("#c4 td").forEach(td=>td.onclick=()=>play(+td.dataset.x));}
  function drop(x,p){for(let y=5;y>=0;y--)if(!B[y][x]){B[y][x]=p;return y;}return -1;}
@@ -226,50 +233,76 @@ function connect4(){attempts.c4++;let B=Array.from({length:6},()=>Array(7).fill(
   const c=aiMove();if(c!==undefined)drop(c,2);draw();
   if(win(2)){over=true;fail(T("Forza Quattro perso.","Connect Four lost."),connect4);}}
  draw();}
-// ---------- Pinball: 100 points, Cycle bell ----------
-function pinball(){attempts.pin++;const g=$("game");
- g.innerHTML='<div style="text-align:center"><h3>'+T("Flipper Buonconsiglio — 100 punti, campanella Ciclo dei Mesi","Buonconsiglio pinball — 100 points, Cycle bell")+
- '</h3><p>'+T("Punteggio","Score")+' <b id="ps">0</b> · '+T("Tentativo","Attempt")+' '+attempts.pin+'</p>'+
- '<canvas id="pc" width="360" height="500"></canvas><br>'+
- '<button id="launch">▶ '+T("Lancia pallina","Launch ball")+'</button><br>'+
- '<button id="fl">◀ '+T("Paletta","Flipper")+'</button><button id="fr">'+T("Paletta","Flipper")+' ▶</button></div>';
- say(T("Chiosco","Kiosk"),T("Torre Augusta respingente, rampa Torre Aquila, campanella dorata del Ciclo dei Mesi. Fai 100 punti.",
-  "Torre Augusta bumper, Torre Aquila ramp, golden Cycle bell. Reach 100 points."),[]);
- const cv=$("pc"),ctx=cv.getContext("2d");let x=330,y=460,vx=0,vy=0,score=0,fl=0,fr=0,done=false,bell=false;
- $("launch").onclick=()=>{x=330;y=460;vx=-2;vy=-13;theme("jamie");};
- $("fl").onpointerdown=()=>fl=10;$("fr").onpointerdown=()=>fr=10;
- const bonus=attempts.pin>=15?3:1; // guaranteed reachable in 15-20 attempts
- const iv=setInterval(()=>{ctx.clearRect(0,0,360,500);vy+=.25;x+=vx;y+=vy;
-  if(x<12||x>348)vx*=-1;if(y<12){vy*=-1;score+=5*bonus;}
-  [[90,110],[180,80],[270,110]].forEach(([bx,by])=>{ctx.beginPath();ctx.arc(bx,by,26,0,7);ctx.fillStyle="#c93";ctx.fill();
-   if(Math.hypot(x-bx,y-by)<36){vy=-Math.abs(vy);vx+=(x-bx)/8;score+=10*bonus;sfx.flipper();}});
-  ctx.beginPath();ctx.arc(180,180,16,0,7);ctx.fillStyle="#fd3";ctx.fill();
-  if(Math.hypot(x-180,y-180)<24){score+=25*bonus;vy=-8;bell=true;sfx.bellCycle();}
-  ctx.fillStyle="#fff";ctx.fillRect(70,460-fl*4,80,10);ctx.fillRect(210,460-fr*4,80,10);
-  if(y>445&&y<475&&x>60&&x<160&&fl>0){vy=-10;vx=3;sfx.flipper();}
-  if(y>445&&y<475&&x>200&&x<300&&fr>0){vy=-10;vx=-3;sfx.flipper();}
-  fl=Math.max(0,fl-1);fr=Math.max(0,fr-1);
-  if(y>520){x=330;y=460;vx=0;vy=0;}
-  ctx.beginPath();ctx.arc(x,y,10,0,7);ctx.fillStyle="#eee";ctx.fill();
-  const ps=$("ps");if(ps)ps.textContent=score+(bell?" 🔔":"");
-  if(score>=100&&!done){done=true;clearInterval(iv);sfx.win();
-   say(T("Vittoria","Win"),T("100 punti: biglietto castello vinto!","100 points: castle ticket won!")+
-    (bell?T(" Campanella colpita: anche ingresso Torre Aquila!"," Bell hit: Torre Aquila entry too!"):""),
-    [[T("Al MUSE","To MUSE"),()=>{sceneIdx=8;show(8);}]]);}
- },30);}
+// ---------- Pinball: 3 balls, 100 points, Cycle bell ----------
+const BUMPERS=[[90,120,26,10],[180,85,26,10],[270,120,26,10],[180,190,16,25]]; // x, y, radius, points (last one is the bell)
+const PIN_SEG={gl:[0,395,70,448],gr:[360,395,290,448]};
+let pinStop=null;
+function stopPinball(){if(pinStop){pinStop();pinStop=null;}}
+function pinNew(){return {x:335,y:440,vx:0,vy:0,live:false,balls:3,score:0,bell:false,l:0,r:0,al:0,ar:0,still:0};}
+function pinLaunch(s){if(s.live||!s.balls)return false;s.live=true;s.balls--;s.x=335;s.y=440;s.vx=-1.2-Math.random()*2;s.vy=-13.5-Math.random()*1.5;return true;}
+function pinHit(s,x1,y1,x2,y2,kick){ // ball (radius 10) against a segment, from above
+ const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),t=Math.max(0,Math.min(1,((s.x-x1)*dx+(s.y-y1)*dy)/(len*len)));
+ let nx=s.x-(x1+dx*t),ny=s.y-(y1+dy*t),d=Math.hypot(nx,ny);if(d>=13||s.vy<-1)return;
+ nx=dy/len;ny=-dx/len;if(ny>0){nx=-nx;ny=-ny;}
+ const over=13-((s.x-(x1+dx*t))*nx+(s.y-(y1+dy*t))*ny);if(over>26)return;
+ s.x+=nx*over;s.y+=ny*over;const v=s.vx*nx+s.vy*ny;if(v<0){s.vx-=1.35*v*nx;s.vy-=1.35*v*ny;}
+ if(kick){s.vy=-(10+4*t);s.vx=(x2>x1?1:-1)*(4.5-6*t)+(Math.random()-.5);return true;}}
+function pinStep(s,bonus){ // one 60 Hz tick; returns the event to play
+ let ev="";s.al=s.l?Math.min(1,s.al+.25):Math.max(0,s.al-.2);s.ar=s.r?Math.min(1,s.ar+.25):Math.max(0,s.ar-.2);
+ if(!s.live)return ev;
+ for(let k=0;k<2;k++){s.vy+=.11;s.x+=s.vx/2;s.y+=s.vy/2;
+  if(s.x<12){s.x=12;s.vx=Math.abs(s.vx)*.8;}if(s.x>348){s.x=348;s.vx=-Math.abs(s.vx)*.8;}if(s.y<12){s.y=12;s.vy=Math.abs(s.vy)*.8;}
+  BUMPERS.forEach(([bx,by,br,pts],i)=>{const dx=s.x-bx,dy=s.y-by,d=Math.hypot(dx,dy)||1;if(d>=br+10)return;
+   const nx=dx/d,ny=dy/d,v=s.vx*nx+s.vy*ny;s.x=bx+nx*(br+10);s.y=by+ny*(br+10);
+   if(v<0){s.vx-=1.8*v*nx;s.vy-=1.8*v*ny;s.vx+=(Math.random()-.5)*.6;s.score+=pts*bonus;ev=i===3?"bell":"bump";if(i===3)s.bell=true;}});
+  pinHit(s,...PIN_SEG.gl);pinHit(s,...PIN_SEG.gr);
+  if(pinHit(s,70,452,142,472-44*s.al,s.l&&s.al<1))ev=ev||"flip";
+  if(pinHit(s,290,452,218,472-44*s.ar,s.r&&s.ar<1))ev=ev||"flip";}
+ s.still=Math.hypot(s.vx,s.vy)<.6?s.still+1:0;if(s.still>120){s.vx=(Math.random()-.5)*6;s.vy=-6;s.still=0;} // never stuck
+ if(s.y>515){s.live=false;s.x=335;s.y=440;s.vx=s.vy=0;ev="drain";}
+ return ev;}
+function pinball(){stopPinball();attempts.pin++;const s=pinNew(),g=$("game"),bonus=attempts.pin>=15?3:1; // easier after 15 attempts
+ g.innerHTML='<div style="text-align:center"><h3>'+label(T("Flipper Buonconsiglio — 100 punti, campanella Ciclo dei Mesi","Buonconsiglio pinball — 100 points, Cycle bell"))+
+ '</h3><p>'+label(T("Punteggio","Score"))+' <b id="ps">0</b> · '+label(T("Palline","Balls"))+' <b id="pb">3</b> · '+label(T("Tentativo","Attempt"))+' '+attempts.pin+'</p>'+
+ '<canvas id="pc" width="360" height="500" style="touch-action:none"></canvas><br>'+
+ '<button id="launch">▶ '+label(T("Lancia pallina","Launch ball"))+'</button><br>'+
+ '<button id="fl" style="touch-action:none">◀ '+label(T("Paletta","Flipper"))+'</button><button id="fr" style="touch-action:none">'+label(T("Paletta","Flipper"))+' ▶</button></div>';
+ say(T("Chiosco","Kiosk"),T("Hai 3 palline per fare 100 punti: respingenti 10, campanella dorata 25. Tieni premute le palette, oppure usa ← → e Spazio per lanciare.",
+  "You have 3 balls to score 100 points: bumpers 10, golden bell 25. Hold the flippers, or use ← → and Space to launch."),[]);
+ const cv=$("pc"),ctx=cv.getContext("2d");
+ const launch=()=>{if(pinLaunch(s))sfx.flipper();};$("launch").onclick=launch;
+ for(const[id,k]of[["fl","l"],["fr","r"]]){const b=$(id);b.onpointerdown=()=>s[k]=1;b.onpointerup=b.onpointerleave=b.onpointercancel=()=>s[k]=0;b.oncontextmenu=e=>e.preventDefault();}
+ const key=(e,v)=>{const k={ArrowLeft:"l",ArrowRight:"r"}[e.key];if(k){s[k]=v;e.preventDefault();}
+  else if(e.key===" "){e.preventDefault();if(v&&!e.repeat)launch();}};
+ const kd=e=>key(e,1),ku=e=>key(e,0);addEventListener("keydown",kd);addEventListener("keyup",ku);
+ const line=(x1,y1,x2,y2,w,c)=>{ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.lineWidth=w;ctx.lineCap="round";ctx.strokeStyle=c;ctx.stroke();};
+ const disc=(x,y,r,c)=>{ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=c;ctx.fill();};
+ const iv=setInterval(()=>{const ev=pinStep(s,bonus);
+  if(ev==="bump"||ev==="flip")sfx.flipper();if(ev==="bell")sfx.bellCycle();
+  ctx.clearRect(0,0,360,500);BUMPERS.forEach(([x,y,r],i)=>disc(x,y,r,i===3?"#fd3":"#c93"));
+  line(...PIN_SEG.gl,6,"#9ab");line(...PIN_SEG.gr,6,"#9ab");
+  line(70,452,142,472-44*s.al,10,"#fff");line(290,452,218,472-44*s.ar,10,"#fff");disc(s.x,s.y,10,"#eee");
+  $("ps").textContent=s.score+(s.bell?" 🔔":"");$("pb").textContent=s.balls;$("launch").disabled=s.live;
+  if(s.score>=100){stopPinball();sfx.win();
+   say(T("Vittoria","Win"),J(T("100 punti: biglietto castello vinto!","100 points: castle ticket won!"),
+    s.bell?T(" Campanella colpita: anche ingresso Torre Aquila!"," Bell hit: Torre Aquila entry too!"):""),
+    [[T("Al MUSE","To MUSE"),()=>show(8)]]);}
+  else if(ev==="drain"&&!s.balls){stopPinball();fail(J(T("Palline finite. Punti: ","Out of balls. Points: "),s.score,"/100."),pinball);}
+ },1000/60);
+ pinStop=()=>{clearInterval(iv);removeEventListener("keydown",kd);removeEventListener("keyup",ku);["launch","fl","fr"].forEach(i=>{const b=$(i);if(b)b.disabled=true;});};}
 // ---------- Rock paper scissors torch ----------
 function rpsGame(){let W=0,L=0;const names=[T("Sasso","Rock"),T("Carta","Paper"),T("Forbice","Scissors")];
  function render(msg){say(T("Ragazzino in Piazza Fiera","Boy in Piazza Fiera"),
-  msg+"<br>"+T("Vittorie","Wins")+" "+W+"/3 · "+T("Fiorini persi","Fiorini lost")+" "+L+"/3",
-  [[ "✊ "+names[0],()=>p(0)],["✋ "+names[1],()=>p(1)],["✌ "+names[2],()=>p(2)]]);}
+  J(msg,"<br>",T("Vittorie","Wins")," ",W,"/3 · ",T("Fiorini persi","Fiorini lost")," ",L,"/3"),
+  [[ J("✊ ",names[0]),()=>p(0)],[J("✋ ",names[1]),()=>p(1)],[J("✌ ",names[2]),()=>p(2)]]);}
  function p(x){const y=Math.floor(Math.random()*3);
-  if(x===y)render(T("Pari: ","Draw: ")+names[x]);
+  if(x===y)render(J(T("Pari: ","Draw: "),names[x]));
   else if((x-y+3)%3===1){W++;sfx.win();if(W>=3){torch=true;hud();
     say(T("Torcia","Torch"),T("Tre vittorie: torcia tua! Nel labirinto non resti al buio.","Three wins: torch yours! No darkness in the labyrinth."),
-    [[T("A Torre Vanga","To Torre Vanga"),next]]);}else render(T("Vinci tu: ","You win: ")+names[x]+" > "+names[y]);}
+    [[T("A Torre Vanga","To Torre Vanga"),next]]);}else render(J(T("Vinci tu: ","You win: "),names[x]," > ",names[y]));}
   else{L++;addFiorini(-1);sfx.fail();if(L>=3){torch=true;hud();
     say(T("Torcia","Torch"),T("Tre fiorini persi, massimo raggiunto: il ragazzino ti dà la torcia lo stesso.","Three fiorini lost, maximum reached: the boy gives you the torch anyway."),
-    [[T("A Torre Vanga","To Torre Vanga"),next]]);}else render(T("Ragazzino: ","Boy: ")+names[y]+" > "+names[x]+T(" — un fiorino"," — one fiorino"));}}
+    [[T("A Torre Vanga","To Torre Vanga"),next]]);}else render(J(T("Ragazzino: ","Boy: "),names[y]," > ",names[x],T(" — un fiorino"," — one fiorino")));}}
  render(T("Jamie gira in Piazza Fiera cercando il ragazzo con la torcia. Vinci tre volte e la torcia è tua; se perdi paghi un fiorino, massimo tre.",
   "Jamie walks Piazza Fiera searching for the boy with the torch. Win three times for the torch; lose a fiorino, maximum three."));}
 // ---------- Labyrinth: 14 rooms graph, single entrance/exit ----------
@@ -288,11 +321,11 @@ function labyrinth(){let room="entrance";sfx.mirror();
    say(T("Uscita Adige","Adige exit"),T("Una sola entrata da Torre Vanga, una sola uscita a livello del fiume, sotto Torre Vanga. Alice ascolta l'acqua, Salvanèl conosce la strada: voi uscite, il vescovo rinchiuso no.",
     "Single entrance from Torre Vanga, single exit at river level, below Torre Vanga. Alice listens to water, Salvanèl knows the way: you exit, the imprisoned bishop did not."),
    [[T("Al Calisio","To Calisio"),next]]);return;}
-  say(T("Labirinto — ","Labyrinth — ")+LABNAME[room][lang==="it"?0:1],
-   (torch?T("Torcia accesa. ","Torch lit. "):T("Buio: serviva la torcia. ","Dark: you needed the torch. "))+
+  say(J(T("Labirinto — ","Labyrinth — "),T(...LABNAME[room])),
+   J(torch?T("Torcia accesa. ","Torch lit. "):T("Buio: serviva la torcia. ","Dark: you needed the torch. "),
    T("Strada romana della Tridentum sotterranea, pilastri, specchi d'argento. Le stanze si intersecano, ma puoi sempre tornare indietro.",
-     "Roman road of underground Tridentum, pillars, silver mirrors. Rooms intersect, but you can always go back."),
-   LAB[room].map(r=>[T("Vai: ","Go: ")+LABNAME[r][lang==="it"?0:1],()=>{room=r;sfx.steps();if(r==="cieco")sfx.mirror();render();}]));}
+     "Roman road of underground Tridentum, pillars, silver mirrors. Rooms intersect, but you can always go back.")),
+   LAB[room].map(r=>[J(T("Vai: ","Go: "),T(...LABNAME[r])),()=>{room=r;sfx.steps();if(r==="cieco")sfx.mirror();render();}]));}
  render();}
 hud();renderNotebook();show(0);
 </script></body></html>
