@@ -8,7 +8,7 @@ const t = k => (Array.isArray(k) ? k : TEXT[k])[G.lang];
 
 // ---- sound (js/sound.js)
 Sound.muted = G.mute; const bell = () => Sound.bell(), coin = () => Sound.coin(), blip = () => Sound.blip(), found = () => Sound.found();
-const MUSIC = { platform: "station", hall: "station", exterior: "station", duomo: "square", geremia: "square", eagle: "square", belenzani1: "square", belenzani2: "square", belenzani3: "square", belenzani4: "square", garibaldi: "chase", arogno: "chase", vigilio: "chase", bivio: "water", mazzini1: "chase", mazzini2: "chase", mazzini3: "chase", mazzini4: "chase", tower: "chase", fiera: "square" };
+const MUSIC = { platform: "station", hall: "station", exterior: "station", duomo: "square", geremia: "square", eagle: "square", belenzani1: "square", belenzani2: "square", belenzani3: "square", belenzani4: "square", garibaldi: "chase", arogno: "chase", vigilio: "chase", bivio: "water", mazzini1: "chase", mazzini2: "chase", mazzini3: "chase", mazzini4: "chase", ...Object.fromEntries(Array.from({ length: 10 }, (_, i) => ["ritorno" + (i + 1), "square"])), tower: "chase", fiera: "square" };
 
 // The Salvanèl speaks from close by when it matters: which face for which line (0-3 talking, 4 grin, 5 surprised, 6 sad, 7 whisper). Other lines keep the small strip only.
 const NEAR = { z1: 5, z1b: 4, sv1: 4, sv5: 6, z3: 7, z5: 7, sv7: 0, z6: 4, y2: 0, y4: 0, x2: 0, x4: 7, ve6: 7, ve8: 0 };
@@ -305,10 +305,10 @@ const PIAZZA = {
   tick: (dt, s) => { act4.start(s); Sound.stream(s.full ? .15 : Math.max(.12, 1 - Math.hypot(s.player.x - 280, s.player.y - 420) / 520)); },
   plate: P + "piazza-duomo-large.webp", zoom: 1.25, also: [...["jamie", "lady", "traveller", "seller", "dog"].map(n => "assets/sprites/chapter-1/face-" + n + ".webp")], start: { x: 452, y: 367, dir: "right" }, actors, under,
   scale: y => 40 + (Math.max(355, y) - 355) / 150 * 62,
-  strip: x => [x < 700 ? 362 : x < 790 ? 380 : 392, 512],
+  strip: x => [x < 700 || x > 770 ? 362 : 378, 512], // on the right a passage opens behind the flower bed, the tree and the tower
   behind: p => p.y < 400 && p.x > 20 && p.x < 520,
-  solids: [{ x: 276, y: 405, rx: 248, ry: 37 }, { x: 893, y: 464, rx: 66, ry: 16 }],
-  layers: [{ src: P + "duomo-fountain.webp", y: 420, x: 0, top: 0, w: 540, h: 450 }, { src: P + "duomo-eagle.webp", y: 361, x: 398, top: 298, w: 31, h: 63 }, { src: P + "duomo-stall.webp", y: 466, x: 828, top: 358, w: 126, h: 110 }]
+  solids: [{ x: 276, y: 405, rx: 248, ry: 37 }, { x: 893, y: 464, rx: 66, ry: 16 }, { x: 895, y: 381, rx: 95, ry: 10 }],
+  layers: [{ src: P + "duomo-fountain.webp", y: 420, x: 0, top: 0, w: 540, h: 450 }, { src: P + "duomo-eagle.webp", y: 361, x: 398, top: 298, w: 31, h: 63 }, { src: P + "duomo-hedge.webp", y: 384, x: 796, top: 324, w: 164, h: 70 }, { src: P + "duomo-stall.webp", y: 466, x: 828, top: 358, w: 126, h: 110 }]
 };
 
 let birdIn = 2; const birds = dt => { if ((birdIn -= dt) < 0) { birdIn = 3 + Math.random() * 6; Sound.bird(); } };
@@ -404,7 +404,7 @@ const PLACES = { platform: PLATFORM, hall: HALL, exterior: EXTERIOR, dante: DANT
     { ...way("left", [26, 470], [30, 418], () => go("duomo", null, { x: 150, y: 366, dir: "left" }), () => !G.square), id: "toPortella" },
     ...crowd(["c19", [[700, 440], [701, 440]]], ["c30", [[660, 446], [610, 470], [680, 480]], 50], ["c09", [[-60, 420], [300, 450], [700, 510], [1010, 520]], 46], [14, [[250, 312], [330, 400], [420, 520]], 50], [27, [[80, 400], [360, 440], [820, 450]], 32]), ...crowd(["c07", [[300, 420], [700, 480], [1010, 505]], 50])] }), tick: (dt, s) => Sound.stream(Math.max(.1, 1 - Math.hypot(s.player.x - 517, s.player.y - 420) / 400) * .7) },
   duomo: PIAZZA };
-PIAZZA.actors.push(runner, way("right", [934, 454], [930, 404], () => go("garibaldi"), () => !G.chase)); Object.assign(PLACES, chasePlaces());
+PIAZZA.actors.push(runner, way("right", [932, 367], [852, 322], () => go("garibaldi"), () => !G.chase)); Object.assign(PLACES, chasePlaces());
 PLACES.eagle.secret = (x, s) => { s.glow(517, 390, 60, .3); if (G.spirits) s.glow(514, 222, 16 + Math.sin(s.time * 3) * 3, .9, "255,200,80"); };
 for (const a of PLACES.eagle.actors) if (["c30", "p14", "c19", "p27", "mother"].includes(a.sprite)) a.hidden = () => G.awake && !G.sworn; // keep the stage clear
 for (const n of ["geremia", "eagle", "duomo"]) PLACES[n].also = [...PLACES[n].also, "assets/sprites/chapter-1/face-salvanel.webp", ...["front", "back", "left", "right"].flatMap(d => [1, 2, 3].map(f => "assets/sprites/chapter-1/salvanel-" + d + "-" + f + ".webp"))];
@@ -419,7 +419,7 @@ let scene = null;
 
 // ---- interface
 const EARLY = { platform: "oExit", hall: "oExit", regione: "oCross", viale: "oCross" };
-const chaseGoal = () => { const d = PLACES[G.place]; return G.place === "duomo" ? "oTower" : G.place === "fiera" ? (!G.fiera ? "oRun" : !G.pot ? "oPot" : !G.mask ? "oThief" : !G.told ? "oTell" : !G.choice ? "oChoose" : !G.called ? "oCall" : !G.river ? "oRide" : "oRiver") : G.place === "bivio" ? (!G.two ? "oFork" : "oDull") : G.place === "mazzini1" && !G.bread ? "oBread" : d.hide >= G.hunt ? "oHide" : "oRun"; };
+const chaseGoal = () => { const d = PLACES[G.place]; return G.place.startsWith("ritorno") ? "oStroll" : G.place === "duomo" ? (G.fiera ? "oAgain" : "oTower") : G.place === "fiera" ? (!G.fiera ? "oRun" : !G.pot ? "oPot" : !G.mask ? "oThief" : !G.told ? "oTell" : !G.choice ? "oChoose" : !G.called ? "oCall" : !G.river ? "oRide" : "oRiver") : G.place === "bivio" ? (!G.two ? "oFork" : "oDull") : G.place === "mazzini1" && !G.bread ? "oBread" : d.hide >= G.hunt ? "oHide" : "oRun"; };
 const goal = () => EARLY[G.place] ? EARLY[G.place] : G.place === "exterior" ? (G.way ? "oLeft" : "oAsk") : G.place === "dante" ? (G.negrelli ? "oCross" : "oNegrelli") : G.place === "laghetto" ? (G.trail ? "oOn" : "oLake") : !G.square ? "oOn" : G.friend ? (!G.seen ? "oEyes" : !G.glow ? "oShine" : !G.spirits ? "oSpirits" : !G.awake ? "oAwake" : !G.veil ? "oTales" : !G.dim ? "oVeil" : !G.sworn ? "oSwear" : !G.chase ? "oFur" : chaseGoal()) : !G.prints ? "oPrints" : !G.witness ? "oWitness" : G.milk ? "oPortella" : G.coins ? "oMilk" : "oCoin";
 // After 20 seconds in the same place the next thing to do is pointed at, and the companion says it aloud. Not before.
 const AIM = { oPrints: "prints", oShine: "prints", oWitness: "witness", oLake: "lake", oCoin: "tourist", oMilk: "seller", oPortella: "portella", oSpirits: "neptune", oAsk: "officer", oTales: G => G.tale1 ? "teller2" : "teller1", oVeil: "veiled", oSwear: "veiled", oNegrelli: "negrelli" };

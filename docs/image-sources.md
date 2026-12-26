@@ -91,3 +91,4 @@ aerial image, or a drawing of our own.
 - [ ] Map of the train journey: `opening-train-map.webp`
 - [ ] Piazza Dante and Via Belenzani in the prototypes
 - [ ] Nova Trento: `prologue-nova-trento.webp`, `prologue-bench-grandmother.webp`
+- [ ] `plates/walk/ritorno-01` to `ritorno-11`: the `fiera-duomo` views at dusk, same sources to verify
