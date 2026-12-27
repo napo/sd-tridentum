@@ -92,3 +92,5 @@ aerial image, or a drawing of our own.
 - [ ] Piazza Dante and Via Belenzani in the prototypes
 - [ ] Nova Trento: `prologue-nova-trento.webp`, `prologue-bench-grandmother.webp`
 - [ ] `plates/walk/ritorno-01` to `ritorno-11`: the `fiera-duomo` views at dusk, same sources to verify
+- [ ] `plates/riverside-dry`, `riverside-reeds`: from `ride/riverside`; `fersina-bridge-dry`: from `ride/fersina-1`, same sources to verify
+- [ ] `plates/mesiano-gate`, `mesiano-hill`, sprite `bus-side`: from the Mesiano bus prototype, sources to verify

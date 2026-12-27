@@ -1,0 +1,45 @@
+# Chapter 2 - The still river / Il fiume fermo
+
+The Fersina has stopped. Jamie and Alice look for who closed the water. Scenes 1
+and 2 are playable; the others are an outline. Code: `js/chapter-2.js`, texts in
+`js/text-chapter-2.js`. [INV] marks what we made up.
+
+## Scene 1 - The fish in the pools [INV]
+
+The riverside of chapter 1, dry. Jamie walks freely; the reeds are in front of him.
+
+1. **Alice** reads zero on sensor number seven. Jamie sees fish in the pools.
+2. **Three pools, five barbels.** Seen from above, Orsola's bowl in hand. Whoever
+   moves fast scares the fish; whoever keeps still sees them come. Tap to lift the
+   bowl. It cannot be lost. IT: Prima si aspetta, poi si chiede.
+   EN: First you wait, then you ask.
+3. **The deep pool.** The player finds it: the dark water at the far end, below the
+   wall. One bowl at a time.
+4. **Alice** asks about the bowl. The water inside goes up and down by itself, like
+   her data *(clue)*. The other six sensors report to a computer in Mesiano.
+
+What is real: dry spells of the Fersina
+([L'Adige, 9 July 2015](https://www.ladige.it/territori/pergine/fersina-in-secca-scattano-i-controlli-jw45wfgc)),
+barbels in it. The notebook says that rescuing fish is a job for rangers and anglers.
+
+## Scene 2 - Elia, the bus, the other half of the song
+
+1. **Why the bus.** The battery is flat after the race with the wave, there are two
+   of them, and Mesiano is uphill. Elia takes his bike back, as promised.
+2. **Bus line 5**, which really stops at Mesiano, in front of the University
+   ([UNITN](https://www.unitn.it/sites/default/files/2024-12/Scheda%20di%20accessibilit%C3%A0%20Polo%20di%20Mesiano%20%E2%80%93%20DICAM.pdf)).
+3. **The whistle.** Alice whistles without thinking. Jamie knows the tune: his grandma
+   sings the first half (heard in the prologue) and then stops. The player repeats
+   the five notes on the drops of the window; after two mistakes the next one glows.
+   IT: Acqua che vieni, acqua che vai, chi ti rispetta non scordi mai.
+   EN: Water that comes, water that goes, those who respect you the water knows. [INV]
+4. **The two families.** Alice's half goes back to an apprentice in Torre Verde, where
+   Orsola lived. With the song whole, the drops on the window run upwards.
+5. **The gate of Mesiano.** Guide: the campus. IT: Qui sotto l'acqua bisbiglia.
+   EN: Down here the water is whispering.
+
+## Outline of the next scenes
+
+3. The seven sensors, in the lab. 4. The silent gorge of Ponte Alto. 5. The duet at
+the gates and the man in the dark suit. 6. The water comes back. 7. The map of the
+old Adige, with a mark under Piazza Dante.

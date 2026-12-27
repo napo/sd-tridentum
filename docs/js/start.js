@@ -1,0 +1,12 @@
+// The last file: the first place is opened and the page starts to listen.
+const here = PLACES[G.place] || PLATFORM; here.player = G.x ? { x: G.x, y: G.y } : here.start; scene = new Scene($("c"), here, UI); scene.aim = aim;
+scene.ready.then(async () => { const list = Object.values(PLACES); for (const p of list.slice(list.indexOf(here) + 1)) await scene.preload(p); }); // the next places arrive while playing
+ scene.dtBark = 1 / 60;
+$("talk").onclick = e => { if (!e.target.closest("#options")) UI.advance(); };
+$("skip").onclick = openingEnd;
+$("eyes").onclick = () => { look(!scene.eyes); $("eyes").blur(); };
+addEventListener("keydown", e => { if (e.key.toLowerCase() === "q" && !e.repeat && !e.ctrlKey && !e.metaKey) look(!scene.eyes); });
+for (const k of ["map", "book", "menu", "goal"]) $(k).onclick = () => { const p = k === "goal" ? "help" : k; if (opening >= 0 && k !== "menu") return; if (open && !["map", "book", "menu", "help", "sure"].includes(open)) return; if (!open && (UI.panel || UI.queue.length || UI.choice) && k !== "menu") return; Panel.toggle(p); $(k).blur(); };
+addEventListener("keydown", e => { if (e.key === "Escape" && ["map", "book", "menu", "help", "sure"].includes(open)) Panel.toggle(open); if (e.key.toLowerCase() === "m" && !UI.busy() && !e.ctrlKey && !e.metaKey) Panel.toggle("map"); if (open === "book" && e.key.startsWith("Arrow")) { e.preventDefault(); Book.turn(e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : -1); } });
+addEventListener("pagehide", save);
+if (G.friend) scene.joined("salvanel"); Start.keep(); hud(); if (G.end) panel("end"); else panel("start");
