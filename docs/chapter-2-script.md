@@ -1,8 +1,8 @@
 # Chapter 2 - The still river / Il fiume fermo
 
-The Fersina has stopped. Jamie and Alice look for who closed the water. Scenes 1
-and 2 are playable; the others are an outline. Code: `js/chapter-2.js`, texts in
-`js/text-chapter-2.js`. [INV] marks what we made up.
+The Fersina has stopped. Jamie and Alice look for who closed the water. Scenes 1,
+2 and 3 are playable; the others are an outline. Code: `js/chapter-2.js` and
+`js/povo.js`, texts in `js/text-chapter-2.js`. [INV] marks what we made up.
 
 ## Scene 1 - The fish in the pools [INV]
 
@@ -42,10 +42,22 @@ barbels in it. The notebook says that rescuing fish is a job for rangers and ang
 5. **The gate of Mesiano.** Guide: the campus. IT: Qui sotto l'acqua bisbiglia.
    EN: Down here the water is whispering.
 
+## Scene 3 - The lab and MAIA
+
+1. **Mesiano, in the evening.** Alice holds the wire, Jamie heats: hold, let go in the
+   green, three points. It cannot be lost.
+2. **The recording.** A rustle and three knocks. The place is not written.
+3. **Povo, FBK.** Guide: the institute and its robot.
+4. **MAIA**, real, 1988: built to welcome guests
+   ([FBK Magazine](https://magazine.fbk.eu/it/news/maia-lintelligenza-artificiale-non-e-solo-per-robot/)).
+   In the game she still is on duty and recognises water [INV]. The player compares the
+   trace of sensor seven with six places on the Fersina (real places, invented
+   sensors). MAIA only gives a likeness; the player decides.
+   IT: Io ascolto. Voi andate a vedere. EN: I listen. You go and see.
+5. **Ponte Alto**, 71 per cent. The man in the dark suit was there.
+
 ## Outline of the next scenes
 
-3. The lab: Alice solders the wire under the magnifying glass, then the trace of
-sensor seven is compared with those of the other six along the river. Only Ponte Alto
-matches: the man in the dark suit passed there. 4. The silent gorge of Ponte Alto. 5. The duet at
-the gates and the man in the dark suit. 6. The water comes back. 7. The map of the
-old Adige, with a mark under Piazza Dante.
+4. The silent gorge of Ponte Alto. 5. The duet at the gates and the man in the dark
+suit. 6. The water comes back. 7. The map of the old Adige, with a mark under Piazza
+Dante.

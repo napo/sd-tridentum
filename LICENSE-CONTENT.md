@@ -32,3 +32,10 @@ Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode
 Source code in this repository is not covered by this content licence; it
 is licensed under the GNU Affero General Public License v3 or later
 (AGPL-3.0-or-later), see [LICENSE](LICENSE).
+
+## Exceptions
+
+- `docs/assets/plates/fbk-povo.webp` and `docs/assets/plates/povo-hall.webp` are
+  derived from ["FBK Povo.jpg"](https://commons.wikimedia.org/wiki/File:FBK_Povo.jpg)
+  by Olafonebartolino, Wikimedia Commons, and are released under
+  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
