@@ -16,7 +16,11 @@ The riverside of chapter 1, dry. Jamie walks freely; the reeds are in front of h
 3. **The deep pool.** The player finds it: the dark water at the far end, below the
    wall. One bowl at a time.
 4. **Alice** asks about the bowl. The water inside goes up and down by itself, like
-   her data *(clue)*. The other six sensors report to a computer in Mesiano.
+   her data *(clue)*.
+5. **The torn wire.** Sensor seven was gone for a week and recorded everything, also
+   the place where it was kept. But the wire of its memory is torn, by claws. It
+   needs soldering, and the soldering iron is in Alice's lab: this is why they go to
+   Mesiano. IT: Va saldata. EN: It needs soldering.
 
 What is real: dry spells of the Fersina
 ([L'Adige, 9 July 2015](https://www.ladige.it/territori/pergine/fersina-in-secca-scattano-i-controlli-jw45wfgc)),
@@ -40,6 +44,8 @@ barbels in it. The notebook says that rescuing fish is a job for rangers and ang
 
 ## Outline of the next scenes
 
-3. The seven sensors, in the lab. 4. The silent gorge of Ponte Alto. 5. The duet at
+3. The lab: Alice solders the wire under the magnifying glass, then the trace of
+sensor seven is compared with those of the other six along the river. Only Ponte Alto
+matches: the man in the dark suit passed there. 4. The silent gorge of Ponte Alto. 5. The duet at
 the gates and the man in the dark suit. 6. The water comes back. 7. The map of the
 old Adige, with a mark under Piazza Dante.
