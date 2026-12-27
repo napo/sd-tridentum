@@ -1,0 +1,86 @@
+// Chapter 2, scene 4: Ponte Alto at night. The gate, the silent gorge, the drops that play half a song, the Anguana.
+const GORGE_ART = [...["ponte-alto-above", "ponte-alto-gorge"].map(n => "assets/plates/" + n + ".webp"), NYMPH, DANCE, ...["bowl", "face-alice", "face-anguana", "face-salvanel", "face-guide", "alice-talk", "jamie-talk", "bird-dipper"].map(n => S2 + n + ".webp")];
+
+// ---- the drops: each one is a note of grandma's half. The bowl goes under them; a missed drop comes back.
+const Drops = {
+  on: false, tune: [], n: 0, col: 0, y: 0, wait: 0, x: .5, to: .5, keys: {}, msg: "", msgAt: -9, rings: [], end: null, full: 0,
+  start(end) { Object.assign(this, { on: true, tune: [...Song.A, ...Song.A], n: 0, y: -1, wait: 1.1, x: .5, to: .5, keys: {}, msg: "", msgAt: -9, rings: [], end, full: 0, last: performance.now() }); this.col = this.tune[0]; scene.eyes = false; hud(); UI.panel = true; Sound.music(null); scene.closeup = Drops.draw; this.listen(true); const loop = () => { if (!this.on) return; const n = performance.now(); this.update(Math.min(.05, (n - this.last) / 1000)); this.last = n; requestAnimationFrame(loop); }; requestAnimationFrame(loop); },
+  at(c) { return .5 + (c - 2) * (scene.vh > scene.vw ? .19 : .13); }, // five places under the ivy, low notes on the left
+  update(dt) {
+    const d = (this.keys.r || 0) - (this.keys.l || 0); if (d) this.to = Math.max(.08, Math.min(.92, this.x + d * .12)); this.x += Math.max(-1.1 * dt, Math.min(1.1 * dt, (this.to - this.x) * Math.min(1, dt * 12))); if (this.full) return;
+    if (this.y < 0) { if ((this.wait -= dt) <= 0) this.y = 0; return; } this.y += dt * (.62 + this.y * .9); if (this.y < 1) return;
+    const ok = Math.abs(this.x - this.at(this.col)) * scene.vw < this.size() * .5; this.rings.push({ x: ok ? this.x : this.at(this.col), t: scene.time, ok }); this.msg = ok ? "drGood" : "drMiss"; this.msgAt = scene.time; if (ok) { Song.note(this.col); this.n++; } else Sound.drip(); this.y = -1; this.wait = ok ? .55 : .8;
+    if (this.n < this.tune.length) { this.col = this.tune[this.n]; return; } this.full = scene.time; found(); this.listen(false); setTimeout(() => { this.on = false; scene.closeup = null; UI.panel = false; this.end(); }, 1700);
+  },
+  size() { return Math.min(scene.vw * .3, scene.vh * .24); },
+  listen(on) {
+    if (!this.move) { const at = e => { const r = scene.c.getBoundingClientRect(); this.to = Math.max(.06, Math.min(.94, (e.clientX - r.left) / r.width)); }; this.move = e => { if (e.pointerType !== "touch" || e.buttons) at(e); }; this.down = e => { if (!(e.target.closest && e.target.closest("button"))) at(e); }; this.key = e => { const k = { arrowleft: "l", a: "l", arrowright: "r", d: "r" }[e.key.toLowerCase()]; if (!k) return; this.keys[k] = e.type === "keydown" ? 1 : 0; e.preventDefault(); }; }
+    const f = on ? addEventListener : removeEventListener; f("pointermove", this.move); f("pointerdown", this.down); f("keydown", this.key); f("keyup", this.key);
+  },
+  draw(x, vw, vh) {
+    const D = Drops, T = scene.time, i = scene.img("assets/plates/ponte-alto-gorge.webp"), top = vh * .2, low = vh * .74, w = D.size(), h = w * 78 / 122; x.fillStyle = "#0b0a20"; x.fillRect(0, 0, vw, vh); if (i.complete && i.naturalWidth) { const s = Math.max(vw / 760, vh / 520); x.imageSmoothingEnabled = false; x.drawImage(i, 650 - (vw / s - 760) / 2, 0, vw / s, vh / s, 0, 0, vw, vh); x.imageSmoothingEnabled = true; } x.fillStyle = "rgba(10,8,34,.5)"; x.fillRect(0, 0, vw, vh);
+    for (let c = 0; c < 5; c++) { const a = D.at(c) * vw, on = c === D.col && !D.full, swell = on && D.y < 0 ? Math.max(0, 1 - D.wait / .55) : 0; x.strokeStyle = "#2f6a4c"; x.lineWidth = 4; x.lineCap = "round"; x.beginPath(); x.moveTo(a - 5, top - vh * .2); x.quadraticCurveTo(a + 8, top - vh * .1, a, top - 8); x.stroke(); x.fillStyle = "#4d9a68"; for (let n = 0; n < 5; n++) { const q = top - 14 - n * vh * .032, z = n % 2 ? 1 : -1; x.beginPath(); x.ellipse(a + z * 8, q, 9, 5, z * .6 + Math.sin(T * 1.4 + c) * .1, 0, 7); x.fill(); } if (swell) { scene.glow(a, top, 26, .7 * swell); D.bead(x, a, top - 2, 6.5 * swell); } else { x.fillStyle = "rgba(190,235,255,.5)"; x.beginPath(); x.arc(a, top - 3, 2, 0, 7); x.fill(); } }
+    x.strokeStyle = "rgba(170,220,255,.3)"; x.lineWidth = 1.5; for (let n = 0; n < 6; n++) { x.beginPath(); x.ellipse(vw * ((n * .37 + .1) % 1), low + h * .5 + (n % 3) * vh * .05, vw * .09, 3, 0, 0, 7); x.stroke(); }
+    D.rings = D.rings.filter(r => T - r.t < 1.2); for (const r of D.rings) { const q = (T - r.t) / 1.2; x.strokeStyle = `rgba(${r.ok ? "255,230,150" : "190,225,255"},${(1 - q).toFixed(2)})`; x.lineWidth = 2.5; x.beginPath(); x.ellipse(r.x * vw, low + (r.ok ? -h * .3 : h * .5), w * (.2 + q * .7), w * (.06 + q * .2), 0, 0, 7); x.stroke(); }
+    const b = scene.img(S2 + "bowl.webp"), a = D.x * vw, lv = D.n / D.tune.length; scene.glow(a, low, w * (.6 + lv * .4), .2 + lv * .35, D.full ? "255,225,140" : "150,225,255"); if (b.complete && b.naturalWidth) { x.imageSmoothingEnabled = false; x.drawImage(b, a - w / 2, low - h / 2, w, h); x.imageSmoothingEnabled = true; const cy = low - h * .235; x.fillStyle = "#5c3820"; x.beginPath(); x.ellipse(a, cy, w * .4, h * .14, 0, 0, 7); x.fill(); if (lv) { x.fillStyle = "#4b93cc"; x.beginPath(); x.ellipse(a, cy + h * .06 * (1 - lv), w * (.22 + .16 * lv), h * (.05 + .07 * lv), 0, 0, 7); x.fill(); } }
+    if (D.y >= 0) { const q = D.at(D.col) * vw, y = top + (low - h * .3 - top) * Math.min(1, D.y); scene.glow(q, y, 22, .6); D.bead(x, q, y, 8); }
+    if (T - Song.litAt < .5 && D.rings.length) { x.fillStyle = `rgba(255,240,190,${(1 - (T - Song.litAt) * 2).toFixed(2)})`; x.font = "700 30px serif"; x.textAlign = "center"; x.fillText("♪", a + w * .3, low - h - (T - Song.litAt) * 50); }
+    sign(x, vw, vh - 48, D.full ? t("drEnd") : T - D.msgAt < .9 ? t(D.msg) : t("drHelp") + "  " + D.n + "/" + D.tune.length, !!D.full);
+  },
+  bead(x, a, b, r) { x.fillStyle = "#c9efff"; x.strokeStyle = "#f4fdff"; x.lineWidth = 1.2; x.beginPath(); x.moveTo(a, b - r * 1.9); x.bezierCurveTo(a + r * .5, b - r * .8, a + r, b - r * .3, a + r, b + r * .2); x.arc(a, b + r * .2, r, 0, Math.PI); x.bezierCurveTo(a - r, b - r * .3, a - r * .5, b - r * .8, a, b - r * 1.9); x.fill(); x.stroke(); }
+};
+
+const STONE = { x: 452, y: 508 }, c4 = {
+  STATES: ["sopra", "forra", "acqua", "chiuse"],
+  spot() { c3.spot(); if (!SPOTS.some(s => s[0] === "alto")) SPOTS.push(["alto", ["sopra", "forra"], [366, 306]]); },
+  goal: () => G.ch2 === "chiuse" ? "oWeir" : G.place === "sopra" ? (G.ch2 === "sopra" ? "oGorge" : "oGorge") : G.place !== "forra" ? "oBack4" : G.ch2 === "acqua" ? "oLeave" : "oSilence",
+  aim: () => G.place === "sopra" ? "gate" : G.place === "forra" && (G.ch2 === "acqua" ? "stone" : G.ch2 === "forra" && "drops"),
+  begin() { panel(null); scene.full = null; G.end = false; G.travel = false; G.ch2 = "sopra"; c4.spot(); save(); go("sopra", "wAlto"); },
+  wait: .8, ready(dt, s) { Sound.stream(0); if (s.moving || UI.busy() || open || s.full) return false; if ((c4.wait -= dt) > 0) return false; c4.wait = .8; return true; },
+  above(dt, s) { if (c4.ready(dt, s) && G.ch2 === "sopra" && !G.quiet) UI.say([["alice", "ga1"], ["alice", "ga2"], ["jamie", "ga3"], ["alice", "ga4"]], () => set({ quiet: true })); },
+  gate() { if (G.ch2 !== "sopra") return go("forra"); UI.say([["jamie", "gt1"], ["alice", "gt2"], ["jamie", "gt3"], ["alice", "gt4"], ["alice", "gt5"]], () => { Sound.click(); Sound.thud(); found(); set({ ch2: "forra" }); go("forra"); }); },
+  shoes() { UI.say([["alice", "sh1"], ["jamie", "sh2"], ["salvanel", "sh3"]], () => { if (!G.shoes) { found(); set({ shoes: true }); } }); },
+  below(dt, s) { // three knocks, every now and then
+    if ((c4.tock = (c4.tock || 2) - dt) < 0) { c4.tock = 6.5; c4.tockAt = s.time; if (G.ch2 === "forra" && !UI.panel) for (let n = 0; n < 3; n++) setTimeout(() => { if (G.place === "forra") Sound.drip(); }, n * 620); }
+    if (c4.ready(dt, s) && G.ch2 === "forra" && !G.knocks) UI.say([["alice", "fo1"], ["jamie", "fo2"], ["alice", "fo3"], ["jamie", "fo4"]], () => set({ knocks: true })); },
+  drops() { if (G.ch2 !== "forra") return UI.say([["jamie", "dr6"]]); UI.say([["jamie", "dr1"], ["salvanel", "dr2"], ["jamie", "dr3"]], () => Drops.start(() => { set({ ch2: "acqua" }); Sound.music("pact"); UI.say([["jamie", "dr4"], ["alice", "dr5"]]); })); },
+  stone() {
+    if (G.ch2 === "forra") return UI.say([["jamie", "pi1"], ["salvanel", "pi2"]]); if (G.ch2 !== "acqua") return; UI.say([["jamie", "pi1"], ["salvanel", "pi2"], ["salvanel", "pi3"]], () => { c4.left = scene.time; UI.panel = true; Sound.music(null); Sound.magic(); setTimeout(() => { UI.panel = false; scene.closeup = c4.nymph; Sound.music("water"); UI.say([["anguana", "nn1"], ["jamie", "nn2"], ["anguana", "nn3"], ["anguana", "nn4"], ["jamie", "nn5"], ["anguana", "nn6"], ["jamie", "nn7"], ["anguana", "nn8"], ["jamie", "nn9"], ["anguana", "nn10"]], () => { scene.closeup = null; c4.left = 0; found(); UI.say([["alice", "af1"], ["jamie", "af2"], ["alice", "af3"], ["jamie", "af4"], ["alice", "af5"], ["alice", "af6"], ["jamie", "af7"]], () => { set({ ch2: "chiuse", end: true }); setTimeout(() => panel("end"), 1100); }); }); }, 2600); });
+  },
+  // The Anguana over the dark water: paler than the ones in town, she has little water left. Her sisters are lights behind the rock.
+  nymph(x, vw, vh) {
+    const T = scene.time, i = scene.img("assets/plates/ponte-alto-gorge.webp"), n = scene.img(NYMPH), talk = UI.queue.length && UI.queue[0][0] === "anguana", s = Math.max(vw / 1150, vh / 720), h = vh * (vh > vw ? .56 : .72), w = h * 322 / 420, a = vw * .52 + Math.sin(T * .7) * 8, b = vh * .96 + Math.sin(T * 1.1) * 7; x.fillStyle = "#0b0a20"; x.fillRect(0, 0, vw, vh); if (i.complete && i.naturalWidth) { x.imageSmoothingEnabled = false; x.drawImage(i, 800 - vw / s / 2, 180, vw / s, vh / s, 0, 0, vw, vh); x.imageSmoothingEnabled = true; } x.fillStyle = "rgba(10,8,40,.42)"; x.fillRect(0, 0, vw, vh);
+    for (let k = 0; k < 4; k++) scene.glow(vw * (.16 + k * .22) + Math.sin(T * .6 + k * 2) * 14, vh * (.26 + (k % 2) * .08), 20 + Math.sin(T * 1.7 + k) * 7, .32, "160,225,255");
+    scene.glow(a, b - h * .5, h * (.62 + Math.sin(T * 1.6) * .04), talk ? .6 : .42, "140,215,255"); x.strokeStyle = "rgba(200,240,255,.35)"; x.lineWidth = 2; for (let k = 0; k < 4; k++) { const q = (T * .22 + k / 4) % 1; x.globalAlpha = 1 - q; x.beginPath(); x.ellipse(a, vh * .95, w * (.25 + q * .8), 7 + q * 22, 0, 0, 7); x.stroke(); } x.globalAlpha = .8 + Math.sin(T * 2.3) * .1; if (n.complete && n.naturalWidth) x.drawImage(n, a - w / 2, b - h, w, h); x.globalAlpha = 1;
+    for (let k = 0; k < 14; k++) { const q = (T * .16 + k * .618) % 1; x.fillStyle = `rgba(205,240,255,${(.8 * (1 - q)).toFixed(2)})`; x.beginPath(); x.arc(a + Math.sin(k * 4.7 + T * .5) * w * .7, b - q * h * 1.05, 2.2, 0, 7); x.fill(); }
+  },
+  lamps(l) { return (x, s) => { l.forEach(([a, b, r], n) => s.glow(a, b, r * (1 + Math.sin(s.time * (5 + n) + n * 2) * .07 + Math.sin(s.time * 11 + n) * .04), .5, "255,185,90")); }; },
+  underAbove(x, s) { c4.lit1(x, s); if (G.shoes || G.ch2 === "sopra") for (let n = 0; n < 6; n++) { const a = 360 + n * 9 - (n % 2) * 5, b = 496 - n * 15, z = s.scale(b) / 100; x.save(); x.translate(a, b); x.rotate(.35); x.fillStyle = "rgba(12,8,16,.6)"; x.beginPath(); x.ellipse(0, 0, 3.4 * z, 6.4 * z, 0, 0, 7); x.fill(); x.beginPath(); x.ellipse(.6, 8.4 * z, 2.4 * z, 2.8 * z, 0, 0, 7); x.fill(); x.restore(); } },
+  underBelow(x, s) {
+    const T = s.time; c4.lit2(x, s); const k = STONE; x.fillStyle = "rgba(6,4,18,.55)"; x.beginPath(); x.ellipse(k.x + 2, k.y + 5, 32, 8, 0, 0, 7); x.fill(); x.fillStyle = "#4a4258"; x.beginPath(); x.ellipse(k.x, k.y + 1, 30, 8.5, 0, 0, 7); x.fill(); x.fillStyle = "#6d6480"; x.beginPath(); x.ellipse(k.x, k.y - 3, 29, 7.5, 0, 0, 7); x.fill(); x.fillStyle = "#585069"; x.beginPath(); x.ellipse(k.x, k.y - 3, 13, 3.4, 0, 0, 7); x.fill();
+    if (c4.left) { const q = Math.min(1, (T - c4.left) / 2.4), b = s.img(S2 + "bowl.webp"); s.glow(k.x, k.y - 16, 26 + q * 70, .4 + q * .5); if (b.complete && b.naturalWidth) { x.imageSmoothingEnabled = false; x.drawImage(b, k.x - 15, k.y - 22, 30, 19); x.imageSmoothingEnabled = true; } x.strokeStyle = "#d8f4ff"; x.lineWidth = 1.5; for (let n = 0; n < 3; n++) { const z = (T * .5 + n / 3) % 1; x.globalAlpha = 1 - z; x.beginPath(); x.ellipse(k.x + 60, k.y - 18, 10 + z * 90 * q, 3 + z * 20 * q, 0, 0, 7); x.stroke(); } x.globalAlpha = 1; }
+    if (G.ch2 === "forra") for (let n = 0; n < 3; n++) { const q = T - (c4.tockAt === undefined ? -9 : c4.tockAt) - n * .62, a = 296 + n * 11, y0 = 268 + n * 5; if (q > -.5 && q < 0) { x.fillStyle = "#d4f3ff"; x.fillRect(a - 1, y0 + (1 + q * 2) * (424 - y0), 2, 7); } if (q >= 0 && q < 1.3) { x.strokeStyle = `rgba(200,238,255,${(.9 * (1 - q / 1.3)).toFixed(2)})`; x.lineWidth = 1.4; x.beginPath(); x.ellipse(a, 426, 3 + q * 20, 1 + q * 5.5, 0, 0, 7); x.stroke(); } }
+    const d = s.img(S2 + "bird-dipper.webp"); if (d.complete && d.naturalWidth) c4.bird(x, s, d);
+  },
+  bird(x, s, i) { const c = i.naturalWidth / 4, h = 15, w = h * c / i.naturalHeight, bob = Math.sin(s.time * 3) > .7 ? 1.5 : 0; x.imageSmoothingEnabled = true; x.drawImage(i, 0, 0, c, i.naturalHeight, 352 - w / 2, 446 - h + bob, w, h); },
+  // With the Salvanèl's eyes: the sisters, faint, behind the rock.
+  secret(x, s) { for (let n = 0; n < 4; n++) s.glow(560 + n * 46 + Math.sin(s.time * .5 + n) * 8, 230 + (n % 2) * 34, 22 + Math.sin(s.time * 1.5 + n * 2) * 6, .55, "150,220,255"); s.glow(STONE.x, STONE.y - 6, 36, .6, "150,220,255"); s.glow(306, 300, 40, .5, "190,235,255"); },
+  over(x, s) { if (G.ch2 !== "acqua" || c4.left || s.full) return; G.carry = 1; const real = c2.splash; c2.splash = undefined; c2.over(x, s); c2.splash = real; G.carry = 0; }
+};
+c4.lit1 = c4.lamps([[258, 366, 46], [369, 330, 44], [168, 418, 40], [515, 370, 26], [490, 268, 16], [445, 336, 14]]); c4.lit2 = c4.lamps([[168, 434, 60], [256, 380, 30], [182, 320, 26], [239, 270, 22], [317, 210, 18], [444, 510, 70]]);
+if (["alto", ...c4.STATES].includes(G.ch2)) c4.spot();
+
+const guidePoint = (id, at, mark) => ({ id: "info", x: at[0], y: at[1], box: [mark[0] - 22, mark[1] - 20, mark[0] + 22, mark[1] + 24], mark, stand: at, reach: 60, info: true, use: () => guide(id), ...named(id) });
+const aliceAt = (pts, k, hide) => ({ ...stroll("alice", 1, 26, pts, "bAlto", 1), id: "alice", face: true, reach: 42, get stand() { return [this.x + (this.x > 330 ? -46 : 46), this.y + 5]; }, use: () => UI.say([["alice", k]]), hidden: hide });
+PLACES.sopra = {
+  plate: P + "ponte-alto-above.webp", zoom: 1.2, light: "rgba(24,18,70,.3)", start: { x: 470, y: 506, dir: "left" }, also: GORGE_ART, tick: c4.above, under: c4.underAbove,
+  scale: y => 74 + (y - 380) * .42, sides: [138, 614], strip: x => [line([130, 505], [210, 440], [280, 388], [400, 386], [430, 412], [510, 470], [620, 520])(x), 530], solids: [], layers: [],
+  actors: [{ id: "gate", x: 303, y: 372, box: [258, 262, 352, 378], mark: [304, 278], stand: [306, 392], reach: 40, use: c4.gate }, { id: "shoes", x: 384, y: 462, box: [348, 412, 420, 504], mark: [384, 430], stand: [350, 474], reach: 42, use: c4.shoes, hidden: () => G.shoes }, guidePoint("alto", [452, 452], [520, 320]), aliceAt([[250, 452], [330, 434], [230, 484], [250, 452]], "aa0")]
+};
+PLACES.forra = {
+  plate: P + "ponte-alto-gorge.webp", zoom: 1.28, light: "rgba(24,18,70,.26)", start: { x: 214, y: 420, dir: "right" }, also: GORGE_ART, tick: c4.below, under: c4.underBelow, over: c4.over, secret: c4.secret,
+  scale: y => 76 + (y - 405) * .34, sides: [178, 572], strip: x => [line([175, 398], [240, 430], [345, 484], [470, 510], [590, 534])(x), line([175, 412], [205, 446], [228, 476], [236, 534])(x)], solids: [], layers: [],
+  actors: [{ id: "drops", x: 306, y: 440, box: [270, 170, 342, 432], mark: [306, 282], stand: [268, 456], reach: 44, use: c4.drops, hidden: () => G.ch2 === "chiuse" }, { id: "stone", x: STONE.x, y: STONE.y, box: [STONE.x - 34, STONE.y - 20, STONE.x + 34, STONE.y + 12], mark: [STONE.x, STONE.y - 24], stand: [406, 520], reach: 46, use: c4.stone, hidden: () => G.ch2 === "chiuse" }, guidePoint("alto", [214, 430], [180, 330]), aliceAt([[350, 508], [300, 500], [330, 528], [350, 508]], "as0"), way("left", [182, 404], [188, 356], () => go("sopra", null, { x: 306, y: 398, dir: "front" }), () => G.ch2 !== "chiuse" && G.ch2 !== "forra")]
+};
+Object.assign(MUSIC, { sopra: "pact", forra: "pact" });
+Object.assign(MOOD, { ga1: 7, ga2: 0, ga3: 0, ga4: 7, gt1: 7, gt2: 4, gt3: 5, gt4: 4, gt5: 5, sh1: 5, sh2: 7, aa0: 0, fo1: 7, fo2: 5, fo3: 5, fo4: 4, dr1: 0, dr3: 5, dr4: 5, dr5: 5, pi1: 0, as0: 7, af1: 5, af2: 5, af3: 7, af4: 4, af5: 7, af6: 7, af7: 4 });

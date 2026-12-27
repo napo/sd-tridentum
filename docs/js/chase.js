@@ -62,7 +62,7 @@ function homeward() {
   const arrive = () => { scene.full = { src: P + "walk/ritorno-11.webp", from: [.6, .45, 1.5], to: [.42, .55, 1.12], secs: 4 }; UI.panel = true; setTimeout(() => { UI.panel = false; go("duomo", null, { x: 896, y: 367, dir: "left" }); }, 3400); };
   return Object.fromEntries(steps.map(([from, to, far, k, border, people, note], i) => {
     const n = i + 1, last = n === steps.length, r = road("", from, to, far, border, last ? arrive : () => go("ritorno" + (n + 1)), { k, trail: false, over: Bag.over, actors: [...(note ? [note] : []), ...crowd(...people), ...(n > 2 && n < 8 ? [Bag.lady(n)] : []), ...(n === 1 ? [{ ...way("left", [40, 470], [40, 420], () => go("fiera")), id: "back" }] : [])] });
-    return ["ritorno" + n, { ...r, plate: P + "walk/ritorno-" + String(n).padStart(2, "0") + ".webp", chase: true, also: [...r.also, ...(n > 2 && n < 8 ? ["assets/sprites/chapter-1/face-baker.webp"] : []), ...(last ? [P + "walk/ritorno-11.webp"] : [])] }];
+    return ["ritorno" + n, { ...r, plate: P + "walk/ritorno-" + String(n).padStart(2, "0") + ".webp", chase: true, calm: true, also: [...r.also, ...(n > 2 && n < 8 ? ["assets/sprites/chapter-1/face-baker.webp"] : []), ...(last ? [P + "walk/ritorno-11.webp"] : [])] }];
   }));
 }
 

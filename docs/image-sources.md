@@ -98,4 +98,5 @@ aerial image, or a drawing of our own.
 - [x] `plates/fbk-corridor`: from two photos given by Maurizio Napolitano
 - [x] `sprites/chapter-1/maia`, `face-maia`: from a photo of the FBK Archive ([Google Arts & Culture](https://artsandculture.google.com/asset/maia-advanced-model-of-artificial-intelligence/2AGmfJkgsBvOZQ)); use in the game cleared by Maurizio Napolitano, FBK
 - [x] `plates/bus-interior`, `plates/alice-soldering`, `sprites/chapter-1/alice-talk`, `jamie-talk`, `bowl-top`: generated from the sprites of the game
+- [ ] `plates/ponte-alto-gorge`: cropped from `ponte-alto-1-dry`; `plates/ponte-alto-above`: generated from it. Origin of the first picture to verify
 - [ ] `plates/mesiano-lab`: from the Mesiano classroom prototype, source to verify

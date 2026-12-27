@@ -67,9 +67,9 @@ const Scoop = {
 const POOLS = [{ x: 178, y: 392, rx: 32, ry: 11, fish: 1 }, { x: 326, y: 502, rx: 48, ry: 15, fish: 2 }, { x: 548, y: 512, rx: 42, ry: 12, fish: 2 }];
 const c2 = {
   on: () => G.ch2 === "pools",
-  goal: () => ["lab", "mem", "povo", "alto"].includes(G.ch2) ? c3.goal() : G.place !== "river" ? (G.ch2 && G.ch2 !== "gate" ? "oBack2" : "oGate") : G.ch2 === "pools" ? (G.carry ? "oDeep" : G.saved >= 5 ? "oTell2" : "oPools") : G.ch2 === "stop" ? "oElia2" : G.ch2 === "bus" ? "oBus" : "oGate",
+  goal: () => c4.STATES.includes(G.ch2) ? c4.goal() : ["lab", "mem", "povo", "alto"].includes(G.ch2) ? c3.goal() : G.place !== "river" ? (G.ch2 && G.ch2 !== "gate" ? "oBack2" : "oGate") : G.ch2 === "pools" ? (G.carry ? "oDeep" : G.saved >= 5 ? "oTell2" : "oPools") : G.ch2 === "stop" ? "oElia2" : G.ch2 === "bus" ? "oBus" : "oGate",
   aim: () => G.carry ? "deep" : G.saved >= 5 ? "alice" : "pool" + POOLS.findIndex((_, i) => !G.pools.includes(i)),
-  aimAt: () => G.place === "river" && c2.on() ? c2.aim() : G.place === "fbk" && G.ch2 === "povo" && "maia",
+  aimAt: () => G.place === "river" && c2.on() ? c2.aim() : G.place === "fbk" && G.ch2 === "povo" ? "maia" : c4.aim(),
   begin() { panel(null); scene.full = null; Object.assign(G, { end: false, ch2: "pools", pools: [], carry: 0, saved: 0, dry: false, travel: false }); go("river", "wRiver"); },
   tick(dt, s) {
     Sound.stream(0); if (s.moving || UI.busy() || open || s.full) return; if ((c2.wait = (c2.wait === undefined ? .8 : c2.wait) - dt) > 0) return; c2.wait = .8;

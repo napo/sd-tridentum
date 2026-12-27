@@ -36,7 +36,7 @@ blocked.
 
 ## Opening [Orsola and Jamie are INV]
 
-Ten short pictures, can be skipped. *Brazil, June 2026*: a map of Brazil with Nova
+Ten short pictures, can be skipped. *Brazil, 23 June 2026*: a map of Brazil with Nova
 Trento, then grandma and Jamie on the bench.
 
 1. **Why Nova Trento.** Its people came from the Trento area in 1875 and still
@@ -48,7 +48,7 @@ Trento, then grandma and Jamie on the bench.
 4. **Why now.** The fountain by the bench comes and goes, like breath [INV]: the sign
    Orsola spoke of. The 26th is Saint Vigilius, the whole city will be there. Jamie
    leaves that evening with her wooden bowl, the one used at the portella.
-5. Plane, map of the train journey, train. *Trento, 26 June 2026.*
+5. Plane (24 June, two flights), map of the train journey, train. *Trento, 26 June 2026.*
 
 Orsola listens to the water at Torre Verde, where the Adige used to run [L9]. The
 picture of the Bregostane is framed low, to leave out the modern sanctuary.

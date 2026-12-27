@@ -1,5 +1,5 @@
 // Chapter 2, scene 3: Alice's lab in Mesiano, where the wire is soldered, and the hall of FBK in Povo, where MAIA listens to the water.
-const LAB_ART = [...["mesiano-lab", "alice-soldering", "fbk-outside", "fbk-corridor"].map(n => "assets/plates/" + n + ".webp"), S2 + "maia.webp", S2 + "face-maia.webp"], DONE2 = ["gate", "alto"];
+const LAB_ART = [...["mesiano-lab", "alice-soldering", "fbk-outside", "fbk-corridor"].map(n => "assets/plates/" + n + ".webp"), S2 + "maia.webp", S2 + "face-maia.webp"], DONE2 = ["gate", "alto", "chiuse"];
 
 // ---- the soldering: hold to heat, let go in the green. Three points, nothing can be lost.
 const Solder = {
@@ -72,7 +72,7 @@ const c3 = {
   // The three of them cross the forecourt towards the lights.
   arrive(x, at, w) { const k = w / 1600, T = scene.time, q = Math.min(1, (T - scene.full.t0) / 11), f = q < 1 ? 1 + Math.floor(T * 7) % 3 : 1, put = (n, u, v, h) => { const i = scene.img(S2 + n + "-back-" + f + ".webp"); if (!i.complete || !i.naturalWidth) return; const [a, b] = at((u - 60 * q) / 1600, (v - 92 * q) / 900), hh = h * (1 - .36 * q) * k, ww = hh * i.naturalWidth / i.naturalHeight; x.fillStyle = "rgba(10,5,30,.45)"; x.beginPath(); x.ellipse(a, b, ww * .4, hh * .05, 0, 0, 7); x.fill(); x.drawImage(i, a - ww / 2, b - hh, ww, hh); }; put("jamie", 700, 838, 150); put("alice", 790, 830, 158); put("salvanel", 742 - 0, 862, 92); },
   talk() {
-    if (G.ch2 !== "povo") return UI.say([["maia", "mz"]]); const ask = then => { UI.say([["maia", then], ["salvanel", "mm3"], ["maia", "mm4"], ["alice", "mm5"], ["maia", "mm6"]], () => Listen.start(() => { scene.closeup = null; UI.say([["maia", "mq1"], ["alice", "mq2"], ["maia", "mq3"], ["jamie", "mq4"], ["salvanel", "mq5"], ["maia", "mq6"]], () => { set({ ch2: "alto", end: true }); setTimeout(() => panel("end"), 1100); }); })); };
+    if (G.ch2 !== "povo") return UI.say([["maia", "mz"]]); const ask = then => { UI.say([["maia", then], ["salvanel", "mm3"], ["maia", "mm4"], ["alice", "mm5"], ["maia", "mm6"]], () => Listen.start(() => { scene.closeup = null; UI.say([["maia", "mq1"], ["alice", "mq2"], ["maia", "mq3"], ["jamie", "mq4"], ["salvanel", "mq5"], ["maia", "mq6"]], () => { set({ ch2: "alto" }); setTimeout(c4.begin, 700); }); })); };
     UI.say([["maia", "mm1"]], () => UI.ask("maia", "mm2", [["maYes", () => ask("mmYes")], ["maNo", () => ask("mmNo")]]));
   }
 };

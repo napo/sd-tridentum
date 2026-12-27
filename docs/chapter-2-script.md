@@ -56,8 +56,22 @@ barbels in it. The notebook says that rescuing fish is a job for rangers and ang
    IT: Io ascolto. Voi andate a vedere. EN: I listen. You go and see.
 5. **Ponte Alto**, 71 per cent. The man in the dark suit was there.
 
+## Scene 4 - The silent gorge
+
+1. **Above, on foot from Povo.** No sound of the forty-metre fall. Prints of smart shoes
+   in the mud. Visits are only with a guide; the key Alice wears around her neck opens
+   the gate, because she has a sensor down there [INV]. Guide: the gorge and the weir of
+   1537 ([geosite, Province of Trento](https://www.provincia.tn.it/Amministrazione/Luoghi/Geositi-in-Trentino/Geosito-Orrido-di-Ponte-Alto)).
+2. **Below.** Tock, tock, tock: the three knocks of the trace of sensor seven are drops.
+   Jamie catches ten of them in Orsola's bowl; they play grandma's half of the song
+   [INV]. A missed drop comes back: it cannot be lost.
+3. **First you leave, then you ask.** The bowl goes on the flat, worn stone [INV]. The
+   Anguana comes. IT: Ci hanno chiuse. EN: They have shut us in. The iron opens with
+   hands, the water with the whole song.
+4. Alice only saw the bowl shine. She reads the level: behind the weir it is rising.
+
 ## Outline of the next scenes
 
-4. The silent gorge of Ponte Alto. 5. The duet at the gates and the man in the dark
+5. The duet at the gates and the man in the dark
 suit. 6. The water comes back. 7. The map of the old Adige, with a mark under Piazza
 Dante.
