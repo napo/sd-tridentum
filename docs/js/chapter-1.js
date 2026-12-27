@@ -25,20 +25,23 @@ function petrify(x, at, w) {
   const i = scene.img("assets/sprites/chapter-1/eagle-alive.webp"), f = scene.full; if (!i.complete || !i.naturalWidth || !f) return; const q = Math.max(0, Math.min(1, (scene.time - f.t0 - 2.6) / 2.6)), [a, b] = at(836 / 1600, 158 / 900), u = w / 1600, W = 151 * u, H = 164 * u, h = Math.round((1 - q) * 164); if (q > 0 && !f.cracked) { f.cracked = true; Sound.stone(); }
   if (h > 0) { x.imageSmoothingEnabled = true; x.drawImage(i, 0, 0, 151, h, a, b, W, h * u); } if (q > 0 && q < 1) { x.fillStyle = "rgba(235,230,245,.8)"; for (let n = 0; n < 16; n++) { const z = (n * .618 + scene.time * 1.7) % 1; x.fillRect(a + W * (.12 + .76 * ((n * .37) % 1)), b + h * u + z * H * .3, 3 * u, 3 * u); } }
 }
+// The faces of Alice and Jamie, line by line: 0 calm, 4 smile, 5 surprised, 6 whistling, 7 worried. One sheet each, 4 x 2, like the Salvanèl's.
+const MOOD = { po1: 7, po2: 5, po3: 7, po4: 4, po5: 0, al0: 7, al1: 0, pool1: 7, deep1: 4, deep2: 4, f1: 4, f2: 5, f3: 0, f7: 5, f7b: 4, f8: 5, f9: 4, f10: 4, b1: 4, b2: 0, b3: 5, b4: 5, b5: 4, b6: 5, b7: 0, b8: 0, b9: 5, b10: 7, b11: 5, b12: 4, mm5: 0, mq2: 0, mq4: 5, alF: 4 };
+function talkFace(f, talking) { const T = scene.time, blink = (T % 3.4) < .13; return f < 0 ? (blink ? 3 : 0) : f === 6 || f === 7 ? f : talking ? [f, 1, f, 2][Math.floor(T * 9) % 4] : blink ? 3 : f; }
 // ---- dialogue strip: one short line at a time
 const UI = {
   near: null, tale: "",
   // Before each line: his face, or a picture of the tale.
   stage(k) {
     if (k === "pr6b") Song.play("A");
-    if (k in NEAR) this.near = { f: NEAR[k], t0: this.near ? this.near.t0 : scene.time }; else if (this.near) this.near.f = -1; // somebody else speaks: he listens
+    const who = this.queue[0][0]; if (k in NEAR || (k in MOOD && ["alice", "jamie"].includes(who))) this.near = { who, f: k in NEAR ? NEAR[k] : MOOD[k], t0: this.near ? this.near.t0 : scene.time }; else if (this.near) this.near.f = -1; // somebody else speaks: he listens
     const p = TOLD[k]; if (p && this.tale !== p) { const tall = scene.vh > scene.vw; this.tale = p; scene.full = { src: P + p[0] + ".webp", from: p[tall ? 3 : 1], to: p[tall ? 4 : 2], secs: 7, up: !p[0].startsWith("eagle"), over: p[5] }; } else if (!p && this.tale) { this.tale = ""; scene.full = null; }
   },
   portrait(x, vw, vh) {
-    const n = this.near, i = scene.img("assets/sprites/chapter-1/salvanel-talk.webp"); if (!n || !i.complete || !i.naturalWidth) return; const T = scene.time, tall = vh > vw, up = $("talk").classList.contains("up"), h = tall ? Math.min(vh * .4, 230) : vh * .56, w = h * .57, left = (scene.player.x - scene.cam) > vw / 2, e = Math.min(1, (T - n.t0) / .3), z = 1 - (1 - e) ** 3;
-    const px = left ? 22 - (1 - z) * (w + 30) : vw - w - 22 + (1 - z) * (w + 30), py = up ? (tall ? 124 : vh * .29) : tall ? vh * .3 : vh * .14, talking = n.f >= 0 && this.shown < this.text.length, beat = Math.floor(T * 9) % 4, blink = (T % 3.4) < .13;
-    const f = n.f < 0 ? (blink ? 3 : 0) : n.f === 6 || n.f === 7 ? n.f : talking ? [n.f, 1, n.f, 2][beat] : blink ? 3 : n.f; // sad and whispering faces keep their look
-    x.save(); x.beginPath(); x.roundRect(px, py, w, h, 9); const g = x.createLinearGradient(0, py, 0, py + h); g.addColorStop(0, "#2c2360"); g.addColorStop(1, "#7a3a52"); x.fillStyle = g; x.fill(); x.clip(); scene.glow(px + w * .5, py + h * .6, h * .6, .4, "255,190,110"); x.imageSmoothingEnabled = true; const b = Math.sin(T * 2.1) * h * .008 - (talking && n.f !== 6 ? Math.abs(Math.sin(T * 9)) * h * .012 : 0); x.drawImage(i, f % 4 * 290, Math.floor(f / 4) * 525, 290, 525, px, py + h * .012 + b, w, w * 525 / 290);
+    const n = this.near, i = n && scene.img("assets/sprites/chapter-1/" + n.who + "-talk.webp"); if (!n || !i.complete || !i.naturalWidth) return; const T = scene.time, tall = vh > vw, up = $("talk").classList.contains("up"), h = tall ? Math.min(vh * .4, 230) : vh * .56, w = h * .57, left = (scene.player.x - scene.cam) > vw / 2, e = Math.min(1, (T - n.t0) / .3), z = 1 - (1 - e) ** 3;
+    const px = left ? 22 - (1 - z) * (w + 30) : vw - w - 22 + (1 - z) * (w + 30), py = up ? (tall ? 124 : vh * .29) : tall ? vh * .3 : vh * .14, talking = n.f >= 0 && this.shown < this.text.length, far = n.who !== "salvanel";
+    const f = talkFace(n.f, talking); // sad and whispering faces keep their look
+    x.save(); x.beginPath(); x.roundRect(px, py, w, h, 9); const g = x.createLinearGradient(0, py, 0, py + h); g.addColorStop(0, "#2c2360"); g.addColorStop(1, far ? "#3f5a8a" : "#7a3a52"); x.fillStyle = g; x.fill(); x.clip(); scene.glow(px + w * .5, py + h * .6, h * .6, .4, "255,190,110"); x.imageSmoothingEnabled = true; const b = Math.sin(T * 2.1) * h * .008 - (talking && n.f !== 6 ? Math.abs(Math.sin(T * 9)) * h * .012 : 0); x.drawImage(i, f % 4 * 290, Math.floor(f / 4) * 525, 290, 525, px, py + h * .012 + b, w, w * 525 / 290);
     x.restore(); x.strokeStyle = "#f4c542"; x.lineWidth = 2.5; x.beginPath(); x.roundRect(px, py, w, h, 9); x.stroke();
   },
   queue: [], done: null, choice: null, text: "", shown: 0, timer: 0, panel: false,

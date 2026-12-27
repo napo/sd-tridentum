@@ -94,6 +94,8 @@ aerial image, or a drawing of our own.
 - [ ] `plates/walk/ritorno-01` to `ritorno-11`: the `fiera-duomo` views at dusk, same sources to verify
 - [ ] `plates/riverside-dry`, `riverside-reeds`: from `ride/riverside`; `fersina-bridge-dry`: from `ride/fersina-1`, same sources to verify
 - [ ] `plates/mesiano-gate`, `mesiano-hill`, sprite `bus-side`: from the Mesiano bus prototype, sources to verify
-- [x] `plates/fbk-povo`, and the view in the window of `plates/povo-hall`: from "FBK Povo.jpg" by Olafonebartolino, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:FBK_Povo.jpg), modified. These two files are **CC BY-SA 4.0**, not CC BY 4.0
-- [x] `sprites/chapter-1/maia`, `face-maia`: provisional, from a photo of the FBK Archive ([Google Arts & Culture](https://artsandculture.google.com/asset/maia-advanced-model-of-artificial-intelligence/2AGmfJkgsBvOZQ)); use in the game cleared by Maurizio Napolitano, FBK
+- [x] `plates/fbk-outside`: from "FBK Povo.jpg" by Olafonebartolino, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:FBK_Povo.jpg), modified. This file is **CC BY-SA 4.0**, not CC BY 4.0
+- [x] `plates/fbk-corridor`: from two photos given by Maurizio Napolitano
+- [x] `sprites/chapter-1/maia`, `face-maia`: from a photo of the FBK Archive ([Google Arts & Culture](https://artsandculture.google.com/asset/maia-advanced-model-of-artificial-intelligence/2AGmfJkgsBvOZQ)); use in the game cleared by Maurizio Napolitano, FBK
+- [x] `plates/bus-interior`, `plates/alice-soldering`, `sprites/chapter-1/alice-talk`, `jamie-talk`, `bowl-top`: generated from the sprites of the game
 - [ ] `plates/mesiano-lab`: from the Mesiano classroom prototype, source to verify

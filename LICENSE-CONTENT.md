@@ -35,7 +35,6 @@ is licensed under the GNU Affero General Public License v3 or later
 
 ## Exceptions
 
-- `docs/assets/plates/fbk-povo.webp` and `docs/assets/plates/povo-hall.webp` are
-  derived from ["FBK Povo.jpg"](https://commons.wikimedia.org/wiki/File:FBK_Povo.jpg)
-  by Olafonebartolino, Wikimedia Commons, and are released under
+- `docs/assets/plates/fbk-outside.webp` is derived from ["FBK Povo.jpg"](https://commons.wikimedia.org/wiki/File:FBK_Povo.jpg)
+  by Olafonebartolino, Wikimedia Commons, and is released under
   [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
