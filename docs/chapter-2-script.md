@@ -46,15 +46,22 @@ barbels in it. The notebook says that rescuing fish is a job for rangers and ang
 
 1. **Mesiano, in the evening.** Alice holds the wire, Jamie heats: hold, let go in the
    green, three points. It cannot be lost.
-2. **The recording.** A rustle and three knocks. The place is not written.
+2. **The recording.** A rustle, and knocks in groups. The assistant on Alice's phone
+   says: background noise, no results.
 3. **Povo, FBK.** Guide: the institute and its robot.
 4. **MAIA**, real, 1988: built to welcome guests
    ([FBK Magazine](https://magazine.fbk.eu/it/news/maia-lintelligenza-artificiale-non-e-solo-per-robot/)).
-   In the game she still is on duty and recognises water [INV]. The player compares the
-   trace of sensor seven with six places on the Fersina (real places, invented
-   sensors). MAIA only gives a likeness; the player decides.
-   IT: Io ascolto. Voi andate a vedere. EN: I listen. You go and see.
-5. **Ponte Alto**, 71 per cent. The man in the dark suit was there.
+   Today's AIs know what was written; the song of the water never was. In 1989 a lady on
+   a visit sang it to MAIA [INV]. So MAIA is the only one who can read the message.
+   The player counts the knocks: each group, from one to five, is a note. Five groups
+   play grandma's half of the song, and the words come out. MAIA adds the verse only she
+   kept [INV]:
+   IT: Dove l'acqua cade e dietro si cammina, lascia la ciotola, e canta vicina.
+   EN: Where water falls and you walk behind, leave the bowl, and sing: you will find.
+5. **Where?** The player works it out: there is a real balcony in the rock behind the
+   waterfall of Ponte Alto.
+6. The lady signed the badge "Orsola" and left the floor wet. Left open: was she the
+   Anguana? To be answered in scene 6.
 
 ## Scene 4 - The silent gorge
 
@@ -62,7 +69,7 @@ barbels in it. The notebook says that rescuing fish is a job for rangers and ang
    in the mud. Visits are only with a guide; the key Alice wears around her neck opens
    the gate, because she has a sensor down there [INV]. Guide: the gorge and the weir of
    1537 ([geosite, Province of Trento](https://www.provincia.tn.it/Amministrazione/Luoghi/Geositi-in-Trentino/Geosito-Orrido-di-Ponte-Alto)).
-2. **Below.** Tock, tock, tock: the three knocks of the trace of sensor seven are drops.
+2. **Below.** Tock, tock, tock: the knocks of the trace of sensor seven are drops.
    Jamie catches ten of them in Orsola's bowl; they play grandma's half of the song
    [INV]. A missed drop comes back: it cannot be lost.
 3. **First you leave, then you ask.** The bowl goes on the flat, worn stone [INV]. The

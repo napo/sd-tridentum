@@ -100,3 +100,15 @@ aerial image, or a drawing of our own.
 - [x] `plates/bus-interior`, `plates/alice-soldering`, `sprites/chapter-1/alice-talk`, `jamie-talk`, `bowl-top`: generated from the sprites of the game
 - [ ] `plates/ponte-alto-gorge`: cropped from `ponte-alto-1-dry`; `plates/ponte-alto-above`: generated from it. Origin of the first picture to verify
 - [ ] `plates/mesiano-lab`: from the Mesiano classroom prototype, source to verify
+
+## Ponte Alto: photos to draw the next pictures from (Wikimedia Commons)
+
+A picture drawn from a CC BY-SA photo must be published as CC BY-SA too, with the
+name of the author. CC0 has no conditions.
+
+| Use | File | Author, licence |
+|---|---|---|
+| Behind the waterfall | [Cascata orrido di Ponte Alto da dietro](https://commons.wikimedia.org/wiki/File:Cascata_orrido_di_Ponte_Alto_da_dietro.jpg) | Andrek02, CC0 |
+| The rock wall | [Orrido di Ponte Alto](https://commons.wikimedia.org/wiki/File:Orrido_di_Ponte_Alto.jpg) | Andrek02, CC0 |
+| The gorge | [Orrido di Ponte Alto 04](https://commons.wikimedia.org/wiki/File:Orrido_di_Ponte_Alto_04.jpg), [07](https://commons.wikimedia.org/wiki/File:Orrido_di_Ponte_Alto_07.jpg) | Syrio, CC BY-SA 4.0 |
+| The walkway and the pool | [Editathon 24](https://commons.wikimedia.org/wiki/File:Editathon_con_l%27Ecomuseo_Argentario_24_-_Orrido_di_Ponte_Alto.jpg), [27](https://commons.wikimedia.org/wiki/File:Editathon_con_l%27Ecomuseo_Argentario_27_-_Orrido_di_Ponte_Alto.jpg), [28](https://commons.wikimedia.org/wiki/File:Editathon_con_l%27Ecomuseo_Argentario_28_-_Orrido_di_Ponte_Alto.jpg) | Niccolò Caranti, CC BY-SA 4.0 |
