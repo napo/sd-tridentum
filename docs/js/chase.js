@@ -61,8 +61,8 @@ function homeward() {
   // The last street opens on the square, seen from above for a moment.
   const arrive = () => { scene.full = { src: P + "walk/ritorno-11.webp", from: [.6, .45, 1.5], to: [.42, .55, 1.12], secs: 4 }; UI.panel = true; setTimeout(() => { UI.panel = false; go("duomo", null, { x: 896, y: 367, dir: "left" }); }, 3400); };
   return Object.fromEntries(steps.map(([from, to, far, k, border, people, note], i) => {
-    const n = i + 1, last = n === steps.length, r = road("", from, to, far, border, last ? arrive : () => go("ritorno" + (n + 1)), { k, trail: false, actors: [...(note ? [note] : []), ...crowd(...people), ...(n === 1 ? [{ ...way("left", [40, 470], [40, 420], () => go("fiera")), id: "back" }] : [])] });
-    return ["ritorno" + n, { ...r, plate: P + "walk/ritorno-" + String(n).padStart(2, "0") + ".webp", chase: true, also: [...r.also, ...(last ? [P + "walk/ritorno-11.webp"] : [])] }];
+    const n = i + 1, last = n === steps.length, r = road("", from, to, far, border, last ? arrive : () => go("ritorno" + (n + 1)), { k, trail: false, over: Bag.over, actors: [...(note ? [note] : []), ...crowd(...people), ...(n > 2 && n < 8 ? [Bag.lady(n)] : []), ...(n === 1 ? [{ ...way("left", [40, 470], [40, 420], () => go("fiera")), id: "back" }] : [])] });
+    return ["ritorno" + n, { ...r, plate: P + "walk/ritorno-" + String(n).padStart(2, "0") + ".webp", chase: true, also: [...r.also, ...(n > 2 && n < 8 ? ["assets/sprites/chapter-1/face-baker.webp"] : []), ...(last ? [P + "walk/ritorno-11.webp"] : [])] }];
   }));
 }
 
@@ -100,7 +100,7 @@ function chasePlaces() {
     tower: lane("11", [420, 522], [588, 350], [588, 350], 296, .56, [[0, 440], [200, 398], [440, 348], [560, 336], [700, 338], [722, 404], [960, 434]], () => go("fiera"), { tick(dt) { if ((last.t -= dt) < 0) { last.t = 1.9; Sound.drums(); } }, actors: [info("torrione", [755, 0, 960, 230], [810, 120]), ...crowd(["c22", [[560, 344], [540, 396], [330, 500]], 90], ["p19", [[600, 344], [560, 400], [360, 514]], 90], ["c24", [[690, 380], [691, 380]]], ["p21", [[-40, 470], [300, 450], [520, 392]], 44])] }),
     // The square of the Disfida: the ring of benches, the pot in the middle.
     fiera: { ...lane("11", [420, 522], [477, 370], [500, 482], 276, .5, [[0, 420], [120, 390], [285, 354], [385, 350], [405, 318], [555, 318], [580, 350], [700, 350], [800, 352], [960, 396]], () => {}, { hidden: () => true, tick(dt, s) { if ((last.t -= dt) < 0) { last.t = 1.9; Sound.drums(); } tug(s); act4.arrive(s); act7.tick(dt, s); }, actors: [runner, { ...way("left", [34, 474], [36, 420], () => go("ritorno1"), () => !G.fiera), id: "back" }, ...fieraPeople(), info("mura", [0, 120, 296, 262], [120, 150]), info("fiera", [398, 150, 652, 296], [524, 140]),
-      ...crowd(["c10", [[120, 400], [220, 372], [280, 362]], 50], ["p28", [[640, 372], [641, 372]]], ["c16", [[676, 366], [677, 366]]], ["c18", [[320, 366], [321, 366]]], ["p16", [[850, 412], [851, 412]]], ["c27", [[1000, 452], [820, 400], [690, 384]], 40])] }), plate: P + "piazza-fiera-ring.webp", scale: y => 16 + Math.max(0, y - 276) * .48 }
+      ...crowd(["c10", [[120, 400], [220, 372], [280, 362]], 50], ["p28", [[640, 372], [641, 372]]], ["c16", [[676, 366], [677, 366]]], ["c15", [[320, 366], [321, 366]]], ["p16", [[850, 412], [851, 412]]], ["c27", [[1000, 452], [820, 400], [690, 384]], 40])] }), plate: P + "piazza-fiera-ring.webp", scale: y => 16 + Math.max(0, y - 276) * .48 }
   };
   const faces = n => n.map(f => "assets/sprites/chapter-1/face-" + f + ".webp"), dog = ["front", "back", "left", "right"].flatMap(d => [1, 2, 3].map(f => "assets/sprites/chapter-1/salvanel-" + d + "-" + f + ".webp"));
   for (const p of Object.values(places)) p.also = [...p.also, ...dog, ...faces(["salvanel", "veil", "guide"])];

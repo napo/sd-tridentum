@@ -50,7 +50,7 @@ const Sound = {
   drums() { [0, .47, .7, .94, 1.41, 1.53].forEach((a, i) => { this.tone(i % 3 ? 150 : 95, .22, i % 3 ? .07 : .13, a, "sine", 50); this.noise(i % 3 ? 420 : 200, .07, .06, a, 120, 2); }); },
   shutter() { this.noise(500, .3, .14, 0, 160, 4); },
   // One short note while the letters appear, a different pitch for each character.
-  voice(who, n) { const f = { jamie: 370, grandma: 494, lady: 523, traveller: 587, officer: 196, salvanel: 659, guide: 415, veil: 554, child: 622, anguana: 880, baker: 466, gobj: 175, ciuso: 233, strozzera: 494, alice: 587, brego: 311, bird: 988, seller: 440, dog: 294 }[who] || 370; this.tone(f * [1, 1.06, .94, 1.12][n % 4], .045, .028, 0, "square"); },
+  voice(who, n) { const f = { jamie: 370, grandma: 494, lady: 523, traveller: 587, officer: 196, salvanel: 659, guide: 415, veil: 554, child: 622, anguana: 880, baker: 466, gobj: 175, ciuso: 233, strozzera: 494, alice: 587, elia: 208, brego: 311, bird: 988, seller: 440, dog: 294 }[who] || 370; this.tone(f * [1, 1.06, .94, 1.12][n % 4], .045, .028, 0, "square"); },
   // Running water, louder when near: v from 0 to 1.
   stream(v) {
     if (!this.ac || this.muted) return; if (!this.water) { if (v <= 0) return; const s = this.ac.createBufferSource(), b = this.ac.createBiquadFilter(), g = this.ac.createGain(); s.buffer = this.noiseBuf; s.loop = true; b.type = "bandpass"; b.frequency.value = 1500; b.Q.value = .5; g.gain.value = 0; s.connect(b).connect(g).connect(this.out); s.start(); this.water = g; }

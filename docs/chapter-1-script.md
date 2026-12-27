@@ -30,7 +30,7 @@ blocked.
 |---|---|---|
 | Directions to the Brazilian tourist (scene 1) | +2 | |
 | Milk for the portella (scene 2) | | -1 |
-| Old lady's shopping (scene 4) | +2 | |
+| Shopping bag of the lady of Via Mazzini (scene 7) | +2 | |
 | Hint from the stall keeper (scene 5, optional) | | -1 |
 | A portion of polenta (scene 5) | | -1 |
 
@@ -254,13 +254,28 @@ Neither choice is a failure and the game does not comment on it.
 
 Code: `js/ride.js`. Pictures from the bicycle and sensor prototypes.
 
-1. **The call.** Split screen: Jamie in Piazza Fiera, Alice by the river.
-   IT: Chi sei, e perché hai il mio sensore numero 7?
-   EN: Who are you, and why do you have my sensor number 7?
-2. **The ride.** Three aerial views along the Fersina, Jamie alone on the bike with
-   the Salvanèl in the basket. It goes by itself; a tap rings and speeds up.
-3. **The riverside.** Alice comes down the stairs. Guide: the Fersina.
-4. **The river stops.** Silence. IT: Il fiume... si è fermato.
+1. **The sensor.** Jamie turns it round and rubs off mud and fur. The small screen
+   shows the river going up and down: the same breath as the fountain in Nova
+   Trento. That is why he calls, and because the man in the dark suit did not want
+   anybody to listen. He dials the number by hand: 7 1875, invented (7 the sensor,
+   1875 the year of the ship). Code: `js/call.js`.
+2. **The call.** Split screen: Jamie in Piazza Fiera, Alice by the river. The last
+   wave is coming and she cannot measure it without number seven. She sends him to
+   her friend Elia, in Piazza Duomo, for his electric bike.
+3. **The walk back.** Via Mazzini, Via San Vigilio. The lady of the bread asks for
+   help with her bag *(optional, +2 fiorini, a clue about her tap)*.
+   IT: Acqua che va e viene, qualcuno la tiene.
+   EN: Water that comes and goes: somebody holds it. [the proverb is INV]
+4. **Elia**, on the left by the portella, does not lend his bike to strangers. Jamie
+   calls Alice back, on speaker. IT: Mi devi due pizze. EN: You owe me two pizzas.
+5. **The ride.** Three aerial views along the Fersina. The last wave runs down the
+   river and Jamie has to catch it before it reaches Alice. A tap rings and pushes:
+   each push uses one notch of battery, calm pedalling charges it. People ahead step
+   aside at the bell; without it he brakes. Too late: ride again, or go on.
+   Caught (`wave: true`): one wave every seven minutes, somebody closes and opens
+   the water. Chapter 2 can use this proof.
+6. **The riverside.** Alice comes down the stairs. Guide: the Fersina.
+7. **The river stops.** Silence. IT: Il fiume... si è fermato.
    EN: The river... it has stopped. End of chapter 1.
 
 ## Assets
