@@ -157,3 +157,5 @@ photographers, before a picture made from these photos is published.
 `pull-jamie.webp` is composed by script from `pull-ciuso.webp` (the pose) and `jamie-right-1.webp` (the head);
 `shopping-bag.webp` is cut from `lady-right-1.webp` and `lady-front-1.webp`; the arms of the circle are drawn in code.
 The hair of `people/c22.webp` and `people/c30.webp` was recoloured, because they looked like Jamie.
+
+`bus-side.webp` has an empty seat where a pair looked like Alice and Jamie; `bus-aboard.webp` is the same bus with the two of them.
