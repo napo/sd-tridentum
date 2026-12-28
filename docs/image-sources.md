@@ -150,3 +150,10 @@ photographers, before a picture made from these photos is published.
 - [ ] [Bridge and weir](https://ecoargentario.it/wp-content/uploads/2022/03/PonteAlto_AndreaCarpentari2018-scaled.jpg), Andrea Carpentari, 2018
 - [ ] [Inside the waterfall, the balcony](https://ecoargentario.it/wp-content/uploads/2022/03/Orrido_di_Ponte_Alto_MatteoDeStefano4.jpg), Matteo De Stefano
 - [ ] [The covered walkway](https://ecoargentario.it/wp-content/uploads/2022/03/Orrido_di_Ponte_Alto_MatteoDeStefano3-scaled.jpg), Matteo De Stefano
+
+
+## Chapter 1, redrawn on 29 December 2026
+
+`pull-jamie.webp` is composed by script from `pull-ciuso.webp` (the pose) and `jamie-right-1.webp` (the head);
+`shopping-bag.webp` is cut from `lady-right-1.webp` and `lady-front-1.webp`; the arms of the circle are drawn in code.
+The hair of `people/c22.webp` and `people/c30.webp` was recoloured, because they looked like Jamie.

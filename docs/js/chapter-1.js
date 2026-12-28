@@ -275,7 +275,9 @@ const actors = [
   { id: "dog", x: 58, y: 368, sprite: "dog", only: "right", size: .5, use: act.dog, reach: 26, hidden: () => !G.milk || G.friend, tick() { barkNear(this, "bDog", 200); } },
   info("cazuffi", [400, 110, 640, 290], [560, 165]),
   // Round the Neptune the other way: from the portella, going right, to the Eagle Fountain. Only for who walks to the right.
-  { id: "passage", auto: true, point: "right", x: 214, y: 364, stand: [214, 364], mark: [206, 326], tall: 60, wide: 50, reach: 26, use: () => go("eagle", null, { x: 70, y: 470, dir: "right" }), hidden: () => scene.player.x > 212 || scene.player.y > 380 || scene.player.dir === "left" },
+  { id: "passage", auto: true, point: "right", x: 214, y: 364, stand: [214, 364], mark: [206, 326], sign: true, tall: 60, wide: 50, reach: 26, use: () => go("eagle", null, { x: 70, y: 470, dir: "right" }), pass: true, hidden: () => scene.player.x > 230 || scene.player.y > 380 || scene.player.dir === "left" },
+  // On the left of the fountain, from the front to the portella: the arrow at the edge of the square.
+  { id: "around", x: 40, y: 440, box: [0, 395, 62, 512], mark: [40, 420], point: "left", stand: [66, 366], reach: 20, auto: true, sign: true, use() {}, hidden: () => scene.player.y < 385 || scene.player.x > 430 },
   { id: "corner", x: 414, y: 361, box: [386, 280, 446, 368], mark: [414, 288], stand: [440, 365], reach: 34, use: () => go("eagle", null, { x: 880, y: 500, dir: "left" }), tick() { if (!G.eagle) barkNear(this, "bEagle", 420); }, tall: 62 }, // to the Eagle Fountain and Via Belenzani
   { id: "neptune", x: 285, y: 440, box: [225, 120, 385, 300], mark: [300, 120], stand: [285, 452], reach: 44, first: () => G.glow && !G.spirits, use: act.neptune, ...named("neptune"), known: () => G.guide.includes("neptune") && !(G.glow && !G.spirits) }
 ];

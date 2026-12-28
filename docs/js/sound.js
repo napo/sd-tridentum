@@ -44,7 +44,8 @@ const Sound = {
   click() { this.noise(3200, .04, .14, 0, 1800, 2); this.noise(1500, .05, .12, .07, 800, 2); },
   thud() { this.noise(130, .16, .26, 0, 60, 1.4); this.tone(120, .14, .1, 0, "sine", 55); },
   ding() { this.tone(2093, .35, .06, 0, "sine"); this.tone(2093, .4, .06, .16, "sine"); },
-  phone() { [0, .9].forEach(a => [0, .08, .16, .24, .32].forEach(b => this.tone(b * 100 % 16 ? 1175 : 988, .07, .045, a + b, "sine"))); },
+  // Ring ring: two short trills of a bell, a pause, and again.
+  phone(times = 2) { for (let n = 0; n < times; n++) for (const a of [0, .46]) for (let b = 0; b < 7; b++) { const f = b % 2 ? 1397 : 1109, at = n * 1.25 + a + b * .05; this.tone(f, .075, .05, at, "triangle"); this.tone(f * 2.76, .06, .012, at, "sine"); } },
   hush() { this.stream(0); this.noise(900, 1.4, .12, 0, 80, .8); },
   dash() { [0, .09, .18, .27, .36].forEach(a => this.noise(1200, .05, .07, a, 500, 2)); },
   drums() { [0, .47, .7, .94, 1.41, 1.53].forEach((a, i) => { this.tone(i % 3 ? 150 : 95, .22, i % 3 ? .07 : .13, a, "sine", 50); this.noise(i % 3 ? 420 : 200, .07, .06, a, 120, 2); }); },

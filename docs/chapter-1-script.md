@@ -274,7 +274,7 @@ Code: `js/ride.js`. Pictures from the bicycle and sensor prototypes.
    aside at the bell; without it he brakes. Too late: ride again, or go on.
    Caught (`wave: true`): one wave every seven minutes, somebody closes and opens
    the water. Chapter 2 can use this proof.
-6. **The riverside.** Alice comes down the stairs. Guide: the Fersina.
+6. **The riverside.** Alice is already by the sensor; Jamie comes down the stairs with the Salvanèl, whom she sees as a dog. Guide: the Fersina.
 7. **The river stops.** Silence. IT: Il fiume... si è fermato.
    EN: The river... it has stopped. End of chapter 1.
 

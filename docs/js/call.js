@@ -42,16 +42,16 @@ const Dial = {
   }
 };
 
-// Elia, Alice's friend, with his electric bike: Piazza Duomo, on the left, by the portella. He lends it only after hearing Alice on the phone.
+// Elia, Alice's friend, with his electric bike: Piazza Duomo, on the left, by the portella. He comes only after Jamie has talked to Alice, and lends it only after hearing her on the phone.
 const BIKE = "assets/sprites/chapter-1/bike-alone.webp";
-const elia = { id: "elia", x: 128, y: 366, sprite: "c18", size: 1.02, step: 0, dir: "right", face: true, reach: 46, stand: [144, 372], hidden: () => !G.friend, wait: 2, pulse: 2,
+const elia = { id: "elia", x: 128, y: 366, sprite: "c18", size: 1.02, step: 0, dir: "right", face: true, reach: 46, stand: [144, 372], hidden: () => !G.called, wait: 2, pulse: 2,
   tick(dt) { if (!UI.busy() && (this.wait -= dt) < 0) { this.wait = 1.6 + Math.random() * 2.6; this.dir = ["right", "front", "right", "back", "left"][Math.floor(Math.random() * 5)]; this.look = Math.random() < .5; } if (!UI.busy()) barkNear(this, "bElia", 190); },
   paint(x, o, h) {
     const T = scene.time, i = scene.img(BIKE); if (!lent() && i.complete && i.naturalWidth) { const w = h * 1.02, bh = w * i.naturalHeight / i.naturalWidth, bx = o.x - w * 1.12, by = o.y - 2; x.fillStyle = "rgba(10,5,30,.4)"; x.beginPath(); x.ellipse(bx + w / 2, by, w * .5, 2.5, 0, 0, 7); x.fill(); x.imageSmoothingEnabled = true; x.drawImage(i, bx, by - bh, w, bh); if (Math.sin(T * 3) > .3) scene.glow(bx + w * .75, by - bh * .72, 5, .8, "255,245,190"); }
     const { paint, ...plain } = o; scene.body({ ...plain, step: o.look && !UI.busy() ? T * 3 : 0, moving: o.look && !UI.busy(), y: o.y }, "c18", h);
   },
   use() {
-    if (G.river) return UI.say([["elia", "el10"]]); if (!G.called) return UI.say([["elia", "el0"]]); if (G.bike) return;
+    if (G.river) return UI.say([["elia", "el10"]]); if (G.bike) return;
     const ask = () => UI.ask("elia", "el4", [["elCall", elia.call], ["elWait", () => {}]]); if (elia.met) return ask(); UI.say([["jamie", "el1"], ["elia", "el2"], ["jamie", "el3"]], () => { elia.met = true; ask(); });
   },
   // Jamie calls her back and puts her on speaker.
@@ -73,9 +73,9 @@ const Bag = {
       if (n === 7) { scene.target = null; UI.say([["baker", "sp9"], ["jamie", "sp10"], ["baker", "sp11"]], () => { pay(2); found(); set({ bags: 2 }); scene.target = { ...scene.def.walk }; }); }
     }; return a;
   },
-  // A paper bag with leeks and bread, in Jamie's arms.
+  // The cloth bag with bread and leek, in Jamie's hand: held in front of him from the side, hanging from the handle from the front and from behind.
   over(x, s) {
-    if (G.bags !== 1 || s.full) return; const p = s.player, h = s.scale(p.y), w = h * .24, side = { left: -.2, right: .2, front: .2, back: -.22 }[p.dir] * h, a = p.x + side, b = p.y - h * .16 + (p.moving ? Math.sin(p.step * 2) * h * .012 : 0); x.save(); x.lineCap = "round"; for (const [q, c] of [[-.24, "#7fae58"], [0, "#9cc66e"], [.24, "#d79a4e"]]) { x.strokeStyle = "#1c1420"; x.lineWidth = w * .3; x.beginPath(); x.moveTo(a + q * w, b - w); x.lineTo(a + q * w * 1.5, b - w * 1.65); x.stroke(); x.strokeStyle = c; x.lineWidth = w * .2; x.stroke(); }
-    x.fillStyle = "#c99b62"; x.strokeStyle = "#1c1420"; x.lineWidth = Math.max(1, h * .012); x.beginPath(); x.moveTo(a - w / 2, b - w * 1.15); x.lineTo(a + w / 2, b - w * 1.15); x.lineTo(a + w * .44, b); x.lineTo(a - w * .44, b); x.closePath(); x.fill(); x.stroke(); x.fillStyle = "rgba(90,50,20,.3)"; x.fillRect(a + w * .12, b - w * 1.1, w * .3, w * 1.06); x.restore();
+    if (G.bags !== 1 || s.full) return; const i = s.img("assets/sprites/chapter-1/shopping-bag.webp"); if (!i.complete || !i.naturalWidth) return; const p = s.player, h = s.scale(p.y), side = p.dir === "left" || p.dir === "right", u = h * .37 / 129, sway = p.moving ? Math.sin(p.step * 2) : 0; x.save(); x.imageSmoothingEnabled = true;
+    if (side) { x.translate(p.x + (p.dir === "left" ? -1 : 1) * h * .13, p.y - h * .4 + Math.abs(sway) * h * .008); if (p.dir === "left") x.scale(-1, 1); x.drawImage(i, 0, 0, 91, 129, -10 * u, -70 * u, 91 * u, 129 * u); } else { x.translate(p.x + h * .19, p.y - h * .335); x.rotate(sway * .05); x.drawImage(i, 91, 0, 91, 129, -10 * u, -36 * u, 91 * u, 129 * u); } x.restore();
   }
 };
