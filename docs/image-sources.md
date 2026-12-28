@@ -123,4 +123,3 @@ permission: it must cover the photographer, the changes and the CC BY 4.0 licenc
 - [ ] [La Forra di Ponte Alto riapre dopo 23 anni](https://www.vitatrentina.it/2017/08/30/la-forra-di-ponte-alto-riapre-dopo-23-anni/), two photos, Gianni Zotta, 2017
 - [ ] [La forra di Ponte Alto](https://vitatrentina.it/2015/08/06/la-forra-di-ponte-alto/), one photo by Zotta; one of the hotel "Grande cascata", early 1900s, origin to ask
 - [ ] [Il Fersina sta morendo](https://www.vitatrentina.it/2017/11/22/il-fersina-sta-morendo/), the stream with little water, photographer to ask
-- [ ] [Ascensore Trento-Mesiano](https://www.vitatrentina.it/2026/06/22/ascensore-trento-mesiano-presentata-la-cabina-vetrata/), the glass cabin, photographer to ask

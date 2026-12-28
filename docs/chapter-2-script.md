@@ -63,12 +63,12 @@ barbels in it. The notebook says that rescuing fish is a job for rangers and ang
 6. The lady signed the badge "Orsola" and left the floor wet. Left open: was she the
    Anguana? To be answered in scene 6.
 
-The inclined lift from the town to Mesiano is real. On 26 June 2026 it was not running:
-the cabin had been shown on 22 June
-([Vita Trentina](https://www.vitatrentina.it/2026/06/22/ascensore-trento-mesiano-presentata-la-cabina-vetrata/)),
-and the opening then moved to 2027
-([l'Adige](https://www.ladige.it/territori/trento/ascensore-per-mesiano-solo-nel-2027-g3zvwir8)).
-So they take bus 5. From Mesiano to Povo it is about two kilometres, uphill.
+From Mesiano to Povo they walk: about two kilometres, uphill. Pictures of the way, with
+Villa Gherta, to come from the author. The villa: built 1902-1904 for the brothers Giuseppe and Carlo
+Garbari, now of the University
+([UNITN](https://mag.unitn.it/storie/121235/il-trono-corsini-di-unitrento-in-mostra-al-mart)),
+decorated by Cesare Covi
+([Trentino Film Commission](https://www.trentinofilmcommission.it/it/locations/detail/villa-gherta/)).
 
 ## Scene 4 - The silent gorge
 

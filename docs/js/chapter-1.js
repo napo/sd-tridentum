@@ -26,7 +26,7 @@ function petrify(x, at, w) {
   if (h > 0) { x.imageSmoothingEnabled = true; x.drawImage(i, 0, 0, 151, h, a, b, W, h * u); } if (q > 0 && q < 1) { x.fillStyle = "rgba(235,230,245,.8)"; for (let n = 0; n < 16; n++) { const z = (n * .618 + scene.time * 1.7) % 1; x.fillRect(a + W * (.12 + .76 * ((n * .37) % 1)), b + h * u + z * H * .3, 3 * u, 3 * u); } }
 }
 // The faces of Alice and Jamie, line by line: 0 calm, 4 smile, 5 surprised, 6 whistling, 7 worried. One sheet each, 4 x 2, like the Salvanèl's.
-const MOOD = { po1: 7, po2: 5, po3: 7, po4: 4, po5: 0, al0: 7, al1: 0, pool1: 7, deep1: 4, deep2: 4, f1: 4, f2: 5, f3: 0, f7: 5, f7b: 4, f8: 5, f9: 4, f9a: 5, f9b: 7, f10: 4, b1: 4, b2: 0, b3: 5, b4: 5, b5: 4, b6: 5, b7: 0, b8: 0, b9: 5, b10: 7, b11: 5, b12: 4, mm5: 0, alF: 4 };
+const MOOD = { po1: 7, po2: 5, po3: 7, po4: 4, po5: 0, al0: 7, al1: 0, pool1: 7, deep1: 4, deep2: 4, f1: 4, f2: 5, f3: 0, f7: 5, f7b: 4, f8: 5, f9: 4, f10: 4, b1: 4, b2: 0, b3: 5, b4: 5, b5: 4, b6: 5, b7: 0, b8: 0, b9: 5, b10: 7, b11: 5, b12: 4, mm5: 0, alF: 4 };
 function talkFace(f, talking) { const T = scene.time, blink = (T % 3.4) < .13; return f < 0 ? (blink ? 3 : 0) : f === 6 || f === 7 ? f : talking ? [f, 1, f, 2][Math.floor(T * 9) % 4] : blink ? 3 : f; }
 // ---- dialogue strip: one short line at a time
 const UI = {
