@@ -1,5 +1,5 @@
 // Chapter 2, scene 3: Alice's lab in Mesiano, where the wire is soldered, and the hall of FBK in Povo, where MAIA listens to the water.
-const LAB_ART = [...["mesiano-lab", "alice-soldering", "fbk-outside", "fbk-corridor"].map(n => "assets/plates/" + n + ".webp"), S2 + "maia.webp", S2 + "face-maia.webp", S2 + "face-ai.webp"], DONE2 = ["gate", "alto", "chiuse", "libere", "saputo"];
+const LAB_ART = [...["mesiano-lab", "alice-soldering", "fbk-outside", "fbk-corridor"].map(n => "assets/plates/" + n + ".webp"), S2 + "maia.webp", S2 + "face-maia.webp", S2 + "face-ai.webp"], DONE2 = ["gate", "alto", "chiuse", "libere", "saputo", "firmato"];
 
 // ---- the soldering: hold to heat, let go in the green. Three points, nothing can be lost.
 const Solder = {

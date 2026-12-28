@@ -143,6 +143,22 @@ On the way to FBK (scene 3) the three of them now walk up via dei Valoni.
    Down there is the pact. Those who are coming are in a hurry: the villains of the design.
 5. **The phone call** to Nova Trento: the fountain sings. "And somebody answered."
 
-## Outline of the next scenes
+## Scene 7 - Piazza Dante, the pact
 
-7. Piazza Dante at night, above the old river: listen to the ground, find the door.
+1. **The square at night.** "Listen to the ground": the paving has a wave pattern. The player
+   walks; rings and the sound of water grow near the right spot. All three verses open a
+   round door in the paving [INV].
+2. **The old Adige.** Real: until 1858 the river ran by the town, which had two ports, San
+   Martino and Torre Vanga
+   ([il Dolomiti](https://www.ildolomiti.it/cronaca/quando-san-martino-era-un-porto-e-accoglieva-i-profughi-delle-valli));
+   it was moved to make room for the railway
+   ([il Dolomiti](https://www.ildolomiti.it/cronaca/2024/ladige-si-alza-e-con-lui-le-falde-lungo-il-vecchio-percorso-pompa-extra-in-azione-a-torre-vanga)).
+   The cave, the boat and the arch are invented. Fill Orsola's bowl.
+3. **The stone of the pact** [INV]: a hand and a wave, with a crack. The town listens to the
+   water, the water warns the town. Hold the hand in its print, pour the water into the
+   wave, lead the light up the crack. The crack does not close: it turns to gold.
+4. **The town answers.** All the sensors on the same note; the man in the dark suit on his
+   bridge: "And thank you for the warning."
+5. **Two shadows** in the square [INV], a wide one that signs and a tall one that bottles:
+   "Pact Water". They are the villains of the design; no party, no real person. End of
+   chapter 2.
