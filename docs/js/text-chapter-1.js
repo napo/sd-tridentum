@@ -76,7 +76,7 @@ const TEXT = {
   t1: ["Moço, onde fica a estação?", "Moço, onde fica a estação?"],
   t2: ["Uma brasileira! Eu sou de Nova Trento!", "Uma brasileira! Eu sou de Nova Trento!"],
   t3: ["Finalmente! Da dove passo per la stazione?", "At last! Which way to the station?"],
-  tA: ["Via Belenzani, poi a sinistra", "Via Belenzani, then left"], tB: ["Via Garibaldi, sempre dritto", "Via Garibaldi, straight on"], tC: ["Via Mazzini, fino in fondo", "Via Mazzini, to the end"],
+  tA: ["In fondo a via Belenzani, poi a sinistra e poi a destra", "To the end of Via Belenzani, then left and then right"], tB: ["Qui a destra e poi sempre dritto", "Right here, and then straight on"], tC: ["A destra, la prima a sinistra e attraversa il parco", "Right, first left, and across the park"],
   tOk: ["Obrigada! Prendi due fiorini, compatriota.", "Obrigada! Take two fiorini, my friend."],
   tGo: ["Obrigada! Corro, ho il treno!", "Obrigada! I must run, I have a train!"],
   tBack: ["Ho girato in tondo... era Via Belenzani, vero?", "I went in circles... it was Via Belenzani, right?"],
