@@ -1,5 +1,5 @@
 // Chapter 2, scene 3: Alice's lab in Mesiano, where the wire is soldered, and the hall of FBK in Povo, where MAIA listens to the water.
-const LAB_ART = [...["mesiano-lab", "alice-soldering", "fbk-outside", "fbk-corridor"].map(n => "assets/plates/" + n + ".webp"), S2 + "maia.webp", S2 + "face-maia.webp"], DONE2 = ["gate", "alto", "chiuse"];
+const LAB_ART = [...["mesiano-lab", "alice-soldering", "fbk-outside", "fbk-corridor"].map(n => "assets/plates/" + n + ".webp"), S2 + "maia.webp", S2 + "face-maia.webp", S2 + "face-ai.webp"], DONE2 = ["gate", "alto", "chiuse"];
 
 // ---- the soldering: hold to heat, let go in the green. Three points, nothing can be lost.
 const Solder = {
@@ -70,11 +70,19 @@ const Decode = {
 
 const c3 = {
   spot() { if (!SPOTS.some(s => s[0] === "povo")) SPOTS.push(["povo", ["fbk"], [352, 238]]); },
-  goal: () => G.ch2 === "lab" ? "oSolder" : G.ch2 === "mem" ? "oWho" : G.ch2 === "alto" ? "oAlto" : G.place === "fbk" ? "oMaia" : "oBack3",
+  goal: () => G.ch2 === "lab" ? "oSolder" : G.ch2 === "mem" ? "oWho" : G.ch2 === "alto" ? "oAlto" : G.place !== "fbk" ? "oBack3" : !G.maiaSeen ? "oMaia" : !G.woke ? "oWake" : "oTalk",
   begin() { panel(null); G.end = false; G.travel = false; G.ch2 = "lab"; save(); if (G.place !== "river") return go("river"); c3.lab(); },
   lab() {
     const tall = scene.vh > scene.vw; scene.closeup = null; scene.eyes = false; hud(); Sound.stream(0); Sound.music("maia"); scene.full = { src: "assets/plates/mesiano-lab.webp", from: tall ? [.85, .5, 1] : [.62, .5, 1], to: tall ? [.86, .55, 1.12] : [.74, .56, 1.25], secs: 6, up: true, over: c3.people };
-    UI.say([["alice", "la1"], ["jamie", "la2"]], () => { c3.bench(); UI.say([["alice", "la3"], ["alice", "la4"]], () => Solder.start(() => { scene.closeup = Listen.tablet; Listen.sound(); UI.say([["alice", "lb1"], ["jamie", "lb2"], ["alice", "lb3"], ["alice", "lbA"], ["alice", "lbB"], ["jamie", "lb4"], ["alice", "lb5"], ["jamie", "lb6"], ["alice", "lb7"], ["jamie", "lb8"], ["alice", "lb9"]], () => { scene.closeup = null; set({ ch2: "mem" }); c3.travel(); }); })); });
+    UI.say([["alice", "la1"], ["jamie", "la2"]], () => { c3.bench(); UI.say([["alice", "la3"], ["alice", "la4"]], () => Solder.start(() => { scene.closeup = Listen.tablet; Listen.sound(); UI.say([["alice", "lb1"], ["jamie", "lb2"], ["alice", "lb3"], ["jamie", "lb4"], ["alice", "lbA"]], () => { Sound.click(); c3.chat = []; scene.closeup = c3.laptop; UI.say([["ai", "ai1"], ["alice", "lb5"], ["ai", "ai2"], ["alice", "lb6"], ["ai", "ai3"], ["ai", "ai4"], ["jamie", "lb7"], ["ai", "ai5"], ["ai", "ai6"], ["alice", "lb8"], ["jamie", "lb9"]], () => { scene.closeup = null; set({ ch2: "mem" }); c3.travel(); }); }); })); });
+  },
+  // The laptop: what Alice and the AI say to each other stays on the screen.
+  chat: [],
+  laptop(x, vw, vh) {
+    const q = UI.queue[0], w = Math.min(vw - 20, 620), h = Math.min(vh * .6, 380), a = (vw - w) / 2, b = vh * .56 - h / 2; if (q && ["ai1", "lb5", "ai2", "lb6", "ai3", "ai4", "ai5", "ai6"].includes(q[1]) && !c3.chat.includes(q[1])) c3.chat.push(q[1]); x.fillStyle = "#120e26"; x.fillRect(0, 0, vw, vh); scene.glow(vw / 2, b + h / 2, w * .7, .25, "190,205,255");
+    x.fillStyle = "#3b4158"; x.beginPath(); x.roundRect(a - 10, b - 10, w + 20, h + 22, 12); x.fill(); x.fillStyle = "#5d6582"; x.beginPath(); x.moveTo(a - 34, b + h + 34); x.lineTo(a + w + 34, b + h + 34); x.lineTo(a + w + 10, b + h + 12); x.lineTo(a - 10, b + h + 12); x.fill(); x.fillStyle = "#f4f6fc"; x.fillRect(a, b, w, h); x.save(); x.beginPath(); x.rect(a, b, w, h); x.clip();
+    x.font = "15px system-ui, sans-serif"; x.textAlign = "left"; x.textBaseline = "top"; const boxes = c3.chat.map(k => { const ai = k[0] === "a", out = []; let l = ""; for (const v of t(k).split(" ")) { if (l && x.measureText(l + " " + v).width > w * .66) { out.push(l); l = v; } else l = l ? l + " " + v : v; } out.push(l); return { ai, out, w: Math.max(...out.map(s => x.measureText(s).width)) + 24, h: out.length * 20 + 14 }; });
+    let y = b + h - 12; for (const m of boxes.reverse()) { y -= m.h; const X = m.ai ? a + 14 : a + w - 14 - m.w; x.fillStyle = m.ai ? "#e3e7f5" : "#f4c542"; x.beginPath(); x.roundRect(X, y, m.w, m.h, 10); x.fill(); x.fillStyle = "#221836"; m.out.forEach((s, n) => x.fillText(s, X + 12, y + 8 + n * 20)); y -= 8; } x.restore();
   },
   // Alice at the bench, the iron in her hand: smoke and sparks move.
   bench() { const tall = scene.vh > scene.vw; Sound.click(); scene.full = { src: "assets/plates/alice-soldering.webp", from: tall ? [.6, .5, 1] : [.5, .55, 1.02], to: tall ? [.52, .5, 1.12] : [.5, .62, 1.22], secs: 7, up: true, over: c3.sparks }; },
@@ -87,23 +95,42 @@ const c3 = {
   // The three of them cross the forecourt towards the lights.
   arrive(x, at, w) { const k = w / 1600, T = scene.time, q = Math.min(1, (T - scene.full.t0) / 11), f = q < 1 ? 1 + Math.floor(T * 7) % 3 : 1, put = (n, u, v, h) => { const i = scene.img(S2 + n + "-back-" + f + ".webp"); if (!i.complete || !i.naturalWidth) return; const [a, b] = at((u - 60 * q) / 1600, (v - 92 * q) / 900), hh = h * (1 - .36 * q) * k, ww = hh * i.naturalWidth / i.naturalHeight; x.fillStyle = "rgba(10,5,30,.45)"; x.beginPath(); x.ellipse(a, b, ww * .4, hh * .05, 0, 0, 7); x.fill(); x.drawImage(i, a - ww / 2, b - hh, ww, hh); }; put("jamie", 700, 838, 150); put("alice", 790, 830, 158); put("salvanel", 742 - 0, 862, 92); },
   // The player works out the place from the words.
-  where() { const no = k => () => UI.say([["alice", k]], c3.where); UI.ask("alice", "mq7", [["wh1", no("wn1")], ["wh2", () => { found(); UI.say([["alice", "mq8"], ["maia", "mq9"], ["salvanel", "mq10"], ["jamie", "mq11"], ["maia", "mq12"], ["jamie", "mq13"], ["maia", "mq14"]], () => { set({ ch2: "alto" }); setTimeout(c4.begin, 700); }); }], ["wh3", no("wn3")]]); },
+  where() { const no = k => () => UI.say([["alice", k]], c3.where); UI.ask("alice", "mq7", [["wh1", no("wn1")], ["wh2", () => { found(); UI.say([["alice", "mq8"], ["maia", "mq9"], ["salvanel", "mq10"], ["jamie", "mq11"], ["maia", "mq12"], ["jamie", "mq13"], ["maia", "mq14"]], () => { Sound.off(); set({ ch2: "alto" }); setTimeout(c4.begin, 700); }); }], ["wh3", no("wn3")]]); },
+  // MAIA has been still for years. Only the eyes of the Salvanèl see the little light that is left.
+  asleep() {
+    if (!G.maiaSeen) { const g = GUIDE.maia; return UI.say(g.it.map((v, i) => ["guide", [v, g.en[i]]]), () => { found(); G.guide = G.guide.includes("maia") ? G.guide : [...G.guide, "maia"]; UI.say([["jamie", "ms1"], ["alice", "ms2"], ["jamie", "ms3"], ["alice", "ms4"], ["salvanel", "ms5"]], () => set({ maiaSeen: true })); }); }
+    if (!scene.eyes) return UI.say([["alice", "ms6"], ["salvanel", "ms5"]]);
+    UI.say([["jamie", "mw1"], ["salvanel", "mw2"]], () => { look(false); Boot.start(() => { set({ woke: true }); UI.say([["jamie", "mw3"], ["alice", "mw4"], ["salvanel", "mw5"]], c3.talk); }); });
+  },
   talk() {
-    if (G.ch2 !== "povo") return UI.say([["maia", "mz"]]); const ask = then => UI.say([["maia", then], ["salvanel", "mm3"], ["maia", "mm4"], ["alice", "mm5"], ["maia", "mm6"], ["jamie", "mm7"], ["maia", "mm8"]], () => Decode.start(() => UI.say([["jamie", "mq1"], ["maia", "mq2"], ["alice", "mq3"], ["maia", "mq4"], ["maia", "mq5"]], () => Decode.verse(() => UI.say([["alice", "mq6"]], () => { scene.closeup = null; c3.where(); })))));
+    if (G.ch2 !== "povo") return UI.say([["jamie", "mz"]]); if (!G.woke) return c3.asleep(); const ask = then => UI.say([["maia", then], ["salvanel", "mm3"], ["maia", "mm4"], ["alice", "mm5"], ["maia", "mm6"], ["jamie", "mm7"], ["maia", "mm8"]], () => Decode.start(() => UI.say([["jamie", "mq1"], ["maia", "mq2"], ["alice", "mq3"], ["maia", "mq4"], ["maia", "mq5"]], () => Decode.verse(() => UI.say([["alice", "mq6"]], () => { scene.closeup = null; c3.where(); })))));
     UI.say([["maia", "mm1"]], () => UI.ask("maia", "mm2", [["maYes", () => ask("mmYes")], ["maNo", () => ask("mmNo")]]));
   }
 };
 if (["povo", "alto"].includes(G.ch2)) c3.spot();
 
-// MAIA on her wheels: she goes up and down the corridor, stops, listens.
+// ---- MAIA wakes up: the breath of the Salvanèl, a modem that nobody plugged in, a screen of 1988
+const Boot = {
+  on: false, at: 0, end: null, lines: [],
+  start(end) { Object.assign(this, { on: true, at: scene.time, end, lines: t("bootText").split("|") }); UI.panel = true; Sound.music(null); Sound.magic(); scene.closeup = Boot.draw; this.id = setTimeout(() => Sound.modem(), 1900); this.over = setTimeout(() => this.stop(), 11800); if (!this.skip) this.skip = e => { if (scene.time - this.at > 2.5 && !(e.target.closest && e.target.closest("button")) && (e.type === "pointerdown" || (!e.repeat && [" ", "Enter", "e"].includes(e.key)))) { e.preventDefault(); this.stop(); } }; addEventListener("pointerdown", this.skip); addEventListener("keydown", this.skip); },
+  stop() { if (!this.on) return; this.on = false; clearTimeout(this.id); clearTimeout(this.over); removeEventListener("pointerdown", this.skip); removeEventListener("keydown", this.skip); Sound.modem(false); Sound.ding(); setTimeout(() => { scene.closeup = null; UI.panel = false; Sound.music("maia"); this.end(); }, 50); },
+  draw(x, vw, vh) {
+    const D = Boot, T = scene.time, q = T - D.at, tall = vh > vw, i = scene.img("assets/plates/fbk-corridor.webp"), s = Math.max(vw / 700, vh / 500), h = tall ? vw * .62 : vh * .62, a = tall ? vw / 2 : vw * .24, b = tall ? vh * .46 : vh * .86, on = q > 9.4 || (q > 2 && Math.sin(T * 23) * Math.sin(T * 7) > .55); x.fillStyle = "#0b0a20"; x.fillRect(0, 0, vw, vh); if (i.complete && i.naturalWidth) x.drawImage(i, 800 - vw / s / 2, 330, vw / s, vh / s, 0, 0, vw, vh); x.fillStyle = "rgba(10,8,34,.72)"; x.fillRect(0, 0, vw, vh);
+    drawMaia(x, a, b, h, 0, on); for (let n = 0; n < 34; n++) { const p = (q * .42 + n * .618) % 1, r = h * (.95 - p * .85), g = n * 2.4 + q * 2.6 + p * 5, k = Math.max(0, Math.min(1, q * 1.4)) * (q < 3 ? 1 : .3); x.fillStyle = n % 3 ? `rgba(255,214,110,${(k * p).toFixed(2)})` : `rgba(160,240,215,${(k * p).toFixed(2)})`; x.fillRect(a + Math.cos(g) * r * .8, b - h * .5 + Math.sin(g) * r * .5, 4, 4); } scene.glow(a, b - h * .5, h * .5, Math.min(.5, q * .2), "255,214,110");
+    if (q < 1.7) return; const w = tall ? vw - 24 : vw * .5, X = tall ? 12 : vw * .46, y0 = tall ? vh * .54 : vh * .2, H = tall ? vh * .38 : vh * .62, f = Math.min(tall ? 13 : 18, w / 30, (H - 36) / D.lines.length / 1.45), left = Math.max(0, q - 2) * 26; x.fillStyle = "#04140c"; x.strokeStyle = "#6d6a7c"; x.lineWidth = 6; x.beginPath(); x.roundRect(X, y0, w, H, 14); x.fill(); x.stroke(); x.font = f + 'px "Courier New", Courier, monospace'; x.textAlign = "left"; x.textBaseline = "top"; x.fillStyle = "#6dff9d"; x.shadowColor = "#2bff7a"; x.shadowBlur = 6;
+    let c = left; D.lines.forEach((l, n) => { if (c <= 0) return; const v = l.slice(0, Math.floor(c)); x.fillText(v + (c < l.length && T % .4 < .25 ? "█" : ""), X + 18, y0 + 18 + n * f * 1.45, w - 34); c -= l.length + 4; }); x.shadowBlur = 0; x.fillStyle = "rgba(0,0,0,.16)"; for (let y = y0 + 4; y < y0 + H - 4; y += 4) x.fillRect(X + 4, y, w - 8, 1.5);
+  }
+};
+
+// MAIA on her wheels: still for years; once awake she goes up and down the corridor, stops, listens.
 const maia = { id: "maia", sprite: "c06", size: 1, pulse: 2, x: 520, y: 446, step: 0, dir: "front", face: false, reach: 74, get stand() { return [this.x - 66, this.y + 30]; }, wait: 2, to: 520, use: () => c3.talk(),
-  tick(dt) { if (UI.busy()) { this.moving = false; return; } const d = this.to - this.x, near = Math.hypot(scene.player.x - this.x, scene.player.y - this.y) < 100; if (Math.abs(d) < 3 || near) { this.moving = false; if ((this.wait -= dt) < 0 && !near) { this.wait = 2 + Math.random() * 3; this.to = 380 + Math.random() * 250; } } else { this.moving = true; this.x += Math.sign(d) * 26 * dt; } barkNear(this, "bMaia", 240); },
-  paint(x, o, h) { const T = scene.time, talk = UI.queue.length && UI.queue[0][0] === "maia", lit = talk ? Math.sin(T * 12) > -.2 : (T % 3) < .5; drawMaia(x, o.x, o.y + (o.moving ? Math.sin(T * 22) * .6 : 0), h * .86, o.moving ? (this.to < o.x ? 2 : 3) : 0, lit, o.moving ? Math.sin(T * 5) * .01 : 0); }
+  tick(dt) { if (UI.busy() || !G.woke || G.ch2 !== "povo") { this.moving = false; return; } const d = this.to - this.x, near = Math.hypot(scene.player.x - this.x, scene.player.y - this.y) < 100; if (Math.abs(d) < 3 || near) { this.moving = false; if ((this.wait -= dt) < 0 && !near) { this.wait = 2 + Math.random() * 3; this.to = 380 + Math.random() * 250; } } else { this.moving = true; this.x += Math.sign(d) * 26 * dt; } barkNear(this, "bMaia", 240); },
+  paint(x, o, h) { const T = scene.time, talk = UI.queue.length && UI.queue[0][0] === "maia", lit = G.woke && G.ch2 === "povo" && (talk ? Math.sin(T * 12) > -.2 : (T % 3) < .5); drawMaia(x, o.x, o.y + (o.moving ? Math.sin(T * 22) * .6 : 0), h * .86, o.moving ? (this.to < o.x ? 2 : 3) : 0, lit, o.moving ? Math.sin(T * 5) * .01 : 0); }
 };
 // Four rows (front, back, left, right), two columns (still, lights on). Feet at x, y.
 function drawMaia(x, a, b, h, row, lit, lean = 0) { const i = scene.img(S2 + "maia.webp"); if (!i.complete || !i.naturalWidth) return; x.fillStyle = "rgba(10,5,30,.45)"; x.beginPath(); x.ellipse(a, b - 2, h * .42, h * .06, 0, 0, 7); x.fill(); x.save(); x.translate(a, b); x.rotate(lean); x.imageSmoothingEnabled = true; x.drawImage(i, lit ? 240 : 0, row * 240, 240, 240, -h / 2, -h, h, h); x.restore(); if (lit) scene.glow(a, b - h * .84, h * .3, .3, "255,215,120"); }
 PLACES.fbk = {
-  plate: P + "fbk-corridor.webp", zoom: 1.02, light: "rgba(40,34,90,.06)", start: { x: 250, y: 486, dir: "right" }, also: [...LAB_ART, ...["face-alice", "face-guide", "alice-talk", "jamie-talk"].map(n => S2 + n + ".webp"), ...[1, 2, 3].flatMap(f => ["jamie", "alice", "salvanel"].map(n => S2 + n + "-back-" + f + ".webp"))], tick: () => Sound.stream(0),
+  plate: P + "fbk-corridor.webp", zoom: 1.02, light: "rgba(40,34,90,.06)", start: { x: 250, y: 486, dir: "right" }, also: [...LAB_ART, ...["face-alice", "face-guide", "alice-talk", "jamie-talk"].map(n => S2 + n + ".webp"), ...[1, 2, 3].flatMap(f => ["jamie", "alice", "salvanel"].map(n => S2 + n + "-back-" + f + ".webp"))], tick: () => Sound.stream(0), secret(x, s) { if (G.woke) return; const k = .5 + Math.sin(s.time * 2) * .3; s.glow(maia.x, maia.y - 74, 30, k, "255,214,110"); s.glow(maia.x, maia.y - 74, 9, 1, "255,240,190"); },
   scale: y => 138 + (y - 430) * .62, sides: [124, 826], strip: edge([[124, 438], [292, 436], [388, 376], [448, 340], [512, 340], [612, 378], [676, 436], [826, 438]]), solids: [], layers: [],
   actors: [maia, { ...stroll("alice", 1, 30, [[190, 456], [260, 446], [160, 470], [190, 456]], "bAlice3", 1), id: "alice", face: true, reach: 44, get stand() { return [this.x + 72, this.y + 8]; }, use: () => UI.say([["alice", G.ch2 === "povo" ? "alF" : "alG"]]) }, stroll("c06", .98, 34, [[470, 350], [440, 384], [500, 372], [486, 348]], "bFbk", 2), stroll("c05", 1, 34, [[790, 500], [700, 462], [770, 452]], "bFbk", 0)]
 };

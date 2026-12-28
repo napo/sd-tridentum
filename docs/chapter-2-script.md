@@ -46,15 +46,18 @@ barbels in it. The notebook says that rescuing fish is a job for rangers and ang
 
 1. **Mesiano, in the evening.** Alice holds the wire, Jamie heats: hold, let go in the
    green, three points. It cannot be lost.
-2. **The recording.** A rustle, and knocks in groups. The assistant on Alice's phone
-   says: background noise, no results. But Alice knows that rhythm: MAIA beats it every
-   evening in the corridor of FBK, and everybody thinks it is a fault. This is why they
-   go to Povo [INV].
-3. **Povo, FBK.** Guide: the institute and its robot.
-4. **MAIA**, real, 1988: built to welcome guests
-   ([FBK Magazine](https://magazine.fbk.eu/it/news/maia-lintelligenza-artificiale-non-e-solo-per-robot/)).
-   Today's AIs know what was written; the song of the water never was. In 1989 a lady on
-   a visit sang it to MAIA [INV]. So MAIA is the only one who can read the message.
+2. **The recording.** A rustle, and knocks in groups. Alice asks an AI on her laptop: no
+   match, it only knows what was written down. For a great-grandmother's answer, it says,
+   ask a great-grandmother: the great-great-grandmother of AIs, born in Trento [INV].
+3. **Povo, FBK.** Guide: the institute.
+4. **MAIA**, real, 1988. She stands still, as in reality: she moved around the corridors of
+   IRST between 1988 and 1991 ([FBK Arte](http://art.fbk.eu/index/),
+   [FBK Magazine](https://magazine.fbk.eu/it/news/maia-lintelligenza-artificiale-non-e-solo-per-robot/)).
+   Her story is told first. How to wake her? With the eyes of the Salvanèl a small light
+   shows inside her; he breathes on her, a modem connects, a screen starts [INV]. Awake,
+   she moves and speaks in short capital sentences, in Courier.
+   In 1989 a lady on a visit sang to her [INV]: she can read the message. Then she
+   switches off again.
    The player counts the knocks: each group, from one to five, is a note. Five groups
    play grandma's half of the song, and the words come out. MAIA adds the verse only she
    kept [INV]:
