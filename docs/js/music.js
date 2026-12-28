@@ -1,0 +1,89 @@
+// The score: original, written for the game and played by small synthesized instruments, no audio files.
+// Every piece grows out of grandma's song: E G A G D, then D E A E C. The player hears it long before knowing it.
+const note = s => { const m = /^([A-G])([#b]?)(\d)$/.exec(s); return { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1]] + (m[2] === "#" ? 1 : m[2] === "b" ? -1 : 0) + 12 * (+m[3] + 1); };
+const HZ = k => 440 * 2 ** ((k - 69) / 12);
+// Root in the bass, then the other voices close together around middle C.
+const CHORDS = Object.fromEntries(Object.entries({ C: "C G3 C4 E4", G: "G G3 B3 D4", D: "D F#3 A3 D4", Em: "E G3 B3 E4", Am: "A A3 C4 E4", F: "F A3 C4 F4", Dm: "D A3 D4 F4", Bb: "Bb Bb3 D4 F4", Gm: "G G3 Bb3 D4", A: "A A3 C#4 E4", E: "E G#3 B3 E4", Bm: "B F#3 B3 D4", CM7: "C G3 B3 E4", Am7: "A G3 C4 E4", Dm7: "D F3 C4 F4", G7: "G F3 B3 D4", Em7: "E G3 B3 D4", A7: "A G3 C#4 E4", FM7: "F A3 C4 E4", Fm6: "F Ab3 C4 D4" }).map(([k, v]) => { const [r, ...n] = v.split(" "); return [k, [note(r + (/^[A-G][#b]?$/.test(r) && "GAB".includes(r[0]) ? 1 : 2)), ...n.map(note)]]; }));
+const THEMES = {
+  // The journey, and the bus: a waltz for accordion and guitar
+  travel: { bpm: 100, beats: 6, lead: "accordion", gain: .9, comp: "waltz", chords: "C G Am F Dm Am G C F C Dm Am F C G C", tune: "E5:2 G5:2 A5:2|G5:3 D5:3|r:1 B4:1 C5:2 E5:2|D5:1 C5:1 A4:4|D5:2 E5:2 A5:2|E5:3 C5:3|D5:2 B4:2 G4:2|C5:5 r:1|A5:3 G5:1 F5:2|E5:4 G5:2|F5:3 E5:1 D5:2|C5:4 E5:2|A5:2 C6:2 A5:2|G5:4 E5:2|D5:2 E5:1 D5:1 B4:2|C5:5 r:1" },
+  // The station: arriving, curious
+  station: { bpm: 108, beats: 8, lead: "whistle", gain: 1, comp: "stroll", chords: "G D C D Em C Am D Em Bm C G Am G C D", tune: "B4:1 D5:1 E5:2 D5:3 r:1|A4:2 F#4:1 A4:1 D5:4|E5:1 D5:1 C5:1 E5:1 G5:3 r:1|F#5:1 E5:1 D5:2 A4:3 r:1|B4:1 D5:1 E5:2 G5:2 E5:2|E5:2 D5:1 C5:1 G4:3 r:1|A4:1 B4:1 C5:2 E5:2 C5:2|D5:5 r:3|G5:3 F#5:1 E5:2 B4:2|F#5:3 D5:1 B4:4|E5:3 D5:1 C5:2 G4:2|B4:6 r:2|C5:1 D5:1 E5:2 A5:3 G5:1|G5:2 D5:2 B4:4|E5:2 G5:2 E5:1 D5:1 C5:2|D5:4 r:4" },
+  // Water and mystery: harp, flute, strings
+  water: { bpm: 74, beats: 8, lead: "flute", gain: 1, comp: "harp", pad: true, chords: "Am G F E Dm Am F E F C Dm Am F G Am E", tune: "E5:3 G5:1 A5:4|G5:4 D5:3 r:1|r:2 C5:2 F5:2 E5:2|E5:5 D5:1 B4:2|D5:3 E5:1 A5:4|E5:4 C5:3 r:1|C5:2 D5:2 A4:4|B4:4 G#4:3 r:1|A5:4 C6:2 A5:2|G5:6 E5:2|F5:3 E5:1 D5:4|E5:6 r:2|A4:2 C5:2 F5:4|D5:2 G5:2 B5:4|A5:4 E5:4|E5:5 r:3" },
+  // The town in the evening. Jamie comes from Brazil: a slow bossa nova
+  square: { bpm: 116, beats: 8, lead: "flute", gain: .95, comp: "bossa", chords: "CM7 Am7 Dm7 G7 Em7 A7 Dm7 G7 FM7 Fm6 Em7 A7 Dm7 G7 CM7 G7", tune: "E5:3 G5:1 A5:2 G5:2|D5:1 E5:1 C5:4 r:2|F5:3 A5:1 G5:1 F5:3|D5:4 B4:2 r:2|G5:3 E5:1 B4:2 D5:2|C#5:4 E5:2 r:2|D5:1 E5:1 F5:1 A5:3 F5:2|E5:2 D5:5 r:1|A5:3 G5:1 E5:4|Ab5:3 G5:1 F5:4|G5:3 E5:1 D5:2 B4:2|C#5:6 r:2|F5:2 A5:2 C6:3 A5:1|B5:2 G5:2 F5:2 D5:2|E5:6 r:2|r:8" },
+  // The chase: a tarantella
+  chase: { bpm: 152, beats: 6, lead: "accordion", gain: .95, comp: "tarantella", chords: "Am Am Dm E Am F E Am F C Dm Am F G E E", tune: "E5:1 E5:1 G5:1 A5:2 G5:1|E5:1 D5:1 C5:1 A4:3|D5:1 E5:1 F5:1 A5:2 F5:1|E5:1 D5:1 B4:1 G#4:3|A5:1 A5:1 G5:1 E5:2 C5:1|F5:1 E5:1 F5:1 A5:3|G#5:1 F5:1 E5:1 D5:1 C5:1 B4:1|A4:5 r:1|C6:3 A5:2 F5:1|G5:3 E5:3|A5:1 G5:1 F5:1 D5:3|E5:3 C5:3|C5:1 F5:1 A5:1 C6:3|B5:1 A5:1 G5:1 D5:3|E5:1 G#5:1 B5:1 D6:2 B5:1|E5:3 r:3" },
+  // The portella and the pacts: a music box, and the song almost as grandma sings it
+  pact: { bpm: 68, beats: 8, lead: "box", gain: 1, comp: "lull", pad: true, chords: "C G Am F Dm C F G F C Dm G F Em F C", tune: "E5:2 G5:2 A5:4|G5:4 D5:4|r:2 C5:2 E5:4|A4:4 C5:4|D5:2 E5:2 A5:4|E5:4 C5:4|A5:2 G5:2 E5:4|D5:6 r:2|C5:4 A4:4|E5:6 r:2|F5:4 E5:4|D5:6 r:2|A5:6 r:2|G5:6 r:2|C5:4 D5:4|C5:6 r:2" },
+  // The gorge at night: almost nothing, and far away
+  gorge: { bpm: 60, beats: 8, lead: "flute", gain: .95, comp: "drops", pad: true, chords: "Dm Dm C Dm Bb F Gm A Dm C Bb F Gm Dm A A", tune: "r:8|A4:3 C5:1 D5:4|C5:4 G4:4|r:8|D5:2 F5:2 F5:4|C5:6 r:2|Bb4:3 A4:1 G4:4|A4:6 r:2|r:2 D5:2 F5:4|E5:4 C5:4|D5:6 r:2|A4:2 C5:2 F5:4|D5:4 Bb4:4|A4:6 r:2|E5:4 C#5:4|r:8" },
+  // MAIA: a polite machine of 1988
+  maia: { bpm: 96, beats: 8, lead: "chip", gain: .9, comp: "machine", pad: true, chords: "C D Bm Em C D G D", tune: "E5:1 r:1 G5:1 A5:1 G5:2 r:2|D5:1 r:1 F#5:2 A5:1 r:3|D5:1 F#5:1 B5:1 r:5|G5:2 E5:1 B4:1 r:4|G5:1 r:1 E5:1 D5:1 C5:2 r:2|D5:1 E5:1 A5:2 F#5:1 r:3|B5:2 A5:1 G5:1 D5:2 r:2|A4:3 r:5" }
+};
+for (const m of Object.values(THEMES)) { m.chords = m.chords.split(" "); m.tune = m.tune.split("|").map(b => b.trim().split(" ").map(s => { const [k, l] = s.split(":"); return [k === "r" ? 0 : note(k), +l]; })); }
+
+Object.assign(Sound, {
+  strings: {}, room: null, stage: [],
+  // The room: a soft tail of two seconds, shared by all the instruments.
+  bus() {
+    const ac = this.ac; if (!this.room) { const n = Math.floor(ac.sampleRate * 2.1), b = ac.createBuffer(2, n, ac.sampleRate); for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); let y = 0; for (let i = 0; i < n; i++) { const t = i / n; y += (Math.random() * 2 - 1 - y) * (.55 - .42 * t); d[i] = y * (1 - t) ** 3.2 * (i < 900 ? i / 900 : 1); } } this.room = ac.createConvolver(); this.room.buffer = b; const g = ac.createGain(); g.gain.value = .5; this.room.connect(g).connect(this.out); }
+    const g = ac.createGain(); g.connect(this.out); g.connect(this.room);
+    // three places on the stage, shared by all the notes: a panner for each note is too much for a phone
+    this.stage = [-.4, 0, .4].map(v => { if (!ac.createStereoPanner) return g; const p = ac.createStereoPanner(); p.pan.value = v; p.connect(g); return p; }); return g;
+  },
+  music(name) {
+    if (this.name === name) return; this.name = name; this.bar = 0; this.next = 0;
+    if (this.gain) { const old = this.gain; old.gain.setTargetAtTime(0, this.ac.currentTime, .35); setTimeout(() => old.disconnect(), 3000); this.gain = this.bus(); }
+    clearInterval(this.timer); if (name) { this.timer = setInterval(() => this.ahead(), 120); this.ahead(); }
+  },
+  ahead() {
+    if (!this.name || document.hidden || !this.on() || this.ac.state !== "running") return; if (!this.room) this.gain = this.bus(); const now = this.ac.currentTime; if (this.next < now) this.next = now + .15;
+    while (this.next < now + .6) { this.next += this.play(THEMES[this.name], this.bar, this.next - now); this.bar++; }
+  },
+  // Form: two bars alone, the whole tune, the first half again, four bars of rest.
+  play(m, n, at) {
+    const e = 30 / m.bpm, N = m.chords.length, half = N / 2, loop = 2 + N + half + 4, first = n < loop, p = n % loop, i = p < 2 ? p : p < 2 + N ? p - 2 : p < 2 + N + half ? p - 2 - N : (p - 2 - N - half) % N, sings = p >= 2 && p < 2 + N + half, again = p >= 2 + N && sings, t0 = this.ac.currentTime + at, c = CHORDS[m.chords[i]], next = CHORDS[m.chords[(i + 1) % N]], G = m.gain, late = () => Math.random() * .012;
+    const pl = (k, b, l, v, pan) => this.pluck(HZ(k), t0 + b * e + late(), l * e, v * G * (.9 + Math.random() * .2), pan), ba = (k, b, l, v = .2) => this.bass(HZ(k), t0 + b * e, l * e, v * G), dr = (kind, b, v) => this.hit(kind, t0 + b * e + late(), v * G);
+    ({
+      waltz: () => { ba(i % 2 ? c[0] + 7 : c[0], 0, 2); for (const b of [2, 4]) c.slice(1).forEach((k, q) => pl(k, b + q * .04, 1.6, .09, -.3)); if (!first || p > 9) { dr("brush", 2, .05); dr("brush", 4, .04); } },
+      stroll: () => { ba(c[0], 0, 3); ba(c[0] + 7, 4, 3, .15); [1, 2, 3, 2, 1, 3, 2, 3].forEach((q, b) => pl(c[q], b, 2.2, b % 2 ? .07 : .1, -.35)); if (p > 1) [2, 6].forEach(b => dr("brush", b, .06)); if (p % 4 === 3) pl(c[3] + 12, 7, 2, .06, .4); },
+      harp: () => { ba(c[0], 0, 7, .13); [0, 1, 2, 3, 4, 3, 2, 1].forEach((q, b) => pl(q ? c[(q - 1) % 3 + 1] + (q > 3 ? 12 : 0) : c[0] + 12, b, 4, .095 - (b % 2) * .02, -.4 + b * .1)); if (p % 4 === 3) [1, 2, 3].forEach((q, b) => pl(c[q] + 24, 6 + b * .4, 4, .035, .5)); },
+      bossa: () => { ba(c[0], 0, 2.6); ba(c[0] + 7, 3, 1, .11); ba(c[0] + 7, 4, 2.6, .17); ba(next[0], 7, 1, .11); for (const b of p % 2 ? [1, 3, 6] : [0, 2, 5]) c.slice(1).forEach((k, q) => pl(k, b + q * .03, 1.3, .085, -.3)); for (let b = 0; b < 8; b++) dr("shaker", b, b % 4 ? .018 : .032); if (p > 1) for (const b of p % 2 ? [2, 5] : [0, 3, 6]) dr("rim", b, .05); },
+      tarantella: () => { ba(c[0], 0, 1.6); ba(c[0] + 7, 3, 1.6, .16); for (const b of [1, 2, 4, 5]) c.slice(1).forEach((k, q) => pl(k, b + q * .03, .7, .06, -.3)); for (let b = 0; b < 6; b++) dr("jingle", b, b % 3 ? .02 : .05); dr("drum", 0, .22); dr("drum", 3, .15); if (p % 4 === 3) dr("drum", 5, .12); },
+      lull: () => { ba(c[0], 0, 6, .1); [1, 3, 2, 3].forEach((q, b) => this.box(HZ(c[q] + 12), t0 + (b * 2) * e, 1.6, .022 * G, -.35)); },
+      drops: () => { if (p % 2 === 0) ba(c[0], 0, 8, .13); [[1.5, 3, 12], [4.8, 2, 24], [6.2, 1, 24]].forEach(([b, q, o], x) => { if ((p + x) % 3) pl(c[q] + o, b, 5, .05, x - 1 ? .5 : -.5); }); },
+      machine: () => { ba(c[0], 0, 1.4, .16); ba(c[0], 3, 1, .11); ba(c[0] + 7, 6, 1, .11); [1, 2, 3, 2, 1, 2, 3, 2].forEach((q, b) => this.chip(HZ(c[q] + 12), t0 + b * e, e * .45, .016 * G, b % 2 ? .4 : -.4)); [2, 6].forEach(b => dr("rim", b, .035)); [0, 1, 2, 3, 4, 5, 6, 7].forEach(b => dr("shaker", b, .012)); }
+    })[m.comp]();
+    if (m.pad) this.pad(c.slice(1).map(HZ), t0, m.beats * e, .021 * G);
+    if (sings) { let b = 0; const soft = again ? .8 : 1, who = again && m.lead === "flute" ? "whistle" : m.lead; for (const [k, l] of m.tune[i]) { if (k) this[who](HZ(k), t0 + b * e + late(), l * e, soft * G, .12); if (k && again && l > 1) { const under = c.slice(1).map(q => q + (k - q > 14 ? 12 : 0)).filter(q => q < k - 2).pop(); if (under) this.pluck(HZ(under), t0 + b * e + .02, l * e, .06 * G, .45); } b += l; } }
+    return m.beats * e;
+  },
+  // ---- the instruments
+  chain(nodes, pan = 0) { nodes.reduce((a, b) => a.connect(b)).connect(this.stage[pan < -.2 ? 0 : pan > .2 ? 2 : 1]); },
+  // A plucked string (Karplus and Strong): a burst of noise that goes round and softens. One sample every four semitones.
+  string(k) {
+    if (this.strings[k]) return this.strings[k]; const sr = this.ac.sampleRate, f = HZ(k), P = Math.round(sr / f - .5), n = Math.floor(sr * (k < 48 ? 2.6 : 2)), b = this.ac.createBuffer(1, n, sr), d = b.getChannelData(0), ring = new Float32Array(P), keep = .9995 - Math.max(0, k - 45) * .00005; let y = 0, mean = 0, top = 0, lp = 0; const soft = .32 + Math.max(0, k - 55) * .006;
+    for (let i = 0; i < P; i++) { y += (Math.random() * 2 - 1 - y) * soft; ring[i] = y; mean += y / P; } for (let i = 0; i < P; i++) ring[i] -= mean; for (let i = 0; i < n; i++) { const j = i % P, v = ring[j]; lp += (v - lp) * .34; d[i] = lp; ring[j] = (v + ring[(j + 1) % P]) * .5 * keep; top = Math.max(top, Math.abs(lp)); } for (let i = 0; i < n; i++) d[i] = d[i] / top * Math.min(1, (n - i) / 4000);
+    return this.strings[k] = { b, f: sr / (P + .5) };
+  },
+  pluck(f, t, l, v, pan) { const k = Math.round((69 + 12 * Math.log2(f / 440)) / 4) * 4, q = this.string(k), ac = this.ac, s = ac.createBufferSource(), g = ac.createGain(), end = t + l + .1; s.buffer = q.b; s.playbackRate.value = f / q.f; g.gain.setValueAtTime(v, t); g.gain.setValueAtTime(v, end); g.gain.setTargetAtTime(0, end, .12); this.chain([s, g], pan); s.start(t); s.stop(end + .5); },
+  bass(f, t, l, v) { this.pluck(f, t, l, v * .8, 0); const o = this.ac.createOscillator(), g = this.ac.createGain(); o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * .55, t + .02); g.gain.setTargetAtTime(0, t + l * .6, .14); this.chain([o, g], 0); o.start(t); o.stop(t + l + 1); },
+  // Two voices slightly out of tune, as in a real accordion
+  accordion(f, t, l, v, pan) { const ac = this.ac, w = ac.createBiquadFilter(), g = ac.createGain(), end = t + Math.max(.08, l * .92); w.type = "lowpass"; w.frequency.value = 1500 + f; w.Q.value = .4; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.044 * v, t + .035); g.gain.linearRampToValueAtTime(.035 * v, end); g.gain.setTargetAtTime(0, end, .035); this.chain([w, g], pan); for (const [type, m, c, a] of [["sawtooth", 1, -7, .5], ["sawtooth", 1, 7, .5], ["triangle", .5, 0, .8]]) { const o = ac.createOscillator(), h = ac.createGain(); o.type = type; o.frequency.value = f * m; o.detune.value = c; h.gain.value = a; o.connect(h).connect(w); o.start(t); o.stop(end + .3); } },
+  blow(f, t, l, v, pan, over, breath, deep) {
+    const ac = this.ac, g = ac.createGain(), end = t + Math.max(.1, l * .94), lfo = ac.createOscillator(), depth = ac.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .07); g.gain.linearRampToValueAtTime(v * .8, end); g.gain.setTargetAtTime(0, end, .06); this.chain([g], pan); lfo.frequency.value = 5.1; depth.gain.setValueAtTime(0, t); depth.gain.linearRampToValueAtTime(f * deep, t + .5); lfo.connect(depth); lfo.start(t); lfo.stop(end + .5);
+    for (const [m, a] of over) { const o = ac.createOscillator(), h = ac.createGain(); o.frequency.value = f * m; h.gain.value = a; depth.connect(o.frequency); o.connect(h).connect(g); o.start(t); o.stop(end + .5); }
+    const s = ac.createBufferSource(), b = ac.createBiquadFilter(), h = ac.createGain(); s.buffer = this.noiseBuf; s.loop = true; b.type = "bandpass"; b.frequency.value = f * 2; b.Q.value = 1.4; h.gain.value = breath; s.connect(b).connect(h).connect(g); s.start(t, Math.random()); s.stop(end + .5);
+  },
+  flute(f, t, l, v, pan) { this.blow(f, t, l, .085 * v, pan, [[1, 1], [2, .22], [3, .07]], .16, .006); },
+  whistle(f, t, l, v, pan) { this.blow(f, t, l, .07 * v, pan, [[1, 1], [2, .04]], .07, .009); },
+  box(f, t, l, v, pan) { if (v === undefined || v > .2) v = .07 * (v || 1); const ac = this.ac; for (const [m, a, d] of [[1, 1, 1.9], [2.0, .22, 1.1], [5.4, .1, .22]]) { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f * m; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * a, t + .004); g.gain.exponentialRampToValueAtTime(.0002, t + d); this.chain([o, g], pan); o.start(t); o.stop(t + d + .02); } },
+  chip(f, t, l, v, pan) { if (v > .2) v *= .05; const ac = this.ac, o = ac.createOscillator(), w = ac.createBiquadFilter(), g = ac.createGain(); o.type = "square"; o.frequency.value = f; w.type = "lowpass"; w.frequency.value = 2200; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .006); g.gain.setTargetAtTime(v * .45, t + .02, .06); g.gain.setTargetAtTime(0, t + l, .05); this.chain([o, w, g], pan); o.start(t); o.stop(t + l + .4); },
+  pad(fs, t, l, v) { const ac = this.ac, w = ac.createBiquadFilter(), g = ac.createGain(); w.type = "lowpass"; w.frequency.value = 850; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + Math.min(1, l * .4)); g.gain.setValueAtTime(v, t + l * .85); g.gain.setTargetAtTime(0, t + l * .85, .45); this.chain([w, g], 0); for (const f of fs) for (const c of [-6, 6]) { const o = ac.createOscillator(); o.type = "sawtooth"; o.frequency.value = f; o.detune.value = c; o.connect(w); o.start(t); o.stop(t + l + 2); } },
+  hit(kind, t, v) {
+    const ac = this.ac, g = ac.createGain(); if (kind === "drum") { const o = ac.createOscillator(); o.frequency.setValueAtTime(130, t); o.frequency.exponentialRampToValueAtTime(58, t + .12); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0004, t + .3); this.chain([o, g], 0); o.start(t); o.stop(t + .32); return; }
+    const [f, d, q] = { brush: [3200, .13, .6], shaker: [6800, .05, .9], rim: [1700, .035, 5], jingle: [7600, .09, 2.5] }[kind], s = ac.createBufferSource(), b = ac.createBiquadFilter(); s.buffer = this.noiseBuf; b.type = "bandpass"; b.frequency.value = f; b.Q.value = q; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + (kind === "shaker" ? .015 : .002)); g.gain.exponentialRampToValueAtTime(.0003, t + d); this.chain([s, b, g], kind === "shaker" ? .35 : .2); s.start(t, Math.random()); s.stop(t + d + .03);
+  }
+});

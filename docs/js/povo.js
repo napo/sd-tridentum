@@ -50,7 +50,7 @@ const Decode = {
     found(); this.listen(false); this.done = 1; setTimeout(() => Song.play("A", () => { this.on = false; UI.panel = false; this.end(); }), 1100);
   },
   // MAIA sings the last line, the one that only she kept.
-  verse(end) { this.done = 2; UI.panel = true; scene.closeup = Decode.draw; Sound.magic(); Song.play("B", () => setTimeout(() => { UI.panel = false; Sound.music("pact"); end(); }, 1900)); },
+  verse(end) { this.done = 2; UI.panel = true; scene.closeup = Decode.draw; Sound.magic(); Song.play("B", () => setTimeout(() => { UI.panel = false; Sound.music("maia"); end(); }, 1900)); },
   listen(on) {
     if (!this.down) { this.down = e => { if (e.target.closest && e.target.closest("button")) return; const r = scene.c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * scene.vw, y = (e.clientY - r.top) / r.height * scene.vh, q = this.again, c = this.pads.findIndex(p => Math.abs(x - p[0]) < p[2] && Math.abs(y - p[1]) < p[3]); if (c >= 0) this.tap(c); else if (q && x > q[0] && x < q[0] + q[2] && y > q[1] && y < q[1] + q[3] && !this.done) this.hear(); }; this.key = e => { if (e.repeat || (e.target.closest && e.target.closest("button"))) return; if (/^[1-5]$/.test(e.key)) this.tap(e.key - 1); else if ([" ", "Enter"].includes(e.key)) this.hear(); else return; e.preventDefault(); }; }
     const f = on ? addEventListener : removeEventListener; f("pointerdown", this.down); f("keydown", this.key);
@@ -73,7 +73,7 @@ const c3 = {
   goal: () => G.ch2 === "lab" ? "oSolder" : G.ch2 === "mem" ? "oWho" : G.ch2 === "alto" ? "oAlto" : G.place === "fbk" ? "oMaia" : "oBack3",
   begin() { panel(null); G.end = false; G.travel = false; G.ch2 = "lab"; save(); if (G.place !== "river") return go("river"); c3.lab(); },
   lab() {
-    const tall = scene.vh > scene.vw; scene.closeup = null; scene.eyes = false; hud(); Sound.stream(0); Sound.music("pact"); scene.full = { src: "assets/plates/mesiano-lab.webp", from: tall ? [.85, .5, 1] : [.62, .5, 1], to: tall ? [.86, .55, 1.12] : [.74, .56, 1.25], secs: 6, up: true, over: c3.people };
+    const tall = scene.vh > scene.vw; scene.closeup = null; scene.eyes = false; hud(); Sound.stream(0); Sound.music("maia"); scene.full = { src: "assets/plates/mesiano-lab.webp", from: tall ? [.85, .5, 1] : [.62, .5, 1], to: tall ? [.86, .55, 1.12] : [.74, .56, 1.25], secs: 6, up: true, over: c3.people };
     UI.say([["alice", "la1"], ["jamie", "la2"]], () => { c3.bench(); UI.say([["alice", "la3"], ["alice", "la4"]], () => Solder.start(() => { scene.closeup = Listen.tablet; Listen.sound(); UI.say([["alice", "lb1"], ["jamie", "lb2"], ["alice", "lb3"], ["alice", "lbA"], ["alice", "lbB"], ["jamie", "lb4"], ["alice", "lb5"], ["jamie", "lb6"], ["alice", "lb7"], ["jamie", "lb8"], ["alice", "lb9"]], () => { scene.closeup = null; set({ ch2: "mem" }); c3.travel(); }); })); });
   },
   // Alice at the bench, the iron in her hand: smoke and sparks move.
@@ -81,7 +81,7 @@ const c3 = {
   sparks(x, at, w) { const T = scene.time, k = w / 1600, [a, b] = at(.427, .727); scene.glow(a, b, (46 + Math.sin(T * 21) * 9) * k, .55, "255,210,120"); for (let n = 0; n < 9; n++) { const q = (T * 1.5 + n * .37) % 1, d = n * 2.4; x.fillStyle = `rgba(255,${200 + n * 5},130,${(1 - q).toFixed(2)})`; x.fillRect(a + Math.cos(d) * q * 62 * k, b - Math.abs(Math.sin(d)) * q * 58 * k + q * q * 40 * k, 4 * k, 4 * k); } },
   people(x, at, w) { const k = w / 1180, T = scene.time, put = (n, u, v, h) => { const i = scene.img(S2 + n + ".webp"); if (!i.complete || !i.naturalWidth) return; const [a, b] = at(u, v), hh = (h + Math.sin(T * 2.2 + u * 40) * 1.2) * k, ww = hh * i.naturalWidth / i.naturalHeight; x.fillStyle = "rgba(10,5,30,.4)"; x.beginPath(); x.ellipse(a, b, ww * .4, hh * .05, 0, 0, 7); x.fill(); x.drawImage(i, a - ww / 2, b - hh, ww, hh); }; put("jamie-right-1", .835, .83, 176); put("salvanel-right-1", .872, .87, 104); put("alice-left-1", .905, .82, 184); },
   travel() {
-    const tall = scene.vh > scene.vw, g = GUIDE.fbk; scene.closeup = null; scene.eyes = false; hud(); Sound.stream(0); Sound.music("pact"); scene.full = { src: "assets/plates/fbk-outside.webp", from: tall ? [.24, .5, 1] : [.5, .4, 1], to: tall ? [.46, .5, 1.05] : [.48, .6, 1.12], secs: 12, up: true, over: c3.arrive };
+    const tall = scene.vh > scene.vw, g = GUIDE.fbk; scene.closeup = null; scene.eyes = false; hud(); Sound.stream(0); Sound.music("maia"); scene.full = { src: "assets/plates/fbk-outside.webp", from: tall ? [.24, .5, 1] : [.5, .4, 1], to: tall ? [.46, .5, 1.05] : [.48, .6, 1.12], secs: 12, up: true, over: c3.arrive };
     UI.say(g.it.map((v, i) => ["guide", [v, g.en[i]]]), () => { found(); c3.spot(); G.guide = G.guide.includes("fbk") ? G.guide : [...G.guide, "fbk"]; set({ ch2: "povo" }); go("fbk", "wPovo"); });
   },
   // The three of them cross the forecourt towards the lights.
@@ -107,4 +107,4 @@ PLACES.fbk = {
   scale: y => 138 + (y - 430) * .62, sides: [124, 826], strip: edge([[124, 438], [292, 436], [388, 376], [448, 340], [512, 340], [612, 378], [676, 436], [826, 438]]), solids: [], layers: [],
   actors: [maia, { ...stroll("alice", 1, 30, [[190, 456], [260, 446], [160, 470], [190, 456]], "bAlice3", 1), id: "alice", face: true, reach: 44, get stand() { return [this.x + 72, this.y + 8]; }, use: () => UI.say([["alice", G.ch2 === "povo" ? "alF" : "alG"]]) }, stroll("c06", .98, 34, [[470, 350], [440, 384], [500, 372], [486, 348]], "bFbk", 2), stroll("c05", 1, 34, [[790, 500], [700, 462], [770, 452]], "bFbk", 0)]
 };
-MUSIC.fbk = "pact";
+MUSIC.fbk = "maia";

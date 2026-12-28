@@ -47,7 +47,9 @@ barbels in it. The notebook says that rescuing fish is a job for rangers and ang
 1. **Mesiano, in the evening.** Alice holds the wire, Jamie heats: hold, let go in the
    green, three points. It cannot be lost.
 2. **The recording.** A rustle, and knocks in groups. The assistant on Alice's phone
-   says: background noise, no results.
+   says: background noise, no results. But Alice knows that rhythm: MAIA beats it every
+   evening in the corridor of FBK, and everybody thinks it is a fault. This is why they
+   go to Povo [INV].
 3. **Povo, FBK.** Guide: the institute and its robot.
 4. **MAIA**, real, 1988: built to welcome guests
    ([FBK Magazine](https://magazine.fbk.eu/it/news/maia-lintelligenza-artificiale-non-e-solo-per-robot/)).
@@ -70,25 +72,32 @@ Garbari, now of the University
 decorated by Cesare Covi
 ([Trentino Film Commission](https://www.trentinofilmcommission.it/it/locations/detail/villa-gherta/)).
 
-## Scene 4 - The silent gorge
+## Scene 4 - The waterfall without a voice
 
-1. **Above, on foot from Povo.** No sound of the forty-metre fall. Prints of smart shoes
-   in the mud. Visits are only with a guide; the key Alice wears around her neck opens
-   the gate, because she has a sensor down there [INV]. Guide: the gorge and the weir of
-   1537 ([geosite, Province of Trento](https://www.provincia.tn.it/Amministrazione/Luoghi/Geositi-in-Trentino/Geosito-Orrido-di-Ponte-Alto)).
-2. **Below.** Tock, tock, tock: the knocks of the trace of sensor seven are drops.
-   Jamie catches ten of them in Orsola's bowl; they play grandma's half of the song
-   [INV]. A missed drop comes back: it cannot be lost.
-3. **Behind the waterfall.** The verse of MAIA comes true: a real balcony in the rock,
-   behind the fall. Tonight there is no wall of water. With the eyes of the Salvanèl it
-   is still there; it comes back for a moment while the Anguana remembers.
-   **First you leave, then you ask.** The bowl goes on the flat, worn stone [INV]. The
-   Anguana comes. IT: Ci hanno chiuse. EN: They have shut us in. The iron opens with
-   hands, the water with the whole song.
-4. Alice only saw the bowl shine. She reads the level: behind the weir it is rising.
+The Fersina never stops: it cannot be shut. What is missing is the voice.
+
+1. **Ponte Alto, on foot from FBK.** The waterfall roars, but the high notes are missing
+   from Alice's data. Prints of smart shoes. Visits are only with a guide; Alice's key
+   opens the gate, because she has a sensor down there [INV].
+2. **The gorge.** Under the roar, drops: the knocks of the trace. Jamie catches ten of
+   them in Orsola's bowl; they play grandma's half of the song [INV].
+3. **Behind the waterfall**, on the real balcony in the rock. First you leave, then you
+   ask: the bowl goes on the worn stone [INV], the water opens like a curtain and the
+   Anguana comes. IT: Ci hanno chiuse. EN: They have shut us in. A voice called them at
+   night: their own. She hid in the drops, and knocked so that someone would count.
+4. **The hermit.** The legend of Ponte Alto, told by Mauro Neri
+   ([Ecomuseo Argentario](https://ecoargentario.it/le-opere-idrauliche-sul-torrente-fersina/)):
+   a brigand dressed in skins, saved by a friar, became a hermit in a cave of the gorge,
+   and the farmers left him food. He talks only to those who leave something: Jamie
+   leaves bread. The man in the dark suit carried their voice in a small box: this is
+   why he had stolen sensor seven. They followed it into the basin by the bridge, then
+   down the old pipe [INV]. "When you find that man, remember the friar."
+5. **The pipe is real.** From 1889 water went from the basin of Ponte Alto to San Dona
+   and down to the power plant of Ponte Cornicchio; the plant was moved in 1993 (same
+   source). That the last stretch is empty and has bars is our invention: to verify.
 
 ## Outline of the next scenes
 
-5. The duet at the gates and the man in the dark
-suit. 6. The water comes back. 7. The map of the old Adige, with a mark under Piazza
-Dante.
+5. Ponte Cornicchio: the man in the dark suit, the old gate, the duet. Will Jamie do for
+him what the friar did for the brigand? 6. The voice comes back to the waterfall; who
+was the lady called Orsola? 7. The map of the old Adige, with a mark under Piazza Dante.

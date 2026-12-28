@@ -123,3 +123,11 @@ permission: it must cover the photographer, the changes and the CC BY 4.0 licenc
 - [ ] [La Forra di Ponte Alto riapre dopo 23 anni](https://www.vitatrentina.it/2017/08/30/la-forra-di-ponte-alto-riapre-dopo-23-anni/), two photos, Gianni Zotta, 2017
 - [ ] [La forra di Ponte Alto](https://vitatrentina.it/2015/08/06/la-forra-di-ponte-alto/), one photo by Zotta; one of the hotel "Grande cascata", early 1900s, origin to ask
 - [ ] [Il Fersina sta morendo](https://www.vitatrentina.it/2017/11/22/il-fersina-sta-morendo/), the stream with little water, photographer to ask
+
+## Ponte Cornicchio and the way to Povo: photos to draw from (Wikimedia Commons)
+
+- [POVO7](https://commons.wikimedia.org/wiki/File:POVO7.jpg), on the bridge: Fratanto, public domain
+- [Cornicchio bridge 3](https://commons.wikimedia.org/wiki/File:Trento-Cornicchio_bridge_on_Fersina_3.jpg), with the old gate: Matteo Ianeselli, CC BY-SA 3.0
+- [Via Valoni](https://commons.wikimedia.org/wiki/File:At_the_bus_stop_on_via_Valoni_-_panoramio.jpg): Vitor E. Silva Souza, CC BY-SA 3.0
+- Not found with a free licence: the basin of Ponte Alto, Villa Gherta
+- `face-romit`: drawn by code, to be replaced
