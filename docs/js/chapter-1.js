@@ -253,11 +253,11 @@ function stroll(sprite, size, speed, pts, bark, start = 0, more = {}) {
 const crowd = (...list) => list.map(([n, pts, speed = 48], i) => { if (pts.length === 2 && Math.hypot(pts[0][0] - pts[1][0], pts[0][1] - pts[1][1]) < 8) { const [a, b] = pts[0], w = 13 + i * 5 % 9; pts = [[a - w, b], [a + 3, b + 3], [a + w, b + 1]]; speed = 26; } const who = typeof n === "string" ? n : "p" + String(n).padStart(2, "0"), P = PEOPLE[who], a = stroll(who, P.size, speed, pts, P.says, (i * 1.7) % 5), k = (i * 3 + 1) % pts.length; a.x = pts[k][0]; a.y = pts[k][1]; a.n = Math.min(k + 1, pts.length - 1); return a; });
 const actors = [
   ...crowd(["c06", [[800, 396], [660, 374], [560, 368]], 46]),
-  ...crowd(["c20", [[745, 388], [746, 388]]], ["c07", [[1010, 470], [620, 480], [-60, 486]], 46], ["c22", [[600, 400], [690, 440], [740, 410]], 74], ["c23", [[780, 440], [720, 470], [800, 490]], 58], ["c12", [[-60, 500], [420, 508], [1010, 508]], 105], [25, [[620, 366], [700, 380], [1010, 420]], 44], [4, [[500, 364], [600, 380], [780, 450], [1010, 480]], 30], [17, [[1010, 500], [640, 492], [380, 500], [-60, 508]], 58], ["c13", [[640, 372], [740, 392], [1010, 404]], 40]),
+  ...crowd(["c20", [[745, 388], [746, 388]]], ["c07", [[1010, 492], [620, 484], [-60, 486]], 46], ["c22", [[600, 400], [690, 440], [740, 410]], 74], ["c23", [[780, 440], [720, 470], [800, 490]], 58], ["c12", [[-60, 500], [420, 508], [1010, 508]], 105], [25, [[620, 366], [700, 380], [1010, 420]], 44], [4, [[500, 364], [600, 380], [770, 484], [1010, 496]], 30], [17, [[1010, 500], [640, 492], [380, 500], [-60, 508]], 58], ["c13", [[640, 372], [740, 392], [1010, 404]], 40]),
   stroll("dogman", 1.02, 62, [[1010, 503], [700, 500], [560, 462], [330, 470], [-60, 500]], "bDogman", 3),
   stroll("mother", 1, 54, [[-60, 478], [180, 470], [420, 456], [560, 420], [640, 380]], "bMother", 1),
-  stroll("boy1", .8, 96, [[1000, 440], [760, 470], [520, 504], [-50, 508]], "bBoy", 6),
-  stroll("girl2", .8, 96, [[1040, 446], [800, 478], [560, 510], [-10, 511]], "bGirl", 6),
+  stroll("boy1", .8, 96, [[1000, 490], [760, 486], [520, 504], [-50, 508]], "bBoy", 6),
+  stroll("girl2", .8, 96, [[1040, 494], [800, 487], [560, 510], [-10, 511]], "bGirl", 6),
   stroll("boy2", .86, 58, [[600, 372], [560, 410], [590, 470], [760, 500], [1000, 506]], "bBoy2", 9),
   { id: "prints", x: 556, y: 440, tall: 14, box: [440, 428, 600, 464], reach: 66, mark: [580, 398], first: () => G.seen && !G.glow, use: act.prints, hidden: () => false },
   Object.defineProperty(stroll("lady", .92, 34, [[452, 486], [330, 478], [500, 500], [585, 494]], "bWitness", 1, { id: "witness", face: true, use: act.witness, quiet: () => G.witness }), "use", { get: () => G.witness ? null : act.witness }), // heard once: then she only chats
@@ -270,7 +270,7 @@ const actors = [
       if (d > 3) { const v = Math.min(d, 85 * dt); this.x += dx / d * v; this.y += dy / d * v; this.moving = true; this.step += dt * 8; this.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? "left" : "right") : (dy < 0 ? "back" : "front"); this.away = false; }
       else if (leaving && to === gone) this.away = true; else if (to !== home) this.x = leaving ? 589 : 581; else { this.away = false; wander(this, dt); if (this.use) lostTalk(this, dt); }
     } },
-  { id: "seller", x: 893, y: 459, sprite: "seller", only: "front", stand: [885, 488], reach: 66, use: act.seller, tick() { if (!G.milk) barkNear(this, "bSeller"); } },
+  { id: "seller", x: 876, y: 459, size: .86, sprite: "seller", only: "front", box: [814, 378, 938, 470], mark: [876, 330], stand: [876, 488], reach: 66, use: act.seller, tick() { if (!G.milk) barkNear(this, "bSeller"); } },
   { id: "portella", x: 100, y: 358, tall: 48, wide: 60, stand: [104, 366], reach: 34, use: act.portella, hidden: () => !G.witness || G.friend },
   { id: "dog", x: 58, y: 368, sprite: "dog", only: "right", size: .5, use: act.dog, reach: 26, hidden: () => !G.milk || G.friend, tick() { barkNear(this, "bDog", 200); } },
   info("cazuffi", [400, 110, 640, 290], [560, 165]),
@@ -313,8 +313,8 @@ const PIAZZA = {
   scale: y => 40 + (Math.max(355, y) - 355) / 150 * 62,
   strip: x => [x < 700 || x > 770 ? 362 : 378, 512], // on the right a passage opens behind the flower bed, the tree and the tower
   behind: p => p.y < 400 && p.x > 20 && p.x < 520,
-  solids: [{ x: 276, y: 405, rx: 248, ry: 37 }, { x: 893, y: 464, rx: 66, ry: 16 }, { x: 895, y: 381, rx: 95, ry: 10 }],
-  layers: [{ src: P + "duomo-fountain.webp", y: 420, x: 0, top: 0, w: 540, h: 450 }, { src: P + "duomo-eagle.webp", y: 361, x: 398, top: 298, w: 31, h: 63 }, { src: P + "duomo-hedge.webp", y: 384, x: 796, top: 324, w: 164, h: 70 }, { src: P + "duomo-stall.webp", y: 466, x: 828, top: 358, w: 126, h: 110 }]
+  solids: [{ x: 276, y: 405, rx: 248, ry: 37 }, { x: 876, y: 460, rx: 72, ry: 18 }, { x: 895, y: 381, rx: 95, ry: 10 }],
+  layers: [{ src: P + "duomo-fountain.webp", y: 420, x: 0, top: 0, w: 540, h: 450 }, { src: P + "duomo-eagle.webp", y: 361, x: 398, top: 298, w: 31, h: 63 }, { src: P + "duomo-hedge.webp", y: 384, x: 796, top: 324, w: 164, h: 70 }, { src: P + "duomo-stall.webp", y: 458, x: 794, top: 337.6, w: 164, h: 129.4 }, { src: P + "duomo-stall-counter.webp", y: 467, x: 794, top: 428.1, w: 164, h: 38.9 }]
 };
 
 let birdIn = 2; const birds = dt => { if ((birdIn -= dt) < 0) { birdIn = 3 + Math.random() * 6; Sound.bird(); } };
