@@ -112,3 +112,14 @@ name of the author. CC0 has no conditions.
 | The rock wall | [Orrido di Ponte Alto](https://commons.wikimedia.org/wiki/File:Orrido_di_Ponte_Alto.jpg) | Andrek02, CC0 |
 | The gorge | [Orrido di Ponte Alto 04](https://commons.wikimedia.org/wiki/File:Orrido_di_Ponte_Alto_04.jpg), [07](https://commons.wikimedia.org/wiki/File:Orrido_di_Ponte_Alto_07.jpg) | Syrio, CC BY-SA 4.0 |
 | The walkway and the pool | [Editathon 24](https://commons.wikimedia.org/wiki/File:Editathon_con_l%27Ecomuseo_Argentario_24_-_Orrido_di_Ponte_Alto.jpg), [27](https://commons.wikimedia.org/wiki/File:Editathon_con_l%27Ecomuseo_Argentario_27_-_Orrido_di_Ponte_Alto.jpg), [28](https://commons.wikimedia.org/wiki/File:Editathon_con_l%27Ecomuseo_Argentario_28_-_Orrido_di_Ponte_Alto.jpg) | Niccolò Caranti, CC BY-SA 4.0 |
+
+## Vita Trentina: photos to draw from
+
+The author is in contact with the newspaper and reports that its photos can be used
+(28 December 2026). Before a picture made from them is published, file here the written
+permission: it must cover the photographer, the changes and the CC BY 4.0 licence.
+
+- [ ] [La Forra di Ponte Alto riapre dopo 23 anni](https://www.vitatrentina.it/2017/08/30/la-forra-di-ponte-alto-riapre-dopo-23-anni/), two photos, Gianni Zotta, 2017
+- [ ] [La forra di Ponte Alto](https://vitatrentina.it/2015/08/06/la-forra-di-ponte-alto/), one photo by Zotta; one of the hotel "Grande cascata", early 1900s, origin to ask
+- [ ] [Il Fersina sta morendo](https://www.vitatrentina.it/2017/11/22/il-fersina-sta-morendo/), the stream with little water, photographer to ask
+- [ ] [Ascensore Trento-Mesiano](https://www.vitatrentina.it/2026/06/22/ascensore-trento-mesiano-presentata-la-cabina-vetrata/), the glass cabin, photographer to ask
