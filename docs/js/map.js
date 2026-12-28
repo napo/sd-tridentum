@@ -26,7 +26,13 @@ const Pages = {
   menu(b, button) {
     b.className = "paper"; b.innerHTML = ""; const h = document.createElement("h1"); h.textContent = t("menu"); b.appendChild(h); const row = (k, f, label) => { const e = button(k, f); if (label) e.textContent = label; e.classList.add("wide"); return e; };
     row("mHelp", () => panel("help")); row("map", () => panel("map")); row("mute", () => { G.mute = !G.mute; Sound.mute(G.mute); save(); panel("menu"); }, (G.mute ? "🔇 " : "🔊 ") + t(G.mute ? "soundOff" : "soundOn")); row("lang", () => { G.lang = 1 - G.lang; hud(); UI.refresh(); save(); panel("menu"); }, G.lang ? "Italiano" : "English"); if (canFull) row("full", () => { fullscreen(!document.fullscreenElement); panel(null); });
-    row("again", () => panel("sure")).classList.add("quiet"); button("close", () => panel(null));
+    row("credits", () => panel("credits")); row("again", () => panel("sure")).classList.add("quiet"); button("close", () => panel(null));
+  },
+  // Who made it, whose stories and photos it uses. The sources of the notebook are collected by themselves.
+  credits(b, button) {
+    b.className = "paper"; b.innerHTML = ""; const add = (tag, text, to = b) => { const e = document.createElement(tag); e.textContent = text; to.appendChild(e); return e; }, link = ([name, url], to) => { const a = add("a", name, to); a.href = url; a.target = "_blank"; a.rel = "noopener"; return a; };
+    add("h1", t("credits")); for (const [title, ...rows] of CREDITS) { add("h2", title[G.lang]); for (const r of rows) { const p = add("p", ""); p.className = "small"; add("span", r[0][G.lang], p); if (r[1]) { add("span", " ", p); link(r[1], p); } } }
+    add("h2", t("crSources")); const seen = new Set(), pairs = v => Array.isArray(v[0]) ? v : [v], all = [...Object.values(GUIDE).flatMap(g => g.src ? pairs(g.src) : []), ...Object.values(SRC).flatMap(pairs)].filter(([, u]) => u && !seen.has(u) && seen.add(u)).sort((x, y) => x[0].localeCompare(y[0])); const ul = add("ul", ""); ul.className = "small"; for (const s of all) link(s, add("li", "", ul)); button("close", () => panel("menu"));
   },
   sure(b, button) { b.className = "paper"; b.innerHTML = ""; const h = document.createElement("h1"), p = document.createElement("p"); h.textContent = t("again"); p.textContent = t("sure"); b.append(h, p); if (G.opened) button("sceneAgain", () => Start.back()).classList.add("wide"); const all = button("restart", () => Start.again()); all.classList.add("wide", "quiet"); button("close", () => panel(null)); }
 };

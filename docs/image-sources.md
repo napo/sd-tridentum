@@ -131,3 +131,14 @@ permission: it must cover the photographer, the changes and the CC BY 4.0 licenc
 - [Via Valoni](https://commons.wikimedia.org/wiki/File:At_the_bus_stop_on_via_Valoni_-_panoramio.jpg): Vitor E. Silva Souza, CC BY-SA 3.0
 - Not found with a free licence: the basin of Ponte Alto, Villa Gherta
 - `face-romit`: drawn by code, to be replaced
+
+## Ecomuseo dell'Argentario
+
+The author reports that its material can be used with credit (28 December 2026). The
+site says "all rights reserved": file here the written agreement, with the names of the
+photographers, before a picture made from these photos is published.
+
+- Texts and legend: [Le opere idrauliche sul torrente Fersina](https://ecoargentario.it/le-opere-idrauliche-sul-torrente-fersina/), Mauro Neri through METS; [leaflet](https://ecoargentario.it/wp-content/uploads/2024/11/orrido-di-ponte-alto.pdf), photos by Roberto Bellini. Used, in our own words, and credited in the game
+- [ ] [Bridge and weir](https://ecoargentario.it/wp-content/uploads/2022/03/PonteAlto_AndreaCarpentari2018-scaled.jpg), Andrea Carpentari, 2018
+- [ ] [Inside the waterfall, the balcony](https://ecoargentario.it/wp-content/uploads/2022/03/Orrido_di_Ponte_Alto_MatteoDeStefano4.jpg), Matteo De Stefano
+- [ ] [The covered walkway](https://ecoargentario.it/wp-content/uploads/2022/03/Orrido_di_Ponte_Alto_MatteoDeStefano3-scaled.jpg), Matteo De Stefano
