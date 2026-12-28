@@ -1,5 +1,5 @@
 // Chapter 2, scene 5: Ponte Cornicchio. The man in the dark suit, the iron wheel, the whole song, the sisters set free.
-const CORNI_ART = [...["cornicchio-bridge", "cornicchio-gates", "cornicchio-pipe-open"].map(n => "assets/plates/" + n + ".webp"), NYMPH, DANCE, ...["face-scuro", "face-alice", "face-jamie", "face-anguana", "face-salvanel", "face-guide", "alice-talk", "jamie-talk"].map(n => S2 + n + ".webp")];
+const CORNI_ART = [...["cornicchio-bridge", "cornicchio-gates", "cornicchio-pipe-open"].map(n => "assets/plates/" + n + ".webp"), NYMPH, DANCE, "assets/plates/shadow-bread.webp", "assets/sprites/people/scuro.webp", "assets/sprites/people/scuro-box.webp", ...["scuro-talk", "scuro-bread", "face-scuro", "face-alice", "face-jamie", "face-anguana", "face-salvanel", "face-guide", "alice-talk", "jamie-talk"].map(n => S2 + n + ".webp")];
 
 const PIPE = "assets/plates/cornicchio-pipe-open.webp"; // the mouth of the pipe without its bars
 // The gates, seen close: the point of the picture (px, py) goes to (u, v) of the screen.
@@ -83,7 +83,7 @@ const c5 = {
   bank(dt, s) { c5.box(dt); if (c5.ready(dt, s, .5) && G.ch2 === "ponte" && !G.metman) UI.say([["jamie", "um1"], ["scuro", "um2"], ["alice", "um3"], ["scuro", "um4"]], () => set({ metman: true })); },
   talk() {
     if (G.ch2 !== "ponte") return UI.say([["scuro", past("libere") ? "sw2" : "sw1"]]);
-    UI.say([["salvanel", "um5"], ["scuro", "um6"]], () => { scene.closeup = c5.picture; UI.say([["scuro", "um7"], ["scuro", "um8"], ["scuro", "um9"], ["scuro", "um10"]], () => { scene.closeup = null; if (!G.photo) set({ photo: true }); UI.say([["scuro", "um11"], ["jamie", "um12"], ["alice", "um13"], ["alice", "um14"], ["scuro", "um15"], ["salvanel", "um16"], ["scuro", "um17"], ["scuro", "um18"]], c5.choose); }); });
+    UI.say([["salvanel", "um5"], ["scuro", "um6"]], () => { scene.closeup = c5.picture; UI.say([["scuro", "um7"], ["scuro", "um8"], ["scuro", "um9"], ["scuro", "um10"]], () => { scene.closeup = null; if (!G.photo) set({ photo: true }); UI.say([["scuro", "um11"], ["jamie", "um12"], ["alice", "um13"], ["alice", "um14"], ["scuro", "um15"]], () => { c5.seen = scene.time; scene.closeup = c5.bread; UI.say([["salvanel", "um16"], ["scuro", "um17"]], () => { scene.closeup = null; UI.say([["scuro", "um18"]], c5.choose); }); }); }); });
   },
   // What the friar did for the brigand. Neither answer is wrong.
   choose() {
@@ -109,6 +109,11 @@ const c5 = {
     x.fillStyle = "#c3bfb4"; x.fillRect(0, u(38), W, H); x.strokeStyle = "rgba(90,86,78,.7)"; x.lineWidth = 1.4; for (let n = 0; n < 26; n++) { const y = 39 + (n * 7.3) % 20, p = (n * 23.7) % 100 + Math.sin(T * 1.1 + n) * .8; x.beginPath(); x.moveTo(u(p), u(y)); x.lineTo(u(p + 4 + n % 4 * 2), u(y)); x.stroke(); }
     const bob = Math.sin(T * 1.6) * .4; x.save(); x.translate(u(52), u(47 + bob)); x.fillStyle = "#2b2925"; x.beginPath(); x.moveTo(u(-14), 0); x.lineTo(u(15), u(-.6)); x.lineTo(u(11), u(5)); x.lineTo(u(-10), u(5)); x.fill(); const man = (p, k, hat) => { x.fillStyle = "#35322d"; x.fillRect(u(p - 1.8 * k), u(-7 * k), u(3.6 * k), u(7 * k)); x.fillStyle = "#d8d2c4"; x.beginPath(); x.arc(u(p), u(-8.6 * k), u(1.7 * k), 0, 7); x.fill(); if (hat) { x.fillStyle = "#1d1b18"; x.beginPath(); x.ellipse(u(p), u(-9.6 * k), u(2.3 * k), u(1.3 * k), 0, 0, 7); x.fill(); } }; man(-8, 1.1, true); man(8, 1.1, true); man(0, .72); x.strokeStyle = "#1d1b18"; x.lineWidth = u(.6); x.beginPath(); x.moveTo(u(9), u(-6)); x.lineTo(u(17), u(6)); x.stroke(); x.restore();
     for (let n = 0; n < 60; n++) { x.fillStyle = n % 2 ? "rgba(255,255,255,.12)" : "rgba(0,0,0,.1)"; x.fillRect((n * 71.3) % W, (n * 43.9) % H, 2, 2); } x.restore(); x.save(); x.translate(a, b); x.rotate(-.025); x.fillStyle = "#3b3a55"; x.font = Math.round(w * .055) + "px Hand, cursive"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(t("phDate"), 0, h * .455); x.restore();
+  },
+  // The picture the Bregostana told in chapter 1: this time the black shape takes his colours.
+  bread(x, vw, vh) {
+    const T = scene.time, i = scene.img("assets/plates/shadow-bread.webp"), n = scene.img(S2 + "scuro-bread.webp"), tall = vh > vw, s = tall ? vw / 700 : Math.max(vw / 1600, vh / 900), sx = tall ? 290 : Math.max(0, Math.min(1600 - vw / s, 640 - vw / s / 2)), sy = tall ? 520 - vh / s * .56 : (900 - vh / s) / 2, q = Math.max(0, Math.min(1, (T - c5.seen - .8) / 1.6)); x.fillStyle = "#0b0a20"; x.fillRect(0, 0, vw, vh); if (i.complete && i.naturalWidth) { x.imageSmoothingEnabled = false; if (tall) { x.drawImage(i, sx, 4, vw / s, 2, 0, 0, vw, 6 - sy * s); x.drawImage(i, sx, 894, vw / s, 2, 0, (896 - sy) * s, vw, vh); x.drawImage(i, sx, 4, vw / s, 892, 0, (4 - sy) * s, vw, 892 * s); } else x.drawImage(i, sx, sy, vw / s, vh / s, 0, 0, vw, vh); x.imageSmoothingEnabled = true; }
+    if (!q || !n.complete || !n.naturalWidth) return; const h = 508 * s, w = h * n.naturalWidth / n.naturalHeight, a = (326 - sx) * s, b = (744 - sy) * s; scene.glow(a + w * .8, b - h * .52, h * .4, .5 * q, "255,200,120"); x.globalAlpha = q; x.imageSmoothingEnabled = false; x.drawImage(n, a, b - h, w, h); x.imageSmoothingEnabled = true; x.globalAlpha = 1;
   },
   // The old map: the Adige of today and the bed it had before, with a mark.
   chart(x, vw, vh) {
@@ -137,10 +142,11 @@ const c5 = {
 };
 
 // The man: by the pipe at first; then at the wheel with them, or on the bridge, waiting.
-const man = { id: "man", sprite: "scuro", size: 1.06, x: 662, y: 440, step: 0, dir: "back", face: true, reach: 26, get stand() { return [this.x - 54, this.y + 10]; }, use: () => c5.talk(), hidden: () => G.pity === "wait" && !man.done,
+const man = { id: "man", get sprite() { return G.ch2 === "ponte" && !this.goal ? "scuro-box" : "scuro"; }, size: 1.06, x: 662, y: 440, step: 0, dir: "back", face: true, reach: 26, get stand() { return [this.x - 54, this.y + 10]; }, use: () => c5.talk(), hidden: () => G.pity === "wait" && !man.done,
   place() { [this.x, this.y] = G.ch2 === "ponte" ? [662, 440] : past("libere") ? [622, 446] : [548, 446]; }, leave(done) { this.done = done; this.goal = [[600, 480], [430, 512]]; },
   tick(dt) { if (!this.goal) { if (!this.set) { this.set = true; this.place(); } this.moving = false; if (!UI.busy() && Math.hypot(scene.player.x - this.x, scene.player.y - this.y) > 110) this.dir = G.ch2 === "ponte" ? "back" : past("libere") ? "left" : "right"; return; } const [tx, ty] = this.goal[0], dx = tx - this.x, dy = ty - this.y, d = Math.hypot(dx, dy), v = 74 * dt; if (d <= v) { this.goal.shift(); if (!this.goal.length) { this.goal = null; this.moving = false; const f = this.done; this.done = null; f(); } return; } this.x += dx / d * v; this.y += dy / d * v; this.moving = true; this.step += dt * 8; this.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? "left" : "right") : "front"; } };
-PEOPLE.scuro = { size: 1.06, says: "bScuro" };
+PEOPLE.scuro = PEOPLE["scuro-box"] = { size: 1.06, says: "bScuro" };
+Object.assign(NEAR, { um2: 0, um4: 0, um6: 7, um7: 0, um11: 5, um15: 7, um18: 7, fr2: 0, fr4: 3, fr5: 4, gu2: 0, gu3: 7, fe2: 4, sf2: 0, sf3: 4, sw1: 0, sw2: 3, sw3: 0 });
 
 const aliceCorni = (pts, k) => ({ ...stroll("alice", 1, 26, pts, "bCorni", 1), id: "alice", face: true, reach: 42, get stand() { return [this.x + 46, this.y + 5]; }, use: () => UI.say([["alice", k]]) });
 PLACES.cornicchio = {

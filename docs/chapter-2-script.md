@@ -108,7 +108,8 @@ On the way to FBK (scene 3) the three of them now walk up via dei Valoni.
    ([Gazzetta delle Valli](https://www.gazzettadellevalli.it/attualita/trento-valorizzazione-del-ponte-di-cornicchio-interrogazione-dei-consiglieri-pattini-e-uez-472224/)).
    On the stone seat, a photo of 4 November 1966. From below, grandma's half of the song,
    always identical: a recording.
-2. **The man in the dark suit** [INV]. In the night between 4 and 5 November 1966 the
+2. **The man in the dark suit** [INV]: the black shape of the shadow theatre in chapter 1,
+   long coat and ruffled hair. When he speaks of the bread, that picture takes his colours. In the night between 4 and 5 November 1966 the
    Adige broke its bank at Roncafort and went back to its old bed
    ([Comune di Trento](https://www.comune.trento.it/content/download/6342/139600/file/Piano_emergenza_inondazione_fiume_Adige.pdf),
    [Provincia](https://www.ufficiostampa.provincia.tn.it/Comunicati/Alluvione-del-1966-la-memoria-come-strumento-di-prevenzione)).

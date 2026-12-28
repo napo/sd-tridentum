@@ -81,7 +81,7 @@ Object.assign(TEXT, {
   oDown: ["Scendi sotto il ponte", "Go down under the bridge"],
   h_Down: ["La melodia viene da sotto. A destra, accanto all'arco, si scende.", "The tune comes from below. On the right, by the arch, you can go down."],
   oMan: ["Parla con l'uomo in scuro", "Talk to the man in the dark suit"],
-  h_Man: ["È accanto alla grata, con la sua valigetta.", "He is by the bars, with his briefcase."],
+  h_Man: ["È accanto alla grata, con una scatolina nera in mano.", "He is by the bars, with a small black box in his hands."],
   oIron: ["Gira la ruota di ferro", "Turn the iron wheel"],
   h_Iron: ["La ruota è sulla porta della chiusa, sotto il ponte. Trascinala in tondo verso sinistra, o tieni premuta la freccia sinistra.", "The wheel is on the sluice door, under the bridge. Drag it round to the left, or hold the left arrow."],
   oDuet: ["Cantate la canzone intera", "Sing the whole song"],
