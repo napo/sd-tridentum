@@ -99,8 +99,29 @@ The Fersina never stops: it cannot be shut. What is missing is the voice.
    and down to the power plant of Ponte Cornicchio; the plant was moved in 1993 (same
    source). That the last stretch is empty and has bars is our invention: to verify.
 
+## Scene 5 - Ponte Cornicchio
+
+On the way to FBK (scene 3) the three of them now walk up via dei Valoni.
+
+1. **The bridge**, real: the plaque says it was made by Carlo Caminada in 1787, after a
+   flood had brought down the one before
+   ([Gazzetta delle Valli](https://www.gazzettadellevalli.it/attualita/trento-valorizzazione-del-ponte-di-cornicchio-interrogazione-dei-consiglieri-pattini-e-uez-472224/)).
+   On the stone seat, a photo of 4 November 1966. From below, grandma's half of the song,
+   always identical: a recording.
+2. **The man in the dark suit** [INV]. In the night between 4 and 5 November 1966 the
+   Adige broke its bank at Roncafort and went back to its old bed
+   ([Comune di Trento](https://www.comune.trento.it/content/download/6342/139600/file/Piano_emergenza_inondazione_fiume_Adige.pdf),
+   [Provincia](https://www.ufficiostampa.provincia.tn.it/Comunicati/Alluvione-del-1966-la-memoria-come-strumento-di-prevenzione)).
+   He was eight, and heard singing in the dark. He thinks the song calls the water. It was
+   a warning [INV]. The victims of the flood are never used for the plot.
+3. **Remember the friar.** Ask him to help, or have him answer for it. Neither is wrong.
+4. **The wheel**, then **the duet**: iron with hands, water with the whole song. Neither
+   can be lost. The bars, the wheel and the empty pipe are invented; the plant of 6 May
+   1889 is real ([Ecomuseo](https://ecoargentario.it/le-opere-idrauliche-sul-torrente-fersina/)).
+5. The sisters go back upstream. Alice sees them too. The man leaves the map of the old
+   Adige, with a mark where Piazza Dante is today.
+
 ## Outline of the next scenes
 
-5. Ponte Cornicchio: the man in the dark suit, the old gate, the duet. Will Jamie do for
-him what the friar did for the brigand? 6. The voice comes back to the waterfall; who
-was the lady called Orsola? 7. The map of the old Adige, with a mark under Piazza Dante.
+6. Ponte Alto: the voice comes back to the waterfall; who was the lady called Orsola?
+7. The map of the old Adige, and what is under the mark in Piazza Dante.

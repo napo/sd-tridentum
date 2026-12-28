@@ -1,4 +1,4 @@
-# Chapter 1 - Wet footprints / Impronte bagnate
+# Chapter 1 - The water is calling / L'acqua chiama
 
 Script for `index.html`, the game. Numbers like [L1] point to the entries in
 `legends.md`; [INV] marks what is invented by us.

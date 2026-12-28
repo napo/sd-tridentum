@@ -1,5 +1,5 @@
 // Chapter 2, scene 3: Alice's lab in Mesiano, where the wire is soldered, and the hall of FBK in Povo, where MAIA listens to the water.
-const LAB_ART = [...["mesiano-lab", "alice-soldering", "fbk-outside", "fbk-corridor"].map(n => "assets/plates/" + n + ".webp"), S2 + "maia.webp", S2 + "face-maia.webp", S2 + "face-ai.webp"], DONE2 = ["gate", "alto", "chiuse"];
+const LAB_ART = [...["mesiano-lab", "alice-soldering", "fbk-outside", "fbk-corridor"].map(n => "assets/plates/" + n + ".webp"), S2 + "maia.webp", S2 + "face-maia.webp", S2 + "face-ai.webp"], DONE2 = ["gate", "alto", "chiuse", "libere"];
 
 // ---- the soldering: hold to heat, let go in the green. Three points, nothing can be lost.
 const Solder = {
@@ -89,6 +89,10 @@ const c3 = {
   sparks(x, at, w) { const T = scene.time, k = w / 1600, [a, b] = at(.427, .727); scene.glow(a, b, (46 + Math.sin(T * 21) * 9) * k, .55, "255,210,120"); for (let n = 0; n < 9; n++) { const q = (T * 1.5 + n * .37) % 1, d = n * 2.4; x.fillStyle = `rgba(255,${200 + n * 5},130,${(1 - q).toFixed(2)})`; x.fillRect(a + Math.cos(d) * q * 62 * k, b - Math.abs(Math.sin(d)) * q * 58 * k + q * q * 40 * k, 4 * k, 4 * k); } },
   people(x, at, w) { const k = w / 1180, T = scene.time, put = (n, u, v, h) => { const i = scene.img(S2 + n + ".webp"); if (!i.complete || !i.naturalWidth) return; const [a, b] = at(u, v), hh = (h + Math.sin(T * 2.2 + u * 40) * 1.2) * k, ww = hh * i.naturalWidth / i.naturalHeight; x.fillStyle = "rgba(10,5,30,.4)"; x.beginPath(); x.ellipse(a, b, ww * .4, hh * .05, 0, 0, 7); x.fill(); x.drawImage(i, a - ww / 2, b - hh, ww, hh); }; put("jamie-right-1", .835, .83, 176); put("salvanel-right-1", .872, .87, 104); put("alice-left-1", .905, .82, 184); },
   travel() {
+    const tall = scene.vh > scene.vw; scene.closeup = null; scene.eyes = false; hud(); Sound.stream(0); Sound.music("maia"); scene.full = { src: "assets/plates/valoni-road.webp", from: tall ? [.3, .5, 1] : [.4, .7, 1.12], to: tall ? [.56, .5, 1] : [.56, .7, 1.12], secs: 13, up: true, over: c5.valoni };
+    UI.say([["jamie", "va1"], ["alice", "va2"], ["salvanel", "va3"]], c3.outside);
+  },
+  outside() {
     const tall = scene.vh > scene.vw, g = GUIDE.fbk; scene.closeup = null; scene.eyes = false; hud(); Sound.stream(0); Sound.music("maia"); scene.full = { src: "assets/plates/fbk-outside.webp", from: tall ? [.24, .5, 1] : [.5, .4, 1], to: tall ? [.46, .5, 1.05] : [.48, .6, 1.12], secs: 12, up: true, over: c3.arrive };
     UI.say(g.it.map((v, i) => ["guide", [v, g.en[i]]]), () => { found(); c3.spot(); G.guide = G.guide.includes("fbk") ? G.guide : [...G.guide, "fbk"]; set({ ch2: "povo" }); go("fbk", "wPovo"); });
   },

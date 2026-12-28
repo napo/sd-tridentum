@@ -1,7 +1,7 @@
 // Player-facing texts of chapter 1: [Italian, English]. Keep each line within 80 characters.
 const TEXT = {
   // interface
-  title: ["Impronte bagnate", "Wet footprints"],
+  title: ["L'acqua chiama", "The water is calling"],
   start: ["Inizia", "Start"], resume: ["Riprendi", "Continue"], restart: ["Ricomincia", "Start again"],
   help: ["Muoviti con frecce o WASD, oppure tocca dove andare. E o tocco per parlare.", "Move with arrows or WASD, or tap where to go. E or tap to talk."],
   notebook: ["Taccuino", "Notebook"], close: ["Chiudi", "Close"], source: ["Fonte", "Source"], empty: ["Ancora nessun appunto.", "No notes yet."],

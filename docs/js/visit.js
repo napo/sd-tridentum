@@ -1,7 +1,7 @@
-// A link that opens the game at one scene, to show it to someone: ?scena=maia or ?scena=ponte-alto.
+// A link that opens the game at one scene, to show it to someone: ?scena=maia, ?scena=ponte-alto, ?scena=ponte-cornicchio.
 // It has its own save, so the visitor's real game is not touched.
 const VISIT = (() => {
-  const SCENES = { maia: { ch2: "povo", place: "fbk", x: 250, y: 486, guide: ["mesiano", "fbk"] }, "ponte-alto": { ch2: "sopra", place: "sopra", x: 470, y: 506, maiaSeen: true, woke: true, guide: ["mesiano", "fbk", "maia"] } };
+  const SCENES = { maia: { ch2: "povo", place: "fbk", x: 250, y: 486, guide: ["mesiano", "fbk"] }, "ponte-alto": { ch2: "sopra", place: "sopra", x: 470, y: 506, maiaSeen: true, woke: true, guide: ["mesiano", "fbk", "maia"] }, "ponte-cornicchio": { ch2: "ponte", place: "cornicchio", x: 520, y: 478, maiaSeen: true, woke: true, quiet: true, knocks: true, shoes: true, balcony: true, guide: ["mesiano", "fbk", "maia", "alto"] } };
   const name = new URLSearchParams(location.search).get("scena"); if (!Object.hasOwn(SCENES, name || "")) return "";
   try {
     if (sessionStorage.getItem("sd-tridentum-visit") !== name) {

@@ -1,5 +1,5 @@
 // Chapter 2, scene 4: Ponte Alto at night. The gate, the silent gorge, the drops that play half a song, the Anguana.
-const GORGE_ART = [...["ponte-alto-above", "ponte-alto-gorge", "ponte-alto-behind-dry", "ponte-alto-behind-water"].map(n => "assets/plates/" + n + ".webp"), NYMPH, DANCE, ...["bowl", "face-alice", "face-anguana", "face-salvanel", "face-guide", "face-romit", "alice-talk", "jamie-talk", "bird-dipper"].map(n => S2 + n + ".webp")];
+const GORGE_ART = [...["ponte-alto-above", "ponte-alto-gorge", "ponte-alto-behind-dry", "ponte-alto-behind-water"].map(n => "assets/plates/" + n + ".webp"), NYMPH, DANCE, ...["bowl", "face-alice", "face-anguana", "face-salvanel", "face-guide", "face-romit", "face-eremita", "hermit", "hermit-talk", "alice-talk", "jamie-talk", "bird-dipper"].map(n => S2 + n + ".webp")];
 
 // ---- the drops: each one is a note of grandma's half. The bowl goes under them; a missed drop comes back.
 const Drops = {
@@ -27,7 +27,7 @@ const Drops = {
     if (T - Song.litAt < .5 && D.rings.length) { x.fillStyle = `rgba(255,240,190,${(1 - (T - Song.litAt) * 2).toFixed(2)})`; x.font = "700 30px serif"; x.textAlign = "center"; x.fillText("♪", a + w * .3, low - h - (T - Song.litAt) * 50); }
     sign(x, vw, vh - 48, D.full ? t("drEnd") : T - D.msgAt < .9 ? t(D.msg) : t("drHelp") + "  " + D.n + "/" + D.tune.length, !!D.full);
   },
-  bead(x, a, b, r) { x.fillStyle = "#c9efff"; x.strokeStyle = "#f4fdff"; x.lineWidth = 1.2; x.beginPath(); x.moveTo(a, b - r * 1.9); x.bezierCurveTo(a + r * .5, b - r * .8, a + r, b - r * .3, a + r, b + r * .2); x.arc(a, b + r * .2, r, 0, Math.PI); x.bezierCurveTo(a - r, b - r * .3, a - r * .5, b - r * .8, a, b - r * 1.9); x.fill(); x.stroke(); }
+  bead(x, a, b, r, rgb) { x.fillStyle = rgb ? `rgb(${rgb})` : "#c9efff"; x.strokeStyle = "#f4fdff"; x.lineWidth = 1.2; x.beginPath(); x.moveTo(a, b - r * 1.9); x.bezierCurveTo(a + r * .5, b - r * .8, a + r, b - r * .3, a + r, b + r * .2); x.arc(a, b + r * .2, r, 0, Math.PI); x.bezierCurveTo(a - r, b - r * .3, a - r * .5, b - r * .8, a, b - r * 1.9); x.fill(); x.stroke(); }
 };
 
 const STONE = { x: 640, y: 490 }, c4 = {
@@ -49,8 +49,13 @@ const STONE = { x: 640, y: 490 }, c4 = {
   },
   // The hermit of the legend of Ponte Alto: once a brigand, saved by a friar. He speaks only to those who leave something first.
   romit() {
-    const end = () => { found(); set({ ch2: "chiuse", end: true }); setTimeout(() => panel("end"), 1100); }, back = k => () => UI.say([["romit", k]], ask), ask = () => UI.ask("jamie", "he4", [["heAsk", back("heA")], ["heBread", () => { Sound.thud(); UI.say([["jamie", "he5"], ["romit", "he6"], ["romit", "he7"], ["romit", "he8"], ["romit", "he9"], ["jamie", "he10"], ["romit", "he11"], ["romit", "he12"], ["romit", "he13"], ["alice", "af5"], ["jamie", "af5b"], ["alice", "af6"], ["alice", "af7"]], end); }], ["heGuard", back("heG")]]);
+    const end = () => { found(); set({ ch2: "chiuse", end: true }); setTimeout(() => panel("end"), 1100); }, back = k => () => UI.say([["romit", k]], ask), ask = () => UI.ask("jamie", "he4", [["heAsk", back("heA")], ["heBread", () => { Sound.thud(); UI.say([["jamie", "he5"]], () => { scene.closeup = c4.hermit; c4.came = scene.time; UI.say([["eremita", "he6"], ["eremita", "he7"], ["eremita", "he8"], ["eremita", "he9"], ["jamie", "he10"], ["eremita", "he11"], ["eremita", "he12"], ["eremita", "he13"]], () => { scene.closeup = null; UI.say([["alice", "af5"], ["jamie", "af5b"], ["alice", "af6"], ["alice", "af7"]], end); }); }); }], ["heGuard", back("heG")]]);
     UI.say([["romit", "he1"], ["salvanel", "he2"], ["jamie", "he3"], ["alice", "he3b"]], ask);
+  },
+  // He comes out of the cave: the bread in his hands, then his face, then the way to go.
+  hermit(x, vw, vh) {
+    const T = scene.time, i = scene.img("assets/plates/ponte-alto-gorge.webp"), s = Math.max(vw / 620, vh / 440), k = UI.queue.length ? UI.queue[0][1] : "he13", body = { he6: 2, he12: 3 }[k], talk = UI.queue.length && UI.queue[0][0] === "eremita" && UI.shown < UI.text.length, e = Math.min(1, (T - c4.came) / .9), n = body === undefined ? scene.img(S2 + "hermit-talk.webp") : scene.img(S2 + "hermit.webp"); x.fillStyle = "#0b0a20"; x.fillRect(0, 0, vw, vh); if (i.complete && i.naturalWidth) { x.imageSmoothingEnabled = false; x.drawImage(i, Math.max(0, 400 - vw / s / 2), 190, vw / s, vh / s, 0, 0, vw, vh); x.imageSmoothingEnabled = true; } x.fillStyle = "rgba(10,6,28,.55)"; x.fillRect(0, 0, vw, vh); if (!n.complete || !n.naturalWidth) return;
+    scene.glow(vw / 2, vh * .6, vh * .5, .4 * e, "255,190,110"); x.globalAlpha = e; x.imageSmoothingEnabled = false; if (body !== undefined) { const h = vh * (vh > vw ? .58 : .8), w = h * .8, a = vw / 2, b = vh * .98; x.fillStyle = "rgba(6,4,18,.55)"; x.beginPath(); x.ellipse(a, b - 4, w * .36, h * .03, 0, 0, 7); x.fill(); x.drawImage(n, body * 288, 0, 288, 360, a - w / 2, b - h - Math.sin(T * 1.8) * 1.5, w, h + Math.sin(T * 1.8) * 1.5); } else { const h = Math.min(vh * .74, vw * .98), w = h * 240 / 226, f = k === "he13" ? (talk && Math.sin(T * 14) > 0 ? 1 : 3) : talk && Math.sin(T * 14) > 0 ? 1 : 0, b = Math.sin(T * 1.8) * h * .008; x.drawImage(n, f * 240, 0, 240, 226, (vw - w) / 2, vh - h + 3 + b, w, h); } x.imageSmoothingEnabled = true; x.globalAlpha = 1;
   },
   // Water that falls: short bright lines inside a shape
   falls(x, T, shape, k, a, b, top, low, len) { x.save(); x.beginPath(); shape.forEach(([p, q], n) => n ? x.lineTo(p, q) : x.moveTo(p, q)); x.clip(); x.fillStyle = "#e6f3ff"; for (let n = 0; n < k; n++) { const q = (T * (1.05 + n % 5 * .12) + n * .618) % 1; x.globalAlpha = .5 * Math.sin(q * Math.PI); x.fillRect(a + (n * 97.3) % (b - a), top + q * q * (low - top), 1.6, len); } x.restore(); },
@@ -69,7 +74,7 @@ const STONE = { x: 640, y: 490 }, c4 = {
   underBelow(x, s) {
     const T = s.time; c4.lit2(x, s); c4.falls(x, T, [[424, 60], [462, 34], [470, 60], [412, 140], [420, 190], [458, 190], [458, 330], [448, 450], [352, 440], [346, 380], [384, 150]], 60, 346, 462, 40, 450, 11);
     if (G.ch2 === "forra") for (let n = 0; n < 3; n++) { const q = T - (c4.tockAt === undefined ? -9 : c4.tockAt) - n * .62, a = 296 + n * 11, y0 = 268 + n * 5; if (q > -.5 && q < 0) { x.fillStyle = "#d4f3ff"; x.fillRect(a - 1, y0 + (1 + q * 2) * (424 - y0), 2, 7); } if (q >= 0 && q < 1.3) { x.strokeStyle = `rgba(200,238,255,${(.9 * (1 - q / 1.3)).toFixed(2)})`; x.lineWidth = 1.4; x.beginPath(); x.ellipse(a, 426, 3 + q * 20, 1 + q * 5.5, 0, 0, 7); x.stroke(); } }
-    if (["romito", "chiuse"].includes(G.ch2) && (T % 4.3) > .16) for (const a of [231, 241]) { s.glow(a, 204, 9, .7, "255,190,90"); x.fillStyle = "#ffe2a0"; x.fillRect(a - 1.5, 203, 3, 2); }
+    if (past("romito") && (T % 4.3) > .16) for (const a of [231, 241]) { s.glow(a, 204, 9, .7, "255,190,90"); x.fillStyle = "#ffe2a0"; x.fillRect(a - 1.5, 203, 3, 2); }
     const d = s.img(S2 + "bird-dipper.webp"); if (d.complete && d.naturalWidth) c4.bird(x, s, d);
   },
   // Behind the waterfall: lanterns, the falling water, the worn stone.
@@ -101,12 +106,12 @@ PLACES.sopra = {
 PLACES.forra = {
   plate: P + "ponte-alto-gorge.webp", zoom: 1.28, light: "rgba(24,18,70,.26)", start: { x: 214, y: 420, dir: "right" }, also: GORGE_ART, tick: c4.below, under: c4.underBelow, over: c4.over, secret: c4.secret,
   scale: y => 76 + (y - 405) * .34, sides: [178, 572], strip: x => [line([175, 398], [240, 430], [345, 484], [470, 510], [590, 534])(x), line([175, 412], [205, 446], [228, 476], [236, 534])(x)], solids: [], layers: [],
-  actors: [{ id: "drops", x: 306, y: 440, box: [270, 170, 342, 432], mark: [306, 282], stand: [268, 456], reach: 44, use: c4.drops, hidden: () => ["romito", "chiuse"].includes(G.ch2) }, { ...way("right", [558, 526], [574, 478], () => go("dietro", G.balcony ? null : "wBehind")), id: "balcony" }, { id: "romit", x: 240, y: 440, box: [204, 150, 268, 250], mark: [238, 160], stand: [240, 452], reach: 44, use: c4.romit, hidden: () => G.ch2 !== "romito" }, guidePoint("alto", [214, 430], [180, 330]), aliceAt([[350, 508], [300, 500], [330, 528], [350, 508]], "as0"), way("left", [182, 404], [188, 356], () => go("sopra", null, { x: 306, y: 398, dir: "front" }), () => G.ch2 !== "chiuse" && G.ch2 !== "forra")]
+  actors: [{ id: "drops", x: 306, y: 440, box: [270, 170, 342, 432], mark: [306, 282], stand: [268, 456], reach: 44, use: c4.drops, hidden: () => past("romito") }, { ...way("right", [558, 526], [574, 478], () => go("dietro", G.balcony ? null : "wBehind")), id: "balcony" }, { id: "romit", x: 240, y: 440, box: [204, 150, 268, 250], mark: [238, 160], stand: [240, 452], reach: 44, use: c4.romit, hidden: () => G.ch2 !== "romito" }, guidePoint("alto", [214, 430], [180, 330]), aliceAt([[350, 508], [300, 500], [330, 528], [350, 508]], "as0"), way("left", [182, 404], [188, 356], () => go("sopra", null, { x: 306, y: 398, dir: "front" }), () => !past("chiuse") && G.ch2 !== "forra")]
 };
 PLACES.dietro = {
   plate: P + "ponte-alto-behind-water.webp", zoom: 1.02, light: "rgba(24,18,70,.2)", start: { x: 262, y: 462, dir: "right" }, also: GORGE_ART, tick: c4.behind, under: c4.underBehind, over: c4.over, secret: c4.secretBehind,
   scale: y => 112 + (y - 430) * .42, sides: [176, 880], strip: x => [line([170, 508], [205, 470], [252, 438], [468, 438], [600, 454], [744, 472], [890, 494])(x), 534], solids: [], layers: [],
-  actors: [{ id: "stone", x: STONE.x, y: STONE.y, box: [STONE.x - 46, STONE.y - 26, STONE.x + 46, STONE.y + 16], mark: [STONE.x, STONE.y - 34], stand: [578, 500], reach: 50, use: c4.stone, hidden: () => ["romito", "chiuse"].includes(G.ch2) }, guidePoint("alto", [470, 456], [474, 372]), aliceAt([[430, 478], [360, 470], [400, 500], [430, 478]], "as1"), { ...way("left", [236, 448], [190, 352], () => go("forra", null, { x: 520, y: 528, dir: "left" })), id: "back" }]
+  actors: [{ id: "stone", x: STONE.x, y: STONE.y, box: [STONE.x - 46, STONE.y - 26, STONE.x + 46, STONE.y + 16], mark: [STONE.x, STONE.y - 34], stand: [578, 500], reach: 50, use: c4.stone, hidden: () => past("romito") }, guidePoint("alto", [470, 456], [474, 372]), aliceAt([[430, 478], [360, 470], [400, 500], [430, 478]], "as1"), { ...way("left", [236, 448], [190, 352], () => go("forra", null, { x: 520, y: 528, dir: "left" })), id: "back" }]
 };
 Object.assign(MUSIC, { sopra: "gorge", forra: "gorge", dietro: "gorge", fbk: "maia" });
 Object.assign(MOOD, { ga1: 7, ga2: 0, ga3: 0, ga4: 7, gt1: 7, gt2: 4, gt3: 5, gt4: 4, gt5: 5, sh1: 5, sh2: 7, aa0: 0, fo1: 7, fo2: 5, fo3: 5, fo4: 7, lbA: 4, lb5: 0, lb8: 4, lb9: 7, lb4: 5, ms1: 7, ms2: 0, ms3: 0, ms4: 7, ms6: 7, mw1: 5, mw3: 5, mw4: 5, mm5: 0, mm7: 5, mq1: 5, mq3: 5, mq6: 5, mq7: 0, wn1: 0, wn3: 4, mq8: 5, mq11: 0, mq13: 5, alG: 7, pi3: 0, dr1: 0, di1: 5, di2: 7, as1: 0, dr3: 5, dr4: 5, dr5: 5, pi1: 0, as0: 7, af1: 5, af2: 5, af3: 7, af4: 4, af5: 5, af5b: 5, af6: 7, af7: 4, he3: 5, he3b: 7, he4: 0, he5: 4, he10: 5, lb6: 7, lb7: 5 });

@@ -38,3 +38,9 @@ is licensed under the GNU Affero General Public License v3 or later
 - `docs/assets/plates/fbk-outside.webp` is derived from ["FBK Povo.jpg"](https://commons.wikimedia.org/wiki/File:FBK_Povo.jpg)
   by Olafonebartolino, Wikimedia Commons, and is released under
   [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- `docs/assets/plates/cornicchio-gates.webp` and `cornicchio-pipe-open.webp` are derived from
+  ["Trento-Cornicchio bridge on Fersina 3.jpg"](https://commons.wikimedia.org/wiki/File:Trento-Cornicchio_bridge_on_Fersina_3.jpg)
+  by Matteo Ianeselli, and `docs/assets/plates/valoni-road.webp` from
+  ["At the bus stop on via Valoni"](https://commons.wikimedia.org/wiki/File:At_the_bus_stop_on_via_Valoni_-_panoramio.jpg)
+  by Vitor E. Silva Souza, both on Wikimedia Commons; they are released under
+  [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
