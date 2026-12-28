@@ -136,6 +136,7 @@ permission: it must cover the photographer, the changes and the CC BY 4.0 licenc
 - The photograph of 1966 and the old map in the game are drawn by code: they are not real documents
 - Received but not published, waiting for the agreement of the Ecomuseo and the photographers: Ponte Alto bridge, balcony with and without water
 - `face-romit`: drawn by code
+- `orsola`, `face-orsola`: recoloured from `anguana-archway`; `grandmother-alone`: retouched from `opening-bench-grandmother`
 
 ## Ecomuseo dell'Argentario
 

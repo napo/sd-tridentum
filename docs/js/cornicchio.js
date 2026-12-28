@@ -82,7 +82,7 @@ const c5 = {
   photo() { scene.closeup = c5.picture; UI.say([["jamie", "ph1"], ["jamie", "ph2"], ["alice", "ph3"], ["alice", "ph4"]], () => { scene.closeup = null; if (!G.photo) { found(); set({ photo: true }); } }); },
   bank(dt, s) { c5.box(dt); if (c5.ready(dt, s, .5) && G.ch2 === "ponte" && !G.metman) UI.say([["jamie", "um1"], ["scuro", "um2"], ["alice", "um3"], ["scuro", "um4"]], () => set({ metman: true })); },
   talk() {
-    if (G.ch2 !== "ponte") return UI.say([["scuro", G.ch2 === "libere" ? "sw2" : "sw1"]]);
+    if (G.ch2 !== "ponte") return UI.say([["scuro", past("libere") ? "sw2" : "sw1"]]);
     UI.say([["salvanel", "um5"], ["scuro", "um6"]], () => { scene.closeup = c5.picture; UI.say([["scuro", "um7"], ["scuro", "um8"], ["scuro", "um9"], ["scuro", "um10"]], () => { scene.closeup = null; if (!G.photo) set({ photo: true }); UI.say([["scuro", "um11"], ["jamie", "um12"], ["alice", "um13"], ["alice", "um14"], ["scuro", "um15"], ["salvanel", "um16"], ["scuro", "um17"], ["scuro", "um18"]], c5.choose); }); });
   },
   // What the friar did for the brigand. Neither answer is wrong.
@@ -127,19 +127,19 @@ const c5 = {
   lit1: c4.lamps([[340, 252, 62], [564, 246, 34], [757, 412, 46], [24, 276, 40], [92, 256, 34]]), lit2: c4.lamps([[668, 312, 60], [857, 400, 66], [680, 492, 50]]),
   underBridge(x, s) { c5.lit1(x, s); if (G.photo) return; const k = .8; x.save(); x.translate(222, 424); x.rotate(-.5); x.fillStyle = "rgba(6,4,18,.5)"; x.fillRect(-13 * k, -5 * k, 28 * k, 13 * k); x.fillStyle = "#efe6d0"; x.fillRect(-13 * k, -8 * k, 26 * k, 14 * k); x.fillStyle = "#6f6b64"; x.fillRect(-11 * k, -6 * k, 22 * k, 8 * k); x.restore(); s.glow(222, 422, 26, .3 + Math.sin(s.time * 2) * .12, "255,230,180"); },
   underBank(x, s) {
-    const T = s.time, o = s.img(PIPE); if (past("duetto") && o.complete && o.naturalWidth) x.drawImage(o, 705, 288, 120, 135.6); c5.lit2(x, s); c4.falls(x, T, [[232, 372], [420, 372], [420, 440], [216, 440]], 34, 236, 416, 376, 432, 7); if (G.ch2 !== "libere") c5.sisters(x, 765, 355, 50, .32, T); x.strokeStyle = "#1c1018"; x.lineWidth = 4; if (["ponte", "ferro"].includes(G.ch2)) for (const a of [731, 748, 765, 782, 799]) { const h = Math.sqrt(52 * 52 - (a - 765) ** 2); x.beginPath(); x.moveTo(a, 355 - h); x.lineTo(a, 355 + h); x.stroke(); }
-    if (["duetto", "libere"].includes(G.ch2)) for (let n = 0; n < 10; n++) { const p = (T * .8 + n * .1) % 1; x.fillStyle = `rgba(170,225,255,${(.6 * Math.sin(p * Math.PI)).toFixed(2)})`; x.fillRect(735 + n * 6, 404 + p * 16, 2, 7); }
-    if (G.ch2 === "libere") for (let n = 0; n < 5; n++) { const p = (T * .06 + n / 5) % 1; s.glow(420 - p * 170, 400 - p * 60 + Math.sin(T + n) * 5, 24, .5 * Math.sin(p * Math.PI), "150,225,255"); }
+    const T = s.time, o = s.img(PIPE); if (past("duetto") && o.complete && o.naturalWidth) x.drawImage(o, 705, 288, 120, 135.6); c5.lit2(x, s); c4.falls(x, T, [[232, 372], [420, 372], [420, 440], [216, 440]], 34, 236, 416, 376, 432, 7); if (!past("libere")) c5.sisters(x, 765, 355, 50, .32, T); x.strokeStyle = "#1c1018"; x.lineWidth = 4; if (["ponte", "ferro"].includes(G.ch2)) for (const a of [731, 748, 765, 782, 799]) { const h = Math.sqrt(52 * 52 - (a - 765) ** 2); x.beginPath(); x.moveTo(a, 355 - h); x.lineTo(a, 355 + h); x.stroke(); }
+    if (past("duetto")) for (let n = 0; n < 10; n++) { const p = (T * .8 + n * .1) % 1; x.fillStyle = `rgba(170,225,255,${(.6 * Math.sin(p * Math.PI)).toFixed(2)})`; x.fillRect(735 + n * 6, 404 + p * 16, 2, 7); }
+    if (past("libere")) for (let n = 0; n < 5; n++) { const p = (T * .06 + n / 5) % 1; s.glow(420 - p * 170, 400 - p * 60 + Math.sin(T + n) * 5, 24, .5 * Math.sin(p * Math.PI), "150,225,255"); }
   },
-  secretBank(x, s) { if (G.ch2 === "libere") return; c5.sisters(x, 765, 355, 56, 1, s.time); const d = s.img(DANCE); if (d.complete && d.naturalWidth) for (let n = 0; n < 3; n++) { x.globalAlpha = .75; x.drawImage(d, (Math.floor(s.time * 1.5) + n) % 4 * 260, 0, 260, 260, 716 + n * 30, 318 + Math.sin(s.time + n * 2) * 4, 62, 62); x.globalAlpha = 1; } },
+  secretBank(x, s) { if (past("libere")) return; c5.sisters(x, 765, 355, 56, 1, s.time); const d = s.img(DANCE); if (d.complete && d.naturalWidth) for (let n = 0; n < 3; n++) { x.globalAlpha = .75; x.drawImage(d, (Math.floor(s.time * 1.5) + n) % 4 * 260, 0, 260, 260, 716 + n * 30, 318 + Math.sin(s.time + n * 2) * 4, 62, 62); x.globalAlpha = 1; } },
   // Via dei Valoni, on the way to FBK: three of them walk uphill.
   valoni(x, at, w) { const k = w / 1600, T = scene.time, q = Math.min(1, (T - scene.full.t0) / 14), f = 1 + Math.floor(T * 6) % 3; for (const [n, u, h, v] of [["alice", 640, 190, 0], ["jamie", 510, 182, 14], ["salvanel", 400, 112, 26]]) { const i = scene.img(S2 + n + "-right-" + f + ".webp"); if (!i.complete || !i.naturalWidth) continue; const U = u + q * 420, [a, b] = at(U / 1600, (806 + v - (U - 500) * .09) / 900), hh = h * k, ww = hh * i.naturalWidth / i.naturalHeight; x.fillStyle = "rgba(6,4,24,.5)"; x.beginPath(); x.ellipse(a, b, ww * .4, hh * .05, 0, 0, 7); x.fill(); x.drawImage(i, a - ww / 2, b - hh, ww, hh); } }
 };
 
 // The man: by the pipe at first; then at the wheel with them, or on the bridge, waiting.
 const man = { id: "man", sprite: "scuro", size: 1.06, x: 662, y: 440, step: 0, dir: "back", face: true, reach: 26, get stand() { return [this.x - 54, this.y + 10]; }, use: () => c5.talk(), hidden: () => G.pity === "wait" && !man.done,
-  place() { [this.x, this.y] = G.ch2 === "ponte" ? [662, 440] : G.ch2 === "libere" ? [500, 462] : [548, 446]; }, leave(done) { this.done = done; this.goal = [[600, 480], [430, 512]]; },
-  tick(dt) { if (!this.goal) { if (!this.set) { this.set = true; this.place(); } this.moving = false; if (!UI.busy() && Math.hypot(scene.player.x - this.x, scene.player.y - this.y) > 110) this.dir = G.ch2 === "ponte" ? "back" : G.ch2 === "libere" ? "left" : "right"; return; } const [tx, ty] = this.goal[0], dx = tx - this.x, dy = ty - this.y, d = Math.hypot(dx, dy), v = 74 * dt; if (d <= v) { this.goal.shift(); if (!this.goal.length) { this.goal = null; this.moving = false; const f = this.done; this.done = null; f(); } return; } this.x += dx / d * v; this.y += dy / d * v; this.moving = true; this.step += dt * 8; this.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? "left" : "right") : "front"; } };
+  place() { [this.x, this.y] = G.ch2 === "ponte" ? [662, 440] : past("libere") ? [622, 446] : [548, 446]; }, leave(done) { this.done = done; this.goal = [[600, 480], [430, 512]]; },
+  tick(dt) { if (!this.goal) { if (!this.set) { this.set = true; this.place(); } this.moving = false; if (!UI.busy() && Math.hypot(scene.player.x - this.x, scene.player.y - this.y) > 110) this.dir = G.ch2 === "ponte" ? "back" : past("libere") ? "left" : "right"; return; } const [tx, ty] = this.goal[0], dx = tx - this.x, dy = ty - this.y, d = Math.hypot(dx, dy), v = 74 * dt; if (d <= v) { this.goal.shift(); if (!this.goal.length) { this.goal = null; this.moving = false; const f = this.done; this.done = null; f(); } return; } this.x += dx / d * v; this.y += dy / d * v; this.moving = true; this.step += dt * 8; this.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? "left" : "right") : "front"; } };
 PEOPLE.scuro = { size: 1.06, says: "bScuro" };
 
 const aliceCorni = (pts, k) => ({ ...stroll("alice", 1, 26, pts, "bCorni", 1), id: "alice", face: true, reach: 42, get stand() { return [this.x + 46, this.y + 5]; }, use: () => UI.say([["alice", k]]) });
@@ -147,13 +147,13 @@ PLACES.cornicchio = {
   plate: P + "cornicchio-bridge.webp", zoom: 1.14, light: "rgba(24,18,70,.22)", start: { x: 520, y: 478, dir: "front" }, also: CORNI_ART, tick: c5.bridge, under: c5.underBridge,
   scale: y => 50 + (y - 296) * .46, sides: [176, 862], strip: x => [line([170, 528], [214, 500], [292, 424], [352, 376], [430, 330], [500, 300], [546, 300], [560, 366], [618, 408], [688, 442], [764, 464], [870, 504])(x), 534], solids: [], layers: [],
   actors: [{ id: "photo", x: 222, y: 430, box: [186, 398, 262, 448], mark: [222, 398], stand: [276, 456], reach: 46, use: c5.photo, hidden: () => G.photo }, guidePoint("cornicchio", [344, 398], [306, 356]),
-    { ...stroll("scuro", 1.06, 18, [[300, 452], [330, 446], [312, 456]], "bScuro", 3), id: "waiting", hidden: () => G.pity !== "wait", face: true, reach: 48, use: () => UI.say([["scuro", G.ch2 === "libere" ? "sw2" : "sw3"]]) },
+    { ...stroll("scuro", 1.06, 18, [[300, 452], [330, 446], [312, 456]], "bScuro", 3), id: "waiting", hidden: () => G.pity !== "wait", face: true, reach: 48, use: () => UI.say([["scuro", past("libere") ? "sw2" : "sw3"]]) },
     aliceCorni([[470, 440], [430, 410], [500, 470], [470, 440]], "ac1"), { ...way("right", [676, 446], [714, 330], () => go("bocca", G.metman ? null : "wBocca")), id: "down" }]
 };
 PLACES.bocca = {
   plate: P + "cornicchio-gates.webp", zoom: 1.1, light: "rgba(24,18,70,.16)", start: { x: 530, y: 500, dir: "right" }, also: CORNI_ART, tick: c5.bank, under: c5.underBank, secret: c5.secretBank,
   scale: y => 108 + (y - 425) * .4, sides: [372, 880], strip: x => [line([366, 510], [470, 460], [540, 432], [640, 418], [706, 434], [764, 446], [840, 482], [886, 512])(x), 535], solids: [], layers: [],
-  actors: [man, { id: "wheel", x: 596, y: 400, box: [556, 268, 640, 402], mark: [596, 300], stand: [604, 436], reach: 46, use: c5.wheel, hidden: () => G.ch2 === "libere" }, { id: "pipe", x: 765, y: 424, box: [704, 286, 828, 426], mark: [765, 278], stand: [772, 462], reach: 48, use: c5.pipe },
+  actors: [man, { id: "wheel", x: 596, y: 400, box: [556, 268, 640, 402], mark: [596, 300], stand: [604, 436], reach: 46, use: c5.wheel, hidden: () => past("libere") }, { id: "pipe", x: 765, y: 424, box: [704, 286, 828, 426], mark: [765, 278], stand: [772, 462], reach: 48, use: c5.pipe },
     aliceCorni([[466, 498], [446, 506], [494, 512], [466, 498]], "ac2"), way("left", [384, 514], [396, 420], () => go("cornicchio", null, { x: 648, y: 452, dir: "left" }), () => G.ch2 === "ferro" && man.goal)]
 };
 Object.assign(MUSIC, { cornicchio: "gorge", bocca: "gorge" });

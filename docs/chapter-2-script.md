@@ -121,7 +121,27 @@ On the way to FBK (scene 3) the three of them now walk up via dei Valoni.
 5. The sisters go back upstream. Alice sees them too. The man leaves the map of the old
    Adige, with a mark where Piazza Dante is today.
 
+## Scene 6 - Who Orsola was [INV]
+
+1. **Ponte Alto, again.** The high notes are back. Wet footprints of bare feet: these are
+   real, not a mask's. They go into the gorge.
+2. **The choir.** Five sisters in the waterfall, a voice each. The player repeats what they
+   sing, one more note every time. The third verse is new: water sings it since they took
+   its bed away.
+   IT: Dove il fiume girava, un poeta ora sta: ascolta per terra, e la porta verrà.
+   EN: Where the river once turned, now a poet stands tall: listen to the ground, and the
+   door will call.
+3. **Orsola.** The bowl goes back on the stone, the water opens. In the bowl she shows what
+   water remembers: Torre Verde, the night they came for her, the waterfall that hid her,
+   the ship, MAIA in 1989. She became water a little at a time. She split the song between
+   her daughter (Jamie) and her apprentice (Alice), so that one day they would look for
+   each other.
+4. **The river remembers**, real: in June 2024 the groundwater rose along the old course
+   of the Adige, into the lowest rooms of Torre Vanga
+   ([il Dolomiti](https://www.ildolomiti.it/cronaca/2024/ladige-si-alza-e-con-lui-le-falde-lungo-il-vecchio-percorso-pompa-extra-in-azione-a-torre-vanga)).
+   Down there is the pact. Those who are coming are in a hurry: the villains of the design.
+5. **The phone call** to Nova Trento: the fountain sings. "And somebody answered."
+
 ## Outline of the next scenes
 
-6. Ponte Alto: the voice comes back to the waterfall; who was the lady called Orsola?
-7. The map of the old Adige, and what is under the mark in Piazza Dante.
+7. Piazza Dante at night, above the old river: listen to the ground, find the door.
