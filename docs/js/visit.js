@@ -1,0 +1,13 @@
+// A link that opens the game at one scene, to show it to someone: ?scena=maia or ?scena=ponte-alto.
+// It has its own save, so the visitor's real game is not touched.
+const VISIT = (() => {
+  const SCENES = { maia: { ch2: "povo", place: "fbk", x: 250, y: 486, guide: ["mesiano", "fbk"] }, "ponte-alto": { ch2: "sopra", place: "sopra", x: 470, y: 506, guide: ["mesiano", "fbk"] } };
+  const name = new URLSearchParams(location.search).get("scena"); if (!Object.hasOwn(SCENES, name || "")) return "";
+  try {
+    if (sessionStorage.getItem("sd-tridentum-visit") !== name) {
+      const done = {}; for (const k of "opened square way negrelli trail prints witness milk eagle friend seen glow spirits awake tale1 tale2 veil dim sworn chase two angu bread fiera pot mask told called bike wave river dry song".split(" ")) done[k] = true;
+      localStorage.setItem("sd-tridentum-chapter-1-visit", JSON.stringify({ ...done, tourist: 1, hunt: 3, choice: "bread", coins: 3, pools: [0, 1, 2], saved: 5, end: false, ...SCENES[name] })); localStorage.removeItem("sd-tridentum-chapter-1-scene-visit"); sessionStorage.setItem("sd-tridentum-visit", name);
+    }
+  } catch (_) {}
+  return "-visit";
+})();

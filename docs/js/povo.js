@@ -74,7 +74,7 @@ const c3 = {
   begin() { panel(null); G.end = false; G.travel = false; G.ch2 = "lab"; save(); if (G.place !== "river") return go("river"); c3.lab(); },
   lab() {
     const tall = scene.vh > scene.vw; scene.closeup = null; scene.eyes = false; hud(); Sound.stream(0); Sound.music("pact"); scene.full = { src: "assets/plates/mesiano-lab.webp", from: tall ? [.85, .5, 1] : [.62, .5, 1], to: tall ? [.86, .55, 1.12] : [.74, .56, 1.25], secs: 6, up: true, over: c3.people };
-    UI.say([["alice", "la1"], ["jamie", "la2"]], () => { c3.bench(); UI.say([["alice", "la3"], ["alice", "la4"]], () => Solder.start(() => { scene.closeup = Listen.tablet; Listen.sound(); UI.say([["alice", "lb1"], ["jamie", "lb2"], ["alice", "lb3"], ["alice", "lbA"], ["alice", "lbB"], ["jamie", "lb4"], ["alice", "lb5"], ["jamie", "lb6"], ["alice", "lb7"]], () => { scene.closeup = null; set({ ch2: "mem" }); c3.travel(); }); })); });
+    UI.say([["alice", "la1"], ["jamie", "la2"]], () => { c3.bench(); UI.say([["alice", "la3"], ["alice", "la4"]], () => Solder.start(() => { scene.closeup = Listen.tablet; Listen.sound(); UI.say([["alice", "lb1"], ["jamie", "lb2"], ["alice", "lb3"], ["alice", "lbA"], ["alice", "lbB"], ["jamie", "lb4"], ["alice", "lb5"], ["jamie", "lb6"], ["alice", "lb7"], ["jamie", "lb8"], ["alice", "lb9"]], () => { scene.closeup = null; set({ ch2: "mem" }); c3.travel(); }); })); });
   },
   // Alice at the bench, the iron in her hand: smoke and sparks move.
   bench() { const tall = scene.vh > scene.vw; Sound.click(); scene.full = { src: "assets/plates/alice-soldering.webp", from: tall ? [.6, .5, 1] : [.5, .55, 1.02], to: tall ? [.52, .5, 1.12] : [.5, .62, 1.22], secs: 7, up: true, over: c3.sparks }; },

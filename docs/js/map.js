@@ -8,7 +8,7 @@ const LATE = ["povo", "alto", "sopra", "forra", "acqua", "chiuse"]; // chapter 2
 const STAGES = [["arrival", () => G.friend || G.square], ["sq", () => G.friend], ["eyes", () => G.awake], ["eagle", () => G.sworn], ["chase", () => G.fiera], ["fiera", () => G.mask], ["choice", () => G.choice], ["call", () => G.called], ["river", () => G.river], ["pools", () => G.ch2 && G.ch2 !== "pools"], ["mesiano", () => ["gate", "lab", "mem", ...LATE].includes(G.ch2)], ["lab", () => LATE.includes(G.ch2)], ["povo", () => LATE.indexOf(G.ch2) > 0], ["gorge", () => G.ch2 === "chiuse"]];
 const stage = () => { const i = STAGES.findIndex(([, done]) => !done()); return i < 0 ? STAGES.length : i; };
 // A copy of the game is kept when a scene starts, to go back to it.
-const Start = { key: "sd-tridentum-chapter-1-scene", keep() { if (!G.opened) return; const n = stage(); try { const c = JSON.parse(localStorage.getItem(this.key) || "null"); if (!c || c.n !== n) localStorage.setItem(this.key, JSON.stringify({ n, G })); } catch (_) {} },
+const Start = { key: "sd-tridentum-chapter-1-scene" + VISIT, keep() { if (!G.opened) return; const n = stage(); try { const c = JSON.parse(localStorage.getItem(this.key) || "null"); if (!c || c.n !== n) localStorage.setItem(this.key, JSON.stringify({ n, G })); } catch (_) {} },
   back() { try { const c = JSON.parse(localStorage.getItem(this.key) || "null"); if (c) this.load({ ...c.G, lang: G.lang, mute: G.mute }); } catch (_) {} }, load(g) { removeEventListener("pagehide", save); G = g; try { localStorage.setItem(SAVE, JSON.stringify(G)); } catch (_) {} location.reload(); },
   again() { try { localStorage.removeItem(this.key); } catch (_) {} this.load({ ...fresh(), lang: G.lang, mute: G.mute }); } };
 const Pages = {

@@ -63,6 +63,13 @@ barbels in it. The notebook says that rescuing fish is a job for rangers and ang
 6. The lady signed the badge "Orsola" and left the floor wet. Left open: was she the
    Anguana? To be answered in scene 6.
 
+The inclined lift from the town to Mesiano is real. On 26 June 2026 it was not running:
+the cabin had been shown on 22 June
+([Vita Trentina](https://www.vitatrentina.it/2026/06/22/ascensore-trento-mesiano-presentata-la-cabina-vetrata/)),
+and the opening then moved to 2027
+([l'Adige](https://www.ladige.it/territori/trento/ascensore-per-mesiano-solo-nel-2027-g3zvwir8)).
+So they take bus 5. From Mesiano to Povo it is about two kilometres, uphill.
+
 ## Scene 4 - The silent gorge
 
 1. **Above, on foot from Povo.** No sound of the forty-metre fall. Prints of smart shoes
@@ -72,7 +79,10 @@ barbels in it. The notebook says that rescuing fish is a job for rangers and ang
 2. **Below.** Tock, tock, tock: the knocks of the trace of sensor seven are drops.
    Jamie catches ten of them in Orsola's bowl; they play grandma's half of the song
    [INV]. A missed drop comes back: it cannot be lost.
-3. **First you leave, then you ask.** The bowl goes on the flat, worn stone [INV]. The
+3. **Behind the waterfall.** The verse of MAIA comes true: a real balcony in the rock,
+   behind the fall. Tonight there is no wall of water. With the eyes of the Salvanèl it
+   is still there; it comes back for a moment while the Anguana remembers.
+   **First you leave, then you ask.** The bowl goes on the flat, worn stone [INV]. The
    Anguana comes. IT: Ci hanno chiuse. EN: They have shut us in. The iron opens with
    hands, the water with the whole song.
 4. Alice only saw the bowl shine. She reads the level: behind the weir it is rising.
