@@ -156,8 +156,8 @@ photographers, before a picture made from these photos is published.
 `assets/plates/hill-night.webp`: the author, with an image generator (29 December 2026), from a sketch made with the roads,
 the railway and the stream of [OpenStreetMap](https://www.openstreetmap.org/copyright), © OpenStreetMap contributors,
 ODbL. It was then corrected by script with pieces of the same picture: via dei Valoni, the road to the bridge, the railway
-under the villa and a small arch for Ponte Cornicchio. The cable railway from Ponte Cornicchio to Mesiano is only drawn: the
-story does not use it, and its line and stations are placed by eye. It is a drawing, not a map to walk with: distances, houses and the
+(below Villa Gherta, on the side of the stream, and behind the trattoria) and a small arch for Ponte Cornicchio. The cable railway from Ponte Cornicchio to Mesiano is only drawn: the
+story does not use it, and its place follows the "Ascensore di Mesiano" of OpenStreetMap. It is a drawing, not a map to walk with: distances, houses and the
 size of the buildings are simplified. The walks are in `js/hill.js`.
 
 ## Chapter 1, redrawn on 29 December 2026
