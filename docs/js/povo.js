@@ -88,9 +88,11 @@ const c3 = {
   bench() { const tall = scene.vh > scene.vw; Sound.click(); scene.full = { src: "assets/plates/alice-soldering.webp", from: tall ? [.6, .5, 1] : [.5, .55, 1.02], to: tall ? [.52, .5, 1.12] : [.5, .62, 1.22], secs: 7, up: true, over: c3.sparks }; },
   sparks(x, at, w) { const T = scene.time, k = w / 1600, [a, b] = at(.427, .727); scene.glow(a, b, (46 + Math.sin(T * 21) * 9) * k, .55, "255,210,120"); for (let n = 0; n < 9; n++) { const q = (T * 1.5 + n * .37) % 1, d = n * 2.4; x.fillStyle = `rgba(255,${200 + n * 5},130,${(1 - q).toFixed(2)})`; x.fillRect(a + Math.cos(d) * q * 62 * k, b - Math.abs(Math.sin(d)) * q * 58 * k + q * q * 40 * k, 4 * k, 4 * k); } },
   people(x, at, w) { const k = w / 1180, T = scene.time, put = (n, u, v, h) => { const i = scene.img(S2 + n + ".webp"); if (!i.complete || !i.naturalWidth) return; const [a, b] = at(u, v), hh = (h + Math.sin(T * 2.2 + u * 40) * 1.2) * k, ww = hh * i.naturalWidth / i.naturalHeight; x.fillStyle = "rgba(10,5,30,.4)"; x.beginPath(); x.ellipse(a, b, ww * .4, hh * .05, 0, 0, 7); x.fill(); x.drawImage(i, a - ww / 2, b - hh, ww, hh); }; put("jamie-right-1", .835, .83, 176); put("salvanel-right-1", .872, .87, 104); put("alice-left-1", .905, .82, 184); },
-  travel() {
+  // From above to Villa Gherta, a stretch of via dei Valoni on foot, from above again to Povo.
+  travel() { Hill.walk("fbk", 0, Hill.HALT, c3.valoni); },
+  valoni() {
     const tall = scene.vh > scene.vw; scene.closeup = null; scene.eyes = false; hud(); Sound.stream(0); Sound.music("maia"); scene.full = { src: "assets/plates/valoni-road.webp", from: tall ? [.3, .5, 1] : [.4, .7, 1.12], to: tall ? [.56, .5, 1] : [.56, .7, 1.12], secs: 13, up: true, over: c5.valoni };
-    UI.say([["jamie", "va1"], ["alice", "va2"], ["salvanel", "va3"]], c3.outside);
+    UI.say([["jamie", "va1"], ["alice", "va2"], ["salvanel", "va3"]], () => Hill.walk("fbk", Hill.HALT, 1, c3.outside));
   },
   outside() {
     const tall = scene.vh > scene.vw, g = GUIDE.fbk; scene.closeup = null; scene.eyes = false; hud(); Sound.stream(0); Sound.music("maia"); scene.full = { src: "assets/plates/fbk-outside.webp", from: tall ? [.24, .5, 1] : [.5, .4, 1], to: tall ? [.46, .5, 1.05] : [.48, .6, 1.12], secs: 12, up: true, over: c3.arrive };

@@ -35,7 +35,7 @@ const STONE = { x: 640, y: 490 }, c4 = {
   spot() { c3.spot(); if (!SPOTS.some(s => s[0] === "alto")) SPOTS.push(["alto", ["sopra", "forra", "dietro"], [366, 306]]); },
   goal: () => G.ch2 === "chiuse" ? "oWeir" : G.place === "sopra" ? (G.ch2 === "sopra" ? "oGorge" : "oGorge") : !["forra", "dietro"].includes(G.place) ? "oBack4" : G.ch2 === "romito" ? "oHermit" : G.ch2 !== "acqua" ? "oSilence" : G.place === "dietro" ? "oLeave" : "oBehind",
   aim: () => G.place === "sopra" ? "gate" : G.place === "dietro" ? (G.ch2 === "acqua" ? "stone" : ["forra", "romito"].includes(G.ch2) && "back") : G.place === "forra" && (G.ch2 === "romito" ? "romit" : G.ch2 === "acqua" ? "balcony" : G.ch2 === "forra" && "drops"),
-  begin() { panel(null); scene.full = null; G.end = false; G.travel = false; G.ch2 = "sopra"; c4.spot(); save(); go("sopra", "wAlto"); },
+  begin() { panel(null); scene.full = null; G.end = false; G.travel = false; G.ch2 = "sopra"; c4.spot(); save(); Hill.walk("alto", 0, 1, () => go("sopra", "wAlto")); },
   wait: .8, ready(dt, s) { Sound.stream(s.closeup ? 0 : { sopra: .3, forra: .75, dietro: 1 }[G.place] || 0); if (s.moving || UI.busy() || open || s.full) return false; if ((c4.wait -= dt) > 0) return false; c4.wait = .8; return true; },
   above(dt, s) { if (c4.ready(dt, s) && G.ch2 === "sopra" && !G.quiet) UI.say([["alice", "ga1"], ["alice", "ga2"], ["jamie", "ga3"], ["alice", "ga4"]], () => set({ quiet: true })); },
   gate() { if (G.ch2 !== "sopra") return go("forra"); UI.say([["jamie", "gt1"], ["salvanel", "gt1b"], ["alice", "gt2"], ["jamie", "gt3"], ["alice", "gt4"], ["alice", "gt5"]], () => { Sound.click(); Sound.thud(); found(); set({ ch2: "forra" }); go("forra"); }); },

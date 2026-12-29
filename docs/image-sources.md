@@ -151,6 +151,13 @@ photographers, before a picture made from these photos is published.
 - [ ] [Inside the waterfall, the balcony](https://ecoargentario.it/wp-content/uploads/2022/03/Orrido_di_Ponte_Alto_MatteoDeStefano4.jpg), Matteo De Stefano
 - [ ] [The covered walkway](https://ecoargentario.it/wp-content/uploads/2022/03/Orrido_di_Ponte_Alto_MatteoDeStefano3-scaled.jpg), Matteo De Stefano
 
+## The hill at night, seen from above
+
+`assets/plates/hill-night.webp`: the author, with an image generator (29 December 2026), from a sketch made with the roads,
+the railway and the stream of [OpenStreetMap](https://www.openstreetmap.org/copyright), © OpenStreetMap contributors,
+ODbL. It was then corrected by script with pieces of the same picture: via dei Valoni, the road to the bridge, the railway
+under the villa and a small arch for Ponte Cornicchio. It is a drawing, not a map to walk with: distances, houses and the
+size of the buildings are simplified. The walks are in `js/hill.js`.
 
 ## Chapter 1, redrawn on 29 December 2026
 

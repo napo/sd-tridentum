@@ -74,7 +74,7 @@ const c5 = {
   spot() { c4.spot(); if (!SPOTS.some(s => s[0] === "corni")) SPOTS.push(["corni", ["cornicchio", "bocca"], [326, 372]]); },
   goal: () => G.ch2 === "libere" ? "oVoice" : !["cornicchio", "bocca"].includes(G.place) ? "oBack5" : G.place === "cornicchio" ? "oDown" : G.ch2 === "ponte" ? "oMan" : G.ch2 === "ferro" ? "oIron" : "oDuet",
   aim: () => G.ch2 === "libere" ? false : G.place === "cornicchio" ? "down" : G.place === "bocca" && { ponte: "man", ferro: "wheel", duetto: "pipe" }[G.ch2],
-  begin() { panel(null); scene.full = null; G.end = false; G.travel = false; G.ch2 = "ponte"; c5.spot(); save(); go("cornicchio", "wCorni"); },
+  begin() { panel(null); scene.full = null; G.end = false; G.travel = false; G.ch2 = "ponte"; c5.spot(); save(); Hill.walk("cornicchio", 0, 1, () => go("cornicchio", "wCorni")); },
   wait: .8, ready(dt, s, v) { Sound.stream(s.closeup ? .1 : v); if (s.moving || UI.busy() || open || s.full) return false; if ((c5.wait -= dt) > 0) return false; c5.wait = .8; return true; },
   // The small box of the man: always the same five notes.
   box(dt) { if (G.ch2 !== "ponte" || UI.panel) return; if ((c5.tick = (c5.tick || 3) - dt) < 0) { c5.tick = 8; Song.play("A"); } },
