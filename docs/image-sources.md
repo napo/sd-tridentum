@@ -187,3 +187,10 @@ What is written on the sensor is drawn in code.
 
 `assets/social-preview.jpg` (the picture shown when the link is shared) is put together by script from
 `piazza-duomo-large.webp` and the sprites of Jamie, Alice and the dog; the letters of the title are drawn by script.
+
+## The mayor (29 December 2026)
+
+`people/sindaco.webp` and `chapter-1/face-sindaco.webp`: the author, with an image generator. The character depicts the
+mayor of Trento, who gave his consent to the author on 29 December 2026. He only says the lines agreed for him, none of
+them political. The CC-BY-4.0 licence covers the drawing, not the likeness of the person: do not use it to make him say
+or endorse anything else.
