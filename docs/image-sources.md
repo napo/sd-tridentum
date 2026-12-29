@@ -166,7 +166,7 @@ size of the buildings are simplified. The walks are in `js/hill.js`.
 
 ## Chapter 1, redrawn on 29 December 2026
 
-`pull-jamie.webp` is composed by script from `pull-ciuso.webp` (the pose) and `jamie-right-1.webp` (the head);
+`pull-jamie.webp` (four poses): the author, with an image generator, from the sprites of the game;
 `shopping-bag.webp` is cut from `lady-right-1.webp` and `lady-front-1.webp`; the arms of the circle are drawn in code.
 The hair of `people/c22.webp` and `people/c30.webp` was recoloured, because they looked like Jamie.
 
