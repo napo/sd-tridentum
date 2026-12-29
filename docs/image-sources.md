@@ -177,3 +177,13 @@ The hair of `people/c22.webp` and `people/c30.webp` was recoloured, because they
 `people/r02.webp` to `r30.webp`, `people/napo.webp`, `face-napo.webp` and `plates/napo-maia.webp`: the author, with an image
 generator. Napo is the author himself. The walking steps of the researchers are derived by script from the poses; two
 people were recomposed from sheets that had been cut in two. The researchers are invented and depict nobody.
+
+## Objects of the close views and social preview (29 December 2026)
+
+`solder-board.webp`, `solder-iron.webp`, `sensor-box-front.webp`, `sensor-box-back.webp`, `sluice-wheel.webp` and
+`ivy-drops.webp`, all in `assets/sprites/chapter-1/`: the author, with an image generator, then cut out by script. By script
+too: the rust on the wheel, the taller label on the back of the sensor, the green of the leaves and `sensor-mud.webp`.
+What is written on the sensor is drawn in code.
+
+`assets/social-preview.jpg` (the picture shown when the link is shared) is put together by script from
+`piazza-duomo-large.webp` and the sprites of Jamie, Alice and the dog; the letters of the title are drawn by script.
