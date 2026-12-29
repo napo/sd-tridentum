@@ -194,3 +194,10 @@ What is written on the sensor is drawn in code.
 mayor of Trento, who gave his consent to the author on 29 December 2026. He only says the lines agreed for him, none of
 them political. The CC-BY-4.0 licence covers the drawing, not the likeness of the person: do not use it to make him say
 or endorse anything else.
+
+## The flood of 1966 (29 December 2026)
+
+`assets/sprites/chapter-1/flood-1966.webp`: a real photograph of Trento, with Torre Verde, November 1966. Source: Fondazione
+Museo storico del Trentino, as stated by the author of the game; seen in
+[FBK Magazine](https://magazine.fbk.eu/it/news/novembre-1966-lalluvione-in-trentino/). Cropped. It is **not** covered by the
+CC-BY-4.0 licence of the game: see [LICENSE-CONTENT.md](../LICENSE-CONTENT.md). Name of the photographer: to be added.

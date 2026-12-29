@@ -24,6 +24,11 @@ The roads, the railway and the stream in `docs/assets/plates/hill-night.webp` an
 come from OpenStreetMap: © OpenStreetMap contributors, available under the
 [Open Database License](https://www.openstreetmap.org/copyright).
 
+## Exception: the photograph of the 1966 flood
+
+`docs/assets/sprites/chapter-1/flood-1966.webp` comes from the Fondazione Museo storico del Trentino and is
+**not** covered by the CC-BY-4.0 licence. To reuse it, ask the Fondazione.
+
 ## Exception: provisional backgrounds
 
 Some backgrounds were redrawn from Google Street View or Google Maps, or have
