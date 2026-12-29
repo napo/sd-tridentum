@@ -1,5 +1,5 @@
 // Chapter 2, scene 3: Alice's lab in Mesiano, where the wire is soldered, and the hall of FBK in Povo, where MAIA listens to the water.
-const LAB_ART = [...["mesiano-lab", "alice-soldering", "fbk-outside", "fbk-corridor"].map(n => "assets/plates/" + n + ".webp"), S2 + "maia.webp", S2 + "face-maia.webp", S2 + "face-ai.webp"], DONE2 = ["gate", "alto", "chiuse", "libere", "saputo", "firmato"];
+const LAB_ART = [...["mesiano-lab", "alice-soldering", "fbk-outside", "fbk-corridor", "napo-maia"].map(n => "assets/plates/" + n + ".webp"), S2 + "maia.webp", S2 + "face-maia.webp", S2 + "face-ai.webp", S2 + "face-napo.webp"], DONE2 = ["gate", "alto", "chiuse", "libere", "saputo", "firmato"];
 
 // ---- the soldering: hold to heat, let go in the green. Three points, nothing can be lost.
 const Solder = {
@@ -70,7 +70,7 @@ const Decode = {
 
 const c3 = {
   spot() { if (!SPOTS.some(s => s[0] === "povo")) SPOTS.push(["povo", ["fbk"], [352, 238]]); },
-  goal: () => G.ch2 === "lab" ? "oSolder" : G.ch2 === "mem" ? "oWho" : G.ch2 === "alto" ? "oAlto" : G.place !== "fbk" ? "oBack3" : !G.maiaSeen ? "oMaia" : !G.woke ? "oWake" : "oTalk",
+  goal: () => G.ch2 === "lab" ? "oSolder" : G.ch2 === "mem" ? "oWho" : G.ch2 === "alto" ? "oAlto" : G.place !== "fbk" ? "oBack3" : !G.maiaSeen ? (G.asked ? "oNapo" : "oMaia") : !G.woke ? "oWake" : "oTalk",
   begin() { panel(null); G.end = false; G.travel = false; G.ch2 = "lab"; save(); if (G.place !== "river") return go("river"); c3.lab(); },
   lab() {
     const tall = scene.vh > scene.vw; scene.closeup = null; scene.eyes = false; hud(); Sound.stream(0); Sound.music("maia"); scene.full = { src: "assets/plates/mesiano-lab.webp", from: tall ? [.85, .5, 1] : [.62, .5, 1], to: tall ? [.86, .55, 1.12] : [.74, .56, 1.25], secs: 6, up: true, over: c3.people };
@@ -97,14 +97,36 @@ const c3 = {
     UI.say(g.it.map((v, i) => ["guide", [v, g.en[i]]]), () => { found(); c3.spot(); G.guide = G.guide.includes("fbk") ? G.guide : [...G.guide, "fbk"]; set({ ch2: "povo" }); go("fbk", "wPovo"); });
   },
   // The three of them cross the forecourt towards the lights.
-  arrive(x, at, w) { const k = w / 1600, T = scene.time, q = Math.min(1, (T - scene.full.t0) / 11), f = q < 1 ? 1 + Math.floor(T * 7) % 3 : 1, put = (n, u, v, h) => { const i = scene.img(S2 + n + "-back-" + f + ".webp"); if (!i.complete || !i.naturalWidth) return; const [a, b] = at((u - 60 * q) / 1600, (v - 92 * q) / 900), hh = h * (1 - .36 * q) * k, ww = hh * i.naturalWidth / i.naturalHeight; x.fillStyle = "rgba(10,5,30,.45)"; x.beginPath(); x.ellipse(a, b, ww * .4, hh * .05, 0, 0, 7); x.fill(); x.drawImage(i, a - ww / 2, b - hh, ww, hh); }; put("jamie", 700, 838, 150); put("alice", 790, 830, 158); put("salvanel", 742 - 0, 862, 92); },
+  // Researchers on their way home: [who, from x, to x, y, height, seconds to cross, start], or standing when the two x are the same.
+  PASSERS: [["r11", 1640, 900, 742, 94, 15, 0], ["r20", 560, 1660, 772, 111, 19, .1], ["r26", 1130, 260, 757, 102, 20, .1], ["r24", 1196, 1196, 730, 87, 0, 0], ["r28", 1246, 1246, 732, 88, 0, 0], ["r25", 60, 640, 716, 80, 16, .2], ["r16", 962, 962, 716, 79, 0, 0], ["r19", 300, 1660, 822, 141, 21, .12], ["r14", 1580, 1010, 800, 128, 19, .3]],
+  passers(x, at, list, W, H, k, t0) { const T = scene.time - t0; [...list].sort((a, b) => a[3] - b[3]).forEach(([who, from, to, v, h, secs, start], n) => { const i = scene.img("assets/sprites/people/" + who + ".webp"); if (!i.complete || !i.naturalWidth) return; const q = secs ? start + T / secs : 0; if (q > 1) return; const [a, b] = at((from + (to - from) * q) / W, v / H), hh = h * k, ww = hh * .64, row = secs ? (to < from ? 2 : 3) : 0, col = secs ? [0, 1, 0, 2][Math.floor(T * 6 + n) % 4] : 0; x.fillStyle = "rgba(10,5,30,.4)"; x.beginPath(); x.ellipse(a, b, ww * .36, hh * .045, 0, 0, 7); x.fill(); x.imageSmoothingEnabled = true; x.drawImage(i, col * 128, row * 200, 128, 200, a - ww / 2, b - hh, ww, hh); }); },
+  arrive(x, at, w) { c3.passers(x, at, c3.PASSERS, 1600, 900, w / 1600, scene.full.t0); const k = w / 1600, T = scene.time, q = Math.min(1, (T - scene.full.t0) / 11), f = q < 1 ? 1 + Math.floor(T * 7) % 3 : 1, put = (n, u, v, h) => { const i = scene.img(S2 + n + "-back-" + f + ".webp"); if (!i.complete || !i.naturalWidth) return; const [a, b] = at((u - 60 * q) / 1600, (v - 92 * q) / 900), hh = h * (1 - .36 * q) * k, ww = hh * i.naturalWidth / i.naturalHeight; x.fillStyle = "rgba(10,5,30,.45)"; x.beginPath(); x.ellipse(a, b, ww * .4, hh * .05, 0, 0, 7); x.fill(); x.drawImage(i, a - ww / 2, b - hh, ww, hh); }; put("jamie", 700, 838, 150); put("alice", 790, 830, 158); put("salvanel", 742 - 0, 862, 92); },
   // The player works out the place from the words.
   where() { const no = k => () => UI.say([["alice", k]], c3.where); UI.ask("alice", "mq7", [["wh1", no("wn1")], ["wh2", () => { found(); UI.say([["alice", "mq8"], ["maia", "mq9"], ["salvanel", "mq10"], ["jamie", "mq11"], ["maia", "mq12"], ["jamie", "mq13"], ["maia", "mq14"]], () => { Sound.off(); set({ ch2: "alto" }); setTimeout(c4.begin, 700); }); }], ["wh3", no("wn3")]]); },
+  // Napo knows MAIA: three questions, in any order. Without him nobody would think of waking her.
+  told: [],
+  napo() {
+    if (G.ch2 !== "povo") return UI.say([["napo", "np6"]]); if (G.woke) return UI.say([["napo", "np5"]]); if (G.maiaSeen) return UI.say([["napo", "np4"]]);
+    c3.told = []; UI.say([["napo", "np1"]], () => { c3.sit("napo"); c3.questions(); });
+  },
+  // The large picture: Napo sits on the floor and tells the story. On an upright screen the view goes from him to MAIA and back.
+  sit(who) { const tall = scene.vh > scene.vw, u = who === "napo" ? .665 : .335, was = scene.full && tall ? c3.seat : u; scene.eyes = false; c3.seat = u; if (!tall && scene.full) return; scene.full = { src: "assets/plates/napo-maia.webp", from: tall ? [was, .6, 1] : [.5, .5, 1], to: tall ? [u, .6, 1.02] : [.5, .62, 1.14], secs: tall ? 2.2 : 14, up: true, over: c3.alive }; },
+  alive(x, at, w) {
+    const T = scene.time, k = w / 1920, box = (a, b, c, d, color) => { const [u, v] = at(a / 1920, b / 1080); x.fillStyle = color; x.fillRect(u, v, (c - a) * k + .5, (d - b) * k + .5); }, line = UI.queue.length ? UI.queue[0] : ["", ""], says = line[0] === "napo" && UI.shown < UI.text.length;
+    if (T % 3.7 < .13) { box(1262, 680, 1286, 698, "#fec57d"); box(1262, 693, 1286, 697, "#2a1c20"); box(1308, 684, 1342, 704, "#fec57d"); box(1308, 697, 1340, 701, "#2a1c20"); }
+    if (says && Math.sin(T * 17) > -.1) { box(1283, 730, 1315, 740, "#7a1f1c"); box(1287, 730, 1311, 733, "#f6ead8"); }
+    for (const [a, b, r] of [[388, 598, 120], [1512, 594, 120], [773, 238, 150], [1180, 306, 130]]) { const [u, v] = at(a / 1920, b / 1080); scene.glow(u, v, r * k, .16 + Math.sin(T * 2.3 + a) * .05, a === 388 || a === 1512 ? "160,205,255" : "255,215,140"); }
+    for (let n = 0; n < 26; n++) { const q = (T * .03 + n * .618) % 1, [u, v] = at((420 + (n * 137) % 1080 + Math.sin(T * .5 + n) * 14) / 1920, (980 - q * 640) / 1080); x.fillStyle = `rgba(255,236,200,${(Math.sin(q * Math.PI) * .5).toFixed(2)})`; x.fillRect(u, v, 2.5 * k + .6, 2.5 * k + .6); }
+  },
+  questions() {
+    const g = GUIDE.maia, said = (k, lines) => [k, () => { c3.sit(k === "nqHow" ? "napo" : "maia"); UI.say(lines, () => { c3.told.push(k); c3.sit("napo"); c3.questions(); }); }], left = [said("nqWho", [["napo", "nw1"], ["napo", "nw2"], ["napo", "nw3"]]), said("nqWhy", [["napo", "ny1"], ["alice", "ms4"]]), said("nqHow", [["napo", "naHow1"], ["napo", "naHow2"], ["salvanel", "ms5"]])].filter(o => !c3.told.includes(o[0]));
+    if (left.length) return UI.ask("napo", "np2", left); found(); set({ asked: true, maiaSeen: true, guide: G.guide.includes("maia") ? G.guide : [...G.guide, "maia"] }); UI.say([["napo", "np3"]], () => { scene.full = null; });
+  },
   // MAIA has been still for years. Only the eyes of the Salvanèl see the little light that is left.
   asleep() {
-    if (!G.maiaSeen) { const g = GUIDE.maia; return UI.say(g.it.map((v, i) => ["guide", [v, g.en[i]]]), () => { found(); G.guide = G.guide.includes("maia") ? G.guide : [...G.guide, "maia"]; UI.say([["jamie", "ms1"], ["alice", "ms2"], ["jamie", "ms3"], ["alice", "ms4"], ["salvanel", "ms5"]], () => set({ maiaSeen: true })); }); }
+    if (!G.maiaSeen) return UI.say(G.asked ? [["jamie", "naAsk"]] : [["jamie", "ms1"], ["alice", "naAsk"]], () => set({ asked: true })); // first somebody has to tell them about her
     if (!scene.eyes) return UI.say([["alice", "ms6"], ["salvanel", "ms5"]]);
-    UI.say([["jamie", "mw1"], ["salvanel", "mw2"]], () => { look(false); Boot.start(() => { set({ woke: true }); UI.say([["jamie", "mw3"], ["alice", "mw4"], ["salvanel", "mw5"]], c3.talk); }); });
+    UI.say([["jamie", "mw1"], ["salvanel", "mw2"]], () => { look(false); Boot.start(() => { set({ woke: true }); UI.say([["jamie", "mw3"], ["alice", "mw4"], ["napo", "np7"], ["salvanel", "mw5"]], c3.talk); }); });
   },
   talk() {
     if (G.ch2 !== "povo") return UI.say([["jamie", "mz"]]); if (!G.woke) return c3.asleep(); const ask = then => UI.say([["maia", then], ["salvanel", "mm3"], ["maia", "mm4"], ["alice", "mm5"], ["maia", "mm6"], ["jamie", "mm7"], ["maia", "mm8"]], () => Decode.start(() => UI.say([["jamie", "mq1"], ["maia", "mq2"], ["alice", "mq3"], ["maia", "mq4"], ["maia", "mq5"]], () => Decode.verse(() => UI.say([["alice", "mq6"]], () => { scene.closeup = null; c3.where(); })))));
@@ -128,14 +150,14 @@ const Boot = {
 
 // MAIA on her wheels: still for years; once awake she goes up and down the corridor, stops, listens.
 const maia = { id: "maia", sprite: "c06", size: 1, pulse: 2, x: 520, y: 446, step: 0, dir: "front", face: false, reach: 74, get stand() { return [this.x - 66, this.y + 30]; }, wait: 2, to: 520, use: () => c3.talk(),
-  tick(dt) { if (UI.busy() || !G.woke || G.ch2 !== "povo") { this.moving = false; return; } const d = this.to - this.x, near = Math.hypot(scene.player.x - this.x, scene.player.y - this.y) < 100; if (Math.abs(d) < 3 || near) { this.moving = false; if ((this.wait -= dt) < 0 && !near) { this.wait = 2 + Math.random() * 3; this.to = 380 + Math.random() * 250; } } else { this.moving = true; this.x += Math.sign(d) * 26 * dt; } barkNear(this, "bMaia", 240); },
+  tick(dt) { if (UI.busy() || !G.woke || G.ch2 !== "povo") { this.moving = false; return; } const d = this.to - this.x, near = Math.hypot(scene.player.x - this.x, scene.player.y - this.y) < 100; if (Math.abs(d) < 3 || near) { this.moving = false; if ((this.wait -= dt) < 0 && !near) { this.wait = 2 + Math.random() * 3; this.to = 380 + Math.random() * 170; } } else { this.moving = true; this.x += Math.sign(d) * 26 * dt; } barkNear(this, "bMaia", 240); },
   paint(x, o, h) { const T = scene.time, talk = UI.queue.length && UI.queue[0][0] === "maia", lit = G.woke && G.ch2 === "povo" && (talk ? Math.sin(T * 12) > -.2 : (T % 3) < .5); drawMaia(x, o.x, o.y + (o.moving ? Math.sin(T * 22) * .6 : 0), h * .86, o.moving ? (this.to < o.x ? 2 : 3) : 0, lit, o.moving ? Math.sin(T * 5) * .01 : 0); }
 };
 // Four rows (front, back, left, right), two columns (still, lights on). Feet at x, y.
 function drawMaia(x, a, b, h, row, lit, lean = 0) { const i = scene.img(S2 + "maia.webp"); if (!i.complete || !i.naturalWidth) return; x.fillStyle = "rgba(10,5,30,.45)"; x.beginPath(); x.ellipse(a, b - 2, h * .42, h * .06, 0, 0, 7); x.fill(); x.save(); x.translate(a, b); x.rotate(lean); x.imageSmoothingEnabled = true; x.drawImage(i, lit ? 240 : 0, row * 240, 240, 240, -h / 2, -h, h, h); x.restore(); if (lit) scene.glow(a, b - h * .84, h * .3, .3, "255,215,120"); }
 PLACES.fbk = {
-  plate: P + "fbk-corridor.webp", zoom: 1.02, light: "rgba(40,34,90,.06)", start: { x: 250, y: 486, dir: "right" }, also: [...LAB_ART, ...["face-alice", "face-guide", "alice-talk", "jamie-talk"].map(n => S2 + n + ".webp"), ...[1, 2, 3].flatMap(f => ["jamie", "alice", "salvanel"].map(n => S2 + n + "-back-" + f + ".webp"))], tick: () => Sound.stream(0), secret(x, s) { if (G.woke) return; const k = .5 + Math.sin(s.time * 2) * .3; s.glow(maia.x, maia.y - 74, 30, k, "255,214,110"); s.glow(maia.x, maia.y - 74, 9, 1, "255,240,190"); },
+  plate: P + "fbk-corridor.webp", zoom: 1.02, light: "rgba(40,34,90,.06)", start: { x: 250, y: 486, dir: "right" }, also: [...LAB_ART, ...c3.PASSERS.map(p => "assets/sprites/people/" + p[0] + ".webp"), ...["face-alice", "face-guide", "alice-talk", "jamie-talk"].map(n => S2 + n + ".webp"), ...[1, 2, 3].flatMap(f => ["jamie", "alice", "salvanel"].map(n => S2 + n + "-back-" + f + ".webp"))], tick: () => Sound.stream(0), secret(x, s) { if (G.woke) return; const k = .5 + Math.sin(s.time * 2) * .3; s.glow(maia.x, maia.y - 74, 30, k, "255,214,110"); s.glow(maia.x, maia.y - 74, 9, 1, "255,240,190"); },
   scale: y => 138 + (y - 430) * .62, sides: [124, 826], strip: edge([[124, 438], [292, 436], [388, 376], [448, 340], [512, 340], [612, 378], [676, 436], [826, 438]]), solids: [], layers: [],
-  actors: [maia, { ...stroll("alice", 1, 30, [[190, 456], [260, 446], [160, 470], [190, 456]], "bAlice3", 1), id: "alice", face: true, reach: 44, get stand() { return [this.x + 72, this.y + 8]; }, use: () => UI.say([["alice", G.ch2 === "povo" ? "alF" : "alG"]]) }, stroll("c06", .98, 34, [[470, 350], [440, 384], [500, 372], [486, 348]], "bFbk", 2), stroll("c05", 1, 34, [[790, 500], [700, 462], [770, 452]], "bFbk", 0)]
+  actors: [maia, { id: "napo", sprite: "napo", size: 1.03, x: 654, y: 452, dir: "left", face: true, pulse: 2, reach: 70, get stand() { return [this.x - (scene.vh > scene.vw ? 52 : 72), this.y + 26]; }, use: () => c3.napo(), tick(dt) { if (UI.busy()) return; if (Math.hypot(scene.player.x - this.x, scene.player.y - this.y) > 130) { this.look = (this.look || 2) - dt; if (this.look < 0) { this.look = 2 + Math.random() * 3; this.dir = ["left", "left", "front"][Math.floor(Math.random() * 3)]; } } barkNear(this, "bNapo", 260); } }, { ...stroll("alice", 1, 30, [[190, 456], [260, 446], [160, 470], [190, 456]], "bAlice3", 1), id: "alice", face: true, reach: 44, get stand() { return [this.x + 72, this.y + 8]; }, use: () => UI.say([["alice", G.ch2 === "povo" ? "alF" : "alG"]]) }, ...crowd(["r04", [[470, 350], [440, 384], [500, 372], [486, 348]], 34], ["r22", [[492, 343], [506, 372], [548, 384], [500, 350]], 38], ["r27", [[474, 344], [430, 410], [330, 500]], 40], ["r21", [[806, 506], [788, 478], [808, 462]], 30], ["r16", [[336, 444], [337, 444]]]).map(a => Object.assign(a, { chat() { const say = pick(Math.random() < .35 ? "bFbk" : "research"); scene.barks = scene.barks.filter(b => b.a !== a); scene.bark(a, { toString: () => t(say) }); } }))]
 };
 MUSIC.fbk = "maia";

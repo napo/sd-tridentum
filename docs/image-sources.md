@@ -159,3 +159,9 @@ photographers, before a picture made from these photos is published.
 The hair of `people/c22.webp` and `people/c30.webp` was recoloured, because they looked like Jamie.
 
 `bus-side.webp` has an empty seat where a pair looked like Alice and Jamie; `bus-aboard.webp` is the same bus with the two of them.
+
+## Napo, MAIA and the researchers (29 December 2026)
+
+`people/r02.webp` to `r30.webp`, `people/napo.webp`, `face-napo.webp` and `plates/napo-maia.webp`: the author, with an image
+generator. Napo is the author himself. The walking steps of the researchers are derived by script from the poses; two
+people were recomposed from sheets that had been cut in two. The researchers are invented and depict nobody.

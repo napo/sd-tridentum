@@ -1,5 +1,5 @@
 // Chapter 2, scenes 1 and 2: the fish in the pools of the dry Fersina, Elia at the bus stop, the other half of the song on the way to Mesiano.
-const S2 = "assets/sprites/chapter-1/", RIVER_ART = [...["riverside-dry", "riverside-reeds", "mesiano-gate", "mesiano-hill", "bus-interior", "fersina-bridge-dry"].map(n => "assets/plates/" + n + ".webp"), ...["bowl", "fish-barbel", "bus-side", "bus-aboard", "bowl-top", "alice-talk", "jamie-talk", "salvanel-talk", "bike-alone", "sensor-placed", "face-alice", "face-elia", "face-salvanel", "face-guide", "jamie-front-1", "jamie-back-1", "jamie-back-2", "jamie-back-3"].map(n => S2 + n + ".webp"), "assets/sprites/people/c18.webp"];
+const S2 = "assets/sprites/chapter-1/", RIVER_ART = [...["r07", "r18", "r23", "r29"].map(n => "assets/sprites/people/" + n + ".webp"), ...["riverside-dry", "riverside-reeds", "mesiano-gate", "mesiano-hill", "bus-interior", "fersina-bridge-dry"].map(n => "assets/plates/" + n + ".webp"), ...["bowl", "fish-barbel", "bus-side", "bus-aboard", "bowl-top", "alice-talk", "jamie-talk", "salvanel-talk", "bike-alone", "sensor-placed", "face-alice", "face-elia", "face-salvanel", "face-guide", "jamie-front-1", "jamie-back-1", "jamie-back-2", "jamie-back-3"].map(n => S2 + n + ".webp"), "assets/sprites/people/c18.webp"];
 
 // The song: two halves, one crossed the ocean and one stayed. Original melody, five notes.
 const Song = {
@@ -69,7 +69,7 @@ const c2 = {
   on: () => G.ch2 === "pools",
   goal: () => c7.on() ? c7.goal() : c6.on() ? c6.goal() : c5.STATES.includes(G.ch2) ? c5.goal() : c4.STATES.includes(G.ch2) ? c4.goal() : ["lab", "mem", "povo", "alto"].includes(G.ch2) ? c3.goal() : G.place !== "river" ? (G.ch2 && G.ch2 !== "gate" ? "oBack2" : "oGate") : G.ch2 === "pools" ? (G.carry ? "oDeep" : G.saved >= 5 ? "oTell2" : "oPools") : G.ch2 === "stop" ? "oElia2" : G.ch2 === "bus" ? "oBus" : "oGate",
   aim: () => G.carry ? "deep" : G.saved >= 5 ? "alice" : "pool" + POOLS.findIndex((_, i) => !G.pools.includes(i)),
-  aimAt: () => G.place === "river" && c2.on() ? c2.aim() : G.place === "fbk" && G.ch2 === "povo" ? "maia" : c7.on() ? c7.aim() : c6.on() ? c6.aim() : c5.STATES.includes(G.ch2) ? c5.aim() : c4.aim(),
+  aimAt: () => G.place === "river" && c2.on() ? c2.aim() : G.place === "fbk" && G.ch2 === "povo" ? (G.asked && !G.maiaSeen ? "napo" : "maia") : c7.on() ? c7.aim() : c6.on() ? c6.aim() : c5.STATES.includes(G.ch2) ? c5.aim() : c4.aim(),
   begin() { panel(null); scene.full = null; Object.assign(G, { end: false, ch2: "pools", pools: [], carry: 0, saved: 0, dry: false, travel: false }); go("river", "wRiver"); },
   tick(dt, s) {
     Sound.stream(0); if (s.moving || UI.busy() || open || s.full) return; if ((c2.wait = (c2.wait === undefined ? .8 : c2.wait) - dt) > 0) return; c2.wait = .8;
@@ -121,6 +121,7 @@ const c2 = {
   },
   arrive(x, at, w) {
     const T = scene.time, q = T - c2.at, k = w / 1180, busX = q < 2.2 ? 1500 - (1 - (1 - q / 2.2) ** 3) * 900 : q < 3.2 ? 600 : 600 - (q - 3.2) ** 2 * 260, go = Math.max(0, Math.min(1, (q - 3) / 6)), f = go > 0 && go < 1 ? 1 + Math.floor(T * 7) % 3 : 1, put = (n, u, v, h) => { const i = scene.img(S2 + n + ".webp"); if (!i.complete || !i.naturalWidth) return; const [a, b] = at(u / 1180, v / 540), hh = h * k, ww = hh * i.naturalWidth / i.naturalHeight; x.fillStyle = "rgba(10,5,30,.4)"; x.beginPath(); x.ellipse(a, b, ww * .38, hh * .05, 0, 0, 7); x.fill(); x.drawImage(i, a - ww / 2, b - hh, ww, hh); };
+    c3.passers(x, at, [["r18", 1240, 60, 366, 88, 19, 0], ["r07", -60, 1000, 354, 84, 21, .05], ["r29", 806, 806, 362, 86, 0, 0], ["r23", 858, 858, 364, 86, 0, 0]], 1180, 540, k, c2.at);
     if (q > 2.6) { put("alice-back-" + f, 600 - 22 * go, 440 - 96 * go, 128 - 50 * go); put("jamie-back-" + f, 670 - 62 * go, 450 - 98 * go, 122 - 48 * go); put("salvanel-back-" + f, 730 - 92 * go, 462 - 104 * go, 76 - 30 * go); }
     if (q < 7) { const i = scene.img(S2 + (q > 2.6 ? "bus-side" : "bus-aboard") + ".webp"); /* their seats are empty once they are off */ if (i.complete && i.naturalWidth) { const [a, b] = at(busX / 1180, 500 / 540), hh = 190 * k, ww = hh * i.naturalWidth / i.naturalHeight; x.save(); x.translate(a, b); x.scale(-1, 1); x.fillStyle = "rgba(10,5,30,.4)"; x.fillRect(-ww * .47, -32 * k, ww * .94, 16 * k); x.drawImage(i, -ww / 2, -hh, ww, hh); x.restore(); } }
   }
