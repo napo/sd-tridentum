@@ -38,9 +38,14 @@ dialogue in code.
   respect the pact and punish those who break it.
 - **The Bregostane** — infiltrators who disguise themselves as Anguane so
   that humans and Anguane fight each other.
-- **Human villains** — a corrupt politician and a ruthless entrepreneur in
-  cahoots, each using the other. The player divides them until they expose
-  each other.
+- **The Magnate** — invented, elegant and friendly. He comes from
+  elsewhere, and nobody says from where. He owns a hundred companies, one
+  inside the other, and pays every promise with a new one. With him works
+  the manager of the bottling plant, who believes in the project until she
+  finds out that she is not paid either.
+- **No politicians.** Nobody in Trento is corrupt: many saw something and
+  thought that somebody else would check. The Magnate must not resemble a
+  real person, nor hint at any court case.
 
 Only Jamie has a fully English name. Other characters have Italian first
 names that also sound English and slightly English-mangled Trentino

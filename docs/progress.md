@@ -3,8 +3,8 @@
 ## Done so far
 
 - Story, cast and storyboard: Jamie Spring Montibeller from Nova Trento,
-  Alice Thomasi, the Salvanèl, Anguane/Vivane, Bregostane, and a double
-  conspiracy of a corrupt politician and a bad entrepreneur. Message:
+  Alice Thomasi, the Salvanèl, Anguane/Vivane, Bregostane, and a Magnate
+  who sells the water before he has it. Message:
   breaking a pact hurts, everyone must do their part. Currency: fiorini
   delle Vigiliane.
 - Playable Piazza Duomo vertical slice from real photos, with clean zoom

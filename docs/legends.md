@@ -94,11 +94,17 @@ Sources: Visit Trentino, as above (Read),
 Palazzo Fugger Galasso: the banker Georg Fugger is said to have sold his soul
 to the devil to have it built in one night, to marry Elena Madruzzo.
 
+The hidden clause: once the palace was finished the devil also had to pick up
+every grain scattered in the rooms (rice in some versions, wheat in others). He
+found them all but one, hidden under a crucifix, and lost the soul.
+
 In the game: Jamie passes by it on the way to Piazza Duomo (chapter 1). The
-model for Engelmar, who builds fast on a bad pact.
+model for the Magnate of chapter 3, who builds fast on a bad pact.
 
 Sources: [italia.it](https://www.italia.it/it/trentino/trento/palazzo-fugger-galassio) (Read),
-[Ambrosi, 1881, Wikisource](https://it.wikisource.org/wiki/Pagina:Francesco_Ambrosi,_Trento_e_il_suo_circondario_descritti_al_viaggiatore,_1881.djvu/71) (Read).
+[Ambrosi, 1881, Wikisource](https://it.wikisource.org/wiki/Pagina:Francesco_Ambrosi,_Trento_e_il_suo_circondario_descritti_al_viaggiatore,_1881.djvu/71) (Read),
+[hiSTORIC Trento](https://www.historictrento.it/storie/rinascimento/palazzo-del-diavolo/) (Excerpt, the grain under the crucifix),
+[La Voce del Trentino](https://lavocedeltrentino.it/arte-cultura/conoscere-la-citta-il-palazzo-del-diavolo-a-trento/) (Excerpt, the clause).
 
 ## 7. The Tonca and Torre Verde (Tradition)
 

@@ -160,5 +160,6 @@ On the way to FBK (scene 3) the three of them now walk up via dei Valoni.
 4. **The town answers.** All the sensors on the same note; the man in the dark suit on his
    bridge: "And thank you for the warning."
 5. **Two shadows** in the square [INV], a wide one that signs and a tall one that bottles:
-   "Pact Water". They are the villains of the design; no party, no real person. End of
-   chapter 2.
+   "Pact Water". The one that signs is the Magnate, the one that bottles is the manager
+   of his plant (see [chapter 3](chapter-3-outline.md)); no politician, no real person.
+   End of chapter 2.

@@ -14,9 +14,9 @@ waters. With them travels the Salvanèl, a red woodland sprite whom only
 those who honour the old pact can see as he is; everyone else sees a little
 red dog.
 
-Wet footprints on dry porphyry, false Anguane, hidden Bregostane, a corrupt
-politician and a ruthless entrepreneur using each other, and a city that
-still remembers the river it was separated from. The message of the game is
+Wet footprints on dry porphyry, false Anguane, hidden Bregostane, a Magnate
+who sells the water before he has it, and a city that still remembers the
+river it was separated from. The message of the game is
 simple: breaking a pact hurts, and things only improve when everyone does
 their part.
 
