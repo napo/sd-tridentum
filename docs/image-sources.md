@@ -94,7 +94,9 @@ aerial image, or a drawing of our own.
 - [ ] `plates/walk/ritorno-01` to `ritorno-11`: the `fiera-duomo` views at dusk, same sources to verify
 - [ ] `plates/riverside-dry`, `riverside-reeds`: from `ride/riverside`; `fersina-bridge-dry`: from `ride/fersina-1`, same sources to verify
 - [ ] `plates/mesiano-gate`, `mesiano-hill`, sprite `bus-side`: from the Mesiano bus prototype, sources to verify
-- [x] `plates/fbk-outside`: from "FBK Povo.jpg" by Olafonebartolino, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:FBK_Povo.jpg), modified. This file is **CC BY-SA 4.0**, not CC BY 4.0
+- [ ] `plates/fbk-outside` (night version of 29 December 2026): the author, with an image generator, from a photograph of FBK
+  at dusk given by the author. **Provisional**: photographer and licence are still to be confirmed. The skyline was corrected
+  by script. The version before it came from "FBK Povo.jpg" by Olafonebartolino, Wikimedia Commons, CC BY-SA 4.0
 - [x] `plates/fbk-corridor`: from two photos given by Maurizio Napolitano
 - [x] `sprites/chapter-1/maia`, `face-maia`: from a photo of the FBK Archive ([Google Arts & Culture](https://artsandculture.google.com/asset/maia-advanced-model-of-artificial-intelligence/2AGmfJkgsBvOZQ)); use in the game cleared by Maurizio Napolitano, FBK
 - [x] `plates/bus-interior`, `plates/alice-soldering`, `sprites/chapter-1/alice-talk`, `jamie-talk`, `bowl-top`: generated from the sprites of the game
@@ -157,7 +159,8 @@ photographers, before a picture made from these photos is published.
 the railway and the stream of [OpenStreetMap](https://www.openstreetmap.org/copyright), © OpenStreetMap contributors,
 ODbL. It was then corrected by script with pieces of the same picture: via dei Valoni, the road to the bridge, the railway
 (below Villa Gherta, on the side of the stream, and behind the trattoria) and a small arch for Ponte Cornicchio. The cable railway from Ponte Cornicchio to Mesiano is only drawn: the
-story does not use it, and its place follows the "Ascensore di Mesiano" of OpenStreetMap. It is a drawing, not a map to walk with: distances, houses and the
+story does not use it, and its place follows the "Ascensore di Mesiano" of OpenStreetMap.
+It is under construction in 2026: the map shows it as it will be. It is a drawing, not a map to walk with: distances, houses and the
 size of the buildings are simplified. The walks are in `js/hill.js`.
 
 ## Chapter 1, redrawn on 29 December 2026
