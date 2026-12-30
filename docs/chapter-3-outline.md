@@ -18,7 +18,8 @@ promises for a living. He is beaten by somebody who, for once, reads to the end.
 
 ## Scenes
 
-1. **Free water** - Piazza Fiera. A white stand [INV] gives away elegant bottles of "Pact Water", right
+1. **Free water** - Piazza Fiera, in order again: the ring of benches and the fire were there only for the
+   Disfida of Ciusi and Gobj, and in this chapter they are gone. A white stand [INV] gives away elegant bottles of "Pact Water", right
    next to the Casa dell'acqua, the free water dispenser of the town, open since 24 April 2026 [H].
    A long queue on one side; on the other a little girl fills her own bottle. "But this one has a
    label." On the label there is the hand and the wave of the stone in chapter 2: he has stolen the
@@ -43,7 +44,7 @@ promises for a living. He is beaten by somebody who, for once, reads to the end.
    palace, and the trick: "The important thing is always written where nobody looks." The shop has two doors, and
    Jamie comes in by the one where the Adige used to run [H, to confirm with him]. We already met him
    in chapter 1, out for a walk in the last stretch of Via Belenzani. He is a
-   real person: he gave his consent to the author on 30 December 2026. His lines are still
+   real person: he gave his consent to the author on 30 December 2026, and so did the co-owner of the shop. His lines are still
    to be shown to him before they go into the story, as for the mayor.
 4. **The Devil's Palace** - Palazzo Fugger Galasso, lent for the evening [INV]. The legend of the
    banker, the palace built in one night and the hidden clause [L]. The way in: the gate, the entrance hall
