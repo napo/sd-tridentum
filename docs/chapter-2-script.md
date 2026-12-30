@@ -75,8 +75,9 @@ barbels in it. The notebook says that rescuing fish is a job for rangers and ang
 
 7. **A game of her time** [INV]. The riddle is solved; Jamie asks MAIA what they can do for her, and she wants to play: thirty-five
    years without a game. *Mini-game `Bugs`* (`js/bugs.js`, preview `?scena=bachi`): there is a *baco* in her program, and it is hungry.
-   On a green screen one feeds a silkworm with mulberry leaves; it grows, sleeps four times as the real ones do [H], and spins its
-   cocoon. No shooting, no enemies; it cannot be lost, can be skipped, and can be played again. Afterwards the Salvanèl tells of the
+   On a green screen one raises silkworms: five mulberry leaves and four sleeps each [H], then the cocoon. *Aim:* five cocoons. *Challenge:*
+   hunger never stops, every worm is faster, the cocoons stay in the way, errors of the program are hard to digest. Three spare eggs, then
+   the season is over. MAIA's record is 1988 points. No shooting. The story goes on whether one wins, loses or does not play. Afterwards the Salvanèl tells of the
    *cavaléri* of Trentino, and Alice of the silk mills turned by water [H]. Then she goes back to sleep.
 
 From Mesiano to Povo they walk: about two kilometres, uphill. Pictures of the way, with
