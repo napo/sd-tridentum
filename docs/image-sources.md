@@ -245,5 +245,6 @@ The story is on 26 and 27 June: no picture of Trento may have snow, bare trees o
 ## The books of the bookshop (30 December 2026)
 
 Titles, authors and publishers in `js/books.js` are real, read from photos of the shop window sent by the author; the photos are not
-published. The covers are drawn by code and are not those of the books. What the shop does: from the author. Its graphics are by
+published. The covers are drawn by code and are not those of the books. The tower on the
+book by Beatrice Barzaghi (`sprites/chapter-1/tower-book`) is cut from `torre-verde-evening`. What the shop does: from the author. Its graphics are by
 Alice Lotti: her agreement to the pixel-art versions in `bookshop-door` is still to be confirmed.

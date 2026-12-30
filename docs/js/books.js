@@ -16,7 +16,7 @@ Object.assign(TEXT, {
 });
 const Books = {
   LIST: {
-    luoghi: { title: "111 luoghi di Trento che devi proprio scoprire", by: "Beatrice Barzaghi", more: "Fotografie di Elisa Vettori", pub: "Emons", c: "#7fb98a", say: [["jamie", "bn1"], ["salvanel", "bn1b"]] },
+    luoghi: { title: "111 luoghi di Trento che devi proprio scoprire", by: "Beatrice Barzaghi", more: "Fotografie di Elisa Vettori", pub: "Emons", c: "#4a3a86", tower: true, say: [["jamie", "bn1"], ["salvanel", "bn1b"]] },
     acqua: { title: "Illuminati dall'acqua", by: "Malachy Tallack", pub: "Iperborea", c: "#5f8f98", say: [["jamie", "bn2"], ["salvanel", "bn2b"]] },
     montagna: { title: "Storia di una montagna", by: "Élisée Reclus", pub: "elèuthera", c: "#6f8a3c", say: [["jamie", "bn3"], ["salvanel", "bn3b"]] },
     odissea: { title: "Odissea", by: "Omero", c: "#2f7fa3", say: [["jamie", "bn4"], ["salvanel", "bn4b"]] },
@@ -31,12 +31,12 @@ const Books = {
   draw(x, vw, vh, b, T) {
     const tall = vh > vw, e = 1 - (1 - Math.min(1, T / .35)) ** 3, h = Math.min(vh * (tall ? .5 : .66), vw * 1.05), w = h * .68, cy = vh * (tall ? .56 : .58) + (1 - e) * 60; x.fillStyle = `rgba(18,10,40,${.82 * e})`; x.fillRect(0, 0, vw, vh); scene.glow(vw / 2, cy, h * .8, .28 * e, "255,214,150");
     x.save(); x.globalAlpha = e; x.translate(vw / 2, cy); x.rotate(-.035 + Math.sin(scene.time * 1.1) * .008); x.fillStyle = "rgba(0,0,0,.35)"; x.fillRect(-w / 2 + 8, -h / 2 + 10, w, h); x.fillStyle = "#efe6d2"; x.fillRect(-w / 2 + 4, -h / 2 + 4, w + 3, h); x.fillStyle = b.c; x.fillRect(-w / 2, -h / 2, w, h); x.fillStyle = "rgba(0,0,0,.22)"; x.fillRect(-w / 2, -h / 2, w * .045, h); x.fillStyle = "rgba(255,255,255,.12)"; x.fillRect(-w / 2 + w * .05, -h / 2, w * .02, h);
-    x.strokeStyle = "rgba(255,248,230,.55)"; x.lineWidth = 2; x.strokeRect(-w / 2 + w * .11, -h / 2 + h * .06, w * .82, h * .88); x.fillStyle = "#fff8e6"; x.textAlign = "center"; x.textBaseline = "middle"; const mid = w * .02, F = " Georgia, serif"; x.font = "600 " + h * .042 + "px" + F; x.fillText(b.by, mid, -h * .36, w * .74);
-    let size = h * .1, l; do { size -= 1; x.font = "700 " + size + "px" + F; l = Shelf.wrap(x, b.title, w * .72); } while (size > 9 && (l.length * size * 1.15 > h * .46 || l.some(s => x.measureText(s).width > w * .74))); l.forEach((s, i) => x.fillText(s, mid, -h * .02 + (i - (l.length - 1) / 2) * size * 1.15));
-    x.font = "italic " + h * .034 + "px" + F; if (b.more) x.fillText(b.more, mid, h * .3, w * .74); if (b.pub) x.fillText(b.pub, mid, h * .38, w * .74); x.restore();
+    if (b.tower) { x.fillStyle = "#c9657f"; x.fillRect(-w / 2 + w * .07, h * .22, w * .93, h * .28); x.fillStyle = "#2f7a4a"; x.fillRect(-w / 2 + w * .07, h * .4, w * .93, h * .1); } x.strokeStyle = "rgba(255,248,230,.55)"; x.lineWidth = 2; x.strokeRect(-w / 2 + w * .11, -h / 2 + h * .06, w * .82, h * .88); if (b.tower) { const i = scene.img(S2 + "tower-book.webp"); if (i.complete && i.naturalWidth) { const H = h * .56, W = H * i.naturalWidth / i.naturalHeight; x.imageSmoothingEnabled = true; x.drawImage(i, w * .2, h * .47 - H, W, H); } } x.fillStyle = "#fff8e6"; x.textAlign = "center"; x.textBaseline = "middle"; const mid = w * .02, F = " Georgia, serif"; x.font = "600 " + h * .042 + "px" + F; x.fillText(b.by, mid, -h * .36, w * .74);
+    const tw = b.tower ? w * .56 : w * .72, tx = b.tower ? -w * .1 : mid; let size = h * .1, l; do { size -= 1; x.font = "700 " + size + "px" + F; l = Shelf.wrap(x, b.title, tw); } while (size > 9 && (l.length * size * 1.15 > h * .46 || l.some(s => x.measureText(s).width > tw * 1.03))); l.forEach((s, i) => x.fillText(s, tx, -h * .02 + (i - (l.length - 1) / 2) * size * 1.15));
+    x.font = "italic " + h * .034 + "px" + F; if (b.more) x.fillText(b.more, tx, h * .3, tw); if (b.pub) x.fillText(b.pub, tx, h * .38, tw); x.restore();
   }
 };
-PLACES.bottega.actors.push(...[["luoghi", [788, 294, 842, 362]], ["acqua", [84, 290, 206, 330]], ["odissea", [706, 188, 776, 238]], ["montagna", [544, 206, 612, 250]], ["lupo", [786, 172, 872, 228]], ["ritorno", [734, 78, 786, 132]], ["mare", [872, 96, 930, 152]]].map(a => Books.spot(...a)));
+PLACES.bottega.also.push(S2 + "tower-book.webp"); PLACES.bottega.actors.push(...[["luoghi", [788, 294, 842, 362]], ["acqua", [84, 290, 206, 330]], ["odissea", [706, 188, 776, 238]], ["montagna", [544, 206, 612, 250]], ["lupo", [786, 172, 872, 228]], ["ritorno", [734, 78, 786, 132]], ["mare", [872, 96, 930, 152]]].map(a => Books.spot(...a)));
 PLACES.retro.actors.push(...[["pigrizia", [586, 446, 684, 510]], ["ascolto", [638, 392, 704, 440]]].map(a => Books.spot(...a)));
 for (const k of ["bottega", "retro"]) { const d = PLACES[k], over = d.over, tick = d.tick; // a small light on the books not yet taken in hand
   d.over = (x, s) => { over(x, s); s.actors.forEach((a, i) => { if (a.id.startsWith("book-") && !a.known()) s.glow(a.mark[0], a.mark[1], 24, .3 + Math.sin(s.time * 2.2 + i * 1.7) * .2, "255,226,150"); }); };
