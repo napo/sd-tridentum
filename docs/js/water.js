@@ -79,14 +79,14 @@ const c8 = {
   base: { zoom: 1.02, sides: [40, 926], solids: [{ x: 458, y: 474, rx: 22, ry: 7 }], scale: y => 128 + (y - 430) * .5 },
   row(x, s) { const i = s.img(S2 + "pact-bottle.webp"); if (!i.complete || !i.naturalWidth) return; for (let n = 0; n < 11; n++) { const a = 690 + n % 6 * 25 + (n > 5 ? 12 : 0), y = n > 5 ? 470 : 456, h = 44; x.fillStyle = "rgba(10,5,30,.4)"; x.beginPath(); x.ellipse(a, y, 9, 2.5, 0, 0, 7); x.fill(); x.drawImage(i, a - 6.7, y - h, 13.4, h); } }
 };
-PLACES.banchetto = { ...c8.base, plate: P + "fiera-day.webp", light: "rgba(0,0,0,0)", start: { x: 120, y: 508, dir: "right" }, also: [...c8.ART, P + "fiera-evening.webp", ...["r24", "c13", "c05", "c24", "c30"].map(n => "assets/sprites/people/" + n + ".webp")], strip: x => [line([0, 440], [660, 432], [690, 474], [960, 474])(x), 533],
+PLACES.banchetto = { ...c8.base, plate: P + "fiera-day.webp", light: "rgba(0,0,0,0)", start: { x: 120, y: 508, dir: "right" }, also: [...c8.ART, P + "fiera-evening.webp", ...["c16", "c13", "c05", "c24", "c30"].map(n => "assets/sprites/people/" + n + ".webp")], strip: x => [line([0, 440], [660, 432], [690, 474], [960, 474])(x), 533],
   layers: [c8.house("day"), c8.post("day"), { src: S2 + "water-stand.webp", y: 420, x: 684, top: 252, w: 264, h: 210.4 }, { src: S2 + "water-counter.webp", y: 462, x: 684, top: 357.6, w: 264, h: 104.8 }],
   actors: [{ id: "direttrice", sprite: "direttrice", size: 1.14, x: 846, y: 434, dir: "front", only: "front" },
     { id: "stand", x: 780, y: 462, box: [684, 252, 948, 462], mark: [816, 246], stand: [790, 488], reach: 46, use: () => c8.stand() },
     { id: "alice", sprite: "alice", size: 1, x: 300, y: 474, dir: "right", face: true, reach: 52, stand: [246, 484], use: () => c8.alice() },
     { id: "house", x: 566, y: 416, box: [500, 216, 666, 400], mark: [566, 208], stand: [520, 440], reach: 34, use: () => UI.say([["alice", "wsHouse"]]) },
     { ...crowd(["c30", [[498, 436], [499, 436]]])[0], id: "kid", reach: 34, stand: [540, 450], use: () => UI.say([["child", "wk1"], ["jamie", "wk2"], ["child", "wk3"]]), chat: null },
-    ...[["r24", 676, 480], ["c13", 638, 488], ["c05", 596, 494], ["c24", 554, 500]].map(([n, a, b], i) => stroll(n, PEOPLE[n].size, 20, [[a - 4, b], [a + 5, b + 1]], "bQueue", i))],
+    ...[["c16", 676, 480], ["c13", 638, 488], ["c05", 596, 494], ["c24", 554, 500]].map(([n, a, b], i) => stroll(n, PEOPLE[n].size, 20, [[a - 4, b], [a + 5, b + 1]], "bQueue", i))],
   tick() { if (!c8.seen && !UI.busy() && !G.inked) { c8.seen = true; UI.say([["jamie", "wq1"], ["salvanel", "wq2"]]); } } };
 PLACES.sera = { ...c8.base, plate: P + "fiera-evening.webp", light: "rgba(20,14,70,.08)", start: { x: 130, y: 512, dir: "right" }, also: c8.ART, strip: x => [line([0, 440], [660, 432], [680, 480], [860, 480], [880, 440], [960, 440])(x), 533], layers: [c8.house("evening"), c8.post("evening")], under: (x, s) => c8.row(x, s), over(x, s) { s.glow(590, 372, 70, .35 + Math.sin(s.time * 3) * .04, "255,190,110"); },
   actors: [{ id: "direttrice", sprite: "direttrice", size: 1, x: 626, y: 440, dir: "back", face: true, reach: 50, stand: [560, 462], use: () => c8.night() }, { id: "alice", sprite: "alice", size: 1, x: 196, y: 490, dir: "right" },
