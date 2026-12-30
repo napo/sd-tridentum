@@ -141,7 +141,7 @@ const c10 = {
     if (c10.ring && T - c10.ring < 14) for (let n = 0; n < 6; n++) { const w = n / 6 * 6.28 + T * .5, a = m.x + Math.cos(w) * H * .5, b = m.y - H * .62 + Math.sin(w) * H * .36, z = Math.sin(T * 46 + n) * .22; x.save(); x.translate(a, b); x.rotate(z); x.fillStyle = "#17132c"; x.fillRect(-5, -8, 10, 17); x.fillStyle = Math.floor(T * 5 + n) % 2 ? "#8dffb0" : "#5fd0ff"; x.fillRect(-3.6, -6, 7.2, 12); x.restore(); }
   },
 // The bottles of the others: a metal flask that hangs from the hand. HAND: how far from the middle and from the ground, for each sheet and direction, in parts of the height.
-  HAND: { direttrice: { front: [.13, .37], left: [.02, .34], right: [.005, .34] }, c18: { front: [.19, .34], left: [-.02, .33], right: [.04, .33] }, napo: { front: [.2, .34], left: [-.03, .34], right: [-.015, .33] }, libraio: { front: [.155, .34], left: [.02, .34], right: [-.03, .345] }, c30: { front: [.185, .35], left: [.02, .35], right: [0, .34] } },
+  HAND: { direttrice: { front: [.13, .37], left: [.02, .34], right: [.005, .34] }, c18: { front: [.19, .34], left: [-.02, .33], right: [.04, .33] }, napo: { front: [.2, .34], left: [-.03, .34], right: [-.015, .33] }, libraio: { left: [.065, .335], right: [-.065, .335] } /* from the front he holds his book */, c30: { front: [.185, .35], left: [.02, .35], right: [0, .34] } },
   flasks: color => (x, o, i, w, h) => {
     const p = G.bottle && c10.HAND[o.sprite], q = p && p[o.dir]; if (!q) return; const u = h / 100, a = q[0] * h, b = -q[1] * h - u, f = (c, ...r) => { x.fillStyle = c; x.fillRect(...r); }; x.save(); x.translate(a, b); x.scale(u, u);
 const r = (c, a, b, w, h, e) => { x.fillStyle = c; x.beginPath(); x.roundRect(a, b, w, h, e); x.fill(); };

@@ -291,3 +291,6 @@ same origin and same conditions as those plates. The suitcase of the Magnate is 
 
 `months.webp`, `months-box-wide.webp`, `months-box-tall.webp`: the author, with an image generator, from a prompt that asked for original pictures and not for the frescoes of Torre Aquila.
 `plates/napo-maia.webp` was replaced on the same day by the author's version 6. The bottles in the hands of the people are drawn in `js/finale.js`.
+
+`people/libraio`, `chapter-1/face-libraio` and `chapter-1/libraio-work` were replaced on 30 December 2026 by the author's version 4 of the poses at work
+(`prototypes/bookseller-v4.py`): the walking sheet and the face are composed from those same poses.
