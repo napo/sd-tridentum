@@ -133,7 +133,10 @@ const c3 = {
   },
   // MAIA has been still for years. Only the eyes of the Salvanèl see the little light that is left.
   asleep() {
-    if (!G.maiaSeen) return UI.say(G.asked ? [["jamie", "naAsk"]] : [["jamie", "ms1"], ["alice", "naAsk"]], () => set({ asked: true })); // first somebody has to tell them about her
+    if (!G.maiaSeen) return UI.say(G.asked ? [["jamie", "naAsk"]] : [["jamie", "ms1"], ["alice", "naAsk"]], () => { // first somebody has to tell them about her
+      // On an upright phone Napo is just out of the picture, behind MAIA: a few steps bring him in. The next time Jamie goes straight to him.
+      const n = scene.actors.find(a => a.id === "napo"); if (n && G.asked) scene.target = { actor: n }; else if (n && n.x > scene.cam + scene.vw - 30) scene.target = { x: 570, y: 502 }; set({ asked: true });
+    });
     if (!scene.eyes) return UI.say([["alice", "ms6"], ["salvanel", "ms5"]]);
     UI.say([["jamie", "mw1"], ["salvanel", "mw2"]], () => { look(false); Boot.start(() => { set({ woke: true }); UI.say([["jamie", "mw3"], ["alice", "mw4"], ["napo", "np7"], ["salvanel", "mw5"]], c3.talk); }); });
   },
