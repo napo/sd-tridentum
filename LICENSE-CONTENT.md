@@ -29,6 +29,12 @@ come from OpenStreetMap: © OpenStreetMap contributors, available under the
 `docs/assets/sprites/chapter-1/flood-1966.webp` comes from the Fondazione Museo storico del Trentino and is
 **not** covered by the CC-BY-4.0 licence. To reuse it, ask the Fondazione.
 
+## Exception: the graphics of the bookshop
+
+The graphics of the bookshop «due punti» (the sign, the decorated cargo bike, the mural) shown in
+`docs/assets/plates/bookshop-door.webp` and `bookshop-river-door.webp` are by Alice Lotti, who agreed to
+their appearing in the game. The CC-BY-4.0 licence does **not** cover her designs. To reuse them, ask her.
+
 ## Exception: provisional backgrounds
 
 Some backgrounds were redrawn from Google Street View or Google Maps, or have

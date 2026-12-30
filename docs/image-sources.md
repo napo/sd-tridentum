@@ -222,8 +222,8 @@ CC-BY-4.0 licence of the game: see [LICENSE-CONTENT.md](../LICENSE-CONTENT.md). 
 ## The bookseller
 
 - `people/libraio`, `chapter-1/face-libraio`: the author, with an image generator (30 December 2026), then cut out by
-  script and given the proportions of the other characters (`prototypes/bookseller-sprite.py`). The character depicts a real bookseller of Trento, who gave his consent to the author. His lines are still to be approved
-  by him. The CC-BY-4.0 licence covers the drawing, not the likeness of the person: do not use it to make him say or
+  script and given the proportions of the other characters (`prototypes/bookseller-sprite.py`). The character depicts a real bookseller of Trento, who gave his consent to the author. He confirmed his lines to the author (30 December 2026).
+  The CC-BY-4.0 licence covers the drawing, not the likeness of the person: do not use it to make him say or
   endorse anything else
 
 ## Chapter 3, scenes 1 and 2 (30 December 2026)
@@ -247,4 +247,5 @@ The story is on 26 and 27 June: no picture of Trento may have snow, bare trees o
 Titles, authors and publishers in `js/books.js` are real, read from photos of the shop window sent by the author; the photos are not
 published. The covers are drawn by code and are not those of the books. The tower on the
 book by Beatrice Barzaghi (`sprites/chapter-1/tower-book`) is cut from `torre-verde-evening`. What the shop does: from the author. Its graphics are by
-Alice Lotti: her agreement to the pixel-art versions in `bookshop-door` is still to be confirmed.
+Alice Lotti, who agreed to the pixel-art versions in `bookshop-door` (sign and cargo bike) and `bookshop-river-door` (mural), as stated
+by the author on 30 December 2026. Her designs stay hers: see `LICENSE-CONTENT.md`.

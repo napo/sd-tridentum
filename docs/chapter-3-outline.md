@@ -44,8 +44,7 @@ promises for a living. He is beaten by somebody who, for once, reads to the end.
    palace, and the trick: "The important thing is always written where nobody looks." Nine more real books can be taken in hand in the two rooms (`js/books.js`): only Jamie and the Salvanel comment. The shop has two doors, and
    Jamie comes in by the one where the Adige used to run [H, to confirm with him]. We already met him
    in chapter 1, out for a walk in the last stretch of Via Belenzani. He is a
-   real person: he gave his consent to the author on 30 December 2026, and so did the co-owner of the shop. His lines are still
-   to be shown to him before they go into the story, as for the mayor.
+   real person: he gave his consent to the author on 30 December 2026, and so did the co-owner of the shop. He confirmed his lines on the same day.
 4. **The Devil's Palace** - Palazzo Fugger Galasso, lent for the evening [INV]. The legend of the banker, the palace built in
    one night and the hidden clause [L]. The gate, the entrance hall and the chapel are real [H]; the palace is private, only
    the courtyard can be visited, and the notebook says so. The reception is in the entrance hall, with the wall of
