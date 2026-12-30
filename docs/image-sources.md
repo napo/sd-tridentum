@@ -201,3 +201,11 @@ or endorse anything else.
 Museo storico del Trentino, as stated by the author of the game; seen in
 [FBK Magazine](https://magazine.fbk.eu/it/news/novembre-1966-lalluvione-in-trentino/). Cropped. It is **not** covered by the
 CC-BY-4.0 licence of the game: see [LICENSE-CONTENT.md](../LICENSE-CONTENT.md). Name of the photographer: to be added.
+
+## Chapter 3, previews (30 December 2026)
+
+- `plates/palace-gate`: the evening version of `arrival-palazzo-galasso`, by script; `plates/palace-atrium`: cropped from
+  `palazzo-fugger-galasso-atrio` and turned to evening by script. Same origin as those two
+- `plates/palace-hall`: drawn entirely by script (`prototypes/palace-hall.py`). It is an invented room: it does not show the
+  real inside of the palace
+- `chapter-1/face-libraio`: cropped by script from `people/r16`, a stand-in. It is not a portrait of the bookseller

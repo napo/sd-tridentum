@@ -38,10 +38,12 @@ promises for a living. He is beaten by somebody who, for once, reads to the end.
    label of the fire extinguisher. He is the only one who has read the notice and told nobody: "Nobody
    asked me." *Mini-game: find the right book with three clues*; the books are the real collections of
    legends in [legends.md](legends.md), title and author only, no covers. He tells the legend of the
-   palace, and the trick: "The important thing is always written where nobody looks." If he is to be a
-   real person: his consent and his lines first, as for the mayor.
+   palace, and the trick: "The important thing is always written where nobody looks." He is a
+   real person: he gave his consent to the author on 30 December 2026. His lines and his picture are still
+   to be shown to him before they go into the story, as for the mayor.
 4. **The Devil's Palace** - Palazzo Fugger Galasso, lent for the evening [INV]. The legend of the
-   banker, the palace built in one night and the hidden clause [L]. On the wall, photos of handshakes:
+   banker, the palace built in one night and the hidden clause [L]. The way in: the gate, the entrance hall
+   (from a photo), then a hall that is **our invention** [INV]; the guide must say so. On the wall, photos of handshakes:
    "We are all friends here."
 5. **The hundred boxes** - *Mini-game: Chinese boxes; follow the signature "E.C." from one company to
    the next.* Each box pays the one before. The last one is empty.
@@ -63,11 +65,14 @@ promises for a living. He is beaten by somebody who, for once, reads to the end.
 Piazza Dante, Piazza Duomo, the Eagle Fountain, Palazzo Fugger Galasso from outside and its entrance
 hall; `engelmar-sprites.webp` (silver hair, dark suit, "E.C." on the jacket) for the Magnate.
 
+Previews, outside the story and not final: `?scena=libreria` (the bookseller in Via San Vigilio, with a stand-in sprite)
+and `?scena=palazzo` (gate, entrance hall, invented hall), in `js/chapter-3.js`.
+
 ## What is needed
 
 - Pictures: the bookseller and his shop, the manager (sprite and face), the stand, the bottle with its label, the boxes, the hall of
   the reception, the wall of handshakes (invented faces only).
-- To check: whether the inside of Palazzo Fugger Galasso can be shown, and which rooms; the wording of
+- To check: the wording of
   the rules on concessions, with somebody who knows them.
 
 ## Sources
