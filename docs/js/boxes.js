@@ -61,7 +61,7 @@ const c9 = {
   shown(x, vw, vh) { const i = scene.img(S2 + "box-empty.webp"), w = Math.min(vw * .62, vh * .5), h = w * 499 / 480, y = vh * (vw > vh ? .56 : .6); x.fillStyle = "rgba(14,10,38,.88)"; x.fillRect(0, 0, vw, vh); scene.glow(vw / 2, y, w * .8, .3, "255,214,140"); if (i.complete && i.naturalWidth) x.drawImage(i, vw / 2 - w / 2, y - h / 2, w, h); },
   manager() {
     if (G.refused) return UI.say([["direttrice", "pz25"]]); if (!G.clause) return UI.say([["direttrice", "pz15"]]);
-    UI.say([["jamie", "pz16"]], () => { scene.closeup = c9.shown; UI.say([["direttrice", "pz17"], ["jamie", "pz18"]], () => { scene.closeup = null; UI.say([["direttrice", "pz19"], ["direttrice", "pz20"], ["magnate", "pz21"], ["direttrice", "pz22"], ["magnate", "pz23"], ["salvanel", "pz24"]], () => { found(); set({ refused: true }); }); }); });
+    UI.say([["jamie", "pz16"]], () => { scene.closeup = c9.shown; c11.alarm(); UI.say([["direttrice", "pz17"], ["jamie", "pz18"]], () => { scene.closeup = null; UI.say([["direttrice", "pz19"], ["direttrice", "pz20"], ["magnate", "pz21"], ["direttrice", "pz22"], ["magnate", "pz23"], ["salvanel", "pz24"]], () => { found(); set({ refused: true }); c11.off(); }); }); });
   },
   goal() { return { libreria: "otTower", manzoni: G.book ? "otPal" : "otDoor", bottega: G.book ? "otPal" : "otBook", retro: G.book ? "otPal" : "otBook", palazzo: G.refused ? "otEagle" : "otIn", atrio: 1, sala: 1 }[G.place]; },
   step: () => !G.boss ? ["otBoss", "magnate"] : !G.boxes ? ["otBox", "boxes"] : !G.plaque ? ["otLook", "hall"] : !G.clause ? ["otClause", "paper"] : !G.refused ? ["otShow", "direttrice"] : ["otEagle", "out"]

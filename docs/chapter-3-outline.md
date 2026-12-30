@@ -80,6 +80,10 @@ stall keeper, the hermit of Ponte Alto, Napo) plus the bookseller's eleven pages
 false answer the eagle wakes a little more. No outcome is promised for the remarks: "now somebody has to read them". Suitcase, bottles, letter and the eleven little pictures are
 drawn by code; the pictures are our own and copy nothing from the frescoes. The month pictures and the suitcase can be replaced by a kit.
 
+**On foot** (`js/procession.js`, preview `?scena=corteo`): from the Devil's Palace everybody goes to the Eagle Fountain by the real road of chapter 1 - Corte dei conti, then Via
+Belenzani, where the bookseller joins without a word - and after the oath runs to Piazza Fiera by Via Garibaldi, Via San Vigilio and Via Mazzini. The theme `march` starts when the
+manager sees the empty box and grows street after street (`Sound.heat`); it stops when the eagle cracks. Then come the phones, and `joy`: grandma's song in a major key.
+
 ## What is needed
 
 - Pictures: the bookseller and his shop, the manager (sprite and face), the stand, the bottle with its label, the boxes, the hall of

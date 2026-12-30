@@ -19,13 +19,17 @@ const THEMES = {
   pact: { bpm: 68, beats: 8, lead: "box", gain: 1, comp: "lull", pad: true, chords: "C G Am F Dm C F G F C Dm G F Em F C", tune: "E5:2 G5:2 A5:4|G5:4 D5:4|r:2 C5:2 E5:4|A4:4 C5:4|D5:2 E5:2 A5:4|E5:4 C5:4|A5:2 G5:2 E5:4|D5:6 r:2|C5:4 A4:4|E5:6 r:2|F5:4 E5:4|D5:6 r:2|A5:6 r:2|G5:6 r:2|C5:4 D5:4|C5:6 r:2" },
   // The gorge at night: almost nothing, and far away
   gorge: { bpm: 60, beats: 8, lead: "flute", gain: .95, comp: "drops", pad: true, chords: "Dm Dm C Dm Bb F Gm A Dm C Bb F Gm Dm A A", tune: "r:8|A4:3 C5:1 D5:4|C5:4 G4:4|r:8|D5:2 F5:2 F5:4|C5:6 r:2|Bb4:3 A4:1 G4:4|A4:6 r:2|r:2 D5:2 F5:4|E5:4 C5:4|D5:6 r:2|A4:2 C5:2 F5:4|D5:4 Bb4:4|A4:6 r:2|E5:4 C#5:4|r:8" },
+  // The walk to the Eagle Fountain: a heart that beats, then a march that grows. Sound.heat, from 0 to 5, adds the instruments one after the other and makes it faster.
+  march: { get bpm() { return 80 + Sound.heat * 9; }, beats: 8, lead: "whistle", gain: 1, comp: "march", pad: true, from: 3, chords: "Am Am Dm E Am F Dm E F F Dm Am Bb Dm E E", tune: "E5:2 G5:2 A5:4|G5:2 E5:2 D5:4|F5:2 A5:2 D6:4|B5:4 G#5:4|A5:2 C6:2 E6:4|C6:2 A5:2 F5:4|A5:2 F5:2 D5:4|E5:6 r:2|C6:3 A5:1 F5:4|A5:3 F5:1 C5:4|D5:2 F5:2 A5:4|E5:8|Bb5:3 F5:1 D5:4|F5:2 A5:2 D6:4|E6:4 D6:4|B5:4 G#5:4" },
+  // After the truth: grandma's song again, but in a major key and dancing. The accordion opens like a window.
+  joy: { bpm: 138, beats: 6, lead: "accordion", gain: 1, comp: "tarantella", chords: "C G Am F C G F G F C Dm Am F G C C", tune: "E5:1 G5:1 A5:1 G5:2 D5:1|D5:1 G5:1 B5:1 G5:3|A5:1 G5:1 E5:1 C5:3|A5:2 F5:1 A5:3|E5:1 G5:1 C6:1 G5:3|B5:1 A5:1 G5:1 D5:3|D5:1 E5:1 A5:1 E5:2 C5:1|D5:3 G5:3|A5:1 C6:1 A5:1 F5:3|G5:1 E5:1 G5:1 C6:3|D5:1 F5:1 A5:1 D6:3|C6:2 A5:1 E5:3|F5:1 A5:1 C6:1 A5:3|B5:1 G5:1 B5:1 D6:3|C6:2 G5:1 E5:3|C5:5 r:1" },
   // MAIA: a polite machine of 1988
   maia: { bpm: 96, beats: 8, lead: "chip", gain: .9, comp: "machine", pad: true, chords: "C D Bm Em C D G D", tune: "E5:1 r:1 G5:1 A5:1 G5:2 r:2|D5:1 r:1 F#5:2 A5:1 r:3|D5:1 F#5:1 B5:1 r:5|G5:2 E5:1 B4:1 r:4|G5:1 r:1 E5:1 D5:1 C5:2 r:2|D5:1 E5:1 A5:2 F#5:1 r:3|B5:2 A5:1 G5:1 D5:2 r:2|A4:3 r:5" }
 };
 for (const m of Object.values(THEMES)) { m.chords = m.chords.split(" "); m.tune = m.tune.split("|").map(b => b.trim().split(" ").map(s => { const [k, l] = s.split(":"); return [k === "r" ? 0 : note(k), +l]; })); }
 
 Object.assign(Sound, {
-  strings: {}, room: null, stage: [],
+  strings: {}, room: null, stage: [], heat: 0,
   // The room: a soft tail of two seconds, shared by all the instruments.
   bus() {
     const ac = this.ac; if (!this.room) { const n = Math.floor(ac.sampleRate * 2.1), b = ac.createBuffer(2, n, ac.sampleRate); for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); let y = 0; for (let i = 0; i < n; i++) { const t = i / n; y += (Math.random() * 2 - 1 - y) * (.55 - .42 * t); d[i] = y * (1 - t) ** 3.2 * (i < 900 ? i / 900 : 1); } } this.room = ac.createConvolver(); this.room.buffer = b; const g = ac.createGain(); g.gain.value = .5; this.room.connect(g).connect(this.out); }
@@ -44,7 +48,7 @@ Object.assign(Sound, {
   },
   // Form: two bars alone, the whole tune, the first half again, four bars of rest.
   play(m, n, at) {
-    const e = 30 / m.bpm, N = m.chords.length, half = N / 2, loop = 2 + N + half + 4, first = n < loop, p = n % loop, i = p < 2 ? p : p < 2 + N ? p - 2 : p < 2 + N + half ? p - 2 - N : (p - 2 - N - half) % N, sings = p >= 2 && p < 2 + N + half, again = p >= 2 + N && sings, t0 = this.ac.currentTime + at, c = CHORDS[m.chords[i]], next = CHORDS[m.chords[(i + 1) % N]], G = m.gain, late = () => Math.random() * .012;
+    const e = 30 / m.bpm, N = m.chords.length, half = N / 2, loop = 2 + N + half + 4, first = n < loop, p = n % loop, i = p < 2 ? p : p < 2 + N ? p - 2 : p < 2 + N + half ? p - 2 - N : (p - 2 - N - half) % N, sings = p >= 2 && p < 2 + N + half && (m.from === undefined || this.heat >= m.from), again = p >= 2 + N && sings, t0 = this.ac.currentTime + at, c = CHORDS[m.chords[i]], next = CHORDS[m.chords[(i + 1) % N]], G = m.gain, late = () => Math.random() * .012;
     const pl = (k, b, l, v, pan) => this.pluck(HZ(k), t0 + b * e + late(), l * e, v * G * (.9 + Math.random() * .2), pan), ba = (k, b, l, v = .2) => this.bass(HZ(k), t0 + b * e, l * e, v * G), dr = (kind, b, v) => this.hit(kind, t0 + b * e + late(), v * G);
     ({
       waltz: () => { ba(i % 2 ? c[0] + 7 : c[0], 0, 2); for (const b of [2, 4]) c.slice(1).forEach((k, q) => pl(k, b + q * .04, 1.6, .09, -.3)); if (!first || p > 9) { dr("brush", 2, .05); dr("brush", 4, .04); } },
@@ -53,6 +57,12 @@ Object.assign(Sound, {
       bossa: () => { ba(c[0], 0, 2.6); ba(c[0] + 7, 3, 1, .11); ba(c[0] + 7, 4, 2.6, .17); ba(next[0], 7, 1, .11); for (const b of p % 2 ? [1, 3, 6] : [0, 2, 5]) c.slice(1).forEach((k, q) => pl(k, b + q * .03, 1.3, .085, -.3)); for (let b = 0; b < 8; b++) dr("shaker", b, b % 4 ? .018 : .032); if (p > 1) for (const b of p % 2 ? [2, 5] : [0, 3, 6]) dr("rim", b, .05); },
       tarantella: () => { ba(c[0], 0, 1.6); ba(c[0] + 7, 3, 1.6, .16); for (const b of [1, 2, 4, 5]) c.slice(1).forEach((k, q) => pl(k, b + q * .03, .7, .06, -.3)); for (let b = 0; b < 6; b++) dr("jingle", b, b % 3 ? .02 : .05); dr("drum", 0, .22); dr("drum", 3, .15); if (p % 4 === 3) dr("drum", 5, .12); },
       lull: () => { ba(c[0], 0, 6, .1); [1, 3, 2, 3].forEach((q, b) => this.box(HZ(c[q] + 12), t0 + (b * 2) * e, 1.6, .022 * G, -.35)); },
+      march: () => {
+        const h = this.heat; ba(c[0], 0, 3, .15); ba(c[0], 4, 3, .12); dr("drum", 0, .12 + h * .025); dr("drum", 1, .07 + h * .012);
+        if (h >= 1) for (let b = 0; b < 8; b++) pl(c[[1, 2, 1, 3, 1, 2, 1, 3][b]], b, .9, .04 + h * .009, b % 2 ? .35 : -.35);
+        if (h >= 2) { dr("drum", 4, .1 + h * .022); dr("drum", 5, .06 + h * .01); } if (h >= 3) { for (let b = 0; b < 8; b++) dr("shaker", b, b % 2 ? .016 : .03); dr("rim", 2, .05); dr("rim", 6, .05); }
+        if (h >= 4) for (let b = 0; b < 8; b++) pl(c[b % 3 + 1] + 12, b + .5, .5, .045, b % 2 ? -.35 : .35); if (h >= 4.5) { [6, 6.5, 7, 7.5].forEach((b, q) => dr("drum", b, .1 + q * .03)); for (const b of [0, 4]) dr("jingle", b, .06); }
+      },
       drops: () => { if (p % 2 === 0) ba(c[0], 0, 8, .13); [[1.5, 3, 12], [4.8, 2, 24], [6.2, 1, 24]].forEach(([b, q, o], x) => { if ((p + x) % 3) pl(c[q] + o, b, 5, .05, x - 1 ? .5 : -.5); }); },
       machine: () => { ba(c[0], 0, 1.4, .16); ba(c[0], 3, 1, .11); ba(c[0] + 7, 6, 1, .11); [1, 2, 3, 2, 1, 2, 3, 2].forEach((q, b) => this.chip(HZ(c[q] + 12), t0 + b * e, e * .45, .016 * G, b % 2 ? .4 : -.4)); [2, 6].forEach(b => dr("rim", b, .035)); [0, 1, 2, 3, 4, 5, 6, 7].forEach(b => dr("shaker", b, .012)); }
     })[m.comp]();

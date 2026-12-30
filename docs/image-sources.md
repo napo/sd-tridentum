@@ -175,7 +175,7 @@ The hair of `people/c22.webp` and `people/c30.webp` was recoloured, because they
 ## Napo, MAIA and the researchers (29 December 2026)
 
 `people/r02.webp` to `r30.webp`, `people/napo.webp`, `face-napo.webp` and `plates/napo-maia.webp`: the author, with an image
-generator. Napo is the author himself. The walking steps of the researchers are derived by script from the poses; two
+generator. Napo is the author himself; the sheet and the small face were replaced on 30 December 2026 by his version 8 (`prototypes/napo-sprite.py`). The walking steps of the researchers are derived by script from the poses; two
 people were recomposed from sheets that had been cut in two. The researchers are invented and depict nobody.
 
 ## Objects of the close views and social preview (29 December 2026)
@@ -281,3 +281,8 @@ drawing, not the likeness of the person: do not use it to make him say or endors
 
 `eagle-night.webp` is the plate `road/aquila.webp` with other light (`prototypes/eagle-night.py`): same origin and same conditions as that plate.
 The suitcase, the phones, the bottles, the letter and the eleven little pictures of the months are drawn in `js/finale.js`. The pictures are original and do not reproduce the frescoes of Torre Aquila.
+
+## The streets at night, chapter 3
+
+`plates/night/*.webp` are the plates of the same streets of chapter 1, and `palace-gate.webp`, with other light (`prototypes/street-night.py`):
+same origin and same conditions as those plates. The suitcase of the Magnate is drawn in `js/finale.js`.
