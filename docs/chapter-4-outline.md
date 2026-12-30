@@ -11,7 +11,9 @@ calls it aloud, and keeps the promise made while calling.
 ## The idea
 
 - March was painted on wood, near the spiral stair, and burned [H]. In the game he is also **somebody** [INV]: a girl
-  with wet shoes and untidy hair, who changes mood every ten seconds. When the stair burned she ran away. Everybody looks for a boy: "Were you expecting a boy?"
+  with wet shoes and untidy hair, who changes mood every ten seconds. When the stair burned she ran away. Everybody looks for a boy. Her first line, by the
+  author: IT *Sì, sì... lo so. Marzo sembra un nome da maschio. Ma anche Andrea, no?* EN *Yes, yes... I know. March sounds like a boy's name.
+  But so does Charlie, right?* (in English Andrea is a woman's name, so the joke needs another one)
 - In Trentino, between February and March, young men climbed a hill, lit a fire and shouted to the village: it is the
   *Tratomarzo* [L]. From the 1500s the synods and the prince-bishop forbade it many times [H]. So nobody called her any more.
 - March has a debt: in the tale of the "lent days" she borrowed three days from April to take her revenge on an old
