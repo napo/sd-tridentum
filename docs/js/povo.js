@@ -122,9 +122,9 @@ const c3 = {
   sit(who) { const tall = scene.vh > scene.vw, u = who === "napo" ? .665 : .335, was = scene.full && tall ? c3.seat : u; scene.eyes = false; c3.seat = u; if (!tall && scene.full) return; scene.full = { src: "assets/plates/napo-maia.webp", from: tall ? [was, .6, 1] : [.5, .5, 1], to: tall ? [u, .6, 1.02] : [.5, .62, 1.14], secs: tall ? 2.2 : 14, up: true, over: c3.alive }; },
   alive(x, at, w) {
     const T = scene.time, k = w / 1920, box = (a, b, c, d, color) => { const [u, v] = at(a / 1920, b / 1080); x.fillStyle = color; x.fillRect(u, v, (c - a) * k + .5, (d - b) * k + .5); }, line = UI.queue.length ? UI.queue[0] : ["", ""], says = line[0] === "napo" && UI.shown < UI.text.length;
-    if (T % 3.7 < .13) { box(1262, 680, 1286, 698, "#fec57d"); box(1262, 693, 1286, 697, "#2a1c20"); box(1308, 684, 1342, 704, "#fec57d"); box(1308, 697, 1340, 701, "#2a1c20"); }
-    if (says && Math.sin(T * 17) > -.1) { box(1283, 730, 1315, 740, "#7a1f1c"); box(1287, 730, 1311, 733, "#f6ead8"); }
-    for (const [a, b, r] of [[388, 598, 120], [1512, 594, 120], [773, 238, 150], [1180, 306, 130]]) { const [u, v] = at(a / 1920, b / 1080); scene.glow(u, v, r * k, .16 + Math.sin(T * 2.3 + a) * .05, a === 388 || a === 1512 ? "160,205,255" : "255,215,140"); }
+    if (T % 3.7 < .13) { box(1268, 661, 1286, 679, "#fec583"); box(1267, 674, 1285, 677, "#2a1c20"); box(1306, 666, 1338, 685, "#fec583"); box(1307, 679, 1336, 683, "#2a1c20"); }
+    if (says && Math.sin(T * 17) > -.1) { box(1284, 709, 1311, 719, "#7a1f1c"); box(1287, 709, 1308, 712, "#f6ead8"); }
+    for (const [a, b, r] of [[388, 583, 120], [1512, 581, 120], [773, 223, 150], [1180, 293, 130]]) { const [u, v] = at(a / 1920, b / 1080); scene.glow(u, v, r * k, .16 + Math.sin(T * 2.3 + a) * .05, a === 388 || a === 1512 ? "160,205,255" : "255,215,140"); }
     for (let n = 0; n < 26; n++) { const q = (T * .03 + n * .618) % 1, [u, v] = at((420 + (n * 137) % 1080 + Math.sin(T * .5 + n) * 14) / 1920, (980 - q * 640) / 1080); x.fillStyle = `rgba(255,236,200,${(Math.sin(q * Math.PI) * .5).toFixed(2)})`; x.fillRect(u, v, 2.5 * k + .6, 2.5 * k + .6); }
   },
   questions() {

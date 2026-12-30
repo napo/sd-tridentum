@@ -136,7 +136,7 @@ class Scene {
     x.fillStyle = "rgba(10,5,30,.4)"; x.beginPath(); x.ellipse(o.x, o.y, w * .4, Math.max(2, h * .05), 0, 0, 7); x.fill();
     x.save(); x.translate(o.x, o.y + h * .02); if (o.flip) x.scale(-1, 1);
     if (!o.moving) { if (o.pulse === undefined) o.pulse = Math.random() * 9; const T = this.time + o.pulse, hop = (T * .23) % 1; x.transform(1, 0, Math.sin(T * 1.25) * .018, 1 + Math.sin(T * 2.7) * .016, 0, hop < .05 ? -Math.sin(hop / .05 * Math.PI) * h * .025 : 0); } // nobody is a statue: they breathe, sway, shift their weight
-    x.drawImage(i, -w / 2, -h, w, h); x.restore();
+    x.drawImage(i, -w / 2, -h, w, h); if (o.holds) o.holds(x, o, i, w, h); x.restore();
   }
   draw() {
     const x = this.x, bg = this.img(this.def.plate); x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = "#120e24"; x.fillRect(0, 0, this.c.width, this.c.height);

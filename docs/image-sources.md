@@ -280,9 +280,14 @@ drawing, not the likeness of the person: do not use it to make him say or endors
 ## Finale of chapter 3
 
 `eagle-night.webp` is the plate `road/aquila.webp` with other light (`prototypes/eagle-night.py`): same origin and same conditions as that plate.
-The suitcase, the phones, the bottles, the letter and the eleven little pictures of the months are drawn in `js/finale.js`. The pictures are original and do not reproduce the frescoes of Torre Aquila.
+The suitcase, the phones, the bottles and the letter are drawn in `js/finale.js`.
 
 ## The streets at night, chapter 3
 
 `plates/night/*.webp` are the plates of the same streets of chapter 1, and `palace-gate.webp`, with other light (`prototypes/street-night.py`):
 same origin and same conditions as those plates. The suitcase of the Magnate is drawn in `js/finale.js`.
+
+## The months and the box, chapter 3 (30 December 2026)
+
+`months.webp`, `months-box-wide.webp`, `months-box-tall.webp`: the author, with an image generator, from a prompt that asked for original pictures and not for the frescoes of Torre Aquila.
+`plates/napo-maia.webp` was replaced on the same day by the author's version 6. The bottles in the hands of the people are drawn in `js/finale.js`.

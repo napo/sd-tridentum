@@ -77,8 +77,8 @@ and `?scena=palazzo` (scenes 4 to 6), in `js/chapter-3.js` and `js/boxes.js`. Th
 **The finale is in the game** (scenes 3 and 7 to 9, `js/finale.js`, preview `?scena=finale`), and the panel at the end of chapter 2 opens chapter 3.
 Changes from this outline: the remarks are collected at the Eagle Fountain itself, in one place, instead of around the town: six people (Elia, a Strozzera, the child, the
 stall keeper, the hermit of Ponte Alto, Napo) plus the bookseller's eleven pages, which others mention; he has no new line. The Magnate answers three questions, and at each
-false answer the eagle wakes a little more. No outcome is promised for the remarks: "now somebody has to read them". Suitcase, bottles, letter and the eleven little pictures are
-drawn by code; the pictures are our own and copy nothing from the frescoes. The month pictures and the suitcase can be replaced by a kit.
+false answer the eagle wakes a little more. No outcome is promised for the remarks: "now somebody has to read them". Suitcase, bottles and letter are
+drawn by code; the eleven little pictures are our own and copy nothing from the frescoes.
 
 **On foot** (`js/procession.js`, preview `?scena=corteo`): from the Devil's Palace everybody goes to the Eagle Fountain by the real road of chapter 1 - Corte dei conti, then Via
 Belenzani, where the bookseller joins without a word - and after the oath runs to Piazza Fiera by Via Garibaldi, Via San Vigilio and Via Mazzini. The theme `march` starts when the
