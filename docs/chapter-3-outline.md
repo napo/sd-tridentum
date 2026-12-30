@@ -25,8 +25,8 @@ promises for a living. He is beaten by somebody who, for once, reads to the end.
    label." On the label there is the hand and the wave of the stone in chapter 2: he has stolen the
    sign. To have a bottle you sign a sheet. Everybody signs, nobody reads. **Jamie signs too.**
 2. **The same water** - Alice tests the bottle and the Casa dell'acqua with her probe. *Mini-game: match
-   the two curves.* They are identical. In the evening two vans and a row of empty bottles stand in front
-   of the dispenser: that is the "secret spring" [INV]. He does not sell water: he sells the idea that
+   the two curves.* They are identical. In the evening the manager fills the bottles, alone, at the
+   dispenser: that is the "secret spring" [INV]. "It is only for this week. He promised me." He does not sell water: he sells the idea that
    everybody's water is worth less. Note: the dispenser is linked to the town's network, and most of the
    water of Trento is pumped from the ground water by 15 wells [H]. No shopkeeper speaks against the
    dispenser.
@@ -72,7 +72,8 @@ promises for a living. He is beaten by somebody who, for once, reads to the end.
 Piazza Dante, Piazza Duomo, the Eagle Fountain, Palazzo Fugger Galasso from outside and its entrance
 hall; `engelmar-sprites.webp` (silver hair, dark suit, "E.C." on the jacket) for the Magnate.
 
-Previews, outside the story and not final: `?scena=libreria` (Torre Verde, the door on Via Manzoni, the bookshop)
+Previews, outside the story and not final: `?scena=fiera` (scenes 1 and 2: the stand, the signature, the two waters, the evening; in `js/water.js`),
+`?scena=libreria` (Torre Verde, the door on Via Manzoni, the bookshop)
 and `?scena=palazzo` (gate, entrance hall, chapel, hall), in `js/chapter-3.js`.
 
 ## What is needed

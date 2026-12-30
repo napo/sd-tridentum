@@ -216,7 +216,10 @@ CC-BY-4.0 licence of the game: see [LICENSE-CONTENT.md](../LICENSE-CONTENT.md). 
 - `plates/bookshop-door`, `bookshop-room`, `bookshop-river-door`, `bookshop-cat`: a real bookshop, redrawn as pixel art by the author from
   photos taken by the bookseller (30 December 2026). The cat is cropped from the fourth picture. The mural with the fish belongs to the
   bookshop. Permission for the photos, the inside, the sign and the mural: given to the author, as stated by him on 30 December 2026
-- `plates/torre-verde-evening`: the evening version of `torre-verde`, by script (`prototypes/torre-verde-evening.py`). Same origin
+- `plates/torre-verde-evening`: the author, with an image generator (30 December 2026), from a sketch with the right proportions; the
+  tower made wider by script (`prototypes/torre-verde-evening.py`). The real tower is about 3.7 times as high as wide: measured on
+  photos of Wikimedia Commons, which were not copied. Any new picture of the tower must keep this proportion. The trees have leaves:
+  the story is in June
 
 ## The bookseller
 
@@ -224,3 +227,12 @@ CC-BY-4.0 licence of the game: see [LICENSE-CONTENT.md](../LICENSE-CONTENT.md). 
   script and given the proportions of the other characters (`prototypes/bookseller-sprite.py`). The character depicts a real bookseller of Trento, who gave his consent to the author. His lines are still to be approved
   by him. The CC-BY-4.0 licence covers the drawing, not the likeness of the person: do not use it to make him say or
   endorse anything else
+
+## Chapter 3, scenes 1 and 2 (30 December 2026)
+
+The author, with an image generator, then cut out by script (`prototypes/chapter-3-art.py`): `plates/fiera-day`, `plates/fiera-evening`,
+`people/direttrice`, `direttrice-talk`, `magnate-talk`, their faces, `water-stand`, `water-counter`, `pact-bottle`, `box-closed`,
+`box-open`, `box-empty`, `fiera-post-day`, `fiera-post-evening`, `water-house-day`, `water-house-evening`. The Casa dell'acqua is real,
+drawn without marks; the stand, the bottles, the manager and the Magnate are invented and resemble no real person.
+
+`sprites/chapter-1/cars`: the cars in front of Torre Verde, drawn by script (`prototypes/cars.py`); no real model.
