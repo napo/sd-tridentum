@@ -1,5 +1,5 @@
 // Chapter 3, two previews outside the story: the bookseller in Via San Vigilio (?scena=libreria), and the way into
-// Palazzo Fugger Galasso (?scena=palazzo): the gate, the entrance hall, a silent room and a reception hall, both imagined.
+// Palazzo Fugger Galasso (?scena=palazzo; the silent room is studied from photos of the Comune di Trento, see image-sources.md): the gate, the entrance hall, a silent room and a reception hall, both imagined.
 Object.assign(TEXT, {
   libraio: ["Il libraio", "The bookseller"], bk1: ["Lei ha letto l'avviso sull'acqua?", "Have you read the notice about the water?"], bk2: ["Tutto. Undici pagine, e gli allegati.", "All of it. Eleven pages, and the attachments."],
   bk3: ["E non l'ha detto a nessuno?", "And you told nobody?"], bk4: ["Nessuno me l'ha chiesto.", "Nobody asked me."], bk5: ["La cosa importante è sempre scritta dove nessuno guarda.", "The important thing is always written where nobody looks."],
