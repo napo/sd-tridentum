@@ -41,7 +41,7 @@ promises for a living. He is beaten by somebody who, for once, reads to the end.
    [legends.md](legends.md), title, author and year only, no covers. The right one is the guide by Ambrosi, 1881, which tells the legend [L].
    Behind it, where nobody looks: his copy of the notice. Page eleven, in small print: "The contracts will be signed tonight, at
    Palazzo Galasso" [INV]. This leads to scene 4. He tells the legend of the
-   palace, and the trick: "The important thing is always written where nobody looks." The shop has two doors, and
+   palace, and the trick: "The important thing is always written where nobody looks." Nine more real books can be taken in hand in the two rooms (`js/books.js`): only Jamie and the Salvanel comment. The shop has two doors, and
    Jamie comes in by the one where the Adige used to run [H, to confirm with him]. We already met him
    in chapter 1, out for a walk in the last stretch of Via Belenzani. He is a
    real person: he gave his consent to the author on 30 December 2026, and so did the co-owner of the shop. His lines are still
