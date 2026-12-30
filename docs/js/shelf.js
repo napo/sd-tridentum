@@ -37,30 +37,44 @@ const Shelf = {
     const f = on ? addEventListener : removeEventListener; f("pointerdown", this.tap); f("keydown", this.key);
   },
   wrap(x, text, w) { const l = [""]; for (const word of text.split(" ")) { const a = l[l.length - 1], n = a ? a + " " + word : word; if (a && x.measureText(n).width > w) l.push(word); else l[l.length - 1] = n; } return l; },
+  SPINES: [[0, 0, 94, 348], [96, 28, 88, 320], [186, 82, 47, 266], [235, 1, 95, 347], [332, 56, 95, 292], [429, 41, 100, 307]],
+  pic: n => scene.img("assets/sprites/chapter-1/" + n + ".webp"), ready: i => i.complete && i.naturalWidth,
+  // One of the covers of the sheet (6 in a row), with its title: dark on paper, or light on a coloured band.
+  cover(x, n, title, by, a, b, w, dark) {
+    const i = this.pic("covers"), h = w * 408 / 276; if (!this.ready(i)) return h; x.drawImage(i, n % 6 * 276 + 1, Math.floor(n / 6) * 408 + 1, 274, 406, a, b, w, h); const old = n === 3; x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = old ? "#e8c46a" : dark ? "#2a1a10" : "#fff8e6";
+    let size = w * .13, l; const room = old ? h * .2 : h * .19; do { size -= .5; x.font = "700 " + size + "px Georgia, serif"; l = this.wrap(x, title, w * (old ? .62 : .88)); } while (size > 4 && (l.length * size * 1.12 > room || l.some(r => x.measureText(r).width > w * (old ? .66 : .9)))); const y = b + h * (old ? .2 : .125); l.forEach((r, k) => x.fillText(r, a + w / 2, y + (k - (l.length - 1) / 2) * size * 1.12));
+    x.font = "600 " + w * .058 + "px Georgia, serif"; x.fillText(by, a + w / 2, b + h * (old ? .8 : .27), w * .8); return h;
+  },
   draw(x, vw, vh) {
-    const S = Shelf, wide = vw > vh, F = " system-ui, sans-serif", img = scene.img("assets/plates/bookshop-room.webp"); S.box = { books: [], ok: null };
-    if (img.complete && img.naturalWidth) { const k = Math.max(vw / img.naturalWidth, vh / img.naturalHeight) * 1.3, w = img.naturalWidth * k, h = img.naturalHeight * k; x.drawImage(img, (vw - w) * .8, (vh - h) / 2, w, h); } x.fillStyle = "rgba(18,10,40,.8)"; x.fillRect(0, 0, vw, vh);
+    const S = Shelf, wide = vw > vh, F = " system-ui, sans-serif", img = scene.img("assets/plates/shelf-wide.webp"), tall = scene.img("assets/plates/shelf-tall.webp"); S.box = { books: [], ok: null };
     // the clues, all those given so far
     const bw = Math.min(vw - 16, 560), bx = (vw - bw) / 2, by = Math.max(52, 62 * vh / (scene.c.clientHeight || vh)), row = wide ? 17.5 : 15.5; x.font = (wide ? "600 14.5px" : "600 12.5px") + F; x.textAlign = "left"; x.textBaseline = "middle"; const rows = []; for (let n = 1; n <= Math.min(3, S.clues); n++) S.wrap(x, n + ". " + t("clue" + n), bw - 64).forEach(l => rows.push([l, n === S.clues])); if (S.clues > 3) S.wrap(x, t("clue4"), bw - 64).forEach(l => rows.push([l, true]));
-    const bh = Math.max(54, rows.length * row + 12), face = scene.img("assets/sprites/chapter-1/face-libraio.webp"); x.fillStyle = "rgba(20,16,42,.95)"; x.strokeStyle = "#f4c542"; x.lineWidth = 2; x.beginPath(); x.roundRect(bx, by, bw, bh, 8); x.fill(); x.stroke(); if (face.complete && face.naturalWidth) x.drawImage(face, bx + 7, by + 7, 40, 40);
-    rows.forEach(([l, now], i) => { x.fillStyle = now ? "#ffe08a" : "#fff8e6"; x.fillText(l, bx + 55, by + bh / 2 + (i - (rows.length - 1) / 2) * row); });
+    const clueBox = () => {
+    const bh = S.bh, face = S.pic("face-libraio"); x.textAlign = "left"; x.textBaseline = "middle"; x.font = (wide ? "600 14.5px" : "600 12.5px") + F;
+    x.fillStyle = "rgba(20,16,42,.95)"; x.strokeStyle = "#f4c542"; x.lineWidth = 2; x.beginPath(); x.roundRect(bx, by, bw, bh, 8); x.fill(); x.stroke(); if (face.complete && face.naturalWidth) x.drawImage(face, bx + 7, by + 7, 40, 40);
+    rows.forEach(([l, now], i) => { x.fillStyle = now ? "#ffe08a" : "#fff8e6"; x.fillText(l, bx + 55, by + bh / 2 + (i - (rows.length - 1) / 2) * row); }); };
+    const bh = S.bh = Math.max(54, rows.length * row + 12);
     // the shelf
     const top = by + bh + (wide ? 12 : 16), cardH = 92, okH = 46, sw = wide ? Math.min(vw * .52, 430) : vw - 16, sx = wide ? Math.max(8, vw / 2 - sw - 6) : 8, low = wide ? vh - 14 : Math.min(vh - cardH - okH - 30, top + 236), sh = low - top, each = (sw - 20) / 6, wob = Math.sin(performance.now() / 28) * 3 * S.shake;
-    x.fillStyle = "#3a2112"; x.beginPath(); x.roundRect(sx, top, sw, sh, 6); x.fill(); x.fillStyle = "#1d1024"; x.fillRect(sx + 7, top + 7, sw - 14, sh - 21); x.fillStyle = "#8a5a2e"; x.fillRect(sx, low - 14, sw, 14); x.fillStyle = "#b47a42"; x.fillRect(sx, low - 14, sw, 3);
+    // the picture of the shelf is placed so that its empty compartment (443, 246 - 1163, 662 of 1600 x 900) is where the books stand
+    { const kx = sw / 720, ky = (sh - 14) / 416, k = wide ? Math.max(kx, ky) : kx, a = sx + sw / 2 - 803 * k, b = low - 14 - 662 * k; x.fillStyle = "#1a1030"; x.fillRect(0, 0, vw, vh); if (!wide && S.ready(tall)) { const q = vw / 700; x.drawImage(tall, -100 * q, low - 14 - 1040 * q, 900 * q, 1600 * q); } if (S.ready(img)) { if (wide) x.drawImage(img, a, b, 1600 * k, 900 * k); else x.drawImage(img, 372, 180, 860, 560, a + 372 * k, b + 180 * k, 860 * k, 560 * k); }
+      x.fillStyle = "rgba(18,10,40,.34)"; x.fillRect(0, 0, vw, vh); clueBox(); }
     S.BOOKS.forEach((b, i) => {
-      const w = each - 4, h = (sh - 30) * b.h, up = i === S.pick ? 9 : 0, a = sx + 10 + i * each + 2 + (S.no[i] ? 0 : wob), y = low - 14 - h - up; S.box.books.push([sx + 10 + i * each, top, each, sh]); x.globalAlpha = S.no[i] ? .3 : 1;
-      x.fillStyle = b.c; x.beginPath(); x.roundRect(a, y, w, h, [4, 4, 0, 0]); x.fill(); x.fillStyle = "rgba(255,255,255,.16)"; x.fillRect(a + 2, y + 3, 3, h - 3); x.fillStyle = "rgba(0,0,0,.25)"; x.fillRect(a + w - 4, y + 3, 4, h - 3); x.fillStyle = "#e2bd62"; x.fillRect(a, y + 9, w, 2); x.fillRect(a, y + h - 10, w, 2);
-      if (i === S.pick) { x.strokeStyle = "#f4c542"; x.lineWidth = 3; x.beginPath(); x.roundRect(a, y, w, h, [4, 4, 0, 0]); x.stroke(); }
+      const [px, py, pw, ph] = S.SPINES[i], h = (sh - 34) * ph / 348, w = Math.min(each - 3, pw * .94 / 100 * each), up = i === S.pick ? 9 : 0, a = sx + 10 + i * each + (each - w) / 2 + (S.no[i] ? 0 : wob), y = low - 14 - h - up; S.box.books.push([sx + 10 + i * each, top, each, sh]); const sp = S.pic("spines");
+      x.fillStyle = "rgba(0,0,0,.4)"; x.fillRect(a + 3, y + 5, w + 3, h - 5 + up); if (S.ready(sp)) x.drawImage(sp, px, py, pw, ph, a, y, w, h); else { x.fillStyle = b.c; x.fillRect(a, y, w, h); } if (S.no[i]) { x.fillStyle = "rgba(18,10,40,.55)"; x.fillRect(a, y, w, h); }
+      if (i === S.pick) { x.strokeStyle = "#ffe08a"; x.lineWidth = 3; x.strokeRect(a, y, w, h); }
       let size = 14, lines; do { size -= .5; x.font = "700 " + size + "px Georgia, serif"; lines = S.wrap(x, b.title, h - 30); } while (size > 7.5 && (lines.length * size * 1.12 > w - 9 || lines.some(l => x.measureText(l).width > h - 28)));
-      x.save(); x.translate(a + w / 2, y + h / 2); x.rotate(Math.PI / 2); x.fillStyle = "#fff3d6"; x.textAlign = "center"; lines.forEach((l, n) => x.fillText(l, 0, -(n - (lines.length - 1) / 2) * -size * 1.12)); x.restore(); x.globalAlpha = 1;
+      x.save(); x.translate(a + w / 2, y + h / 2); x.rotate(Math.PI / 2); x.fillStyle = i === 2 || i === 5 ? "#1f1420" : "#fff3d6"; if (S.no[i]) x.globalAlpha = .6; x.textAlign = "center"; if (i !== 2 && i !== 5) { x.shadowColor = "rgba(20,8,10,.95)"; x.shadowBlur = 3 * scene.k; } lines.forEach((l, n) => x.fillText(l, 0, -(n - (lines.length - 1) / 2) * -size * 1.12)); x.restore(); x.globalAlpha = 1;
     });
     if (S.read >= 0) { // the wrong book, open: what one finds in it
-      const B = S.BOOKS[S.read], pw = Math.min(vw - 16, 640), px = (vw - pw) / 2, py = top - 4, ph = vh - 10 - py, half = pw / 2, A = wide ? [px, py, half, ph - 62] : [px, py, pw, 84], Z = wide ? [px + half, py, half, ph - 62] : [px, py + 84, pw, ph - 84 - 62], serif = " Georgia, serif"; x.fillStyle = "rgba(18,10,40,.72)"; x.fillRect(0, by + bh + 4, vw, vh);
-      x.fillStyle = B.c; x.beginPath(); x.roundRect(px - 5, py - 5, pw + 10, ph - 52, 8); x.fill(); x.fillStyle = "#f6ead0"; x.beginPath(); x.roundRect(px, py, pw, ph - 62, 5); x.fill(); x.textAlign = "center";
-      if (wide) { const g = x.createLinearGradient(px + half - 26, 0, px + half + 26, 0); g.addColorStop(0, "rgba(90,60,30,0)"); g.addColorStop(.5, "rgba(90,60,30,.45)"); g.addColorStop(1, "rgba(90,60,30,0)"); x.fillStyle = g; x.fillRect(px + half - 26, py, 52, ph - 62); } else { x.fillStyle = "rgba(90,60,30,.35)"; x.fillRect(px + 20, py + 83, pw - 40, 1.5); }
-      const put = (list, [a, b, w, h]) => { const rows = []; for (const [str, font, size, color, gap] of list) { x.font = font; S.wrap(x, str, w - 36).forEach((l, i) => rows.push([l, font, size * 1.28, color, i ? 0 : gap])); } let y = b + h / 2 - rows.reduce((n, r) => n + r[2] + r[4], 0) / 2; for (const [l, font, lh, color, gap] of rows) { y += gap + lh / 2; x.font = font; x.fillStyle = color; x.fillText(l, a + w / 2, y); y += lh / 2; } };
-      put([[B.title, "700 " + (wide ? 23 : 15) + "px" + serif, wide ? 23 : 15, "#2a1a10", 0], [B.by + ", " + B.year, "italic " + (wide ? 16 : 13) + "px" + serif, wide ? 16 : 13, "#6b4a2b", wide ? 12 : 4]], A);
-      const n = wide ? 16.5 : 13.5; put([[t("shIn"), "700 " + n * .86 + "px" + F, n * .86, "#8a5a2e", 0], [t(B.in), n + "px" + serif, n, "#2a1a10", 6], [t(B.not), "600 " + n * .88 + "px" + F, n * .88, "#a02a3a", wide ? 18 : 12]], Z);
+      const B = S.BOOKS[S.read], pw = Math.min(vw - 16, 640), px = (vw - pw) / 2, py = top - 4, ph = vh - 10 - py, serif = " Georgia, serif", bk = S.pic("open-book"); x.fillStyle = "rgba(18,10,40,.72)"; x.fillRect(0, by + bh + 4, vw, vh);
+      const fh = ph - 56, fw = Math.min(vw - 16, fh / .545), fx = (vw - fw) / 2, Z = wide ? [fx + fw * .565, py + fh * .06, fw * .37, fh * .82] : [px, py + 130, pw, ph - 130 - 62];
+      if (wide) { if (S.ready(bk)) x.drawImage(bk, 0, 0, bk.naturalWidth, 1100 * .545, fx, py, fw, fh); const cw = Math.min(fw * .32, fh * .74 / 408 * 276), chh = cw * 408 / 276, ca = fx + fw * .27 - cw / 2, cb = py + fh * .47 - chh / 2; x.save(); x.shadowColor = "rgba(40,20,10,.6)"; x.shadowBlur = 8 * scene.k; x.shadowOffsetY = 3 * scene.k; x.fillStyle = "#222"; x.fillRect(ca, cb, cw, chh); x.restore(); S.cover(x, S.read, B.title, B.by, ca, cb, cw, true); }
+      else { x.fillStyle = B.c; x.beginPath(); x.roundRect(px - 5, py - 5, pw + 10, ph - 52, 8); x.fill(); x.fillStyle = "#f6ead0"; x.beginPath(); x.roundRect(px, py, pw, ph - 62, 5); x.fill(); S.cover(x, S.read, B.title, B.by, px + 12, py + 12, 78, true); }
+      x.textAlign = "center";
+      const put = (list, [a, b, w, h]) => { const rows = []; for (const [str, font, size, color, gap] of list) { x.font = font; S.wrap(x, str, w - (wide ? 8 : 30)).forEach((l, i) => rows.push([l, font, size * 1.28, color, i ? 0 : gap])); } let y = b + h / 2 - rows.reduce((n, r) => n + r[2] + r[4], 0) / 2; for (const [l, font, lh, color, gap] of rows) { y += gap + lh / 2; x.font = font; x.fillStyle = color; x.fillText(l, a + w / 2, y); y += lh / 2; } };
+      if (!wide) put([[B.title, "700 15px" + serif, 15, "#2a1a10", 0], [B.by + ", " + B.year, "italic 12.5px" + serif, 12.5, "#6b4a2b", 5]], [px + 84, py + 10, pw - 88, 118]);
+      const n = wide ? 14.5 : 13.5; put([...(wide ? [[B.by + ", " + B.year, "italic 13px" + serif, 13, "#6b4a2b", 0]] : []), [t("shIn"), "700 " + n * .86 + "px" + F, n * .86, "#8a5a2e", wide ? 12 : 0], [t(B.in), n + "px" + serif, n, "#2a1a10", 6], [t(B.not), "600 " + n * .88 + "px" + F, n * .88, "#a02a3a", wide ? 18 : 12]], Z);
       const ow = Math.min(pw, 320), ox = (vw - ow) / 2, oy = vh - 58; S.box.ok = [ox, oy, ow, okH]; x.fillStyle = "#f4c542"; x.beginPath(); x.roundRect(ox, oy, ow, okH, 9); x.fill(); x.fillStyle = "#221836"; x.font = "700 15px" + F; x.fillText(t("shBack"), ox + ow / 2, oy + okH / 2); return;
     }
     // the card of the book in hand

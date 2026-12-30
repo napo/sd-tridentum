@@ -233,7 +233,7 @@ The author, with an image generator, then cut out by script (`prototypes/chapter
 `box-open`, `box-empty`, `fiera-post-day`, `fiera-post-evening`, `water-house-day`, `water-house-evening`. The Casa dell'acqua is real,
 drawn without marks; the stand, the bottles, the manager and the Magnate are invented and resemble no real person.
 
-`sprites/chapter-1/cars`: the traffic in front of Torre Verde, drawn by script (`prototypes/cars.py`); no real model.
+- The traffic in front of Torre Verde: see `sprites/chapter-1/traffic`, below.
 
 ## The season (30 December 2026)
 
@@ -255,3 +255,12 @@ and [Wikipedia](https://www.wikipedia.org/wiki/Nepomuceno_Bolognini); Foches, [f
 bibliography of [Fontana dell'Aquila](https://it.wikipedia.org/wiki/Fontana_dell%27Aquila_(Trento)); Gorfer, the subtitle in the
 [catalogue](https://www.unilibro.it/libri/f/autore/gorfer_aldo); Borzaga, [the publisher's text of her collection](https://www.macrolibrarsi.it/libri/__leggende-del-trentino.php).
 The books themselves are still to be read.
+
+## The traffic, the shelf and the bookseller at work (30 December 2026)
+
+- `sprites/chapter-1/traffic`: cars, van, scooter and bicycle by the author with an image generator, five angles each, cut by `prototypes/traffic.py`.
+  The **bus** and the **white electric car** in the same file were made from pictures whose origin is still to be confirmed, turned into pixels by the
+  same script, without wordmarks. **Provisional**: not covered by the CC-BY-4.0 licence. The bus has the colours of the one that goes up to Povo
+- `sprites/chapter-1/libraio-work`, `spines`, `covers`, `open-book`, `plates/shelf-wide`, `plates/shelf-tall`: the author, with an image generator, cut by
+  `prototypes/bookshop-kit.py`. The covers are invented and are not those of the real books. The one of *Trento città del Concilio* uses our
+  Piazza Duomo. The covers 7 and 10 of the sheet (the tower, the ship) are not used in the game
