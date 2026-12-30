@@ -1,0 +1,90 @@
+# Chapter 4 - outline (proposal, to be approved)
+
+Working title: IT *Il mese che manca* / EN *The missing month*.
+
+Sunday 28 June 2026, the morning after chapter 3. Marks: [L] legend or tradition, [H] history or fact, [INV]
+invented. Sources at the end. Nothing of this chapter is built yet.
+
+**In one line.** Nobody stole March: people stopped calling him. What is forgotten comes back only if somebody
+calls it aloud, and keeps the promise made while calling.
+
+## The idea
+
+- March was painted on wood, near the spiral stair, and burned [H]. In the game he is also **somebody** [INV]: a boy
+  with wet shoes and untidy hair, who changes mood every ten seconds. When the stair burned he ran away.
+- In Trentino, between February and March, young men climbed a hill, lit a fire and shouted to the village: it is the
+  *Tratomarzo* [L]. From the 1500s the synods and the prince-bishop forbade it many times [H]. So nobody called him any more.
+- March has a debt: in the tale of the "lent days" he borrowed three days from April to take his revenge on an old
+  woman [L, Northern Italy, no Trentino version found]. He never gave them back [INV]. That is why he hides.
+- There is no villain. After the Magnate, who promised too much, here is somebody who is ashamed of one promise.
+
+## Rules
+
+- **The fresco is not healed.** The corner stays empty, as it is in reality. March comes back to the town, not to the wall.
+- The frescoes are not copied or redrawn, and Jamie does not walk inside them. We use our eleven little pictures of chapter 3.
+- Always June: March brings wind, sun and quick rain, never snow or bare trees.
+- The rooms above and below the Months are closed to the public [H]: Jamie enters only with the attendant, and the notebook says so.
+- The attendant is invented, resembles no real person, and does her job well.
+- No fire on the hill: it is June and it is dry. Lanterns instead.
+- No couples shouted by others: the Salvanel tries with Jamie and Alice, and both answer "No!" together. They shout promises.
+
+## Scenes
+
+1. **Twenty-one** - The Castle, the walkway on the walls that leads to the tower [H]. Visits are at fixed times, with the
+   staff, about twenty people at a time [H]. The attendant counts: twenty-one. Again: twenty-one. *Mini-game: the group moves,
+   find who has no ticket: only one leaves wet footprints.* He runs into the tower.
+2. **Eleven months** - The room. The guide: around 1400, prince-bishop George of Liechtenstein, probably Master Wenceslas [H].
+   The little pictures of the box start to tremble: in each there is one thing out of place. *Mini-game: find in each
+   picture what belongs to March* (a kite in August, a violet in December, an umbrella in July). Each month has kept a piece of him: nobody took the whole.
+3. **The burned corner** - The south-east corner, where March was [H]. The Salvanel smells the soot and goes quiet: he remembers him.
+   The wet footprints go down the spiral stair.
+4. **The trapdoor** - With the attendant, in the old guard room. In the floor there is a trapdoor over the gate below, from which the
+   guards watched who came and went [H]. *Mini-game: seen from above, everybody is a hat: recognise March among the people who go through Porta Aquila.*
+5. **Mad March** - Via San Marco and the walls. He runs, and the weather runs with him. *Mini-game: cross the street with the umbrella: open for
+   the rain, closed for the wind, hat for the sun.* It cannot be lost: one only gets wet.
+6. **The half-buried door** - At Torre Verde, on the side where the Adige used to run [H]. The door [INV] is stuck. **Here the choice of chapter 1 comes back:**
+   - `G.choice === "bread"`: the false Anguana is there and holds the door. IT: *Prima si lascia, poi si chiede. Tu hai lasciato.*
+     EN: *First you leave, then you ask. You left.*
+   - `G.choice === "run"`: nobody comes. Jamie does it alone, with a longer game. The game does not comment.
+   A save without the choice counts as "run".
+7. **March's room** - Behind the door [INV]: umbrellas, hats, kites, single gloves, all that the wind has taken from the town. He tells of the hill, the
+   shouting, the ban. IT: *Prima mi chiamavano. Poi l'hanno vietato. Poi se ne sono dimenticati.* EN: *They used to call me. Then it was forbidden. Then they
+   forgot.* And the debt: three days. "I cannot come back without them."
+8. **Three days** - Who has a day to give? Not money: time. *Three people give a day for the water, and each asks for something small:* clean a
+   bowl at a fountain, check a sensor, put the lost umbrellas back in the hands of their owners. The manager of the bottling plant gives the first one.
+9. **Calling March** - Evening, on a hill above the town, with lanterns, pans and cowbells. *Mini-game of rhythm: shout, wait for the echo, make noise.*
+   Each shouts a promise; for each one a window lights up in Trento. The last is Jamie's. Then a silence. Then wind.
+10. **Towards chapter 5** - March gives April her three days: it rains, one real June rain. He passes Torre Verde, laughing, and where he has walked water comes out between the
+    stones: the Adige, that has not run there since the 1800s [H]. In the tower the attendant counts the visitors: twenty. She looks at the empty corner, and leaves the
+    window open.
+
+## To decide
+
+1. March as a boy, or only as a voice and wet footprints?
+2. The hill: which one? It must see the town. Proposal: the slope of Povo or Mesiano, already in the game.
+3. The title.
+4. Length: ten scenes, six games. If it is too long, scene 5 and scene 8 can become one.
+
+## What we have, what is needed
+
+- Ready: Torre Verde, the eleven pictures, the manager, the false Anguana, the hermit, the seller, music and rain sounds.
+- Pictures to make: the walkway on the walls; the room of the Months (architecture only, our own pictures on the walls, one corner empty); the spiral stair and guard room;
+  Porta Aquila from the street and from above; the half-buried door and March's room; the hill in the evening.
+- Characters: March (walk in 4 directions, 8 faces: sun, rain, wind, sulk, laugh, fear, shame, surprise), the attendant (same), twenty visitors from the crowd we already have.
+- Photographs by the author, on the spot: walkway, Porta Aquila, tower from Via San Marco, view from the hill.
+- To ask the Castle: whether they agree with a drawn version of the rooms, what may be published under an open licence, and whether somebody there would read the script.
+- To check with somebody who knows: Tratomarzo (Museo degli usi e costumi della gente trentina, San Michele), and whether a Trentino version of the lent days exists.
+
+## Sources
+
+Read = page read; Excerpt = only the text shown by the search.
+
+- March, on wood, lost in a fire: [Catalogo generale dei beni culturali](https://catalogo.cultura.gov.it/approfondimento/il-ciclo-mesi-torre-aquila-trento/l-alternarsi-mesi-e-stagioni) (Excerpt).
+  The south-east corner and the stair: [Progetto Storia dell'Arte](https://www.progettostoriadellarte.it/2020/09/05/torre-aquila-e-il-ciclo-dei-mesi/) (Excerpt). Other pages say "probably": the notebook must say so too.
+- What each month shows, and George of Liechtenstein in 1407: [Finestre sull'Arte](https://www.finestresullarte.info/es/obras-y-artistas/el-ciclo-de-los-meses-de-torre-aquila-en-el-castillo-del-buonconsiglio-una-obra-maestra-del-gotico-internacional-en-trento) (Read).
+- Guard room, trapdoor, closed rooms: [Archeologia voci dal passato](https://archeologiavocidalpassato.com/tag/torre-aquila-castello-del-buonconsiglio/) (Read),
+  [Ministero della Cultura](https://cultura.gov.it/evento/i-segreti-del-castello-del-buonconsiglio-e-le-sue-collezioni-sui-social) (Excerpt).
+- Visits with the staff, about twenty people: [Castello del Buonconsiglio](https://www.buonconsiglio.it/en/castello-del-buonconsiglio/plan-your-visit-to-buonconsiglio-castle/) (Excerpt). Open on Sundays: [Trento.info](https://www.trento.info/dettaglio-attrazione/-/c/n/torre-aquila--castello-del-buonconsiglio_8caa7013-79f3-51e1-ba45-79ac399c8ae5) (Excerpt).
+- Tratomarzo and its bans: [Museo degli usi e costumi della gente trentina, on Vivoscuola](https://www.vivoscuola.it/content/view/pdf/112913) (Read).
+- The lent days: [Quotidiano.net](https://www.quotidiano.net/magazine/giorni-vecchia-cosa-sono-quando-rk54wuc8) (Excerpt).
+- The walls, Torre Verde and the old Adige: [legends.md](legends.md), 7, 9 and 10.
