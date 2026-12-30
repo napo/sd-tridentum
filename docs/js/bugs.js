@@ -13,16 +13,19 @@ Object.assign(TEXT, {
 });
 const Bugs = {
   on: false, W: 160, C: 10, A: ["#0d3a20", "#1f8a48", "#6dff9d", "#d8ffe4"], GOAL: 5, FOOD: 5, RECORD: 1988,
-  LEAF: ["....#.....", "....#.....", ".###.###..", "####.####.", "#.##.##.#.", "##.#.#.##.", ".##...##..", "..##.##...", "...#.#....", "....#....."], // a mulberry leaf, hanging from its stem
+  // The pictures: things (4 x 3 cells of 160), worm (6 pieces x 5 ages, cells of 90), monitors [width, height, then the hole of the screen].
+  MONITOR: { wide: [1100, 813, 97, 99, 907, 603], tall: [760, 975, 65, 73, 629, 765] }, FILES: ["things", "worm", "monitor-wide", "monitor-tall", "good", "over"].map(n => "assets/sprites/chapter-1/baco-" + n + ".webp"),
+  pic: n => scene.img("assets/sprites/chapter-1/baco-" + n + ".webp"), ready: i => i.complete && i.naturalWidth,
+  thing(x, n, u, v, size) { const i = this.pic("things"); if (this.ready(i)) x.drawImage(i, n % 4 * 160, Math.floor(n / 4) * 160, 160, 160, u - size / 2, v - size / 2, size, size); },
   best: () => Math.max(Bugs.RECORD, G.silk || 0),
   start(end) {
-    Object.assign(this, { on: true, end, cols: 16, rows: 11, next: null, to: null, stage: 0, made: [], eggs: 3, score: 0, time: 0, done: 0, how: "", moved: false, quit: null, errors: [], leaf: null, body: null, nap: 0, why: "", gone: 0, spun: 0, beat: this.best() });
+    Object.assign(this, { on: true, end, cols: 16, rows: 11, next: null, to: null, stage: 0, made: [], eggs: 3, score: 0, time: 0, done: 0, how: "", moved: false, quit: null, errors: [], leaf: null, body: null, crumbs: [], shine: 0, fresh: 0, nap: 0, why: "", gone: 0, spun: 0, beat: this.best() });
     this.key = e => { const d = { arrowleft: [-1, 0], a: [-1, 0], arrowright: [1, 0], d: [1, 0], arrowup: [0, -1], w: [0, -1], arrowdown: [0, 1], s: [0, 1] }[e.key.toLowerCase()]; if (d) { this.next = d; this.to = null; this.moved = true; e.preventDefault(); } }; addEventListener("keydown", this.key); Sound.music(null); Sound.magic(); Hands.open(this);
   },
   // A new worm, where there is room. The body starts once the size of the screen is known.
   hatch() {
     const mid = Math.floor(this.rows / 2), rows = [...Array(this.rows).keys()].sort((a, b) => Math.abs(a - mid) - Math.abs(b - mid)), y = rows.find(q => ![1, 2, 3, 4, 5, 6, 7, 8].some(c => this.blocked([c, q]))) ?? mid;
-    Object.assign(this, { body: [[4, y], [3, y], [2, y]], dir: [1, 0], next: null, to: null, stage: 0, food: 1, wait: this.time ? .5 : 1.1, leaf: null }); this.was = this.body.map(p => [...p]); this.errors = []; for (let q = 0; q < Math.min(3, this.made.length); q++) this.errors.push(this.free()); this.leaf = this.free();
+    Object.assign(this, { body: [[4, y], [3, y], [2, y]], dir: [1, 0], next: null, to: null, stage: 0, food: 1, wait: this.time ? .8 : 1.3, fresh: this.time ? .8 : 1.3, leaf: null }); this.was = this.body.map(p => [...p]); this.errors = []; for (let q = 0; q < Math.min(3, this.made.length); q++) this.errors.push(this.free()); this.leaf = this.free();
   },
   same: (p, q) => p[0] === q[0] && p[1] === q[1],
   blocked(p) { return this.made.some(m => m[1] === p[1] && (m[0] === p[0] || m[0] + 1 === p[0])); },
@@ -33,8 +36,8 @@ const Bugs = {
   sleep(why, secs) { this.nap = secs; this.why = why; Sound.tone(392, .4, .05, 0, "sine", 196); },
   bump(why) { this.food -= .22; this.sleep(why, .8); },
   tick(dt) {
-    this.time += dt; if (this.done || !this.body) return; const n0 = this.made.length;
-    if (this.spun) { if ((this.spun -= dt) <= 0) { this.spun = 0; if (this.made.length === this.GOAL) return this.leave("win"); this.hatch(); } return; } // the thread goes round
+    this.time += dt; if (this.done || !this.body) return; this.fresh = Math.max(0, this.fresh - dt); this.shine = Math.max(0, this.shine - dt); for (const c of this.crumbs) c[2] -= dt; this.crumbs = this.crumbs.filter(c => c[2] > 0); const n0 = this.made.length;
+    if (this.spun) { if ((this.spun -= dt) <= 0) { this.spun = 0; this.shine = 1; if (this.made.length === this.GOAL) return this.leave("win"); this.hatch(); } return; } // the thread goes round
     if (this.gone) { if ((this.gone -= dt) <= 0) { this.gone = 0; this.why = ""; if (this.eggs < 0) { this.eggs = 0; return this.leave("lost"); } this.hatch(); } return; }
     if (this.nap) { this.nap = Math.max(0, this.nap - dt); if (!this.nap) this.why = ""; return; } if (this.time > 1.6) this.food -= dt / (12 - n0 * .9);
     if (this.food <= 0) { this.eggs--; this.gone = 1.7; this.why = "bgHungry"; Sound.off(); return; } if (this.food < .3 && Math.floor(this.time * 3) !== Math.floor((this.time - dt) * 3)) Sound.tone(220, .05, .04, 0, "square");
@@ -46,49 +49,51 @@ const Bugs = {
     if (this.blocked(n)) { this.was = old; this.turn(h); return this.bump("bgWall"); } if (this.body.slice(0, -1).some(p => this.same(p, n))) { this.was = old; if (this.body.length > 4) { this.body.pop(); this.was.pop(); } this.turn(h); return this.bump("bgKnot"); }
     this.body.unshift(n); this.body.pop(); this.was = old;
     const e = this.errors.findIndex(p => this.same(p, n)); if (e >= 0) { this.errors.splice(e, 1); this.errors.push(this.free()); return this.bump("bgErr"); }
-    if (!this.same(this.leaf, n)) return; this.body.push([...tail]); this.was.push([...tail]); this.score += 30 + Math.round(this.food * 40); this.food = Math.min(1, this.food + .7); this.stage++; Sound.noise(2400, .09, .09, 0, 1200, 2); Sound.tone(560 + this.stage * 110, .12, .05, .04, "square");
+    if (!this.same(this.leaf, n)) return; this.body.push([...tail]); this.was.push([...tail]); this.crumbs.push([...n, .5]); this.score += 30 + Math.round(this.food * 40); this.food = Math.min(1, this.food + .7); this.stage++; Sound.noise(2400, .09, .09, 0, 1200, 2); Sound.tone(560 + this.stage * 110, .12, .05, .04, "square");
     if (this.stage < this.FOOD) { this.sleep("bgSleep", .7); this.leaf = this.free(); return; } // one leaf, one sleep; after the last leaf the cocoon
     this.leaf = null; this.errors = []; this.score += 100; this.made.push([Math.min(this.cols - 2, n[0]), n[1]]); this.spun = 1.5; Sound.coin();
   },
   turn(h) { const d = [[-this.dir[1], this.dir[0]], [this.dir[1], -this.dir[0]]].find(q => { const c = this.wrap([h[0] + q[0], h[1] + q[1]]); return !this.blocked(c) && !this.body.some(p => this.same(p, c)); }); if (d) this.dir = d; this.next = null; },
   wrap(p) { return [(p[0] + this.cols) % this.cols, (p[1] + this.rows) % this.rows]; },
-  art(x, rows, a, b, color) { x.fillStyle = color; rows.forEach((l, j) => { for (let i = 0; i < l.length; i++) if (l[i] === "#") { let n = 1; while (l[i + n] === "#") n++; x.fillRect(a + i, b + j, n + .05, 1.05); i += n; } }); },
   draw(x, vw, vh) {
     const S = Bugs, A = S.A, C = S.C, tall = vh > vw, bg = scene.img("assets/plates/fbk-corridor.webp"), s = Math.max(vw / 700, vh / 500); x.fillStyle = "#0b0a20"; x.fillRect(0, 0, vw, vh); if (bg.complete && bg.naturalWidth) x.drawImage(bg, 800 - vw / s / 2, 330, vw / s, vh / s, 0, 0, vw, vh); x.fillStyle = "rgba(10,8,34,.78)"; x.fillRect(0, 0, vw, vh);
-    const top = 58, foot = 40, room = vh - top - foot - 18; if (!S.body) { S.rows = tall ? 17 : 11; S.body = [[4, 5]]; S.hatch(); } S.H = 18 + S.rows * C + 2; const w = Math.min(tall ? vw - 30 : vw * .56, room * S.W / S.H), H = w * S.H / S.W, k = w / S.W, a = tall ? (vw - w) / 2 : vw * .62 - w / 2, b = top + 6; S.box = [a, b, w, H];
-    if (!tall) drawMaia(x, a / 2, vh * .9, Math.min(vh * .56, a * .8), 0, S.done || Math.sin(scene.time * 9) > -.3);
-    x.fillStyle = "#8d8878"; x.beginPath(); x.roundRect(a - 11, b - 11, w + 22, H + 22, 14); x.fill(); x.fillStyle = "#6d6a5c"; x.beginPath(); x.roundRect(a - 5, b - 5, w + 10, H + 10, 9); x.fill(); x.save(); x.beginPath(); x.roundRect(a, b, w, H, 8); x.clip(); x.fillStyle = "#04140c"; x.fillRect(a, b, w, H); x.translate(a, b); x.scale(k, k);
+    const kind = tall ? "tall" : "wide", M = S.MONITOR[kind], top = 56, foot = 36, room = vh - top - foot, mw = Math.min(tall ? vw - 8 : vw * .64, room * M[0] / M[1]), q0 = mw / M[0], mh = M[1] * q0, ma = tall ? (vw - mw) / 2 : vw * .63 - mw / 2, mb = top;
+    if (!S.body) { S.cols = tall ? 16 : 19; S.rows = tall ? 17 : 11; S.W = S.cols * C; S.body = [[4, 5]]; S.hatch(); } S.H = 18 + S.rows * C + 2; const sw = M[4] * q0, sh = M[5] * q0, k = Math.min(sw * .965 / S.W, sh * .955 / S.H), w = S.W * k, H = S.H * k, a = ma + M[2] * q0 + (sw - w) / 2, b = mb + M[3] * q0 + (sh - H) / 2; S.box = [a, b, w, H];
+    if (!tall) drawMaia(x, (ma + 6) / 2, vh * .93, Math.min(vh * .6, ma * .96), 0, S.done || Math.sin(scene.time * 9) > -.3);
+    const X0 = ma + M[2] * q0, Y0 = mb + M[3] * q0; x.save(); x.beginPath(); x.rect(X0 - 3, Y0 - 3, sw + 6, sh + 6); x.clip(); x.fillStyle = "#04140c"; x.fillRect(X0 - 3, Y0 - 3, sw + 6, sh + 6); if (S.done && S.how !== "quit") { const i = S.pic(S.how === "win" ? "good" : "over"), z = Math.max(sw / 960, sh / 600); if (S.ready(i)) { x.globalAlpha = Math.min(1, (S.time - S.done) * 1.6); x.drawImage(i, X0 + sw / 2 - 470 * z - (tall ? 0 : 0), Y0 + sh - 600 * z, 960 * z, 600 * z); x.globalAlpha = 1; } } x.translate(a, b); x.scale(k, k); x.imageSmoothingEnabled = false;
     const say = (str, u, v, size, align = "center", color = A[2]) => { x.font = "700 " + size + 'px "Courier New", Courier, monospace'; x.textAlign = align; x.textBaseline = "middle"; x.fillStyle = color; x.fillText(str, u, v, S.W - 8); };
-    say(t("bgLeaf") + S.made.length + "/" + S.GOAL, 5, 7.5, 8, "left"); say(String(S.score).padStart(4, "0"), S.W - 5, 7.5, 8, "right"); for (let n = 0; n < S.eggs; n++) { x.fillStyle = "#fff6d8"; x.beginPath(); x.ellipse(88 + n * 8, 7.5, 2.2, 2.9, 0, 0, 7); x.fill(); }
+    if (S.done && S.how !== "quit") S.last(x, say); else {
+    say(t("bgLeaf") + S.made.length + "/" + S.GOAL, 5, 7.5, 8, "left"); say(String(S.score).padStart(4, "0"), S.W - 5, 7.5, 8, "right"); for (let n = 0; n < S.eggs; n++) S.thing(x, 8, S.W / 2 + 4 + n * 9, 7.6, 14);
     { const q = S.spun || S.done ? 1 : Math.max(0, S.food), low = q < .3 && Math.sin(S.time * 14) > 0; x.fillStyle = A[0]; x.fillRect(4, 13.5, S.W - 8, 2.6); x.fillStyle = low ? "#ffb347" : q < .3 ? "#e0803a" : A[1]; x.fillRect(4, 13.5, (S.W - 8) * q, 2.6); } x.translate(0, 18);
     x.fillStyle = "rgba(31,138,72,.22)"; for (let j = 0; j < S.rows; j++) for (let i = 0; i < S.cols; i++) x.fillRect(i * C + C / 2 - .5, j * C + C / 2 - .5, 1, 1);
-    if (S.done && S.how !== "quit") S.last(x, say); else { for (const m of S.made.slice(0, S.spun ? -1 : undefined)) S.cocoon(x, m[0] * C + C, m[1] * C + C / 2, 9);
-      const q = S.nap || S.done ? 1 : Math.max(0, Math.min(1, 1 - S.wait / (S.pace || .8))), T = S.time, beat = Math.sin(T * 5) * .5; if (S.leaf) S.art(x, S.LEAF, S.leaf[0] * C, S.leaf[1] * C + beat, A[2]); for (const [i, j] of S.errors) say(Math.floor(T * 3 + i) % 2 ? "?" : "!", i * C + C / 2, j * C + C / 2, 10, "center", "#e0b050");
-      if (S.spun) S.spin(x); else S.body.forEach((p, n) => { if (S.gone) x.globalAlpha = Math.max(0, S.gone / 1.7); const o = S.was[n] || p, dx = p[0] - o[0], dy = p[1] - o[1], far = Math.abs(dx) > 1 || Math.abs(dy) > 1, m = far ? 1 : q; S.worm(x, (o[0] + (far ? dx : dx * m)) * C + C / 2, (o[1] + (far ? dy : dy * m)) * C + C / 2 + (S.nap ? 0 : Math.sin(T * 9 - n * .9) * .8), n); x.globalAlpha = 1; });
+    { S.made.slice(0, S.spun ? -1 : undefined).forEach((m, n) => S.thing(x, S.shine && n === S.made.length - 1 ? 7 : 6, m[0] * C + C, m[1] * C + C / 2, 29));
+      const q = S.nap || S.done ? 1 : Math.max(0, Math.min(1, 1 - S.wait / (S.pace || .8))), T = S.time, beat = Math.sin(T * 5) * .5; for (const [i, j, z] of S.crumbs) { x.globalAlpha = Math.min(1, z * 4); S.thing(x, z > .25 ? 1 : 2, i * C + C / 2, j * C + C / 2, 20); x.globalAlpha = 1; } if (S.leaf) S.thing(x, S.food < .35 ? 3 : 0, S.leaf[0] * C + C / 2, S.leaf[1] * C + C / 2 + beat, 20); for (const [i, j] of S.errors) S.thing(x, Math.floor(T * 1.6 + i) % 2 ? 10 : 11, i * C + C / 2, j * C + C / 2, 19);
+      if (S.spun) S.spin(x); else if (S.fresh > .15) S.thing(x, S.fresh > .55 ? 8 : 9, S.body[1][0] * C + C / 2, S.body[1][1] * C + C / 2, 30);
+      else { const at = S.body.map((p, n) => { const o = S.was[n] || p, dx = p[0] - o[0], dy = p[1] - o[1], far = Math.abs(dx) > 1 || Math.abs(dy) > 1, m = far ? 1 : q; return [(o[0] + (far ? dx : dx * m)) * C + C / 2, (o[1] + (far ? dy : dy * m)) * C + C / 2]; }); if (S.gone) x.globalAlpha = Math.max(0, S.gone / 1.7);
+        for (let n = at.length - 1; n >= 0; n--) { let [dx, dy] = S.dir; if (n) { dx = at[n - 1][0] - at[n][0]; dy = at[n - 1][1] - at[n][1]; if (Math.hypot(dx, dy) > 15) { dx = -dx; dy = -dy; } } S.worm(x, at[n][0], at[n][1], n, Math.atan2(dy, dx), 1 + (S.nap ? 0 : Math.sin(T * 9 - n * 1.1) * .05)); } x.globalAlpha = 1; }
       if (S.nap || S.gone) { const h = S.body[0], u = Math.max(18, Math.min(S.W - 18, h[0] * C + 10)); if (S.why === "bgSleep") for (let n = 0; n < 3; n++) { const p = (T * .7 + n / 3) % 1; x.globalAlpha = 1 - p; say("z", u + p * 9 + n * 2, h[1] * C - p * 14, 6 + n * 2, "center", A[3]); } x.globalAlpha = 1; const str = S.why === "bgSleep" ? t("bgSleep").split("|")[S.stage - 1] : t(S.why), v = h[1] > S.rows / 2 ? S.rows * C * .22 : S.rows * C * .76; x.fillStyle = "rgba(4,20,12,.86)"; x.fillRect(0, v - 8, S.W, 16); say(str, S.W / 2, v, 9.5, "center", A[3]); }
-      else if (T < 2.6) say(t("bgTitle"), S.W / 2, S.rows * C * .24, 14, "center", A[3]);
+      else if (T < 2.6) { x.fillStyle = "rgba(4,20,12,.86)"; x.fillRect(-20, S.rows * C * .24 - 11, S.W + 40, 22); say(t("bgTitle"), S.W / 2, S.rows * C * .24, 14, "center", A[3]); }
     }
-    x.restore(); x.fillStyle = "rgba(0,0,0,.17)"; for (let y = b; y < b + H; y += 3) x.fillRect(a, y, w, 1); scene.glow(a + w / 2, b + H / 2, w * .7, .1, "120,255,170");
-    const y = b + H + 13 + foot / 2; x.font = "600 14px system-ui, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; if (S.done) S.quit = null; else if (!S.moved || S.time < 6) { x.fillStyle = "#fff8e6"; x.fillText(t(matchMedia("(hover: hover)").matches ? "bgKeys" : "bgMove"), a + w / 2, y, tall ? vw - 16 : w); S.quit = null; }
+    } x.restore(); x.fillStyle = "rgba(0,0,0,.15)"; for (let y = Y0; y < Y0 + sh; y += 3) x.fillRect(X0, y, sw, 1); scene.glow(a + w / 2, b + H / 2, w * .7, .08, "120,255,170");
+    { const i = S.pic("monitor-" + kind); x.imageSmoothingEnabled = true; if (S.ready(i)) x.drawImage(i, ma, mb, mw, mh); }
+    const y = mb + mh + foot / 2; x.font = "600 14px system-ui, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; if (S.done) S.quit = null; else if (!S.moved || S.time < 6) { x.fillStyle = "#fff8e6"; x.fillText(t(matchMedia("(hover: hover)").matches ? "bgKeys" : "bgMove"), a + w / 2, y, tall ? vw - 16 : mw); S.quit = null; }
     else { const q = x.measureText(t("bgExit")).width + 28; S.quit = [a + w / 2 - q / 2, y - 15, q, 30]; x.fillStyle = "rgba(255,248,230,.14)"; x.beginPath(); x.roundRect(...S.quit, 15); x.fill(); x.fillStyle = "#fff8e6"; x.fillText(t("bgExit"), a + w / 2, y); }
   },
-  // One ring of the worm: it is fatter and paler after every sleep.
-  worm(x, u, v, n) {
-    const S = Bugs, r = 3.4 + S.stage * .32 - (n > S.body.length - 3 ? (n - S.body.length + 3) * .5 : 0), light = ["#5fe68c", "#8df0a8", "#b9f7c6", "#dcfbe0", "#f4fff0", "#f4fff0"][S.stage], p = (a, b, w, h, c) => { x.fillStyle = c; x.fillRect(u + a, v + b, w, h); }; p(-r, -r + 1, r * 2, r * 2 - 2, light); p(-r + 1, -r, r * 2 - 2, r * 2, light); p(-r + 1, r - 1.6, r * 2 - 2, 1.2, "rgba(10,70,40,.45)"); if (n && n % 2) p(-.6, -r + 1, 1.2, r * 2 - 2, "rgba(10,70,40,.3)");
-    if (n) return; const [a, b] = S.dir, shut = S.nap > 0; for (const q of [-1, 1]) { const e = u + a * 1.4 - b * q * 1.9, f = v + b * 1.4 + a * q * 1.9; x.fillStyle = "#04140c"; x.fillRect(e - .9, f - (shut ? .3 : 1), 1.8, shut ? .7 : 2); }
+  // One piece of the worm, turned the way it goes: head (awake, eating, asleep), rings, tail; it is fatter and paler after every sleep.
+  worm(x, u, v, n, angle = 0, k = 1) {
+    const S = Bugs, i = S.pic("worm"), age = Math.min(4, S.stage), near = S.leaf && Math.abs(S.leaf[0] - S.body[0][0]) + Math.abs(S.leaf[1] - S.body[0][1]) < 3, c = !n ? (S.nap ? 2 : near && Math.floor(S.time * 8) % 2 ? 1 : 0) : n === S.body.length - 1 ? 5 : n % 2 ? 3 : 4; if (!S.ready(i)) return; x.save(); x.translate(u, v); x.rotate(angle); if (Math.abs(angle) > 1.6) x.scale(1, -1); x.scale(k, 2 - k); x.drawImage(i, c * 90, age * 90, 90, 90, -7.8, -7.8, 15.6, 15.6); x.restore();
   },
-  cocoon(x, u, v, R) { x.fillStyle = "#e6d5a4"; x.beginPath(); x.ellipse(u, v, R, R * .55, 0, 0, 7); x.fill(); x.fillStyle = "#fffbe8"; x.beginPath(); x.ellipse(u - R * .15, v - R * .12, R * .7, R * .3, -.1, 0, 7); x.fill(); x.strokeStyle = "rgba(170,140,70,.55)"; x.lineWidth = Math.max(.35, R * .025); for (let i = 0; i < 5; i++) { x.beginPath(); x.ellipse(u, v, R * .97, R * (.1 + i * .09), Math.sin(i * 2.3) * .3, 0, 7); x.stroke(); } },
   // It turns round and round, and the thread becomes a cocoon.
   spin(x) {
-    const S = Bugs, q = 1 - S.spun / 1.5, m = S.made.at(-1), u = m[0] * S.C + S.C, v = m[1] * S.C + S.C / 2; x.strokeStyle = "#fff6d8"; x.lineWidth = .45; x.beginPath(); for (let i = 0; i <= 150 * q; i++) { const g = i * .47, k = Math.sin(i * .11) * .5, c = Math.cos(g) * 9, d = Math.sin(g) * 5, a = u + c * Math.cos(k) - d * Math.sin(k), b = v + c * Math.sin(k) + d * Math.cos(k); i ? x.lineTo(a, b) : x.moveTo(a, b); } x.stroke();
-    if (q > .55) { x.globalAlpha = (q - .55) / .45; S.cocoon(x, u, v, 9); x.globalAlpha = 1; } else S.worm(x, u + Math.cos(S.time * 11) * 5, v + Math.sin(S.time * 11) * 3, 0); x.globalAlpha = Math.max(0, 1 - q); Bugs.say2(x, "+100", u, v - 9 - q * 8); x.globalAlpha = 1;
+    const S = Bugs, q = 1 - S.spun / 1.5, m = S.made.at(-1), u = m[0] * S.C + S.C, v = m[1] * S.C + S.C / 2; if (q < .35) S.worm(x, u + Math.cos(S.time * 11) * 4, v + Math.sin(S.time * 11) * 3, 0, S.time * 11 + 1.6); S.thing(x, q < .35 ? 4 : q < .75 ? 5 : 7, u, v, 29);
+    x.globalAlpha = Math.max(0, 1 - q); S.say2(x, "+100", u, v - 9 - q * 8); x.globalAlpha = 1;
   },
   say2(x, str, u, v) { x.font = '700 8px "Courier New", Courier, monospace'; x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = "#fff6d8"; x.fillText(str, u, v); },
   // The end of the season: the cocoons in a row, the points, the record.
   last(x, say) {
-    const S = Bugs, q = S.time - S.done, h = S.rows * S.C, mid = S.W / 2; say(t(S.how === "win" ? "bgDone" : "bgOver"), mid, h * .18, 13, "center", S.how === "win" ? "#fff6d8" : S.A[3]);
-    for (let n = 0; n < S.GOAL; n++) { const u = mid + (n - 2) * 28, v = h * .42; if (n < S.made.length && q > n * .22) S.cocoon(x, u, v, 12); else { x.strokeStyle = S.A[1]; x.lineWidth = .6; x.setLineDash([2, 2]); x.beginPath(); x.ellipse(u, v, 12, 6.6, 0, 0, 7); x.stroke(); x.setLineDash([]); } }
-    if (q > 1.2) say(S.score + t("bgPts"), mid, h * .66, 12, "center", S.A[3]); if (q > 1.7) { const won = S.score > S.beat; if (!won || Math.sin(q * 9) > -.4) say(won ? t("bgRec") + "!!!" : t("bgRec") + S.beat, mid, h * .82, 9, "center", won ? "#ffd76a" : S.A[2]); }
+    const S = Bugs, q = S.time - S.done, mid = S.W / 2, won = S.score > S.beat, bar = (v, h) => { x.fillStyle = "rgba(4,20,12,.82)"; x.fillRect(-20, v, S.W + 40, h); }; bar(-10, 32); say(t(S.how === "win" ? "bgDone" : "bgOver"), mid, 11, 13, "center", S.how === "win" ? "#fff6d8" : S.A[3]);
+    if (q > .7) { bar(S.H - 38, 50); for (let n = 0; n < S.GOAL; n++) { x.globalAlpha = n < S.made.length ? 1 : .22; S.thing(x, n < S.made.length && q > .9 + n * .22 && q < 1.4 + n * .22 ? 7 : 6, mid + (n - 2) * 21, S.H - 27, 27); } x.globalAlpha = 1; }
+    if (q > 1.5) say(S.score + t("bgPts") + (won ? "" : " - " + t("bgRec") + S.beat), mid, S.H - 10, won ? 11 : 9, "center", S.A[3]); if (won && q > 2.2 && Math.sin(q * 9) > -.4) say(t("bgRec") + "!!!", mid, 27, 10, "center", "#ffd76a");
   },
   play(then) { this.start(() => { Sound.music("maia"); if (this.how !== "quit") { if (!G.bugs) found(); set({ bugs: true, silk: Math.max(G.silk || 0, this.score) }); } then(this.how); }); },
   // The riddle is solved: MAIA asks for a game. Whoever does not feel like it, or loses, goes on with the story.
@@ -99,3 +104,4 @@ const Bugs = {
   again() { UI.say([["jamie", "mz"]], () => UI.ask("jamie", "bgAgain", [["bgYes", function go() { Bugs.play(how => { if (how === "lost") UI.ask("jamie", "bgLost", [["bgMore", go], ["bgGo", () => {}]]); }); }], ["bgNo", () => {}]])); }
 };
 { const old = NOTES.tales; NOTES.tales = () => [...old(), [G.bugs, "nBugs", [["Smithsonian, il registro con la falena", "https://www.si.edu/object/log-book-computer-bug:nmah_334663"]]], [G.bugs, "nSilk", [["Trentino, La seta, i bachi e i gelsi", "https://www.giornaletrentino.it/cronaca/trento/la-seta-i-bachi-e-i-gelsi-una-lunghissima-storia-1.1034148"], ["FBK, Storia e territorio trentino, i filatoi", "https://storiaterritoriotrentino.fbk.eu/node/109"], ["il Mulo, I cavaleri di Lavis", "https://www.ilmulo.it/2019/04/08/quando-le-filande-riempivano-lavis-e-le-famiglie-coltivavano-i-gelsi-e-i-bachi-da-seta/"], ["Valle dei Laghi, le dormite dei cavaléri", "https://www.sentieridifamiglia.com/copia-di-approfondimento-5"], ["Campane di Pinzolo, Il baco da seta in Trentino", "https://www.campanedipinzolo.it/storia-trentina/"]]]]; }
+PLACES.fbk.also.push(...Bugs.FILES);

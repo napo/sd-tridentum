@@ -271,3 +271,8 @@ The books themselves are still to be read.
 head and body were scaled to the measures of the other people, and the legs moved to make the steps. The character depicts Andrea Borruso, who gave his consent, as stated by the author on 30 December
 2026. A homage: he appears once, in the corridor of FBK in chapter 2, and says one line and nothing else. The CC-BY-4.0 licence covers the
 drawing, not the likeness of the person: do not use it to make him say or endorse anything else.
+
+## MAIA's game (30 December 2026)
+
+`sprites/chapter-1/baco-things`, `baco-monitor-wide`, `baco-monitor-tall`, `baco-good`, `baco-over`: the author, with an image generator, cut by
+`prototypes/silkworm-kit.py`. `baco-worm` is drawn by the same script, pixel by pixel. The kitchen of the farmhouse is invented.

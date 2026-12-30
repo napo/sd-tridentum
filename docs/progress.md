@@ -86,4 +86,4 @@
 - Guide: the palace of the Curia, and a close view of the walls with their measures.
 - Torre Verde: traffic from five angles, in its lane, stopping at the red light. Bookshop: the bookseller works, the books open.
 - Chapter 2: Andrea Borruso crosses the corridor of FBK, a homage (`js/andrea.js`, preview `?scena=andrea`). Once, no choice, nothing is blocked.
-- Chapter 2: MAIA has a game of her time, `Bugs` (`js/bugs.js`, preview `?scena=bachi`). IRST is written out in full.
+- Chapter 2: MAIA has a game of her time, `Bugs` (`js/bugs.js`, preview `?scena=bachi`): silkworms to raise, five cocoons to win, no shooting. IRST is written out in full.
