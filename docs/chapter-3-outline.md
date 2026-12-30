@@ -43,7 +43,9 @@ promises for a living. He is beaten by somebody who, for once, reads to the end.
    to be shown to him before they go into the story, as for the mayor.
 4. **The Devil's Palace** - Palazzo Fugger Galasso, lent for the evening [INV]. The legend of the
    banker, the palace built in one night and the hidden clause [L]. The way in: the gate, the entrance hall
-   (from a photo), then a hall that is **our invention** [INV]; the guide must say so. On the wall, photos of handshakes:
+   (from a photo), then a silent room and the hall of the reception, both **imagined** [INV]; the guide must
+   say so. In the silent room a plaque above the painting is the clue of the bookseller: "always written
+   where nobody looks". No party in there: there is an altar. On the wall, photos of handshakes:
    "We are all friends here."
 5. **The hundred boxes** - *Mini-game: Chinese boxes; follow the signature "E.C." from one company to
    the next.* Each box pays the one before. The last one is empty.
@@ -66,7 +68,7 @@ Piazza Dante, Piazza Duomo, the Eagle Fountain, Palazzo Fugger Galasso from outs
 hall; `engelmar-sprites.webp` (silver hair, dark suit, "E.C." on the jacket) for the Magnate.
 
 Previews, outside the story and not final: `?scena=libreria` (the bookseller in Via San Vigilio)
-and `?scena=palazzo` (gate, entrance hall, invented hall), in `js/chapter-3.js`.
+and `?scena=palazzo` (gate, entrance hall, silent room, hall), in `js/chapter-3.js`.
 
 ## What is needed
 
