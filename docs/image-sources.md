@@ -201,3 +201,10 @@ or endorse anything else.
 Museo storico del Trentino, as stated by the author of the game; seen in
 [FBK Magazine](https://magazine.fbk.eu/it/news/novembre-1966-lalluvione-in-trentino/). Cropped. It is **not** covered by the
 CC-BY-4.0 licence of the game: see [LICENSE-CONTENT.md](../LICENSE-CONTENT.md). Name of the photographer: to be added.
+
+## The bookseller
+
+- `people/libraio`, `chapter-1/face-libraio`: the author, with an image generator (30 December 2026), then cut out by
+  script and given the proportions of the other characters (`prototypes/bookseller-sprite.py`). The character depicts a real bookseller of Trento, who gave his consent to the author. His lines are still to be approved
+  by him. The CC-BY-4.0 licence covers the drawing, not the likeness of the person: do not use it to make him say or
+  endorse anything else

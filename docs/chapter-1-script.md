@@ -92,6 +92,10 @@ Galasso** [L6, optional] can be seen on the left, but the prints go right; then
 Via Belenzani, Palazzo Geremia and the corner with the Eagle Fountain. Jamie
 walks by himself and can be stopped at any time.
 
+**The bookseller** [optional], out for a walk in the last stretch of Via Belenzani. A real person, who
+gave his consent; name not written. He reads the back of a no-parking sign, invites Jamie to his bookshop in
+Via San Martino and, if the Salvanèl is there, says he has seen that dog in a book of legends.
+
 **The guide.** The game is also a guide to Trento: a small "i" marks the places
 with two quick notes, collected in the notebook with their source.
 
