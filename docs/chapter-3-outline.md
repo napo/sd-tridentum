@@ -38,7 +38,8 @@ promises for a living. He is beaten by somebody who, for once, reads to the end.
    label of the fire extinguisher. He is the only one who has read the notice and told nobody: "Nobody
    asked me." *Mini-game: find the right book with three clues*; the books are the real collections of
    legends in [legends.md](legends.md), title and author only, no covers. He tells the legend of the
-   palace, and the trick: "The important thing is always written where nobody looks." We already met him
+   palace, and the trick: "The important thing is always written where nobody looks." The shop has two doors, and
+   Jamie comes in by the one where the Adige used to run [H, to confirm with him]. We already met him
    in chapter 1, out for a walk in the last stretch of Via Belenzani. He is a
    real person: he gave his consent to the author on 30 December 2026. His lines are still
    to be shown to him before they go into the story, as for the mayor.
@@ -68,7 +69,7 @@ promises for a living. He is beaten by somebody who, for once, reads to the end.
 Piazza Dante, Piazza Duomo, the Eagle Fountain, Palazzo Fugger Galasso from outside and its entrance
 hall; `engelmar-sprites.webp` (silver hair, dark suit, "E.C." on the jacket) for the Magnate.
 
-Previews, outside the story and not final: `?scena=libreria` (the bookseller by Torre Verde)
+Previews, outside the story and not final: `?scena=libreria` (Torre Verde, the door on Via Manzoni, the bookshop)
 and `?scena=palazzo` (gate, entrance hall, chapel, hall), in `js/chapter-3.js`.
 
 ## What is needed

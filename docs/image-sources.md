@@ -213,6 +213,10 @@ CC-BY-4.0 licence of the game: see [LICENSE-CONTENT.md](../LICENSE-CONTENT.md). 
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), unless otherwise stated; the page of the photo states nothing else
 - `plates/palace-hall`: drawn entirely by script (`prototypes/palace-hall.py`). It is an invented room: it does not show the
   real inside of the palace
+- `plates/bookshop-door`, `bookshop-room`, `bookshop-river-door`, `bookshop-cat`: given by the author (30 December 2026), a real bookshop
+  redrawn as pixel art. The cat is cropped from the fourth picture. **To confirm before publishing:** who took the starting photos;
+  that the shop agrees to the inside, the sign and the bike being shown; who painted the mural with the fish, and their permission
+- `plates/torre-verde-evening`: the evening version of `torre-verde`, by script (`prototypes/torre-verde-evening.py`). Same origin
 
 ## The bookseller
 
