@@ -36,8 +36,10 @@ promises for a living. He is beaten by somebody who, for once, reads to the end.
    person helped in chapters 1 and 2.*
    **The bookseller** [INV]: a small bookshop in Via San Martino, behind Torre Verde and near the Castle. He reads everything to the end, even the
    label of the fire extinguisher. He is the only one who has read the notice and told nobody: "Nobody
-   asked me." *Mini-game: find the right book with three clues*; the books are the real collections of
-   legends in [legends.md](legends.md), title and author only, no covers. He tells the legend of the
+   asked me." *Mini-game: find the right book with three clues* (`js/shelf.js`, it cannot be lost); six real books from
+   [legends.md](legends.md), title, author and year only, no covers. The right one is the guide by Ambrosi, 1881, which tells the legend [L].
+   Behind it, where nobody looks: his copy of the notice. Page eleven, in small print: "The contracts will be signed tonight, at
+   Palazzo Galasso" [INV]. This leads to scene 4. He tells the legend of the
    palace, and the trick: "The important thing is always written where nobody looks." The shop has two doors, and
    Jamie comes in by the one where the Adige used to run [H, to confirm with him]. We already met him
    in chapter 1, out for a walk in the last stretch of Via Belenzani. He is a
