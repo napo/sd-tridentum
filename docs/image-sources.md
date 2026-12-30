@@ -235,4 +235,4 @@ The author, with an image generator, then cut out by script (`prototypes/chapter
 `box-open`, `box-empty`, `fiera-post-day`, `fiera-post-evening`, `water-house-day`, `water-house-evening`. The Casa dell'acqua is real,
 drawn without marks; the stand, the bottles, the manager and the Magnate are invented and resemble no real person.
 
-`sprites/chapter-1/cars`: the cars in front of Torre Verde, drawn by script (`prototypes/cars.py`); no real model.
+`sprites/chapter-1/cars` and `traffic-light`: the traffic in front of Torre Verde, drawn by script (`prototypes/cars.py`); no real model.

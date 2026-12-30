@@ -1,4 +1,4 @@
-# Five small cars and vans seen from the side, facing right, drawn by script. No real model, no badge. One sheet, 5 rows of 312 x 126.
+# Six small cars and vans seen from the side, facing right, drawn by script. No real model, no badge. One sheet, 6 rows of 312 x 126.
 from PIL import Image, ImageDraw
 W, H, Z = 104, 42, 3; OUT = (20, 14, 38, 255)
 def shade(c, k): return tuple(max(0, min(255, round(v * k))) for v in c) + (255,)
@@ -24,8 +24,9 @@ L = [car((196, 60, 58), [(8, 20), (26, 17), (80, 18), (95, 22), (97, 33), (7, 33
      car((222, 224, 232), [(4, 20), (22, 18), (82, 18), (99, 22), (101, 33), (3, 33)], [(20, 19), (34, 8), (62, 8), (80, 19)], [[(29, 18), (37, 11), (47, 11), (47, 18)], [(51, 18), (51, 11), (61, 11), (72, 18)]], (22, 82)),
      car((64, 98, 150), [(5, 17), (84, 17), (97, 20), (99, 34), (5, 34)], [(8, 18), (14, 4), (62, 4), (78, 18)], [[(15, 16), (18, 7), (36, 7), (36, 16)], [(40, 16), (40, 7), (60, 7), (70, 16)]], (24, 80), 8),
      car((240, 196, 84), [(16, 19), (78, 18), (89, 22), (90, 33), (16, 33)], [(18, 20), (24, 5), (58, 5), (74, 19)], [[(25, 18), (29, 8), (42, 8), (42, 18)], [(46, 18), (46, 8), (57, 8), (67, 18)]], (30, 76)),
-     car((226, 226, 218), [(3, 6), (76, 18), (97, 21), (100, 34), (3, 34)], [(3, 2), (66, 2), (82, 18), (3, 20)], [[(58, 16), (58, 6), (65, 6), (75, 16)]], (22, 82))]
-s = Image.new('RGBA', (W * Z, H * Z * 5))
+     car((226, 226, 218), [(3, 6), (76, 18), (97, 21), (100, 34), (3, 34)], [(3, 2), (66, 2), (82, 18), (3, 20)], [[(58, 16), (58, 6), (65, 6), (75, 16)]], (22, 82)),
+     car((246, 247, 252), [(3, 21), (12, 18), (84, 18), (98, 23), (101, 33), (3, 33)], [(12, 19), (30, 8), (44, 5), (58, 7), (86, 19)], [[(22, 18), (34, 9), (48, 8), (48, 18)], [(51, 18), (51, 8), (59, 9), (77, 18)]], (22, 82))]  # white and electric: low, round, no grille
+s = Image.new('RGBA', (W * Z, H * Z * 6))
 for n, i in enumerate(L): s.paste(i.resize((W * Z, H * Z), Image.NEAREST), (0, n * H * Z))
 def dusk(i):  # the light of the evening; the lamps stay bright
     p = i.load()
@@ -34,4 +35,8 @@ def dusk(i):  # the light of the evening; the lamps stay bright
             r, g, b, a = p[x, y]
             if a and (r, g, b) not in ((255, 240, 180), (226, 52, 52)): p[x, y] = (round(r * .74), round(g * .64), round(b * .86), a)
     return i
-S = 'docs/assets/sprites/chapter-1/'; dusk(s).save(S + 'cars.webp', lossless=True); dusk(Image.open(S + 'bus-side.webp').convert('RGBA')).save(S + 'bus-side-evening.webp', quality=90)
+S = 'docs/assets/sprites/chapter-1/'
+t = Image.new('RGBA', (16, 66)); d = ImageDraw.Draw(t); d.rectangle((6, 26, 9, 62), fill=(70, 66, 92, 255), outline=OUT); d.rectangle((3, 61, 12, 65), fill=(92, 86, 112, 255), outline=OUT); d.rounded_rectangle((2, 0, 13, 29), 2, fill=(38, 34, 56, 255), outline=OUT)
+for y in (2, 11, 20): d.ellipse((4, y, 11, y + 7), fill=(24, 20, 36, 255), outline=(66, 60, 88, 255))
+t.resize((64, 264), Image.NEAREST).save(S + 'traffic-light.webp', lossless=True)
+dusk(s).save(S + 'cars.webp', lossless=True); dusk(Image.open(S + 'bus-side.webp').convert('RGBA')).save(S + 'bus-side-evening.webp', quality=90)
