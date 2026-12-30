@@ -71,7 +71,7 @@ const Undo = {
 const Months = {
   start(end) { Object.assign(this, { on: true, end, t0: performance.now(), done: 0, no: -1, noAt: 0, was: 0 }); Hands.open(this); },
   down(x, y) { if (this.done || !this.at) return; const i = this.at.findIndex(([a, b, w, h]) => x > a && x < a + w && y > b && y < b + h); if (i === 2) this.hit(); else if (i >= 0) { this.no = i; this.noAt = performance.now(); Sound.blip(); } }, move() {}, up() {},
-  hit() { this.done = performance.now(); Sound.magic(); Hands.shut(this, 2200); }, tick(dt, key) { if (key === 2 && this.was !== 2 && !this.done && performance.now() - this.t0 > 1200) this.hit(); this.was = key; },
+  hit() { this.done = performance.now(); Sound.magic(); Hands.shut(this, 2200); }, tick(dt, key) { if (this.done || performance.now() - this.t0 < 1200) return; if (key === 2 && this.was !== 2) this.hit(); this.was = key; },
   // One small drawing for each month, on a square of 100.
   art(x, m) {
     const f = (c, ...r) => { x.fillStyle = c; x.fillRect(...r); }, o = (c, a, b, r, s = r) => { x.fillStyle = c; x.beginPath(); x.ellipse(a, b, r, s, 0, 0, 7); x.fill(); }, p = (c, ...q) => { x.fillStyle = c; x.beginPath(); q.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.closePath(); x.fill(); }, l = (c, w, ...q) => { x.strokeStyle = c; x.lineWidth = w; x.lineCap = "round"; x.beginPath(); q.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.stroke(); };
