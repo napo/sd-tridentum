@@ -1,26 +1,37 @@
 // Minigame of chapter 3: find the right book with three clues. Six real books: title, author and year only, drawn by us, no covers.
-// A wrong book costs nothing: it goes back, and the bookseller gives the next clue.
+// A wrong book costs nothing: it opens and tells what one finds in it, then it goes back, and there is one more clue.
+Object.assign(TEXT, {
+  shIn: ["Dentro ci trovi:", "Inside you find:"], shBack: ["Rimettilo a posto", "Put it back"], shAgain: ["Le leggende delle valli trentine, che Giovanna Borzaga ha cercato e raccolto per anni. Da leggere una per sera.", "The legends of the Trentino valleys, which Giovanna Borzaga searched for and collected for years. One to read each evening."],
+  shNoTown: ["Non è lui: nel titolo c'è il Trentino, non la città.", "Not this one: the title has Trentino, not the city."], shYoung: ["Non è lui: è troppo giovane. Ne cerchiamo uno molto più vecchio.", "Not this one: it is too young. We want a much older one."], shNoName: ["Non è lui: nel titolo la città non c'è.", "Not this one: the city is not in the title."], shAlmost: ["Quasi! Le storie sono vecchie abbastanza, ma nel titolo c'è il Trentino, non la città.", "Almost! The stories are old enough, but the title has Trentino, not the city."],
+  shFount: ["Le fontane della città, con la loro storia. C'è anche quella dell'Aquila: Jamie la conosce bene.", "The fountains of the city and their story. The Eagle Fountain is there too: Jamie knows it well."],
+  shAng: ["Le Anguane, le donne dell'acqua: storie illustrate, e i luoghi dove si dice che siano successe. Per chi ha voglia di andare a vedere.", "The Anguane, the women of the water: illustrated stories, and the places where they are said to have happened. For those who feel like going to see."],
+  shBol: ["Le leggende che Nepomuceno Bolognini, garibaldino e alpinista di Pinzolo, raccolse nell'Ottocento. Questa è una ristampa.", "The legends that Nepomuceno Bolognini of Pinzolo, one of Garibaldi's men and a mountaineer, collected in the 1800s. This is a reprint."],
+  shGor: ["Trento e i dintorni: l'ambiente, la storia, l'arte. Per girare la città sapendo che cosa si guarda.", "Trento and its surroundings: nature, history, art. For walking around the city and knowing what you are looking at."]
+});
 const Shelf = {
   BOOKS: [
-    { title: "Le più belle leggende del trentino", by: "Giovanna Borzaga", year: 1980, c: "#8c2f39", h: .9 },
-    { title: "Fontane di Trento", by: "Anna Mayr", year: 1989, c: "#2f6f8f", h: .8 },
-    { title: "Leggende delle Anguane", by: "Andrea Foches", year: 2007, c: "#3d7a5a", h: .86 },
+    { title: "Le più belle leggende del Trentino", by: "Giovanna Borzaga", year: 1980, c: "#8c2f39", h: .9, in: "shAgain", not: "shNoTown" },
+    { title: "Le fontane di Trento", by: "Anna Mayr", year: 1989, c: "#2f6f8f", h: .8, in: "shFount", not: "shYoung" },
+    { title: "Leggende delle Anguane", by: "Andrea Foches", year: 2007, c: "#3d7a5a", h: .86, in: "shAng", not: "shNoName" },
     { title: "Trento e il suo circondario descritti al viaggiatore", by: "Francesco Ambrosi", year: 1881, c: "#6b4a2b", h: .97, right: true },
-    { title: "Le leggende del trentino", by: "Nepomuceno Bolognini", year: 1997, c: "#5a3f86", h: .84 },
-    { title: "Trento città del Concilio", by: "Aldo Gorfer", year: 1995, c: "#a8672a", h: .93 }],
-  on: false, pick: -1, clues: 1, no: {}, won: 0, shake: 0, end: null, box: null,
-  start(end) { Object.assign(this, { on: true, pick: -1, clues: 1, no: {}, won: 0, shake: 0, end, box: null, last: performance.now() }); UI.panel = true; scene.closeup = Shelf.draw; this.listen(true); const loop = () => { if (!this.on) return; const n = performance.now(); this.shake = Math.max(0, this.shake - (n - this.last) / 400); this.last = n; requestAnimationFrame(loop); }; requestAnimationFrame(loop); },
-  choose(i) { if (this.won || this.no[i]) return; this.pick = i; Sound.blip(); },
+    { title: "Le leggende del Trentino", by: "Nepomuceno Bolognini", year: 1997, c: "#5a3f86", h: .84, in: "shBol", not: "shAlmost" },
+    { title: "Trento città del Concilio", by: "Aldo Gorfer", year: 1995, c: "#a8672a", h: .93, in: "shGor", not: "shYoung" }],
+  on: false, read: -1, pick: -1, clues: 1, no: {}, won: 0, shake: 0, end: null, box: null,
+  start(end) { Object.assign(this, { on: true, read: -1, pick: -1, clues: 1, no: {}, won: 0, shake: 0, end, box: null, last: performance.now() }); UI.panel = true; scene.closeup = Shelf.draw; this.listen(true); const loop = () => { if (!this.on) return; const n = performance.now(); this.shake = Math.max(0, this.shake - (n - this.last) / 400); this.last = n; requestAnimationFrame(loop); }; requestAnimationFrame(loop); },
+  back() { const i = this.read; this.read = -1; Sound.page(); if (!this.no[i]) { this.no[i] = true; this.clues = Math.min(4, this.clues + 1); } },
+  choose(i) { if (this.won) return; if (this.no[i]) { this.pick = -1; this.read = i; Sound.page(); return; } // a book already seen can be opened again
+    this.pick = i; Sound.blip(); },
   take() {
     if (this.won || this.pick < 0) return;
-    if (!this.BOOKS[this.pick].right) { this.no[this.pick] = true; this.pick = -1; this.shake = 1; this.clues = Math.min(4, this.clues + 1); Sound.click(); return; }
+    if (!this.BOOKS[this.pick].right) { this.read = this.pick; this.pick = -1; Sound.page(); return; }
     this.won = performance.now(); this.listen(false); Sound.magic(); setTimeout(() => { this.on = false; scene.closeup = null; UI.panel = false; this.end(); }, 1700);
   },
   listen(on) {
     if (!this.tap) {
       this.tap = e => { if (e.target.closest && e.target.closest("button") || !this.box) return; const r = scene.c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * scene.vw, y = (e.clientY - r.top) / r.height * scene.vh, inside = ([a, b, w, h]) => x > a && x < a + w && y > b && y < b + h;
-        if (this.box.ok && inside(this.box.ok)) return this.take(); const i = this.box.books.findIndex(inside); if (i >= 0) this.choose(i); };
+        if (this.read >= 0) { if (this.box.ok && inside(this.box.ok)) this.back(); return; } if (this.box.ok && inside(this.box.ok)) return this.take(); const i = this.box.books.findIndex(inside); if (i >= 0) this.choose(i); };
       this.key = e => { if (e.target.closest && e.target.closest("button")) return; const k = e.key.toLowerCase(), d = { arrowleft: -1, a: -1, arrowright: 1, d: 1 }[k];
+        if (this.read >= 0) { if (!e.repeat && [" ", "enter", "e", "escape"].includes(k)) { this.back(); e.preventDefault(); } return; }
         if (d) { let n = this.pick < 0 && d < 0 ? 0 : this.pick; for (let j = 0; j < 6; j++) { n = (n + d + 6) % 6; if (!this.no[n]) break; } this.choose(n); } else if ([" ", "enter", "e"].includes(k)) { if (!e.repeat) this.take(); } else return; e.preventDefault(); };
     }
     const f = on ? addEventListener : removeEventListener; f("pointerdown", this.tap); f("keydown", this.key);
@@ -43,6 +54,15 @@ const Shelf = {
       let size = 14, lines; do { size -= .5; x.font = "700 " + size + "px Georgia, serif"; lines = S.wrap(x, b.title, h - 30); } while (size > 7.5 && (lines.length * size * 1.12 > w - 9 || lines.some(l => x.measureText(l).width > h - 28)));
       x.save(); x.translate(a + w / 2, y + h / 2); x.rotate(Math.PI / 2); x.fillStyle = "#fff3d6"; x.textAlign = "center"; lines.forEach((l, n) => x.fillText(l, 0, -(n - (lines.length - 1) / 2) * -size * 1.12)); x.restore(); x.globalAlpha = 1;
     });
+    if (S.read >= 0) { // the wrong book, open: what one finds in it
+      const B = S.BOOKS[S.read], pw = Math.min(vw - 16, 640), px = (vw - pw) / 2, py = top - 4, ph = vh - 10 - py, half = pw / 2, A = wide ? [px, py, half, ph - 62] : [px, py, pw, 84], Z = wide ? [px + half, py, half, ph - 62] : [px, py + 84, pw, ph - 84 - 62], serif = " Georgia, serif"; x.fillStyle = "rgba(18,10,40,.72)"; x.fillRect(0, by + bh + 4, vw, vh);
+      x.fillStyle = B.c; x.beginPath(); x.roundRect(px - 5, py - 5, pw + 10, ph - 52, 8); x.fill(); x.fillStyle = "#f6ead0"; x.beginPath(); x.roundRect(px, py, pw, ph - 62, 5); x.fill(); x.textAlign = "center";
+      if (wide) { const g = x.createLinearGradient(px + half - 26, 0, px + half + 26, 0); g.addColorStop(0, "rgba(90,60,30,0)"); g.addColorStop(.5, "rgba(90,60,30,.45)"); g.addColorStop(1, "rgba(90,60,30,0)"); x.fillStyle = g; x.fillRect(px + half - 26, py, 52, ph - 62); } else { x.fillStyle = "rgba(90,60,30,.35)"; x.fillRect(px + 20, py + 83, pw - 40, 1.5); }
+      const put = (list, [a, b, w, h]) => { const rows = []; for (const [str, font, size, color, gap] of list) { x.font = font; S.wrap(x, str, w - 36).forEach((l, i) => rows.push([l, font, size * 1.28, color, i ? 0 : gap])); } let y = b + h / 2 - rows.reduce((n, r) => n + r[2] + r[4], 0) / 2; for (const [l, font, lh, color, gap] of rows) { y += gap + lh / 2; x.font = font; x.fillStyle = color; x.fillText(l, a + w / 2, y); y += lh / 2; } };
+      put([[B.title, "700 " + (wide ? 23 : 15) + "px" + serif, wide ? 23 : 15, "#2a1a10", 0], [B.by + ", " + B.year, "italic " + (wide ? 16 : 13) + "px" + serif, wide ? 16 : 13, "#6b4a2b", wide ? 12 : 4]], A);
+      const n = wide ? 16.5 : 13.5; put([[t("shIn"), "700 " + n * .86 + "px" + F, n * .86, "#8a5a2e", 0], [t(B.in), n + "px" + serif, n, "#2a1a10", 6], [t(B.not), "600 " + n * .88 + "px" + F, n * .88, "#a02a3a", wide ? 18 : 12]], Z);
+      const ow = Math.min(pw, 320), ox = (vw - ow) / 2, oy = vh - 58; S.box.ok = [ox, oy, ow, okH]; x.fillStyle = "#f4c542"; x.beginPath(); x.roundRect(ox, oy, ow, okH, 9); x.fill(); x.fillStyle = "#221836"; x.font = "700 15px" + F; x.fillText(t("shBack"), ox + ow / 2, oy + okH / 2); return;
+    }
     // the card of the book in hand
     const cx = wide ? vw / 2 + 6 : 8, cw = wide ? Math.min(vw / 2 - 14, 380) : vw - 16, cy = wide ? top : low + 8, B = S.BOOKS[S.pick]; x.fillStyle = B ? "#f6ead0" : "rgba(20,16,42,.85)"; x.beginPath(); x.roundRect(cx, cy, cw, cardH, 8); x.fill(); x.textAlign = "center";
     if (!B) { x.fillStyle = "#fff8e6"; x.font = (wide ? "600 15px" : "600 13px") + F; const l = S.wrap(x, t("shTap"), cw - 24); l.forEach((s, i) => x.fillText(s, cx + cw / 2, cy + cardH / 2 + (i - (l.length - 1) / 2) * 17)); }

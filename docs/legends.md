@@ -31,7 +31,7 @@ flees. Finale: Engelmar must swear the pact in front of it, sincerely.
 
 Sources: [Wikipedia](https://it.wikipedia.org/wiki/Fontana_dell%27Aquila_(Trento)) (Read),
 [l'Universitario](https://www.luniversitario.it/2020/03/18/la-leggenda-dellaquila-in-piazza-duomo/) (Read).
-Book: Borzaga; Mayr, *Fontane di Trento*; Gorfer, *Trento città del Concilio*
+Book: Borzaga; Mayr, *Le fontane di Trento*; Gorfer, *Trento città del Concilio*
 (cited by Wikipedia for the "innocent" version).
 
 Note: the "guilty" version contains the murder of a wife. Tell it plainly,
@@ -249,5 +249,5 @@ No source found so far:
 - Nepomuceno Bolognini, *Le leggende del trentino*, Forni, 1997
 - Andrea Foches, *Leggende delle Anguane*, Museo degli Usi e Costumi della
   Gente Trentina / Priuli & Verlucca, 2007
-- Anna Mayr, *Fontane di Trento*, Publiprint, 1989
+- Anna Mayr, *Le fontane di Trento*, Publiprint, 1989
 - Aldo Gorfer, *Trento città del Concilio*, Edizioni Arca, 1995

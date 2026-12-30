@@ -249,3 +249,9 @@ published. The covers are drawn by code and are not those of the books. The towe
 book by Beatrice Barzaghi (`sprites/chapter-1/tower-book`) is cut from `torre-verde-evening`. What the shop does: from the author. Its graphics are by
 Alice Lotti, who agreed to the pixel-art versions in `bookshop-door` (sign and cargo bike) and `bookshop-river-door` (mural), as stated
 by the author on 30 December 2026. Her designs stay hers: see `LICENSE-CONTENT.md`.
+
+What the wrong books of the game tell about themselves (`js/shelf.js`) comes from: Bolognini, [Storia e regione](https://storiaeregione.eu/attachment/get/up_398_17090307576435.pdf)
+and [Wikipedia](https://www.wikipedia.org/wiki/Nepomuceno_Bolognini); Foches, [foches.it](https://www.foches.it/progetti_03.html); Mayr, the
+bibliography of [Fontana dell'Aquila](https://it.wikipedia.org/wiki/Fontana_dell%27Aquila_(Trento)); Gorfer, the subtitle in the
+[catalogue](https://www.unilibro.it/libri/f/autore/gorfer_aldo); Borzaga, [the publisher's text of her collection](https://www.macrolibrarsi.it/libri/__leggende-del-trentino.php).
+The books themselves are still to be read.
