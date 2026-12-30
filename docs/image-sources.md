@@ -204,15 +204,15 @@ CC-BY-4.0 licence of the game: see [LICENSE-CONTENT.md](../LICENSE-CONTENT.md). 
 
 ## Chapter 3, previews (30 December 2026)
 
-- `plates/palace-gate`: the evening version of `arrival-palazzo-galasso`, by script; `plates/palace-atrium`: cropped from
-  `palazzo-fugger-galasso-atrio` and turned to evening by script. Same origin as those two
+- `plates/palace-gate`: the evening version of `arrival-palazzo-galasso`, by script. Same origin
 - `plates/palace-room`: the real chapel of the palace, dedicated to the Martyrs of Anaunia (1607). Redrawn by the author as pixel art
   in evening light (30 December 2026) from a photo by **Luisella Decarli** on the page
   [Palazzo Fugger Galasso](https://spazicomuni.comune.trento.it/Aree-tematiche/Cultura-e-turismo/Visitare/Edifici-storici/Palazzo-Fugger-Galasso)
   of the Comune di Trento. The [legal notes](https://www.comune.trento.it/Note-legali) of the Comune release its content under
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), unless otherwise stated; the page of the photo states nothing else
-- `plates/palace-hall`: drawn entirely by script (`prototypes/palace-hall.py`). It is an invented room: it does not show the
-  real inside of the palace
+- `plates/palace-evening`: the entrance hall on the evening of the reception, by the author with an image generator (30 December 2026) from
+  `palazzo-fugger-galasso-atrio`; the twelve handshakes in the frames by script (`prototypes/palace-evening.py`), hands only, nobody real.
+  The reception is invented. `people/magnate`: cut by the same script from `engelmar-sprites`
 - `plates/bookshop-door`, `bookshop-room`, `bookshop-river-door`, `bookshop-cat`: a real bookshop, redrawn as pixel art by the author from
   photos taken by the bookseller (30 December 2026). The cat is cropped from the fourth picture. The mural with the fish belongs to the
   bookshop. Permission for the photos, the inside, the sign and the mural: given to the author, as stated by him on 30 December 2026

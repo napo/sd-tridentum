@@ -46,17 +46,16 @@ promises for a living. He is beaten by somebody who, for once, reads to the end.
    in chapter 1, out for a walk in the last stretch of Via Belenzani. He is a
    real person: he gave his consent to the author on 30 December 2026, and so did the co-owner of the shop. His lines are still
    to be shown to him before they go into the story, as for the mayor.
-4. **The Devil's Palace** - Palazzo Fugger Galasso, lent for the evening [INV]. The legend of the
-   banker, the palace built in one night and the hidden clause [L]. The way in: the gate, the entrance hall
-   (from a photo), then the chapel, which is real [H], and the hall of the reception, which is **imagined** [INV]. The guide
-   must say so, and also that the palace is private: only the courtyard can be visited. In the chapel a plaque above the painting is the clue of the bookseller: "always written
-   where nobody looks". No party in there. On the wall, photos of handshakes:
-   "We are all friends here."
-5. **The hundred boxes** - *Mini-game: Chinese boxes; follow the signature "E.C." from one company to
-   the next.* Each box pays the one before. The last one is empty.
-6. **The missing grain** - As in the legend, one is missing: the contract is worth nothing without the
-   signature of the manager of the plant. Jamie shows her the empty box. She has not been paid for
-   months. She puts the cap back on her pen.
+4. **The Devil's Palace** - Palazzo Fugger Galasso, lent for the evening [INV]. The legend of the banker, the palace built in
+   one night and the hidden clause [L]. The gate, the entrance hall and the chapel are real [H]; the palace is private, only
+   the courtyard can be visited, and the notebook says so. The reception is in the entrance hall, with the wall of
+   handshakes: "We are all friends here." No party in the chapel.
+5. **The hundred boxes** - *Mini-game (`Nest`): of three boxes only one has the real signature "E.C."; inside there is the next
+   company, which "pays for everything".* The fifth is empty.
+6. **The missing grain** - In the chapel the important thing is high up, where nobody looks; in a contract it is at the bottom,
+   in small print. *Mini-game (`Lens`): under the lens the contract says "blah blah", but for one line: without the bottler's
+   signature it is worth nothing.* Jamie shows the empty box to the manager. She has not been paid for four months. She keeps
+   the pen. The Magnate: "The water is mine! I swear it!" The Salvanel: "Then let us go and see the eagle."
 7. **The eagle** - Piazza Duomo, the fountain that knows who swears falsely [L]. All ask the Magnate for
    one thing: to swear that the water is his. He begins three times. Then all his phones ring together.
    He is not arrested: he leaves, with a very small suitcase.
@@ -74,7 +73,7 @@ hall; `engelmar-sprites.webp` (silver hair, dark suit, "E.C." on the jacket) for
 
 Previews, outside the story and not final: `?scena=fiera` (scenes 1 and 2: the stand, the signature, the two waters, the evening; in `js/water.js`),
 `?scena=libreria` (Torre Verde, the door on Via Manzoni, the bookshop)
-and `?scena=palazzo` (gate, entrance hall, chapel, hall), in `js/chapter-3.js`.
+and `?scena=palazzo` (scenes 4 to 6), in `js/chapter-3.js` and `js/boxes.js`. The three are linked: from Piazza Fiera one can play as far as the palace.
 
 ## What is needed
 
