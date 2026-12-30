@@ -23,6 +23,9 @@ CHATTER.research = [["Il mio articolo? Quasi finito. Da marzo.", "My paper? Almo
 PEOPLE.sindaco = { size: 1.04, says: "bMayor" };
 CHATTER.bMayor = [["Benvenuti a Trento!", "Welcome to Trento!"], ["È un piacere vedere tanta gente in giro per la città.", "It is a pleasure to see so many people around the city."], ["Buone Feste Vigiliane! Godetevi la serata.", "Happy Feste Vigiliane! Enjoy the evening."], ["Lavoriamo ogni giorno per questa città.", "We work every day for this city."]];
 PEOPLE.napo = { size: 1.03, says: "bNapo" };
+// The bookseller, a real person: only the lines agreed for him (bBook, lw1 to lw5; bk1 to bk5 in chapter-3.js).
+PEOPLE.libraio = { size: 1.1, says: "bBook" };
+CHATTER.bBook = [["Ancora due pagine...", "Just two more pages..."], ["Questa targa ha un errore.", "This plaque has a mistake."], ["Bella serata per leggere.", "A lovely evening for reading."]];
 PEOPLE.veiled = { size: 1.12, says: "bVeil" };
 Object.assign(CHATTER, { bElia: [["Bici elettrica, eh. Mica magia.", "Electric bike, eh. Not magic."], ["Batteria piena. Finalmente.", "Battery full. At last."], ["Una passata di straccio e brilla.", "One wipe and it shines."], ["Sul porfido ci vuole la gomma larga.", "Porphyry needs wide tyres."], ["Alice è in ritardo. Misura, misura...", "Alice is late. Always measuring..."]], bShopping: [["Ragazzo! Mi dai una mano?", "Young man! A hand, please?"], ["Che borsa! E che gambe...", "What a bag! And what legs..."], ["Porri, pane, patate. Uff!", "Leeks, bread, potatoes. Phew!"]] });
 // The twelve Strozzere, who cook the polenta and defend it with their brooms.

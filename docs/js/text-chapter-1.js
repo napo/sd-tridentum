@@ -316,6 +316,8 @@ const TEXT = {
   a1: ["Una fontanella, all'angolo di via Belenzani.", "A little fountain, at the corner of Via Belenzani."], a2: ["Qui si è fermata. C'è una pozza proprio sotto l'aquila.", "She stopped here. There is a puddle right under the eagle."], a3: ["E quell'aquila di pietra... sembra che ascolti.", "And that stone eagle... it seems to be listening."],
   // remarks over the head
   bDog: ["Bau!", "Woof!"], bEagle: ["Plic... plic...", "Drip... drip..."],
+  libraio: ["Il libraio", "The bookseller"], lw1: ["Un attimo. Finisco di leggere questo cartello.", "One moment. I am still reading this sign."], lw2: ["È un divieto di sosta.", "It says no parking."], lw3: ["Davanti, sì. Ma tu hai guardato dietro?", "On the front, yes. But did you look at the back?"],
+  lw4: ["Ho una libreria in via San Martino, dietro la Torre Verde. Passa a trovarmi!", "I have a bookshop in Via San Martino, behind Torre Verde. Come and see me!"], lw5: ["Quel cane l'ho già visto. In un libro di leggende.", "I have seen that dog before. In a book of legends."],
   sindaco: ["Il sindaco", "The mayor"], sy1: ["Il mio ufficio è qui, a Palazzo Geremia.", "My office is here, in Palazzo Geremia."], sy2: ["Cercate il Duomo? Sempre dritto, in fondo alla via.", "Looking for the Cathedral? Straight on, at the end of the street."], sy3: ["Un cagnolino rosso? Bello. Però che orecchie!", "A little red dog? Lovely. But what ears!"],
   // notebook
   nPrints: ["Indizio: impronte d'acqua con la suola di uno scarpone.", "Clue: prints of water with the sole of a hiking boot."],
