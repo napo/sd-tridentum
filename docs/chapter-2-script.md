@@ -74,9 +74,10 @@ barbels in it. The notebook says that rescuing fish is a job for rangers and ang
    Anguana? To be answered in scene 6.
 
 7. **A game of her time** [INV]. The riddle is solved; Jamie asks MAIA what they can do for her, and she wants to play: thirty-five
-   years without a game. *Mini-game `Bugs`* (`js/bugs.js`, preview `?scena=bachi`): on a green screen the bugs of her memory come down,
-   and MAIA chases them, in three rounds, 1988, 1989 and 1990. An original game in the style of the arcades of that time; it cannot be
-   lost, can be skipped, and can be played again later. Then she goes back to sleep.
+   years without a game. *Mini-game `Bugs`* (`js/bugs.js`, preview `?scena=bachi`): there is a *baco* in her program, and it is hungry.
+   On a green screen one feeds a silkworm with mulberry leaves; it grows, sleeps four times as the real ones do [H], and spins its
+   cocoon. No shooting, no enemies; it cannot be lost, can be skipped, and can be played again. Afterwards the Salvanèl tells of the
+   *cavaléri* of Trentino, and Alice of the silk mills turned by water [H]. Then she goes back to sleep.
 
 From Mesiano to Povo they walk: about two kilometres, uphill. Pictures of the way, with
 Villa Gherta, to come from the author. The villa: built 1902-1904 for the brothers Giuseppe and Carlo
