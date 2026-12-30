@@ -39,7 +39,7 @@ promises for a living. He is beaten by somebody who, for once, reads to the end.
    asked me." *Mini-game: find the right book with three clues*; the books are the real collections of
    legends in [legends.md](legends.md), title and author only, no covers. He tells the legend of the
    palace, and the trick: "The important thing is always written where nobody looks." He is a
-   real person: he gave his consent to the author on 30 December 2026. His lines and his picture are still
+   real person: he gave his consent to the author on 30 December 2026. His lines are still
    to be shown to him before they go into the story, as for the mayor.
 4. **The Devil's Palace** - Palazzo Fugger Galasso, lent for the evening [INV]. The legend of the
    banker, the palace built in one night and the hidden clause [L]. The way in: the gate, the entrance hall
@@ -65,7 +65,7 @@ promises for a living. He is beaten by somebody who, for once, reads to the end.
 Piazza Dante, Piazza Duomo, the Eagle Fountain, Palazzo Fugger Galasso from outside and its entrance
 hall; `engelmar-sprites.webp` (silver hair, dark suit, "E.C." on the jacket) for the Magnate.
 
-Previews, outside the story and not final: `?scena=libreria` (the bookseller in Via San Vigilio, with a stand-in sprite)
+Previews, outside the story and not final: `?scena=libreria` (the bookseller in Via San Vigilio)
 and `?scena=palazzo` (gate, entrance hall, invented hall), in `js/chapter-3.js`.
 
 ## What is needed

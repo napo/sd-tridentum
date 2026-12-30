@@ -208,4 +208,7 @@ CC-BY-4.0 licence of the game: see [LICENSE-CONTENT.md](../LICENSE-CONTENT.md). 
   `palazzo-fugger-galasso-atrio` and turned to evening by script. Same origin as those two
 - `plates/palace-hall`: drawn entirely by script (`prototypes/palace-hall.py`). It is an invented room: it does not show the
   real inside of the palace
-- `chapter-1/face-libraio`: cropped by script from `people/r16`, a stand-in. It is not a portrait of the bookseller
+- `people/libraio`, `chapter-1/face-libraio`: the author, with an image generator (30 December 2026), then cut out by script.
+  The character depicts a real bookseller of Trento, who gave his consent to the author. His lines are still to be approved
+  by him. The CC-BY-4.0 licence covers the drawing, not the likeness of the person: do not use it to make him say or
+  endorse anything else
