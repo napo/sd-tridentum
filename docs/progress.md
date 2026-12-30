@@ -75,3 +75,13 @@
   combat, bike, bus, car, footsteps, crowd.
 - Binary plates and audio stay local for now: connector pushes text
   only.
+
+## Update 2026-12-30
+
+- Piazza Fiera is one empty plate (`piazza-fiera-clean`). The ring of the Disfida (benches, flags, circle, pot on the fire) is a
+  separate overlay, `js/ring.js`: it is there only in chapter 1, until Jamie reaches the river. In chapters 2 and 3 there is no
+  ring, no pot, no drums and nothing in the way. Its obstacles and the benches that hide people exist only while it is visible.
+- The pot is an animated sprite of four frames, the same in the square and in the game of the human chain.
+- Test: `node --test tests/ring.test.mjs`.
+- Guide: the palace of the Curia, and a close view of the walls with their measures.
+- Torre Verde: traffic from five angles, in its lane, stopping at the red light. Bookshop: the bookseller works, the books open.

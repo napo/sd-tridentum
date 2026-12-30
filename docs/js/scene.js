@@ -85,7 +85,7 @@ class Scene {
   // Keep a point on the ground: outside solid ellipses and inside the walkable strip.
   ground(x, y) {
     for (let n = 0; n < 3; n++) {
-      for (const o of this.def.solids) { const dx = (x - o.x) / o.rx, dy = (y - o.y) / o.ry, d = Math.hypot(dx, dy) || .001; if (d < 1) { x = o.x + dx / d * o.rx; y = o.y + dy / d * o.ry; } }
+      for (const o of this.def.solids) { if (o.hidden && o.hidden()) continue; const dx = (x - o.x) / o.rx, dy = (y - o.y) / o.ry, d = Math.hypot(dx, dy) || .001; if (d < 1) { x = o.x + dx / d * o.rx; y = o.y + dy / d * o.ry; } }
       const [x0, x1] = this.def.sides || [12, this.W - 12]; x = Math.max(x0, Math.min(x1, x)); const [lo, hi] = this.def.strip(x); y = Math.max(lo, Math.min(hi, y));
     }
     return [x, y];
@@ -144,7 +144,7 @@ class Scene {
     x.setTransform(this.k, 0, 0, this.k, -this.cam * this.k, -this.camY * this.k); x.drawImage(bg, 0, 0, this.W, this.H);
     if (this.def.under && !this.eyes) this.def.under(x, this);
     const list = this.actors.filter(a => this.shown(a) && a.sprite).map(a => ({ y: a.y, f: () => this.body(a, a.sprite, this.scale(a.y) * (a.size || 1)) }));
-    for (const l of this.def.layers) list.push({ y: l.y, f: () => { const i = this.img(l.src); if (i.complete && i.naturalWidth) x.drawImage(i, l.x, l.top, l.w, l.h); } });
+    for (const l of this.def.layers) if (!l.hidden || !l.hidden()) list.push({ y: l.y, f: () => { if (l.draw) return l.draw(x); const i = this.img(l.src); if (i.complete && i.naturalWidth) x.drawImage(i, l.x, l.top, l.w, l.h); } });
     const us = [{ y: this.player.y, f: () => this.body(this.player, "jamie", this.scale(this.player.y)) }]; if (this.friend) us.push({ y: this.friend.y, f: () => this.body(this.friend, this.friend.sprite, this.scale(this.friend.y) * this.friend.size) });
     const paint = l => l.sort((a, b) => a.y - b.y).forEach(o => o.f());
     if (!this.eyes) paint(list.concat(us));

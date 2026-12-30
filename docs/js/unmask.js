@@ -50,7 +50,7 @@ const Unmask = {
   }
 };
 
-const thief = { id: "thief", sprite: "veiled", size: .62, x: 990, y: 440, step: 0, dir: "left", face: true, reach: 70, get use() { return G.pot && !G.mask && !this.moving ? act5.face : null; }, hidden: () => !G.pot || G.mask,
+const thief = { id: "thief", sprite: "veiled", size: .62, x: 990, y: 440, step: 0, dir: "left", face: true, reach: 70, get use() { return G.pot && !G.mask && !this.moving ? act5.face : null; }, hidden: () => !G.pot || G.mask || Ring.off(),
   tick(dt) { if (!G.pot || G.mask || UI.busy()) { this.moving = false; return; } const d = 720 - this.x; this.moving = Math.abs(d) > 2; if (this.moving) { this.x += Math.sign(d) * Math.min(Math.abs(d), 80 * dt); this.dir = "left"; this.step += dt * 12; if (Math.abs(720 - this.x) <= 2) { this.dir = "front"; UI.say([["salvanel", "st1"]]); } } } };
 const act5 = {
   gobj() { UI.say(G.mask ? [["gobj", "gb4"]] : [["gobj", "gb1"], ["jamie", "gb2"], ["gobj", "gb3"]]); },
@@ -65,17 +65,17 @@ const act5 = {
 };
 // Who is in Piazza Fiera for the rehearsal: the circle of the Gobj round the Strozzera and her pot, the Ciusi waiting, three against three at the rope.
 // The pot and the rope are layers, so people pass in front and behind.
-const TUG = { src: "assets/sprites/chapter-1/tug.webp", y: 450, x: 30, top: 0, w: 300, h: 0 };
+const TUG = { src: "assets/sprites/chapter-1/tug.webp", y: 450, x: 30, top: 0, w: 300, h: 0, hidden: () => Ring.off() };
 function tug(s) { TUG.h = TUG.w * 189 / 720; const i = s.img(TUG.src); if (i.naturalWidth) TUG.h = TUG.w * i.naturalHeight / i.naturalWidth; TUG.x = 38 + Math.sin(s.time * .7) * 9 + Math.sin(s.time * 5.5) * 1.6; TUG.top = TUG.y - TUG.h + Math.max(0, Math.sin(s.time * 5.5)) * -1.2; }
 function fieraPeople() {
-  const near = {}, still = (id, sprite, size, x, y, use, bark, dir) => ({ id, sprite, size, x, y, dir, face: true, reach: 46, step: 0, hidden: () => !G.fiera, use, tick(dt) { near[bark] = (near[bark] || 0) - dt; if (near[bark] <= 0) barkNear(this, bark, 260); if (this.b > 6.9) near[bark] = 3; } });
+  const near = {}, still = (id, sprite, size, x, y, use, bark, dir) => ({ id, sprite, size, x, y, dir, face: true, reach: 46, step: 0, hidden: () => !G.fiera || Ring.off(), use, tick(dt) { near[bark] = (near[bark] || 0) - dt; if (near[bark] <= 0) barkNear(this, bark, 260); if (this.b > 6.9) near[bark] = 3; } });
   const gobj = (n, x, y, dir) => still("gobj" + n, "gobo" + n, PEOPLE["gobo" + n].size, x, y, act5.gobj, "gobj", dir), ciuso = (n, x, y, dir) => still("ciuso" + n, "ciuso" + n, PEOPLE["ciuso" + n].size, x, y, act5.ciuso, "ciuso", dir);
-  const walk = (n, pts, v) => { const a = crowd([n, pts, v])[0]; a.hidden = () => !G.fiera; return a; };
-  return [{ ...still("strozzera", "strozzera", 1.6, 477, 336, act5.pot, "strozzera"), paint: (x, o, h) => stirring(x, o.x + 34, o.y, h * .71), face: false, dir: "front", stand: [470, 366], reach: 34, first: () => !G.pot },
-    gobj("03", 420, 342, "left"), gobj("08", 404, 362, "left"), gobj("02", 440, 326, "back"), gobj("05", 514, 326, "back"), gobj("04", 534, 342, "right"), gobj("12", 552, 362, "right"),
+  const walk = (n, pts, v) => { const a = crowd([n, pts, v])[0]; a.hidden = () => !G.fiera || Ring.off(); return a; };
+  return [{ ...still("strozzera", "strozzera", 1.6, 477, 336, act5.pot, "strozzera"), paint: (x, o, h) => stirring(x, o.x + 50, o.y, h * .71), face: false, dir: "front", stand: [470, 366], reach: 34, first: () => !G.pot },
+    gobj("03", 412, 342, "left"), gobj("08", 398, 360, "left"), gobj("02", 432, 324, "back"), gobj("05", 560, 326, "back"), gobj("04", 578, 342, "right"), gobj("12", 566, 360, "right"),
     ciuso("04", 352, 392, "right"), ciuso("11", 386, 416, "right"), ciuso("09", 350, 446, "right"), ciuso("02", 410, 452, "right"), ciuso("12", 368, 486, "right"),
-    walk("ciuso05", [[300, 500], [330, 420], [372, 380]], 60), walk("ciuso08", [[90, 500], [220, 510], [330, 514]], 42), walk("gobo01", [[610, 378], [700, 396], [790, 414]], 44), walk("gobo06", [[400, 318], [477, 312], [550, 318]], 30), walk("gobo11", [[900, 490], [850, 440], [900, 412]], 38),
-    walk("stro03", [[424, 330], [470, 320], [536, 332]], 26), walk("stro12", [[536, 352], [560, 372], [600, 366]], 22), walk("stro07", [[430, 352], [404, 330], [440, 318]], 24), walk("stro06", [[620, 420], [690, 402], [760, 424]], 36), walk("stro02", [[214, 392], [262, 376], [300, 384]], 22), walk("stro10", [[880, 470], [820, 440], [760, 470]], 34),
-    { id: "tug", x: 190, y: 452, box: [44, 372, 326, 456], stand: [205, 474], reach: 60, tall: 80, hidden: () => !G.fiera, use: tugOfWar },
+    walk("ciuso05", [[300, 500], [330, 424], [350, 400]], 60), walk("ciuso08", [[90, 500], [220, 510], [330, 514]], 42), walk("gobo01", [[620, 402], [700, 402], [790, 414]], 44), walk("gobo06", [[400, 318], [477, 312], [550, 318]], 30), walk("gobo11", [[900, 490], [850, 440], [900, 412]], 38),
+    walk("stro03", [[424, 330], [470, 320], [536, 332]], 26), walk("stro12", [[536, 352], [560, 360], [584, 356]], 22), walk("stro07", [[430, 352], [404, 330], [440, 318]], 24), walk("stro06", [[620, 420], [690, 402], [760, 424]], 36), walk("stro02", [[214, 392], [246, 388], [296, 400]], 22), walk("stro10", [[880, 470], [820, 440], [760, 470]], 34),
+    { id: "tug", x: 190, y: 452, box: [44, 372, 326, 456], stand: [205, 474], reach: 60, tall: 80, hidden: () => !G.fiera || Ring.off(), use: tugOfWar },
     thief, { ...still("brego", "brego", .74, 720, 438, act5.brego, "brego", "front"), hidden: () => !G.mask || G.choice === "run", first: () => !G.choice }];
 }

@@ -206,6 +206,9 @@ Rehearsal for the Disfida: Gobj in grey and black in a circle, at its centre
 a Strozzera cooking the polenta, broom in hand, and the Ciusi in
 yellow and red waiting. Code: `js/unmask.js`.
 
+The square is an empty plate; the ring of benches, the flags and the pot on the fire are an overlay (`js/ring.js`), shown only
+in this chapter, from the rehearsal until Jamie reaches the river.
+
 1. **The people.** Gobj and Ciuso tell the two sides of the story.
    - **Gobj** - IT: Noi Gobj difendiamo strozzere e polenta da quindici secoli!
      EN: We Gobj have defended strozzere and polenta for fifteen centuries!

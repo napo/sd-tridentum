@@ -78,7 +78,7 @@ function drink() {
 // Guide to Trento: two quick lines, then the note stays in the notebook.
 // Read once is enough: afterwards only the name shows.
 const named = id => ({ known: () => G.guide.includes(id) || G.read.includes(id), name: () => t(NAMES[id]) }), once = (id, f) => () => { f(); if (!G.read.includes(id)) set({ read: [...G.read, id] }); };
-function guide(id, before = []) { const g = GUIDE[id]; UI.say([...before, ...g.it.map((v, i) => ["guide", [v, g.en[i]]])], () => { if (!G.guide.includes(id)) { found(); set({ guide: [...G.guide, id], months: G.months || id === "mosaics" }); } }); }
+function guide(id, before = [], after) { const g = GUIDE[id]; UI.say([...before, ...g.it.map((v, i) => ["guide", [v, g.en[i]]])], () => { if (after) after(); if (!G.guide.includes(id)) { found(); set({ guide: [...G.guide, id], months: G.months || id === "mosaics" }); } }); }
 const info = (id, box, mark, more = {}) => ({ id: "info-" + id, info: true, far: true, x: (box[0] + box[2]) / 2, y: box[3], box, mark, stand: [-900, -900], use: () => guide(id), ...named(id), ...more });
 // The veiled woman walks in, swears falsely, shrinks at the sound of the bell and runs.
 const bird = { t: -99 }, veiled = { id: "veiled", sprite: "veiled", size: 1.12, x: 1010, y: 452, stand: [634, 462], reach: 60, step: 0, dir: "left", to: null, speed: 70, get use() { return G.veil && !G.sworn ? act.veiled : null; }, hidden: () => !G.awake || G.sworn && !veiled.to || (!G.veil && !veiled.to && !veiled.here),
