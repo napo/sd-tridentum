@@ -3,8 +3,8 @@
 const Andrea = {
   id: "andrea", sprite: "andrea", size: PEOPLE.andrea.size, x: 482, y: 318, dir: "front", step: 0, at: 0, wait: 2.2, stop: null,
   hidden: () => G.ch2 !== "povo" || (G.andrea && !Andrea.at) || Andrea.at >= 4,
-  // On a narrow screen the picture follows the scene: the end of the corridor, then the two of them, then Napo. If the player walks, it goes back to Jamie.
-  look(s, x) { if (s.vw < 700 && !s.moving) { s.watch = { x, y: 480 }; this.led = true; } else this.free(s); },
+  // On a narrow screen the picture follows the scene: the end of the corridor, then the two of them, then Napo. If the player walks, it goes back to Jamie and stays there.
+  look(s, x) { if (s.player.moving || s.target) this.walked = true; if (s.vw < 700 && !this.walked) { s.watch = { x, y: 480 }; this.led = true; } else this.free(s); },
   free(s) { if (this.led) { s.watch = null; this.led = false; } },
   tick(dt, s) {
     if (this.at === 4) { // he is gone: Napo's turn
