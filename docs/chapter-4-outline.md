@@ -54,8 +54,11 @@ calls it aloud, and keeps the promise made while calling.
    forgot.* And the debt: three days. "I cannot come back without them."
 8. **Three days** - Who has a day to give? Not money: time. *Three people give a day for the water, and each asks for something small:* clean a
    bowl at a fountain, check a sensor, put the lost umbrellas back in the hands of their owners. The manager of the bottling plant gives the first one.
-9. **Calling March** - Evening, on a hill above the town, with lanterns, pans and cowbells. *Mini-game of rhythm: shout, wait for the echo, make noise.*
+9. **The cable car and the call** - The author's idea: they go up to Sardagna with the cable car, open since 4 August 1925 [H]. Four minutes in the cabin over the Adige: Trento
+   gets smaller and Jamie recognises from above every place of the game. From the terrace "Busa degli Orsi" (real bears lived there [H]) the whole town can be seen.
+   Evening, lanterns, pans and cowbells. *Mini-game of rhythm: shout, wait for the echo, make noise.*
    Each shouts a promise; for each one a window lights up in Trento. The last is Jamie's. Then a silence. Then wind.
+   **The joke is real:** on very windy days the cable car does not run and a bus takes its place [H]. March has come, so they go home by bus. IT: *Ha sentito.* EN: *She heard.*
 10. **Towards chapter 5** - March gives April her three days: it rains, one real June rain. She passes Torre Verde, laughing, and where she has walked water comes out between the
     stones: the Adige, that has not run there since the 1800s [H]. In the tower the attendant counts the visitors: twenty. She looks at the empty corner, and leaves the
     window open.
@@ -63,7 +66,7 @@ calls it aloud, and keeps the promise made while calling.
 ## To decide
 
 1. Decided by the author on 30 December 2026: March is a girl, and she is seen.
-2. The hill: which one? It must see the town. Proposal: the slope of Povo or Mesiano, already in the game.
+2. The hill: Sardagna with the cable car, idea of the author (31 December 2026), to be confirmed.
 3. The title.
 4. Length: ten scenes, six games. If it is too long, scene 5 and scene 8 can become one.
 
@@ -71,9 +74,9 @@ calls it aloud, and keeps the promise made while calling.
 
 - Ready: Torre Verde, the eleven pictures, the manager, the false Anguana, the hermit, the seller, music and rain sounds.
 - Pictures to make: the walkway on the walls; the room of the Months (architecture only, our own pictures on the walls, one corner empty); the spiral stair and guard room;
-  Porta Aquila from the street and from above; the half-buried door and March's room; the hill in the evening.
+  Porta Aquila from the street and from above; the half-buried door and March's room; the cable car (lower station, cabin from inside with Trento below, terrace of Sardagna in the evening).
 - Characters: March (walk in 4 directions, 8 faces: sun, rain, wind, sulk, laugh, fear, shame, surprise), the attendant (same), twenty visitors from the crowd we already have.
-- Photographs by the author, on the spot: walkway, Porta Aquila, tower from Via San Marco, view from the hill.
+- Photographs by the author, on the spot: walkway, Porta Aquila, tower from Via San Marco, lower station, inside of the cabin, view from the cabin and from the terrace "Busa degli Orsi".
 - To ask the Castle: whether they agree with a drawn version of the rooms, what may be published under an open licence, and whether somebody there would read the script.
 - To check with somebody who knows: Tratomarzo (Museo degli usi e costumi della gente trentina, San Michele), and whether a Trentino version of the lent days exists.
 
@@ -89,4 +92,7 @@ Read = page read; Excerpt = only the text shown by the search.
 - Visits with the staff, about twenty people: [Castello del Buonconsiglio](https://www.buonconsiglio.it/en/castello-del-buonconsiglio/plan-your-visit-to-buonconsiglio-castle/) (Excerpt). Open on Sundays: [Trento.info](https://www.trento.info/dettaglio-attrazione/-/c/n/torre-aquila--castello-del-buonconsiglio_8caa7013-79f3-51e1-ba45-79ac399c8ae5) (Excerpt).
 - Tratomarzo and its bans: [Museo degli usi e costumi della gente trentina, on Vivoscuola](https://www.vivoscuola.it/content/view/pdf/112913) (Read).
 - The lent days: [Quotidiano.net](https://www.quotidiano.net/magazine/giorni-vecchia-cosa-sono-quando-rk54wuc8) (Excerpt).
+- The cable car: [Provincia, the hundred years](https://www.ufficiostampa.provincia.tn.it/content/view/pdf/281217) (Excerpt), time and wind: [Trentino per tutti](https://www.trentinopertutti.com/funivia-trento-sardagna/) (Excerpt),
+  running in the summer of 2026: [Comune di Trento](https://www.comune.trento.it/Novita/Comunicati/La-Funivia-di-Sardagna-sara-chiusa-per-manutenzione-giovedi-15-e-venerdi-16-ottobre) names only two days of works in October (Excerpt).
+  The terrace and the bears: [Visit Trentino](https://www.visittrentino.info/en/guide/sardagna-s-panoramic-terrace-busa-degli-orsi_md_84750484) (Excerpt); other pages give another date for the bears, to be checked.
 - The walls, Torre Verde and the old Adige: [legends.md](legends.md), 7, 9 and 10.
