@@ -36,7 +36,4 @@ def dusk(i):  # the light of the evening; the lamps stay bright
             if a and (r, g, b) not in ((255, 240, 180), (226, 52, 52)): p[x, y] = (round(r * .74), round(g * .64), round(b * .86), a)
     return i
 S = 'docs/assets/sprites/chapter-1/'
-t = Image.new('RGBA', (16, 66)); d = ImageDraw.Draw(t); d.rectangle((6, 26, 9, 62), fill=(70, 66, 92, 255), outline=OUT); d.rectangle((3, 61, 12, 65), fill=(92, 86, 112, 255), outline=OUT); d.rounded_rectangle((2, 0, 13, 29), 2, fill=(38, 34, 56, 255), outline=OUT)
-for y in (2, 11, 20): d.ellipse((4, y, 11, y + 7), fill=(24, 20, 36, 255), outline=(66, 60, 88, 255))
-t.resize((64, 264), Image.NEAREST).save(S + 'traffic-light.webp', lossless=True)
 dusk(s).save(S + 'cars.webp', lossless=True); dusk(Image.open(S + 'bus-side.webp').convert('RGBA')).save(S + 'bus-side-evening.webp', quality=90)
