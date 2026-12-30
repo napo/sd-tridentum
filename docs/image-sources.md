@@ -294,3 +294,5 @@ same origin and same conditions as those plates. The suitcase of the Magnate is 
 
 `people/libraio`, `chapter-1/face-libraio` and `chapter-1/libraio-work` were replaced on 30 December 2026 by the author's version 4 of the poses at work
 (`prototypes/bookseller-v4.py`): the walking sheet and the face are composed from those same poses.
+
+`people/r11`, `r12`, `r14` to `r20`, `r23`, `r24` and `r28` were redrawn on 30 December 2026 by the author, with an image generator (`prototypes/walkers.py`): the old sheets had the same pose in every direction.
