@@ -234,3 +234,10 @@ The author, with an image generator, then cut out by script (`prototypes/chapter
 drawn without marks; the stand, the bottles, the manager and the Magnate are invented and resemble no real person.
 
 `sprites/chapter-1/cars`: the traffic in front of Torre Verde, drawn by script (`prototypes/cars.py`); no real model.
+
+## The season (30 December 2026)
+
+The story is on 26 and 27 June: no picture of Trento may have snow, bare trees or dry leaves. `prototypes/june.py` corrected
+`opening-orsola`, `opening-train-map`, `eagle-tale-a1`, `valoni-road`, `cornicchio-bridge`, `mesiano-lab`, `bookshop-room` and
+`bookshop-door`. New pictures: say "end of June" in the prompt. People: measure them on something real in the picture
+(a counter is about 0.9 to 1.1 m high, a door 2.1 m).
