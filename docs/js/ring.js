@@ -18,8 +18,8 @@ const Ring = {
   // Where one cannot walk: the pot, the rope, the benches. The way in is between the two benches in front.
   solids: () => [{ x: 477, y: 342, rx: 42, ry: 9 }, { x: 190, y: 450, rx: 150, ry: 12 }, { x: 394, y: 377, rx: 45, ry: 9 }, { x: 560, y: 377, rx: 43, ry: 9 }, { x: 318, y: 358, rx: 56, ry: 21 }, { x: 645, y: 358, rx: 56, ry: 21 }].map(o => ({ ...o, hidden: Ring.off })),
   // The square behind the close-up games of the Disfida, with the same ring: a part (x, y, w, h of the world) drawn to fill a rectangle.
-  view(c, [a, b, w, h], X, Y, W, H) {
+  view(c, [a, b, w, h], X, Y, W, H, pot = true) {
     const s = scene.img(Ring.SQUARE), kx = W / w, ky = H / h; if (!s.complete || !s.naturalWidth) return; const u = s.naturalWidth / 960; c.imageSmoothingEnabled = true; c.save(); c.beginPath(); c.rect(X, Y, W, H); c.clip(); c.drawImage(s, a * u, b * u, w * u, h * u, X, Y, W, H);
-    if (Ring.on()) for (const [n, x, top, pw, ph] of Ring.PIECES) { const i = scene.img(Ring.src(n)); if (i.complete && i.naturalWidth) c.drawImage(i, X + (x - a) * kx, Y + (top - b) * ky, pw * kx, ph * ky); } c.restore();
+    if (Ring.on()) for (const [n, x, top, pw, ph] of Ring.PIECES) { const i = scene.img(Ring.src(n)); if (i.complete && i.naturalWidth) c.drawImage(i, X + (x - a) * kx, Y + (top - b) * ky, pw * kx, ph * ky); } if (Ring.on() && pot) Ring.pot(c, X + (Ring.POT.x - a) * kx, Y + (Ring.POT.y - b) * ky, Ring.POT.body * kx); c.restore();
   }
 };

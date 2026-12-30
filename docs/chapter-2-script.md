@@ -50,6 +50,10 @@ barbels in it. The notebook says that rescuing fish is a job for rangers and ang
    match, it only knows what was written down. For a great-grandmother's answer, it says,
    ask a great-grandmother: the great-great-grandmother of AIs, born in Trento [INV].
 3. **Povo, FBK.** Guide: the institute.
+   **Homage.** On the way to MAIA, Andrea Borruso (a real person, with his consent) comes down the corridor, stops, says one line and
+   leaves: IT "I dati aperti non servono a vincere: servono a far leggere la stessa pagina a tutti." EN "Open data is not for winning:
+   it is for letting everybody read the same page." When he is gone
+   Napo says "aborruso is my friend". Once in the game, no puzzle, no choice, nothing is blocked. Code: `js/andrea.js`.
 4. **MAIA**, real, 1988. She stands still, as in reality: she moved around the corridors of
    IRST between 1988 and 1991 ([FBK Arte](http://art.fbk.eu/index/),
    [FBK Magazine](https://magazine.fbk.eu/it/news/maia-lintelligenza-artificiale-non-e-solo-per-robot/)).

@@ -264,3 +264,10 @@ The books themselves are still to be read.
 - `sprites/chapter-1/libraio-work`, `spines`, `covers`, `open-book`, `plates/shelf-wide`, `plates/shelf-tall`: the author, with an image generator, cut by
   `prototypes/bookshop-kit.py`. The covers are invented and are not those of the real books. The one of *Trento città del Concilio* uses our
   Piazza Duomo. The covers 7 and 10 of the sheet (the tower, the ship) are not used in the game
+
+## Andrea Borruso (30 December 2026)
+
+`people/andrea.webp`: the author, with an image generator, then cut out by `prototypes/andrea-sprite.py`; the face is not retouched;
+head and body were scaled to the measures of the other people, and the legs moved to make the steps. The character depicts Andrea Borruso, who gave his consent, as stated by the author on 30 December
+2026. A homage: he appears once, in the corridor of FBK in chapter 2, and says one line and nothing else. The CC-BY-4.0 licence covers the
+drawing, not the likeness of the person: do not use it to make him say or endorse anything else.

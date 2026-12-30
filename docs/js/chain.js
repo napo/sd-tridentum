@@ -56,7 +56,7 @@ const Chain = {
   },
   draw(x, vw, vh) {
     const C = Chain, T = scene.time, tall = vh > vw, H = tall ? 88 : 110, rx = tall ? vw * .5 - 34 : Math.min(vw * .5 - 100, 262), ry = tall ? 116 : 84, cx = vw / 2, cy = tall ? vh * .61 : vh * .665, TAU = Math.PI * 2;
-    { const z = Math.max(tall ? 1.5 : 1.2, vw / 940, vh / 402), w = vw / z, h = vh / z; Ring.view(x, [Math.max(0, Math.min(960 - w, 477 - w / 2)), 540 - h, w, h], 0, 0, vw, vh); } x.fillStyle = "rgba(34,18,66,.24)"; x.fillRect(0, 0, vw, vh); scene.glow(cx, cy, rx * .9, .42, "255,170,90");
+    { const z = Math.max(tall ? 1.5 : 1.2, vw / 940, vh / 402), w = vw / z, h = vh / z; Ring.view(x, [Math.max(0, Math.min(960 - w, 477 - w / 2)), 540 - h, w, h], 0, 0, vw, vh, false); } x.fillStyle = "rgba(34,18,66,.24)"; x.fillRect(0, 0, vw, vh); scene.glow(cx, cy, rx * .9, .42, "255,170,90");
     const list = [], spots = C.RING[C.N];
     // the links: each one leans out where the chain is being pulled
     const P = C.TEAM.map((who, i) => { const [a, b] = spots[i], pull = (C.links[i].s + C.links[(i + C.N - 1) % C.N].s) * .5; return { who, i, px: cx + a * rx * (1 + pull * .03), py: cy + b * ry * (1 + pull * .06), view: b < 0 ? 1 : 0 }; });
