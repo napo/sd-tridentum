@@ -74,6 +74,12 @@ Previews, outside the story and not final: `?scena=fiera` (scenes 1 and 2: the s
 `?scena=libreria` (Torre Verde, the door on Via Manzoni, the bookshop)
 and `?scena=palazzo` (scenes 4 to 6), in `js/chapter-3.js` and `js/boxes.js`. The three are linked: from Piazza Fiera one can play as far as the palace.
 
+**The finale is in the game** (scenes 3 and 7 to 9, `js/finale.js`, preview `?scena=finale`), and the panel at the end of chapter 2 opens chapter 3.
+Changes from this outline: the remarks are collected at the Eagle Fountain itself, in one place, instead of around the town: six people (Elia, a Strozzera, the child, the
+stall keeper, the hermit of Ponte Alto, Napo) plus the bookseller's eleven pages, which others mention; he has no new line. The Magnate answers three questions, and at each
+false answer the eagle wakes a little more. No outcome is promised for the remarks: "now somebody has to read them". Suitcase, bottles, letter and the eleven little pictures are
+drawn by code; the pictures are our own and copy nothing from the frescoes. The month pictures and the suitcase can be replaced by a kit.
+
 ## What is needed
 
 - Pictures: the bookseller and his shop, the manager (sprite and face), the stand, the bottle with its label, the boxes, the hall of

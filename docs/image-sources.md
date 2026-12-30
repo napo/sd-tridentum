@@ -276,3 +276,8 @@ drawing, not the likeness of the person: do not use it to make him say or endors
 
 `sprites/chapter-1/baco-things`, `baco-monitor-wide`, `baco-monitor-tall`, `baco-good`, `baco-over`: the author, with an image generator, cut by
 `prototypes/silkworm-kit.py`. `baco-worm` is drawn by the same script, pixel by pixel. The kitchen of the farmhouse is invented.
+
+## Finale of chapter 3
+
+`eagle-night.webp` is the plate `road/aquila.webp` with other light (`prototypes/eagle-night.py`): same origin and same conditions as that plate.
+The suitcase, the phones, the bottles, the letter and the eleven little pictures of the months are drawn in `js/finale.js`. The pictures are original and do not reproduce the frescoes of Torre Aquila.

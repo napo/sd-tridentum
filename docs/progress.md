@@ -28,6 +28,8 @@
   engine sprites never baked in; landmarks clickable with reusable zoom;
   real places from reference photos, no invented detail; preview first,
   push only after approval.
+- Chapter 3, playable from the end of chapter 2 to its finale (`js/water.js`, `js/chapter-3.js`, `js/boxes.js`, `js/finale.js`): free
+  bottles, bookshop, palace, remarks, oath at the Eagle Fountain, Casa dell'acqua, the last box with a missing March.
 
 ## Still to do
 
