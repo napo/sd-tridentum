@@ -1,5 +1,5 @@
-// Chapter 3, two previews outside the story: the bookseller in Via San Vigilio (?scena=libreria), and the way into
-// Palazzo Fugger Galasso (?scena=palazzo; the silent room is studied from photos of the Comune di Trento, see image-sources.md): the gate, the entrance hall, a silent room and a reception hall, both imagined.
+// Chapter 3, two previews outside the story: the bookseller by Torre Verde, near his shop in Via San Martino (?scena=libreria), and the way into
+// Palazzo Fugger Galasso (?scena=palazzo; the chapel is redrawn from photos of the Comune di Trento, see image-sources.md): the gate, the entrance hall, the chapel (real) and a reception hall (imagined).
 Object.assign(TEXT, {
   libraio: ["Il libraio", "The bookseller"], bk1: ["Lei ha letto l'avviso sull'acqua?", "Have you read the notice about the water?"], bk2: ["Tutto. Undici pagine, e gli allegati.", "All of it. Eleven pages, and the attachments."],
   bk3: ["E non l'ha detto a nessuno?", "And you told nobody?"], bk4: ["Nessuno me l'ha chiesto.", "Nobody asked me."], bk5: ["La cosa importante è sempre scritta dove nessuno guarda.", "The important thing is always written where nobody looks."],
@@ -14,8 +14,8 @@ const c3p = {
   look: (id, box, mark, stand, k) => ({ id, x: (box[0] + box[2]) / 2, y: box[3], box, mark, stand, reach: 34, use: c3p.say(["jamie", k]) }),
   faces: ["jamie", "libraio", "salvanel"].map(n => "assets/sprites/chapter-1/face-" + n + ".webp")
 };
-PLACES.libreria = { ...PLACES.ritorno9, chase: false, walk: null, tick: null, over: null, also: [...PLACES.ritorno9.also, ...c3p.faces], start: { x: 500, y: 490, dir: "right" },
-  actors: [{ id: "libraio", sprite: "libraio", size: 1.1, x: 606, y: 484, dir: "left", face: true, reach: 62, stand: [548, 492], use: () => UI.say([["jamie", "bk1"], ["libraio", "bk2"], ["jamie", "bk3"], ["libraio", "bk4"], ["libraio", "bk5"]]) }, ...crowd(["c17", [[440, 372], [470, 420], [430, 440]], 34], ["c24", [[520, 366], [521, 366]]])] };
+PLACES.libreria = { plate: "assets/torre-verde.webp", zoom: 1.02, light: "rgba(0,0,0,0)", start: { x: 300, y: 512, dir: "right" }, also: c3p.faces, scale: y => 116 + (y - 480) * .7, sides: [150, 900], strip: () => [486, 532], solids: [{ x: 440, y: 508, rx: 52, ry: 9 }], layers: [],
+  actors: [{ id: "libraio", sprite: "libraio", size: 1.1, x: 440, y: 508, dir: "left", face: true, reach: 24, stand: [362, 512], use: () => UI.say([["jamie", "bk1"], ["libraio", "bk2"], ["jamie", "bk3"], ["libraio", "bk4"], ["libraio", "bk5"]]) }, ...crowd(["c17", [[640, 492], [780, 496], [700, 490]], 34], ["c24", [[560, 488], [561, 488]]])] };
 PLACES.palazzo = { ...PLACES.galasso, plate: P + "palace-gate.webp", light: "rgba(30,20,90,.08)", also: [...PLACES.galasso.also, ...c3p.faces, P + "palace-atrium.webp", P + "palace-room.webp", P + "palace-hall.webp"], start: { x: 600, y: 512, dir: "left" }, sides: [404, 768], strip: x => [line([400, 530], [470, 526], [600, 509], [700, 486], [768, 472])(x), 533],
   actors: [{ ...way("left", [412, 531], [318, 350], () => UI.say([["jamie", "pg1"]], () => go("atrio"))), id: "gate" }] };
 PLACES.atrio = { plate: P + "palace-atrium.webp", zoom: 1.02, light: "rgba(26,16,84,.06)", start: { x: 800, y: 500, dir: "left" }, also: c3p.faces, scale: y => 122 + (y - 390) * .5, sides: [60, 820], strip: x => [line([0, 400], [280, 398], [285, 416], [360, 416], [365, 396], [640, 396], [670, 440], [960, 452])(x), 530], solids: [], layers: [], over(x, s) { s.glow(208, 20, 90, .5, "255,190,110"); s.glow(510, 350, 70, .3 + Math.sin(s.time * 2) * .05, "255,190,110"); },

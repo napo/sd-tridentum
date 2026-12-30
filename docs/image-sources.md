@@ -206,10 +206,11 @@ CC-BY-4.0 licence of the game: see [LICENSE-CONTENT.md](../LICENSE-CONTENT.md). 
 
 - `plates/palace-gate`: the evening version of `arrival-palazzo-galasso`, by script; `plates/palace-atrium`: cropped from
   `palazzo-fugger-galasso-atrio` and turned to evening by script. Same origin as those two
-- `plates/palace-room`: an imaginary reconstruction by the author (30 December 2026), studied from the photos on the page
+- `plates/palace-room`: the real chapel of the palace, dedicated to the Martyrs of Anaunia (1607). Redrawn by the author as pixel art
+  in evening light (30 December 2026) from a photo by **Luisella Decarli** on the page
   [Palazzo Fugger Galasso](https://spazicomuni.comune.trento.it/Aree-tematiche/Cultura-e-turismo/Visitare/Edifici-storici/Palazzo-Fugger-Galasso)
-  of the Comune di Trento. Licence of those photos according to the author: CC BY. Credit: Comune di Trento; changed: redrawn as
-  pixel art, evening light. To check on the page: the version of the licence, and whether a photographer is named
+  of the Comune di Trento. The [legal notes](https://www.comune.trento.it/Note-legali) of the Comune release its content under
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), unless otherwise stated; the page of the photo states nothing else
 - `plates/palace-hall`: drawn entirely by script (`prototypes/palace-hall.py`). It is an invented room: it does not show the
   real inside of the palace
 - `people/libraio`, `chapter-1/face-libraio`: the author, with an image generator (30 December 2026), then cut out by script.
