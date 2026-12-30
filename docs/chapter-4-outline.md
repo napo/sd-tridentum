@@ -32,6 +32,19 @@ calls it aloud, and keeps the promise made while calling.
 
 ## Scenes
 
+0. **The Castle, one piece at a time** (idea of the author, 31 December 2026) - The chapter opens on one large picture of the Castello del Buonconsiglio, on Sunday morning. The view moves slowly and
+   stops four times; at each stop that part lights up and a date appears. Jamie, Alice and the Salvanel comment. It can be skipped with a tap, and every stop becomes a page of the guide.
+   1. *Castelvecchio, 1200s* [H]. IT Alice: Il pezzo più vecchio. Milleduecento: una fortezza, vicino alle mura. EN: The oldest piece. The 1200s: a fortress, by the town walls.
+   2. *Magno Palazzo, 1528-1536* [H]. IT Alice: Il vescovo Bernardo Cles voleva un palazzo. In otto anni! - Salvanèl: Il Diavolo l'altro l'ha fatto in una notte.
+      EN: Bishop Bernardo Cles wanted a palace. In eight years! - The Devil built the other one in one night.
+   3. *Giunta Albertiana, 1686* [H]. IT Alice: E questo unisce i due. Una cucitura. - Jamie: Tre palazzi che fanno finta di essere uno.
+      EN: And this one joins the two. A seam. - Three palaces pretending to be one.
+   4. *Torre Aquila* [H]. IT Jamie: E quella, tutta sola in fondo? - Salvanèl: Torre Aquila. - Jamie: Perché c'era un'aquila! - Alice: No. Perché da lì, probabilmente, partiva la strada per Aquileia.
+      - Salvanèl: Io ve l'avevo detto: porta il nome dell'aquila. Quasi.
+      EN: And that one, all alone at the end? - Torre Aquila. - Because there was an eagle! - No. Because the road to Aquileia probably started there. - I told you: it is named after the eagle. Almost.
+   5. *The Cycle of the Months, around 1400* [H]. The eleven little pictures of the box appear one by one, and the empty place. IT Alice: Dentro c'è un anno intero, dipinto verso il 1400. - Jamie: Un anno di undici mesi.
+      - Salvanèl: Lo pagò il vescovo Giorgio. Poi, nel 1407, la città lo cacciò. EN: Inside there is a whole year, painted around 1400. - A year of eleven months. - Bishop George paid for it. Then, in 1407, the town threw him out.
+   Then Jamie is in front of the entrance, in Via Bernardo Clesio, and one can walk. IT goal: *Entra nel Castello*. EN: *Go into the Castle*.
 1. **Twenty-one** - The Castle, the walkway on the walls that leads to the tower [H]. Visits are at fixed times, with the
    staff, about twenty people at a time [H]. The attendant counts: twenty-one. Again: twenty-one. *Mini-game: the group moves,
    find who has no ticket: only one leaves wet footprints.* She runs into the tower.
@@ -73,7 +86,7 @@ calls it aloud, and keeps the promise made while calling.
 ## What we have, what is needed
 
 - Ready: Torre Verde, the eleven pictures, the manager, the false Anguana, the hermit, the seller, music and rain sounds.
-- Pictures to make: the walkway on the walls; the room of the Months (architecture only, our own pictures on the walls, one corner empty); the spiral stair and guard room;
+- Pictures to make: the Castle as a whole, Torre Aquila from the street, the entrance; the walkway on the walls; the room of the Months (architecture only, our own pictures on the walls, one corner empty); the spiral stair and guard room;
   Porta Aquila from the street and from above; the half-buried door and March's room; the cable car (lower station, cabin from inside with Trento below, terrace of Sardagna in the evening).
 - Characters: March (walk in 4 directions, 8 faces: sun, rain, wind, sulk, laugh, fear, shame, surprise), the attendant (same), twenty visitors from the crowd we already have.
 - Photographs by the author, on the spot: walkway, Porta Aquila, tower from Via San Marco, lower station, inside of the cabin, view from the cabin and from the terrace "Busa degli Orsi".
@@ -84,6 +97,9 @@ calls it aloud, and keeps the promise made while calling.
 
 Read = page read; Excerpt = only the text shown by the search.
 
+- The parts of the Castle: [Castello del Buonconsiglio](https://www.buonconsiglio.it/en/castello-del-buonconsiglio/) (Excerpt: 1686, 1528), [Comune di Trento](https://old.comune.trento.it/Aree-tematiche/Cultura-e-turismo/Visitare/Musei/Schloss-Buonconsiglio/(language)/eng-GB) (Excerpt: 1528-1536),
+  [Ministero della Cultura](https://cultura.gov.it/luogo/castello-del-buonconsiglio) (Excerpt). One page of the Touring Club says 1668 for the Giunta: the date of the museum is used.
+- The name of Torre Aquila: [Trentino Cultura](https://www.cultura.trentino.it/Luoghi/Tutti-i-luoghi-della-cultura/Palazzi-storici/Torre-Aquila) (Excerpt: "probably", the road to Aquileia); same in [Castelli del Trentino](http://www.castellideltrentino.it/Siti/Torre-dell-Aquila) (Excerpt).
 - March, on wood, lost in a fire: [Catalogo generale dei beni culturali](https://catalogo.cultura.gov.it/approfondimento/il-ciclo-mesi-torre-aquila-trento/l-alternarsi-mesi-e-stagioni) (Excerpt).
   The south-east corner and the stair: [Progetto Storia dell'Arte](https://www.progettostoriadellarte.it/2020/09/05/torre-aquila-e-il-ciclo-dei-mesi/) (Excerpt). Other pages say "probably": the notebook must say so too.
 - What each month shows, and George of Liechtenstein in 1407: [Finestre sull'Arte](https://www.finestresullarte.info/es/obras-y-artistas/el-ciclo-de-los-meses-de-torre-aquila-en-el-castillo-del-buonconsiglio-una-obra-maestra-del-gotico-internacional-en-trento) (Read).
