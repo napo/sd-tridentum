@@ -213,7 +213,7 @@ CC-BY-4.0 licence of the game: see [LICENSE-CONTENT.md](../LICENSE-CONTENT.md). 
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), unless otherwise stated; the page of the photo states nothing else
 - `plates/palace-hall`: drawn entirely by script (`prototypes/palace-hall.py`). It is an invented room: it does not show the
   real inside of the palace
-- `people/libraio`, `chapter-1/face-libraio`: the author, with an image generator (30 December 2026), then cut out by script.
-  The character depicts a real bookseller of Trento, who gave his consent to the author. His lines are still to be approved
+- `people/libraio`, `chapter-1/face-libraio`: the author, with an image generator (30 December 2026), then cut out by
+  script and given the proportions of the other characters (`prototypes/bookseller-sprite.py`). The character depicts a real bookseller of Trento, who gave his consent to the author. His lines are still to be approved
   by him. The CC-BY-4.0 licence covers the drawing, not the likeness of the person: do not use it to make him say or
   endorse anything else
