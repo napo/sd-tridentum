@@ -60,6 +60,7 @@ barbels in it. The notebook says that rescuing fish is a job for rangers and ang
    Her story is told first. How to wake her? With the eyes of the Salvanèl a small light
    shows inside her; he breathes on her, a modem connects, a screen starts [INV]. Awake,
    she moves and speaks in short capital sentences, in Courier.
+   IRST means Istituto per la Ricerca Scientifica e Tecnologica: Napo says it.
    In 1989 a lady on a visit sang to her [INV]: she can read the message. Then she
    switches off again.
    The player counts the knocks: each group, from one to five, is a note. Five groups
@@ -71,6 +72,11 @@ barbels in it. The notebook says that rescuing fish is a job for rangers and ang
    waterfall of Ponte Alto.
 6. The lady signed the badge "Orsola" and left the floor wet. Left open: was she the
    Anguana? To be answered in scene 6.
+
+7. **A game of her time** [INV]. The riddle is solved; Jamie asks MAIA what they can do for her, and she wants to play: thirty-five
+   years without a game. *Mini-game `Bugs`* (`js/bugs.js`, preview `?scena=bachi`): on a green screen the bugs of her memory come down,
+   and MAIA chases them, in three rounds, 1988, 1989 and 1990. An original game in the style of the arcades of that time; it cannot be
+   lost, can be skipped, and can be played again later. Then she goes back to sleep.
 
 From Mesiano to Povo they walk: about two kilometres, uphill. Pictures of the way, with
 Villa Gherta, to come from the author. The villa: built 1902-1904 for the brothers Giuseppe and Carlo

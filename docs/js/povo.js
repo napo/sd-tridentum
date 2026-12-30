@@ -111,7 +111,7 @@ const c3 = {
     put("alice", 0, 1.04); put("jamie", .9, 1); put("salvanel", 1.7, .62);
   },
   // The player works out the place from the words.
-  where() { const no = k => () => UI.say([["alice", k]], c3.where); UI.ask("alice", "mq7", [["wh1", no("wn1")], ["wh2", () => { found(); UI.say([["alice", "mq8"], ["maia", "mq9"], ["salvanel", "mq10"], ["jamie", "mq11"], ["maia", "mq12"], ["jamie", "mq13"], ["maia", "mq14"]], () => { Sound.off(); set({ ch2: "alto" }); setTimeout(c4.begin, 700); }); }], ["wh3", no("wn3")]]); },
+  where() { const no = k => () => UI.say([["alice", k]], c3.where); UI.ask("alice", "mq7", [["wh1", no("wn1")], ["wh2", () => { found(); UI.say([["alice", "mq8"], ["maia", "mq9"], ["salvanel", "mq10"], ["jamie", "mq11"], ["maia", "mq12"], ["jamie", "mq13"]], () => Bugs.offer(() => UI.say([["maia", "mq14"]], () => { Sound.off(); set({ ch2: "alto" }); setTimeout(c4.begin, 700); }))); }], ["wh3", no("wn3")]]); },
   // Napo knows MAIA: three questions, in any order. Without him nobody would think of waking her.
   told: [],
   napo() {
@@ -128,7 +128,7 @@ const c3 = {
     for (let n = 0; n < 26; n++) { const q = (T * .03 + n * .618) % 1, [u, v] = at((420 + (n * 137) % 1080 + Math.sin(T * .5 + n) * 14) / 1920, (980 - q * 640) / 1080); x.fillStyle = `rgba(255,236,200,${(Math.sin(q * Math.PI) * .5).toFixed(2)})`; x.fillRect(u, v, 2.5 * k + .6, 2.5 * k + .6); }
   },
   questions() {
-    const g = GUIDE.maia, said = (k, lines) => [k, () => { c3.sit(k === "nqHow" ? "napo" : "maia"); UI.say(lines, () => { c3.told.push(k); c3.sit("napo"); c3.questions(); }); }], left = [said("nqWho", [["napo", "nw1"], ["napo", "nw2"], ["napo", "nw3"]]), said("nqWhy", [["napo", "ny1"], ["alice", "ms4"]]), said("nqHow", [["napo", "naHow1"], ["napo", "naHow2"], ["salvanel", "ms5"]])].filter(o => !c3.told.includes(o[0]));
+    const g = GUIDE.maia, said = (k, lines) => [k, () => { c3.sit(k === "nqHow" ? "napo" : "maia"); UI.say(lines, () => { c3.told.push(k); c3.sit("napo"); c3.questions(); }); }], left = [said("nqWho", [["napo", "nw1"], ["napo", "nw2"], ["napo", "nw2b"], ["napo", "nw3"]]), said("nqWhy", [["napo", "ny1"], ["alice", "ms4"]]), said("nqHow", [["napo", "naHow1"], ["napo", "naHow2"], ["salvanel", "ms5"]])].filter(o => !c3.told.includes(o[0]));
     if (left.length) return UI.ask("napo", "np2", left); found(); set({ asked: true, maiaSeen: true, guide: G.guide.includes("maia") ? G.guide : [...G.guide, "maia"] }); UI.say([["napo", "np3"]], () => { scene.full = null; });
   },
   // MAIA has been still for years. Only the eyes of the Salvanèl see the little light that is left.
@@ -141,7 +141,7 @@ const c3 = {
     UI.say([["jamie", "mw1"], ["salvanel", "mw2"]], () => { look(false); Boot.start(() => { set({ woke: true }); UI.say([["jamie", "mw3"], ["alice", "mw4"], ["napo", "np7"], ["salvanel", "mw5"]], c3.talk); }); });
   },
   talk() {
-    if (G.ch2 !== "povo") return UI.say([["jamie", "mz"]]); if (!G.woke) return c3.asleep(); const ask = then => UI.say([["maia", then], ["salvanel", "mm3"], ["maia", "mm4"], ["alice", "mm5"], ["maia", "mm6"], ["jamie", "mm7"], ["maia", "mm8"]], () => Decode.start(() => UI.say([["jamie", "mq1"], ["maia", "mq2"], ["alice", "mq3"], ["maia", "mq4"], ["maia", "mq5"]], () => Decode.verse(() => UI.say([["alice", "mq6"]], () => { scene.closeup = null; c3.where(); })))));
+    if (G.ch2 !== "povo") return Bugs.again(); if (!G.woke) return c3.asleep(); if (G.counted) return c3.where(); const ask = then => UI.say([["maia", then], ["salvanel", "mm3"], ["maia", "mm4"], ["alice", "mm5"], ["maia", "mm6"], ["jamie", "mm7"], ["maia", "mm8"]], () => Decode.start(() => UI.say([["jamie", "mq1"], ["maia", "mq2"], ["alice", "mq3"], ["maia", "mq4"], ["maia", "mq5"]], () => Decode.verse(() => UI.say([["alice", "mq6"]], () => { scene.closeup = null; set({ counted: true }); c3.where(); })))));
     UI.say([["maia", "mm1"]], () => UI.ask("maia", "mm2", [["maYes", () => ask("mmYes")], ["maNo", () => ask("mmNo")]]));
   }
 };
