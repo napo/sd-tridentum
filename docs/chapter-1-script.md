@@ -266,6 +266,8 @@ Code: `js/ride.js`. Pictures from the bicycle and sensor prototypes.
    help with her bag *(optional, +2 fiorini, a clue about her tap)*.
    IT: Acqua che va e viene, qualcuno la tiene.
    EN: Water that comes and goes: somebody holds it. [the proverb is INV]
+   At her door she also gives him a piece of bread, "for someone who keeps the door
+   shut": it is for the hermit of chapter 2, scene 4.
 4. **Elia**, on the left by the portella, does not lend his bike to strangers. Jamie
    calls Alice back, on speaker. IT: Mi devi due pizze. EN: You owe me two pizzas.
 5. **The ride.** Three aerial views along the Fersina. The last wave runs down the

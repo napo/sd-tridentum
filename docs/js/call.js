@@ -69,7 +69,7 @@ const Bag = {
       if (!G.bags) { a.dir = Math.sin(scene.time * .9) > 0 ? "left" : "front"; if (G.called && !Bag.heard && !scene.moving && !UI.busy() && scene.player.y < 480) { Bag.heard = true; scene.target = null; scene.bark(a, { toString: () => t(CHATTER.bShopping[0]) }, 4); } /* he hears her and stops */ if (G.called) barkNear(a, "bShopping", 420); return; } if (G.bags !== 1) return; const p = scene.player;
       if (a.on !== scene.arrived) { a.on = scene.arrived; a.t = 0; if (!wait) { a.x = p.x + 26; a.y = Math.min(526, p.y + 3); } } a.t += dt; const h = scene.scale(p.y), dx = p.x + h * .5 - a.x, dy = p.y + 2 - a.y, d = Math.hypot(dx, dy), v = Math.min(d, (46 + h * 1.2) * dt); a.moving = d > h * .3 && !UI.busy(); if (a.moving) { a.x += dx / d * v; a.y += dy / d * v; a.step += dt * 9; a.dir = Math.abs(dx) > Math.abs(dy) * .9 ? (dx < 0 ? "left" : "right") : dy < 0 ? "back" : "front"; }
       if (UI.busy() || scene.moving || a.t < .25) return; if (n === 5 && !Bag.told) { Bag.told = true; const go = scene.target; UI.say([["baker", "sp6"], ["jamie", "sp7"], ["baker", "sp8"]], () => { scene.target = go; }); }
-      if (n === 7) { scene.target = null; UI.say([["baker", "sp9"], ["jamie", "sp10"], ["baker", "sp11"]], () => { pay(2); found(); set({ bags: 2 }); scene.target = { ...scene.def.walk }; }); }
+      if (n === 7) { scene.target = null; UI.say([["baker", "sp9"], ["jamie", "sp10"], ["baker", "sp11"], ["baker", "sp12"], ["jamie", "sp13"], ["baker", "sp14"]], () => { pay(2); found(); set({ bags: 2 }); scene.target = { ...scene.def.walk }; }); }
     }; return a;
   },
   // The cloth bag with bread and leek, in Jamie's hand: held in front of him from the side, hanging from the handle from the front and from behind.

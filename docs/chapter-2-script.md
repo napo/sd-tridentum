@@ -92,7 +92,9 @@ The Fersina never stops: it cannot be shut. What is missing is the voice.
    ([Ecomuseo Argentario](https://ecoargentario.it/le-opere-idrauliche-sul-torrente-fersina/)):
    a brigand dressed in skins, saved by a friar, became a hermit in a cave of the gorge,
    and the farmers left him food. He talks only to those who leave something: Jamie
-   leaves bread. The man in the dark suit carried their voice in a small box: this is
+   leaves bread. If he carried the bag of the lady of Via Mazzini in chapter 1, it is
+   her bread, and the hermit knows it: her grandmother used to leave it there [INV].
+   If not, it is half of Alice's sandwich. The man in the dark suit carried their voice in a small box: this is
    why he had stolen sensor seven. They followed it into the basin by the bridge, then
    down the old pipe [INV]. "When you find that man, remember the friar."
 5. **The pipe is real.** From 1889 water went from the basin of Ponte Alto to San Dona
