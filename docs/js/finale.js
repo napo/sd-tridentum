@@ -118,7 +118,7 @@ const c10 = {
   },
   fill() {
     if (!G.sent) return UI.say([["alice", "flEmpty"]]); if (G.bottle) return UI.say([["jamie", "flFull"]]);
-    UI.panel = true; c10.t0 = scene.time; scene.closeup = c10.flask; Sound.drip(); [400, 800, 1200, 1600].forEach(ms => setTimeout(() => Sound.drip(), ms)); setTimeout(() => { UI.panel = false; scene.closeup = null; found(); set({ bottle: true }); Sound.music("joy"); UI.say([["jamie", "fp1"], ["child", "fp2"], ["direttrice", "fp3"], ["jamie", "fp4"], ["salvanel", "fp5"]]); }, 3000);
+    UI.panel = true; c10.t0 = scene.time; scene.closeup = c10.flask; Sound.drip(); [400, 800, 1200, 1600].forEach(ms => setTimeout(() => Sound.drip(), ms)); setTimeout(() => { UI.panel = false; scene.closeup = null; found(); set({ bottle: true }); Sound.music("serene"); UI.say([["jamie", "fp1"], ["child", "fp2"], ["direttrice", "fp3"], ["jamie", "fp4"], ["salvanel", "fp5"]]); }, 3000);
   },
   // Jamie's own bottle: glass, no label.
   flask(x, vw, vh) {
@@ -126,15 +126,15 @@ const c10 = {
     if (q < 1) { x.fillStyle = "rgba(170,228,255,.85)"; x.fillRect(vw / 2 - w * .05, 0, w * .1, b + h * (1 - q * .7)); } x.fillStyle = "rgba(200,232,255,.16)"; body(); x.fill(); x.save(); body(); x.clip(); const y = b + h * (1 - q * .72); x.fillStyle = "#4fb4ea"; x.beginPath(); x.moveTo(a, b + h); for (let n = 0; n <= 20; n++) x.lineTo(a + w * n / 20, y + Math.sin(T * 6 + n * .8) * h * .008 * (1.6 - q)); x.lineTo(a + w, b + h); x.fill(); x.fillStyle = "rgba(255,255,255,.5)"; for (let n = 0; n < 9; n++) { const c = (T * .5 + n * .13) % 1; x.beginPath(); x.arc(a + w * (.15 + n * 53 % 70 / 100), b + h - (b + h - y) * c, 2.5, 0, 7); x.fill(); } x.restore();
     x.strokeStyle = "#dff3ff"; x.lineWidth = 4; body(); x.stroke(); x.strokeRect(vw / 2 - w * .24, b + h * .08, w * .48, h * .12); x.fillStyle = "rgba(255,255,255,.35)"; x.fillRect(a + w * .13, b + h * .3, w * .07, h * .52); x.fillStyle = "#fff8e6"; x.textAlign = "center"; x.textBaseline = "middle"; x.save(); x.translate(vw / 2, b + h * .62); x.rotate(-.06); x.fillStyle = "#fff8e6"; x.fillRect(-w * .3, -h * .055, w * .6, h * .11); x.fillStyle = "#1d2f86"; x.font = h * .075 + "px Hand, cursive"; x.fillText("Jamie", 0, h * .004); x.restore();
   },
-  under() { if (!G.bottle) return; if (G.months) return UI.say([["salvanel", "yu5"]]); scene.closeup = null; Sound.music("water"); Months.start(() => UI.say([["jamie", "yu1"], ["alice", "yu2"], ["salvanel", "yu3"], ["jamie", "yu4"], ["salvanel", "yu5"]], () => c10.where())); },
-  // Where we go tomorrow: the map of the whole Castle, then a red X on the tower.
-  where() { let t1 = 0; const t0 = scene.time; Sound.pencil(); scene.closeup = (x, vw, vh) => { if (!t1 && UI.queue[0] && UI.queue[0][1] === "yu7") { t1 = scene.time; Sound.pencil(); } c10.sketch(x, vw, vh, (scene.time - t0) / 1.6, t1 ? (scene.time - t1 - .2) / .7 : 0); };
+  under() { if (!G.bottle) return; if (G.months) return UI.say([["salvanel", "yu5"]]); scene.closeup = null; Sound.heat = 0; Sound.music("castle"); Months.start(() => UI.say([["jamie", "yu1"], ["alice", "yu2"], ["salvanel", "yu3"], ["jamie", "yu4"], ["salvanel", "yu5"]], () => c10.where())); },
+  // Where we go tomorrow: the map of the whole Castle, then Torre Aquila lights up.
+  where() { let t1 = 0; const t0 = scene.time; Sound.heat = 2; Sound.page(); scene.closeup = (x, vw, vh) => { if (!t1 && UI.queue[0] && UI.queue[0][1] === "yu7") { t1 = scene.time; c10.lit = t1; Sound.heat = 3; Sound.magic(); } c10.sketch(x, vw, vh, (scene.time - t0) / 1.6, t1 ? (scene.time - t1 - .2) / .7 : 0); };
     UI.say([["alice", "yu6"], ["alice", "yu7"], ["jamie", "yu8"]], () => { scene.closeup = null; found(); set({ months: true, end: true }); c10.spot(); setTimeout(() => panel("end"), 900); }); },
   sketch(x, vw, vh, open, cross, card) {
     const i = scene.img("assets/sprites/chapter-4/view-full.webp"), tall = vh > vw, w = card ? vw : Math.min(vw - 12, (vh - 150) * 16 / 9), h = w * 9 / 16, a = (vw - w) / 2, b = card ? 0 : tall ? (vh - h) * .56 : 124, u = w / 1600, q = Math.max(0, Math.min(1, open)); if (!card) { x.fillStyle = "rgba(14,10,34,.92)"; x.fillRect(0, 0, vw, vh); }
     x.save(); x.translate(a, b); x.imageSmoothingEnabled = true; if (i.complete && i.naturalWidth) { x.save(); x.beginPath(); x.rect(0, 0, w * q, h); x.clip(); x.drawImage(i, 0, 0, w, h); x.restore(); }
     const z = Math.max(card ? 13 : 15, 46 * u), pen = (s, p, r, c, al) => { x.font = z + "px Hand, cursive"; x.textAlign = al; x.textBaseline = "middle"; x.lineJoin = "round"; x.lineWidth = z * .28; x.strokeStyle = "#f3dfb0"; x.strokeText(s, p * u, r * u); x.fillStyle = c; x.fillText(s, p * u, r * u); }; if (q === 1) pen(t("yuCap"), 160, 130, "#4a2816", "left");
-    const k = Math.max(0, Math.min(1, cross)); x.save(); x.scale(u, u); Paper.mark(x, Paper.TOWER, k, tall || card ? 80 : 62); x.restore(); if (k === 1) pen(t("yuTower"), tall ? 1470 : 1380, tall ? 600 : 190, "#c1121f", "right"); x.restore();
+    const k = Math.max(0, Math.min(1, cross)); x.save(); x.scale(u, u); Paper.light(x, k, card ? 1 : .5 + .5 * Math.cos((scene.time - (c10.lit || 0)) * 5.2), tall || card ? 1.5 : 1); x.restore(); if (k > .6) pen(t("yuTower"), tall ? 1470 : 1400, tall ? 500 : 190, "#8a3a00", "right"); x.restore();
   },
   step: () => G.place === "giura" ? (G.oath ? ["otHouse", "out"] : c10.all() ? ["otSwear", "magnate"] : ["otNotes", Object.keys(c10.WHO).find(k => !c10.has(k))]) : !G.sent ? ["otSend", "alice"] : !G.bottle ? ["otFill", "house"] : !G.months ? ["otLast", "last"] : ["oFour", null],
   // People who stay in their place but are not statues: a few steps, then they wait when Jamie comes.
@@ -175,7 +175,10 @@ PLACES.mezzanotte = { ...c8.base, scale: y => 152 + (y - 480) * .2, // people in
   actors: [{ id: "alice", sprite: "alice", size: TALL.alice, x: 250, y: 488, dir: "left", face: true, reach: 50, stand: [206, 498], use: () => c10.send() }, { id: "house", x: 566, y: 416, box: [500, 216, 666, 400], mark: [566, 208], stand: [548, 446], reach: 40, use: () => c10.fill() },
     { id: "last", x: 92, y: 486, box: [62, 448, 122, 492], mark: [92, 440], stand: [140, 498], reach: 40, use: () => c10.under(), hidden: () => !G.bottle },
     c10.folk("child", "c30", TALL.child, 604, 484, () => UI.say([["child", "fp2"]]), { holds: c10_flask("#3fbf6b") }), c10.folk("direttrice", "direttrice", TALL.direttrice, 664, 488, () => UI.say([["direttrice", G.bottle ? "fp3" : "fg1"]]), { holds: c10_flask("#2f9fd8") }), c10.folk("elia", "c18", TALL.elia, 726, 492, () => UI.say([["elia", "ye1"]]), { holds: c10_flask("#d9822b") }), c10.folk("strozzera", "stro01", TALL.strozzera, 792, 494, () => UI.say([["strozzera", "fs1"]])), c10.folk("napo", "napo", TALL.napo, 330, 490, () => UI.say([["napo", "fn1"]]), { holds: c10_flask("#c23b4e") }), { id: "libraio", ...c10.folk("libraio", "libraio", TALL.libraio, 872, 488, () => UI.say([["jamie", "fl1"], ["salvanel", "fl2"]])), holds: c10_flask("#8a55c9") }] };
-Object.assign(MUSIC, { giura: "joy", mezzanotte: "pact" }); PLACES.atrio.also.push(P + "eagle-night.webp");
+Object.assign(MUSIC, { giura: "joy" });
+// The last scene: the heart beats until the bottle is full, then everything is calm; with the months, the music of the Castle arrives from far away.
+Object.defineProperty(MUSIC, "mezzanotte", { get: () => G.months ? "castle" : G.bottle ? "serene" : "march", enumerable: true });
+{ const m = PLACES.mezzanotte, tick = m.tick; m.tick = (dt, s) => { if (!G.bottle) Sound.heat = G.sent ? 2 : 3.6; if (tick) tick(dt, s); }; } PLACES.atrio.also.push(P + "eagle-night.webp");
 // The way there: from the palace, straight to the eagle.
 { const night = () => c11.go("uscita", "wOut"); const out = PLACES.atrio.actors.find(a => a.id === "out"), was = out.use; out.use = () => G.refused ? night() : was(); const gate = PLACES.palazzo.actors.find(a => a.id === "gate"), old = gate.use; gate.use = () => G.refused ? night() : old();
   const CH3 = ["banchetto", "sera", "libreria", "manzoni", "bottega", "retro", "palazzo", "atrio", "sala"], goal = c2.goal, aim = c2.aimAt, on = () => G.ch2 === "firmato";

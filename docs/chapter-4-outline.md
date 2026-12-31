@@ -32,7 +32,9 @@ calls it aloud, and keeps the promise made while calling.
 
 ## Scenes
 
-   The end of chapter 3 already points here: Alice shows the map of the whole Castle and puts a red X on Torre Aquila (`c10.where` in `js/finale.js`).
+   The end of chapter 3 already points here: Alice shows the map of the whole Castle and Torre Aquila lights up (`c10.where` in `js/finale.js`).
+   **The music** (`castle` in `js/music.js`): an old dance for lute and recorder, twelve bars, one for each month. In the third bar there is only a drum: March is missing there too. It grows by one instrument for every part of the Castle
+   that takes its colours, and it already arrives at the end of chapter 3, from far away, when Jamie opens the box of the months. When March comes back, at the end of the chapter, the third bar will have its notes.
 0. **The Castle takes its colours** (idea of the author, 31 December 2026) - Sunday morning, the entrance in Via Bernardo Clesio. One can walk. IT goal: *Entra nel Castello*. EN: *Go into the Castle*.
    At the ticket desk, the attendant. Torre Aquila has its own ticket, on top of the one for the Castle; one goes in every 45 minutes, with the staff [H]. While they wait she gives them an old folded leaflet [INV].
    It is the illustrated visitor map of the Castle (used with permission), faint like an old print: each part takes its colours, in the order in which it was built, and at the end the hand of the attendant points at Torre Aquila. The player opens each fold with a tap; it can be skipped; every fold becomes a page of the guide.

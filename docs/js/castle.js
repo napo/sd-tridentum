@@ -20,7 +20,7 @@ Object.assign(NEAR, { kd2: 1, kd4: 3, kq1: 2, kq3: 1 });
 const S4 = "assets/sprites/chapter-4/";
 const Paper = {
   BOX: { ground: [137, 238, 1479, 769], aquila: [1425, 240, 1491, 399], wall: [1071, 240, 1434, 404], giunta: [649, 346, 784, 519], magno: [652, 243, 1109, 498], castle: [362, 274, 673, 548] }, // where the parts lie on the page of 1600 x 900
-  TOWER: [1459, 318], TIP: [40.5, -2.5], LOGGIA: [530, 406, 606, 432],
+  TIP: [40.5, -2.5], LOGGIA: [530, 406, 606, 432],
   FOLDS: [
     { show: ["castle"], x: 500, cap: "kCap1", lines: [["custode", "kp1"]] },
     { show: ["wall", "aquila"], x: 1300, cap: "kCap2", lines: [["jamie", "kp2"], ["custode", "kp3"], ["jamie", "kp4"], ["alice", "kp5"], ["salvanel", "kp6"]] },
@@ -31,13 +31,18 @@ const Paper = {
   open(end) { Object.assign(this, { end, up: {}, n: -1, x: 800, z: 0, was: 0, ring: 0, cross: 0, last: false }); scene.closeup = (...a) => this.draw(...a); UI.panel = true; Sound.page(); setTimeout(() => this.fold(0), 1300); },
   // One part at a time: it gets its colours from the ground up, in a cloud of dust, and only then somebody speaks.
   fold(n) {
-    if (scene.closeup === null) return; const f = this.FOLDS[n]; if (!f) return this.shut(); this.n = n; this.t1 = scene.time; UI.panel = true;
+    if (scene.closeup === null) return; const f = this.FOLDS[n]; if (!f) return this.shut(); this.n = n; this.t1 = scene.time; Sound.heat = Math.min(5, n + 1); UI.panel = true;
     f.show.forEach((k, i) => { this.up[k] = scene.time + .5 + i * .5; setTimeout(() => { if (scene.closeup) Sound.stone(); }, 500 + i * 500); }); if (f.ring) this.ring = scene.time + .5; if (f.cross) { this.cross = scene.time + .5; [1500, 1950].forEach(ms => setTimeout(() => scene.closeup && Sound.click(), ms)); }
     setTimeout(() => { UI.panel = false; UI.say(f.lines, () => this.fold(n + 1)); }, 1500 + f.show.length * 350);
   },
   shut() { UI.panel = true; this.last = true; setTimeout(() => { UI.panel = false; scene.closeup = null; this.end(); }, 1500); },
-  // Two strokes of a red pencil, also at the end of chapter 3. k: from 0 to 1.
-  mark(x, [X, Y], k, R = 62) { if (k <= 0) return; const go = (p, r, s, v, f) => { if (f <= 0) return; x.beginPath(); x.moveTo(p, r); x.quadraticCurveTo((p + s) / 2 + 5, (r + v) / 2 - 6, p + (s - p) * f, r + (v - r) * f); x.stroke(); }; x.lineCap = "round"; for (const [c, w] of [["#fff3d6", 26], ["#c1121f", 16]]) { x.strokeStyle = c; x.lineWidth = w; go(X - R, Y - R, X + R, Y + R, Math.min(1, k * 2)); go(X + R, Y - R, X - R, Y + R, Math.min(1, k * 2 - 1)); } },
+  // Torre Aquila lights up, at the end of chapter 3: the rest gets darker and the outline of the tower blinks. k: how dark, from 0 to 1; blink: how bright, from 0 to 1.
+  SHAPE: [[1427, 266], [1459, 241], [1490, 264], [1483, 270], [1483, 390], [1452, 390], [1451, 351], [1432, 342], [1432, 271]],
+  light(x, k, blink, z = 1) {
+    if (k <= 0) return; const path = () => { this.SHAPE.forEach(([a, b], n) => x[n ? "lineTo" : "moveTo"](a, b)); x.closePath(); }; x.save(); x.beginPath(); x.rect(0, 0, 1600, 900); path(); x.fillStyle = `rgba(24,12,34,${.3 * k})`; x.fill("evenodd");
+    x.lineJoin = "round"; for (const [w, c] of [[64, .16], [44, .24], [28, .5]]) { x.beginPath(); path(); x.lineWidth = w * z; x.strokeStyle = `rgba(255,190,60,${c * blink * k})`; x.stroke(); } x.beginPath(); path(); x.lineWidth = 15 * z; x.strokeStyle = `rgba(255,${Math.round(176 + 68 * blink)},${Math.round(30 + 150 * blink)},${k})`; x.stroke();
+    const i = scene.img(S4 + "view-full.webp"); x.beginPath(); path(); x.clip(); if (i.complete && i.naturalWidth) x.drawImage(i, 0, 0, 1600, 900); x.restore(); // the light stays around the tower, not over it
+  },
   // Her hand comes in from the edge, taps the tower twice and stays there.
   point(x, t) {
     const i = scene.img(S4 + "hand.webp"); if (t < 0 || !i.complete || !i.naturalWidth) return; const q = 1 - (1 - Math.min(1, t / .6)) ** 3, tap = t > .6 && t < 1.5 ? Math.abs(Math.sin((t - .6) / .45 * Math.PI)) : 0, rest = t > 1.5 ? Math.sin((t - 1.5) * 2.2) * 2.5 : 0, z = .74, d = (1 - q) * 420 + tap * 26 + rest, X = 1474 + d * .62, Y = 372 + d;
@@ -69,14 +74,15 @@ const c12 = {
 };
 PLACES.castello = { plate: P + "castle-entrance.webp", zoom: 1.04, light: "rgba(255,220,150,.03)", start: { x: 120, y: 508, dir: "right" }, also: c12.ART, scale: y => 70 + (y - 368) * .3, sides: [30, 930], solids: [], layers: [],
   strip: x => [x < 268 || x > 446 ? 484 : Math.max(368, line([268, 474], [398, 366], [446, 366])(x)), 532],
-  tick() { if (!c12.hello && !scene.moving && !UI.busy() && !G.leaflet) { c12.hello = true; UI.say([["jamie", "kc1"], ["salvanel", "kc2"], ["alice", "kc3"]]); } },
+  tick() { if (!c12.hello && !scene.moving && !UI.busy() && !G.leaflet) { c12.hello = true; UI.say([["jamie", "kc1"], ["salvanel", "kc2"], ["alice", "kc3"]]); } Sound.heat = 1; },
   actors: [{ id: "alice", sprite: "alice", size: TALL.alice, x: 236, y: 500, dir: "right", face: true, reach: 44, stand: [204, 512], use: () => UI.say([["alice", "kc3"]]) }, { ...way("up", [422, 372], [422, 300], () => go("biglietteria", "wDesk")), id: "gate" },
     ...crowd(["c19", [[640, 496], [700, 506], [610, 502]], 24], ["c25", [[900, 520], [560, 524]], 30], ["r28", [[780, 500], [860, 512]], 26])] };
 PLACES.biglietteria = { plate: P + "castle-ticket.webp", zoom: 1.04, light: "rgba(255,210,140,.04)", start: { x: 250, y: 440, dir: "right" }, also: c12.ART, scale: y => 168 + (y - 400) * .42, sides: [40, 920], solids: [], layers: [],
   strip: x => [line([0, 418], [340, 412], [452, 446], [764, 410], [960, 430])(x), 530],
+  tick() { if (!scene.closeup) Sound.heat = G.leaflet ? 2 : 0; },
   over(x, s) { s.glow(422, 214, 60, .35 + Math.sin(s.time * 5) * .04, "255,200,110"); },
   actors: [{ id: "custode", sprite: "custode", size: TALL.custode, x: 600, y: 344, dir: "front", face: true, reach: 70, get stand() { return [588, 446]; }, use: () => c12.desk() }, { id: "counter", sprite: "custode", size: 1, x: 600, y: 345, paint: c12.counter },
     { id: "alice", sprite: "alice", size: TALL.alice, x: 402, y: 470, dir: "right", face: true, reach: 46, stand: [350, 486], use: () => UI.say([["alice", G.leaflet ? "kp5" : "kc3"]]) }, { id: "stairs", x: 868, y: 392, box: [820, 130, 920, 390], mark: [868, 180], stand: [850, 436], reach: 40, use: () => UI.say([["custode", "kq3"]]) },
     { ...way("left", [168, 424], [180, 200], () => go("castello", null, { x: 422, y: 392, dir: "front" })), id: "out" }] };
-Object.assign(MUSIC, { castello: "square", biglietteria: "square" });
+Object.assign(MUSIC, { castello: "castle", biglietteria: "castle" });
 { const goal = c2.goal, aim = c2.aimAt; c2.goal = () => G.place === "castello" ? "ogIn" : G.place === "biglietteria" ? (G.leaflet ? "ogWait" : "ogDesk") : goal(); c2.aimAt = () => G.place === "castello" ? "gate" : G.place === "biglietteria" ? (G.leaflet ? false : "custode") : aim(); }
