@@ -174,13 +174,16 @@ size of the buildings are simplified. The walks are in `js/hill.js`.
 © OpenStreetMap contributors, ODbL; the way was drawn by the author (31 December 2026). `prototypes/city-night.py` composes it: ground, woods and houses are pieces of a picture by the
 author, made with an image generator; the Castle is the view of the visitor map already in the game (used with permission); Torre Verde, Torre Vanga, Piazza Duomo and the monument
 to Dante are drawings by the author, with an image generator, from photographs on Wikimedia Commons. The monuments are much bigger than in real life; the houses are placed at random.
-- [ ] Authors, file pages and licences of the photographs of Torre Verde, Torre Vanga and Piazza Duomo; source of the one of the monument to Dante.
+- [x] Torre Verde, Torre Vanga, Piazza Duomo: photographs by [Matteo Ianeselli](https://commons.wikimedia.org/wiki/User:Ianezz), Wikimedia Commons, CC BY-SA 4.0 & GFDL in his credit line
+  (checked on the pages of [Torre Verde](https://commons.wikimedia.org/wiki/File:Trento-Torre_Verde_from_NW.jpg) and [Torre Vanga](https://commons.wikimedia.org/wiki/File:Trento-Torre_Vanga_1.jpg)).
+- [x] Monument to Dante, also in `plates/minos.webp`: photograph by [Niccolo Caranti](https://commons.wikimedia.org/wiki/User:Jaqen), Wikimedia Commons, CC BY-SA.
+- [ ] The exact file pages of Torre Vanga, Piazza Duomo and the monument to Dante, to confirm which photographs were used and their licence.
 The monuments are much bigger than in real life and a little out of place; the last part of the road, below the Castle, is drawn by hand.
 
 ## Minos, the statue below Dante
 
 `assets/plates/minos.webp` and `assets/sprites/chapter-1/face-minosse.webp`: a part of the drawing of the monument to Dante by the author, with an image
-generator (31 December 2026; its source photograph is to be noted, see above), turned to night by `prototypes/minos.py`. The statue is by Cesare Zocchi (1851-1922).
+generator (31 December 2026; from a photograph by Niccolò Caranti, CC BY-SA, see above), turned to night by `prototypes/minos.py`. The statue is by Cesare Zocchi (1851-1922).
 Eyes, mouth and tail are drawn by `js/minos.js`. The souls are the passers-by of the game, tinted.
 
 ## The labyrinth and the clashes
