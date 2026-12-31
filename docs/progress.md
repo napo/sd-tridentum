@@ -89,7 +89,7 @@
 - Torre Verde: traffic from five angles, in its lane, stopping at the red light. Bookshop: the bookseller works, the books open.
 - Chapter 2: Andrea Borruso crosses the corridor of FBK, a homage (`js/andrea.js`, preview `?scena=andrea`). Once, no choice, nothing is blocked.
 - Chapter 2: MAIA has a game of her time, `Bugs` (`js/bugs.js`, preview `?scena=bachi`): silkworms to raise, five cocoons to win, no shooting. IRST is written out in full.
-- Chapter 2: the walk from Ponte Alto down to Piazza Dante, on a night map with the monuments of the game (`Hill`, way `dante`).
+- Chapter 2: the walk from Ponte Alto down to Piazza Dante, on a night map with the monuments of the game (`Hill`, way `dante`). The way is the one drawn by the author on OpenStreetMap: Fersina, San Donà, via Venezia, Port'Aquila.
 - Chapter 2: Minos wakes up before the slab opens, and Jamie winds his tail (`js/minos.js`, preview `?scena=minosse`; the walk is `?scena=discesa`).
 - Clashes in turns, like SD Snatcher, without weapons (`js/clash.js`; who one meets is in `js/foes.js`): choose a tool (bell, light, water, song) and a part,
   then dodge. They cannot be lost. First one at the gorge: a second, grey Bregostana (`?scena=bregostana`).
