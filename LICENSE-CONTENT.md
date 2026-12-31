@@ -82,3 +82,6 @@ Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode
 Source code in this repository is not covered by this content licence; it
 is licensed under the GNU Affero General Public License v3 or later
 (AGPL-3.0-or-later), see [LICENSE](LICENSE).
+
+`docs/assets/plates/vigilio-1.webp` to `vigilio-4.webp` are drawings by Maurizio Napolitano (CC BY 4.0), made from the terrain model of the
+Provincia autonoma di Trento (CC0) and the orthophoto of the Comune di Trento (CC BY), changed. Whoever uses them again must also credit the Comune di Trento.

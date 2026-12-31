@@ -1,4 +1,4 @@
-# The four views from above (by the author, from the terrain model and the orthophoto of the Comune di Trento), turned to the night of 26 June.
+# The four views from above (by the author, from the terrain model of the Provincia autonoma di Trento, CC0, and the orthophoto of the Comune di Trento, CC BY), turned to the night of 26 June.
 # Usage: python3 vigilio-night.py FOLDER_OF_THE_VIEWS OUT_FOLDER
 import sys, glob, os, random
 import numpy as np

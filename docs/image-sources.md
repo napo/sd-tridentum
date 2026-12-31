@@ -347,8 +347,9 @@ same origin and same conditions as those plates. The suitcase of the Magnate is 
 
 ## The night of San Vigilio (31 December 2026)
 
-- `vigilio-1..4.webp`: views from above by the author (Maurizio Napolitano), from the terrain model (DTM) and the orthophoto of the Comune di Trento, drawn again as pixel art with an image generator, then turned to night by `prototypes/vigilio-night.py` (June trees, windows, street lamps, the mausoleum lit). No Google image.
-- [ ] Licence of the DTM and of the orthophoto: to write down with the link to the dataset
+- `vigilio-1..4.webp`: views from above by the author (Maurizio Napolitano), from the terrain model (DTM) of the Provincia autonoma di Trento, CC0, and the orthophoto of the Comune di Trento, CC BY, drawn again as pixel art with an image generator, then turned to night by `prototypes/vigilio-night.py` (June trees, windows, street lamps, the mausoleum lit). No Google image.
+- [x] Licences told by the author on 31 December 2026: DTM CC0, orthophoto CC BY
+- [ ] Links to the two datasets, and the version of the CC BY licence
 - Facts: fireworks on 26 June 2026 at 23 ([l'Adige](https://www.ladige.it/territori/trento/2026/06/04/feste-vigiliane-2026-corteo-rinnovato-magica-notte-e-fuochi-finali-1.4379899)); in 2025 from the former quarry of Maso Mirabel, with thousands of people along the Adige ([l'Adige](https://www.ladige.it/foto/i-fuochi-chiudono-le-vigiliane-lo-spettacolo-di-luci-1.4111707)).
 - Room of Torre Vanga (model for a drawing): [photo of the Comune di Trento](https://spazicomuni.comune.trento.it/var/comunetn/storage/images/aree-tematiche/turismo/visitare/edifici-storici/torre-vanga/torre-vanga4/11792110-1-ita-IT/Torre-Vanga_imagefullwide.jpg), CC BY 4.0
 - [x] Licence of that photo: CC BY 4.0, confirmed to the author by the Comune di Trento (told by the author on 31 December 2026). Credit: "Comune di Trento, CC BY 4.0", and say that it was changed
