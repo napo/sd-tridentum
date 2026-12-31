@@ -75,7 +75,7 @@ const STONE = { x: 640, y: 490 }, c4 = {
     const T = s.time; c4.lit2(x, s); c4.falls(x, T, [[424, 60], [462, 34], [470, 60], [412, 140], [420, 190], [458, 190], [458, 330], [448, 450], [352, 440], [346, 380], [384, 150]], 60, 346, 462, 40, 450, 11);
     if (G.ch2 === "forra") for (let n = 0; n < 3; n++) { const q = T - (c4.tockAt === undefined ? -9 : c4.tockAt) - n * .62, a = 296 + n * 11, y0 = 268 + n * 5; if (q > -.5 && q < 0) { x.fillStyle = "#d4f3ff"; x.fillRect(a - 1, y0 + (1 + q * 2) * (424 - y0), 2, 7); } if (q >= 0 && q < 1.3) { x.strokeStyle = `rgba(200,238,255,${(.9 * (1 - q / 1.3)).toFixed(2)})`; x.lineWidth = 1.4; x.beginPath(); x.ellipse(a, 426, 3 + q * 20, 1 + q * 5.5, 0, 0, 7); x.stroke(); } }
     if (past("romito") && (T % 4.3) > .16) for (const a of [231, 241]) { s.glow(a, 204, 9, .7, "255,190,90"); x.fillStyle = "#ffe2a0"; x.fillRect(a - 1.5, 203, 3, 2); }
-    const d = s.img(S2 + "bird-dipper.webp"); if (d.complete && d.naturalWidth) c4.bird(x, s, d);
+
   },
   // Behind the waterfall: lanterns, the falling water, the worn stone.
   underBehind(x, s) {
@@ -87,7 +87,6 @@ const STONE = { x: 640, y: 490 }, c4 = {
   secretBehind(x, s) { const i = s.img("assets/plates/ponte-alto-behind-dry.webp"); if (i.complete && i.naturalWidth) { x.globalAlpha = .42 + Math.sin(s.time * 1.3) * .1; x.drawImage(i, 0, 0, 960, 540); x.globalAlpha = 1; } for (let n = 0; n < 7; n++) { const q = (s.time * .09 + n / 7) % 1; s.glow(560 + q * 330, 210 + q * q * 160, 30 * (1 - q * .7), .6 * Math.sin(q * Math.PI), "150,220,255"); } s.glow(STONE.x, STONE.y - 6, 44, .6, "150,220,255"); },
   behind(dt, s) { if (c4.ready(dt, s) && !G.balcony) UI.say([["jamie", "di1"], ["alice", "di2"], ["salvanel", "di3"]], () => { found(); set({ balcony: true }); }); },
   WATER: "assets/plates/ponte-alto-behind-water.webp", mem: 0,
-  bird(x, s, i) { const c = i.naturalWidth / 4, h = 15, w = h * c / i.naturalHeight, bob = Math.sin(s.time * 3) > .7 ? 1.5 : 0; x.imageSmoothingEnabled = true; x.drawImage(i, 0, 0, c, i.naturalHeight, 352 - w / 2, 446 - h + bob, w, h); },
   // With the Salvanèl's eyes: one voice is left, in the drops.
   secret(x, s) { s.glow(306, 300, 40, .5, "190,235,255"); },
   over(x, s) { if (!["acqua", "specchio"].includes(G.ch2) || c4.left || s.full) return; G.carry = 1; const real = c2.splash; c2.splash = undefined; c2.over(x, s); c2.splash = real; G.carry = 0; }

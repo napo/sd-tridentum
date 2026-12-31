@@ -287,6 +287,11 @@ The suitcase, the phones, the bottles and the letter are drawn in `js/finale.js`
 `plates/night/*.webp` are the plates of the same streets of chapter 1, and `palace-gate.webp`, with other light (`prototypes/street-night.py`):
 same origin and same conditions as those plates. The suitcase of the Magnate is drawn in `js/finale.js`.
 
+## Birds of Ponte Alto (31 December 2026)
+
+`chapter-1/bird-wagtail.webp`: ours, drawn pixel by pixel by `prototypes/wagtail.py`. That the dipper and the grey wagtail live in the gorge:
+[Ecomuseo dell'Argentario](https://ecoargentario.it/l-orrido-di-ponte-alto/).
+
 ## Chapter 4, scene 0, and the old Adige (31 December 2026)
 
 - `sprites/chapter-1/adige-1855.webp`: a detail of the Austrian land register map of Trento, about 1855, from
