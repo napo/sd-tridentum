@@ -25,3 +25,8 @@ Every scene can be opened by itself with `?scena=` (list in `js/visit.js`).
 ## Tests
 
 `node --test tests/*.mjs`: the ring of Piazza Fiera, the labels of the notebook.
+
+## Weight and speed (1 January 2027)
+Measured on a 390 x 700 screen: drawing one frame takes about 0.3 ms of script, so the drawing code was left as it is. The weight was in the downloads: the game fetched every place at the start (65 MB, 690 files) and never let a picture go (about 1.2 GB if all were decoded).
+Now `Scene.ahead` fetches the next three places only, and drops what has not been seen for two minutes: 10 MB at the start, 295 MB at most after walking through all 91 places. If a place is slow to arrive, the dark says "Un attimo...". Six heavy plates were saved again at quality 84.
+No React: the game is a canvas redrawn 60 times a second, and React manages page elements, which here are few (dialogue box, notebook, menu).
