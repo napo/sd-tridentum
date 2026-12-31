@@ -168,6 +168,7 @@ On the way to FBK (scene 3) the three of them now walk up via dei Valoni.
    it was moved to make room for the railway
    ([il Dolomiti](https://www.ildolomiti.it/cronaca/2024/ladige-si-alza-e-con-lui-le-falde-lungo-il-vecchio-percorso-pompa-extra-in-azione-a-torre-vanga)).
    On the map of the man in the dark suit the mark is where Piazza Dante is today, between Torre Verde and Torre Vanga. The course drawn there is approximate: to check on the Austrian cadastre of 1853-1861.
+   No town wall between the two towers: the river was the defence on that side ([Castelli del Trentino](http://www.castellideltrentino.it/Siti/Torre-Vanga)).
    The cave, the boat and the arch are invented. Fill Orsola's bowl.
 3. **The stone of the pact** [INV]: a hand and a wave, with a crack. The town listens to the
    water, the water warns the town. Hold the hand in its print, pour the water into the
