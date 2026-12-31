@@ -1,0 +1,14 @@
+# Facts to check
+
+Checked on 31 December 2026. Closed = a source was read or seen; Open = somebody has to answer.
+
+| Fact | State | What we found | In the game |
+|---|---|---|---|
+| Dipper on the Fersina | Closed | At Ponte Alto: [Provincia, scheda](https://www.ufficiostampa.provincia.tn.it/content/download/56635/902620/file/Scheda_storico_scientifica.pdf). It nests along the Fersina in town: [Comune di Trento, 2026](https://www.comune.trento.it/Novita/Comunicati/Ripulite-dalla-vegetazione-le-sponde-del-Fersina-ma-senza-disturbare-la-fauna-selvatica) | Unchanged, one more source |
+| The bookshop door where the Adige ran | Closed | Two doors, Via San Martino and Via Manzoni, "until 1850": [Linkiesta, 2024](https://www.linkiesta.it/2024/01/libreria-due-punti-trento-testi-proposte-titoli/). The works on the river are dated 1854-1858, so we write "until the middle of the 1800s" | Added to the page of the bookshop |
+| Remarks on a concession | Closed | The request is published and anybody can send remarks, within 15 days in the case we read: [Levico Casara, 2025](https://www.provincia.tn.it/Amministrazione/Documenti/Ampliamento-concessione-di-acque-minerali-da-imbottigliamento-Levico-Casara-Presentazione-osservazioni); 30 days for another notice: [Peio, 2021](https://www.provincia.tn.it/News/Approfondimenti/Concessione-Fonte-Alpina-per-lo-sfruttamento-dell-acqua-minerale-da-imbottigliamento-nel-comune-di-Peio-avvio-della-procedura-per-la-presentazione-di-osservazioni). New concessions go through a public tender. The midnight deadline is ours | The notebook says the times are simplified |
+| Why March is missing in Torre Aquila | Partly | Lost: every page agrees. In a fire: [Musei online](https://www.museionline.info/musei/castello-del-buonconsiglio); [Finestre sull'Arte](https://www.finestresullarte.info/opere-e-artisti/ciclo-mesi-trento-torre-aquila-buonconsiglio-capolavoro-gotico-internazionale) gives no reason. **Ask the Castle** | "many say in a fire" |
+| Tratomarzo | Closed for the outline | Bans from the 1500s on: [Provincia, 2022](https://www.ufficiostampa.provincia.tn.it/content/view/pdf/201601). Still done, for example at Pinzolo and in the Leno valleys. **No link with Torre Aquila found**, and nothing says it was done at Sardagna: both are ours | Chapter 4 must say so |
+| The lent days | Dropped | Not used in the story any more | - |
+| Pictures of the Castle | Open | Photographs for editorial, advertising and commercial use need an authorisation: [Castello](https://www.buonconsiglio.it/castello-del-buonconsiglio/organizza-la-visita-al-castello-del-buonconsiglio/). Pictures are asked to the photographic archive with a form: [online catalogue](https://www.buonconsiglio.it/esplora/catalogo-online/) | The visitor map is used with permission; the drawn rooms wait for an answer |
+| Feste Vigiliane 2026 | Closed | See [chapter-5-outline.md](chapter-5-outline.md) | - |

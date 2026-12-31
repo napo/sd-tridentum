@@ -5,7 +5,7 @@ Object.assign(TEXT, {
   birdsName: ["Il merlo acquaiolo e la ballerina gialla", "The dipper and the grey wagtail"],
   nBirds: ["Nell'Orrido di Ponte Alto vivono il merlo acquaiolo e la ballerina gialla: vanno e vengono tra gli spruzzi, in cerca di cibo. Il merlo acquaiolo cammina anche sott'acqua. Di notte però dormono: qui li abbiamo svegliati noi.", "The dipper and the grey wagtail live in the gorge of Ponte Alto: they come and go among the spray, looking for food. The dipper also walks under the water. At night they sleep, though: here we woke them up."]
 });
-{ const old = NOTES.tales; NOTES.tales = () => [...old(), [G.birds, "nBirds", [["Ecomuseo dell'Argentario, l'Orrido di Ponte Alto", "https://ecoargentario.it/l-orrido-di-ponte-alto/"], ["MUSE, gli uccelli del Fersina", "https://www2.muse.it/pubblicazioni/8/56a/NAFersina.pdf"]]]]; }
+{ const old = NOTES.tales; NOTES.tales = () => [...old(), [G.birds, "nBirds", [["Ecomuseo dell'Argentario, l'Orrido di Ponte Alto", "https://ecoargentario.it/l-orrido-di-ponte-alto/"], ["MUSE, gli uccelli del Fersina", "https://www2.muse.it/pubblicazioni/8/56a/NAFersina.pdf"], ["Comune di Trento, chi fa il nido sul Fersina", "https://www.comune.trento.it/Novita/Comunicati/Ripulite-dalla-vegetazione-le-sponde-del-Fersina-ma-senza-disturbare-la-fauna-selvatica"]]]]; }
 Object.assign(Sound, {
   dipper() { for (let i = 0; i < 5; i++) this.tone(3300 + (i % 2) * 500, .05, .045, i * .075, "sine", 4300 - i * 160); },
   wagtail() { [0, .13].forEach(a => { this.tone(5200, .05, .04, a, "sine", 6300); this.tone(6100, .04, .025, a + .03, "sine", 5000); }); }

@@ -23,8 +23,10 @@ Piazza Dante (a port) - labyrinth - canal with the boat - old bed of the Adige: 
 
 - "First you leave, then you ask": grandmother, portella, stone of Ponte Alto, hermit, lady of Via Mazzini.
 - The false Anguana of chapter 1 is the Bregostana who helps in the labyrinth and under Torre Verde; chapter 4 should use her again at the same door.
-- The bowl with a flower of the lady of the bread: the Bregostana promises to bring it back. [ ] To be shown.
-- The box with eleven months in the last box of the Magnate. [ ] Nobody says why he had it.
+- The bowl with a flower of the lady of the bread: the Bregostana promises to bring it back. [x] In chapter 3 it is back, clean, with a real flower: on the night run through Via Mazzini, and whenever one talks to the lady (`act4.flower`).
+- The box with eleven months in the last box of the Magnate. [x] He found it in an attic because he needed an empty one, and never looked underneath: the plant manager says it. Who painted the little pictures is told in chapter 4 (March did).
+- The man in the dark suit and the Magnate. [x] Not partners, and opposite: one is afraid of water and wants it silent, the other sells it. The Magnate asked him for the map, he said no and gave it to Jamie. Said at Ponte Cornicchio (both endings), in the palace, and in the notebook.
+- The Magnate has no name in the game: only the signature "E.C.".
 
 ## What is true, said in the notebook
 

@@ -196,6 +196,8 @@ Object.assign(TEXT, {
   sf3: ["È la mappa del vecchio Adige, 1855. A me non serve più.", "It is the map of the old Adige, 1855. I do not need it any more."],
   sf2b: ["Guarda: nella scatola c'è anche una carta piegata.", "Look: there is a folded map in the box, too."],
   sf3b: ["È il vecchio Adige! Cercava dove sarebbe tornata l'acqua.", "It is the old Adige! He was looking for where the water would come back."],
+  sf3c: ["C'è un biglietto: «Compro la carta. E.C.» E sotto: «No»!", "There is a note: \"I will buy the map. E.C.\" And below it: \"No\"!"],
+  sf3d: ["Lui l'acqua la teme. Quell'altro la vuole comprare.", "He is afraid of water. That other one wants to buy it."],
   sf4: ["Una volta il fiume girava intorno alla città.", "Once the river went round the town."],
   sf5: ["C'è un segno rosso. Nel letto vecchio, tra Torre Verde e Torre Vanga.", "There is a red mark. In the old bed, between Torre Verde and Torre Vanga."],
   sf6: ["Ma quella oggi è piazza Dante!", "But today that is Piazza Dante!"],

@@ -68,7 +68,7 @@ promises for a living. He is beaten by somebody who, for once, reads to the end.
 ## What we already have
 
 Piazza Dante, Piazza Duomo, the Eagle Fountain, Palazzo Fugger Galasso from outside and its entrance
-hall; `engelmar-sprites.webp` (silver hair, dark suit, "E.C." on the jacket) for the Magnate.
+hall; `magnate-sprites.webp` (silver hair, dark suit, "E.C." on the jacket) for the Magnate.
 
 Previews, outside the story and not final: `?scena=fiera` (scenes 1 and 2: the stand, the signature, the two waters, the evening; in `js/water.js`),
 `?scena=libreria` (Torre Verde, the door on Via Manzoni, the bookshop)

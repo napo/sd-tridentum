@@ -96,7 +96,7 @@ const c5 = {
   },
   after() {
     scene.closeup = null; Sound.music("water"); set({ ch2: "libere" }); found();
-    UI.say([["alice", "sf0"], ["jamie", "sf1"], ...(G.pity === "hand" ? [["scuro", "sf2"], ["scuro", "sf3"], ["jamie", "umA"], ["scuro", "umB"], ["scuro", "umC"]] : [["alice", "sf2b"], ["alice", "sf3b"]])], () => { scene.closeup = c5.chart; Sound.page(); UI.say([["alice", "sf4"], ["jamie", "sf5"], ["jamie", "sf6"]], () => { scene.closeup = null; set({ chart: true, end: true }); setTimeout(() => panel("end"), 900); }); });
+    UI.say([["alice", "sf0"], ["jamie", "sf1"], ...(G.pity === "hand" ? [["scuro", "sf2"], ["scuro", "sf3"], ["jamie", "umA"], ["scuro", "umB"], ["scuro", "umC"]] : [["alice", "sf2b"], ["alice", "sf3b"], ["jamie", "sf3c"], ["salvanel", "sf3d"]])], () => { scene.closeup = c5.chart; Sound.page(); UI.say([["alice", "sf4"], ["jamie", "sf5"], ["jamie", "sf6"]], () => { scene.closeup = null; set({ chart: true, end: true }); setTimeout(() => panel("end"), 900); }); });
   },
   // Lights behind the bars: the sisters, waiting.
   sisters(x, a, b, r, k, T) { x.save(); x.beginPath(); x.arc(a, b, r, 0, 7); x.clip(); for (let n = 0; n < 7; n++) scene.glow(a + Math.sin(T * (.5 + n * .07) + n * 2.1) * r * .62, b + Math.cos(T * (.42 + n * .05) + n * 1.7) * r * .55, r * (.3 + (n % 3) * .08), k * (.55 + Math.sin(T * 2 + n) * .2), "150,225,255"); x.restore(); },
@@ -169,4 +169,4 @@ PLACES.bocca = {
 };
 Object.assign(MUSIC, { cornicchio: "gorge", bocca: "gorge" });
 if (c5.STATES.includes(G.ch2) || G.ch2 === "chiuse") c5.spot();
-Object.assign(MOOD, { cr1: 5, cr2: 4, cr4: 7, cr5: 5, ph1: 0, ph2: 0, ph3: 0, ph4: 0, um1: 5, um3: 7, um12: 5, um13: 0, um14: 0, fr1: 0, fr3: 4, gu1: 7, wh0: 0, wh9: 4, fe1: 7, fe2b: 4, fe3: 7, fe5: 5, fe6: 7, fe7: 4, fe8: 0, pp1: 5, pp3: 0, du1: 4, du2: 7, li0: 5, li2: 5, sf0: 4, sf1: 4, sf2b: 5, sf3b: 5, sf4: 0, sf5: 0, sf6: 5, ac1: 0, ac2: 0, va1: 7, va2: 4 });
+Object.assign(MOOD, { cr1: 5, cr2: 4, cr4: 7, cr5: 5, ph1: 0, ph2: 0, ph3: 0, ph4: 0, um1: 5, um3: 7, um12: 5, um13: 0, um14: 0, fr1: 0, fr3: 4, gu1: 7, wh0: 0, wh9: 4, fe1: 7, fe2b: 4, fe3: 7, fe5: 5, fe6: 7, fe7: 4, fe8: 0, pp1: 5, pp3: 0, du1: 4, du2: 7, li0: 5, li2: 5, sf0: 4, sf1: 4, sf2b: 5, sf3b: 5, sf3c: 5, sf4: 0, sf5: 0, sf6: 5, ac1: 0, ac2: 0, va1: 7, va2: 4 });

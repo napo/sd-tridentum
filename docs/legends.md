@@ -27,7 +27,7 @@ Two versions exist, with opposite endings:
 
 In the game: the eagle reveals who swears falsely.
 Chapter 1: the false Anguana swears at the fountain, the stone cracks, she
-flees. Finale: Engelmar must swear the pact in front of it, sincerely.
+flees. Chapter 3: the Magnate swears falsely three times in front of it, then tells the truth.
 
 Sources: [Wikipedia](https://it.wikipedia.org/wiki/Fontana_dell%27Aquila_(Trento)) (Read),
 [l'Universitario](https://www.luniversitario.it/2020/03/18/la-leggenda-dellaquila-in-piazza-duomo/) (Read).
@@ -111,7 +111,7 @@ Sources: [italia.it](https://www.italia.it/it/trentino/trento/palazzo-fugger-gal
 Condemned people were locked in a cage and thrown into the Adige from Torre
 Verde, when the river ran along the city walls.
 
-In the game: chapter 4, at the half-buried door.
+In the game: Torre Verde, seen from below in chapter 2; chapter 4, at the half-buried door. The Tonca itself is not told yet.
 
 Source: [TrentoToday](https://www.trentotoday.it/social/feste-vigiliane-curiosita.html) (Excerpt).
 
@@ -129,7 +129,7 @@ The Strozzere, women with big brooms, cook the polenta at the centre of the
 circle; the Gobj defend them and the pot (confirmed by Maurizio Napolitano, who
 knows the event; Visit Trentino calls them the women of the Ciusi instead).
 
-In the game: chapter 5. The false Anguana hides among the costumed players in
+In the game: the rehearsal, in chapter 1. The real one, on the evening of 26 June, happens while our characters are elsewhere. The false Anguana hides among the costumed players in
 chapter 1.
 
 Sources: [Trentino Cultura](https://www.cultura.trentino.it/Appuntamenti/Mascherada-dei-Ciusi-e-dei-Gobj9) (Excerpt),
@@ -239,9 +239,8 @@ No source found so far:
 | Salvanèl seen as a dog | Yes, dogs are what Bregostane fear |
 | Portelle in the city palaces | Yes, but say it is our story |
 | Orsola, Jamie, Alice | Yes, original characters |
-| Engelmar Carlesperg | Yes, inspired by the Devil's Palace |
+| The Magnate | Yes, inspired by the Devil's Palace. In the game he has no name, only the signature "E.C." |
 | Mirror labyrinth | Yes, original place |
-| Mechanical crow | To decide: the nightingale of the eagle legend fits better |
 
 ## Books to check
 

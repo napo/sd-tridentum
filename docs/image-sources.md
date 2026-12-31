@@ -242,7 +242,7 @@ CC-BY-4.0 licence of the game: see [LICENSE-CONTENT.md](../LICENSE-CONTENT.md). 
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), unless otherwise stated; the page of the photo states nothing else
 - `plates/palace-evening`: the entrance hall on the evening of the reception, by the author with an image generator (30 December 2026) from
   `palazzo-fugger-galasso-atrio`; the twelve handshakes in the frames by script (`prototypes/palace-evening.py`), hands only, nobody real.
-  The reception is invented. `people/magnate`: cut by the same script from `engelmar-sprites`
+  The reception is invented. `people/magnate`: cut by the same script from `magnate-sprites`
 - `plates/bookshop-door`, `bookshop-room`, `bookshop-river-door`, `bookshop-cat`: a real bookshop, redrawn as pixel art by the author from
   photos taken by the bookseller (30 December 2026). The cat is cropped from the fourth picture. The mural with the fish belongs to the
   bookshop. Permission for the photos, the inside, the sign and the mural: given to the author, as stated by him on 30 December 2026

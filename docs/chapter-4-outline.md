@@ -25,6 +25,12 @@ invented. Sources at the end. Built so far: scene 0 (`js/castle.js`, preview at 
 - No fire on the hill: it is June and it is dry. Lanterns instead.
 - No couples shouted by others: the Salvanel tries with Jamie and Alice, and both answer "No!" together. They shout promises.
 
+## Pace
+
+The first draft had ten scenes and six games: too slow. Now there are **five scenes, two games** (the months in scene 2, the call in scene 5) and a run (scene 3). The leaflet of scene 0 can be skipped. Target: 25 minutes.
+Every scene must change something: one goes in, one loses her, one finds her, she speaks, the town calls. A scene that only explains goes into the notebook.
+Who painted the eleven little pictures of chapter 3: March did [INV]. IT *Li ho fatti io, i miei undici compagni. Io non sto mai ferma: non mi sono riuscita.* EN *I made them, my eleven friends. I never sit still: I could not do me.*
+
 ## Scenes
 
    The end of chapter 3 already points here: Alice shows the map of the whole Castle and Torre Aquila lights up (`c10.where` in `js/finale.js`).
@@ -74,7 +80,7 @@ invented. Sources at the end. Built so far: scene 0 (`js/castle.js`, preview at 
   Porta Aquila from the street and from above; the half-buried door and March's room; the cable car (lower station, cabin from inside with Trento below, terrace of Sardagna in the evening).
 - Characters: March (walk in 4 directions, 8 faces: sun, rain, wind, sulk, laugh, fear, shame, surprise), the attendant (same), twenty visitors from the crowd we already have.
 - Photographs by the author, on the spot: walkway, Porta Aquila, tower from Via San Marco, lower station, inside of the cabin, view from the cabin and from the terrace "Busa degli Orsi".
-- To ask the Castle: whether they agree with a drawn version of the rooms, what may be published under an open licence, and whether somebody there would read the script.
+- To ask the Castle (rules in [facts-to-check.md](facts-to-check.md)): whether they agree with a drawn version of the rooms, what may be published under an open licence, and whether somebody there would read the script.
 - To check with somebody who knows: Tratomarzo (Museo degli usi e costumi della gente trentina, San Michele), and whether a Trentino version of the lent days exists.
 
 ## Sources

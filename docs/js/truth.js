@@ -3,9 +3,9 @@
 // A new note without its letters is shown as fiction, and tests/truth.test.mjs fails.
 Object.assign(TEXT, { trF: ["Fatti reali", "Real facts"], trL: ["Leggenda trentina", "Legend of Trentino"], trG: ["Finzione per il gioco", "Fiction for the game"], trM: ["Mito greco", "Greek myth"] });
 const TRUTH = {
-  nNegrelli: "F", nAdige: "F", nGuane: "LG", nMonths: "G", nPond: "F", nTrail: "G", nGalasso: "FL", nDante: "F", nSalvanel: "LLG", nLight: "G", nTale1: "L", nTale2: "L", nDim: "G", nBell: "G", nFur: "G", nTwo: "G", nAngu: "GGL", nBread: "G", nFiera: "G", nChain: "FFG", nDisfida: "FFL", nMask: "GLG", nBanished: "L", nMan: "G", nSensor: "G", nGave: "G", nRun: "G", nWave: "G", nShop: "G", nAlice: "G", nRiver: "G",
+  nNegrelli: "F", nAdige: "F", nGuane: "LG", nMonths: "G", nPond: "F", nTrail: "G", nGalasso: "FL", nDante: "F", nSalvanel: "LLG", nLight: "G", nTale1: "L", nTale2: "L", nDim: "G", nBell: "G", nFur: "G", nTwo: "G", nAngu: "GGL", nBread: "G", nFlower: "G", nFiera: "G", nChain: "FFG", nDisfida: "FFL", nMask: "GLG", nBanished: "L", nMan: "G", nSensor: "G", nGave: "G", nRun: "G", nWave: "G", nShop: "G", nAlice: "G", nRiver: "G",
   nNova: "F", nOrsola: "G", nPrints: "G", nEagle: "FG", nWitness: "G", nAve: "L", nPortella: "LG", nDry: "GF", nFish: "GF", nBowl: "G", nWire: "G", nSong: "G", nMaia: "FFG", nAlto: "G", nPane: "G", nRomit: "LLG", nShoes: "G", nDrops: "GLG", nShut: "G", nPhoto: "GF", nFlood: "FG", nPityA: "G", nPityB: "G", nFree: "GFG", nChart: "G", nVerse: "G", nWho: "G", nVanga: "F", nPort: "FFG", nPact: "GGGGF", nShadows: "G",
-  nSilk: "F", nBugs: "GFF", nMino: "MMFG", nGrey: "GL", nMinos: "FFG", nFires: "F", nBed: "FFG", nBook: "L", nNotice: "G", nSame: "G", nInk: "G", nCasa: "FG", nBoxes: "G", nGrain: "G", nPalace: "FFG", nDue: "F", nRemarks: "FG", nOath: "G", nMarch: "G", nCycle: "FFG", nRule: "FG", nCastle: "FFG", nBirds: "FFG"
+  nSilk: "F", nBugs: "GFF", nMino: "MMFG", nGrey: "GL", nMinos: "FFG", nFires: "F", nBed: "FFG", nBook: "L", nNotice: "G", nSame: "G", nInk: "G", nCasa: "FG", nBoxes: "G", nGrain: "G", nPalace: "FFG", nDue: "F", nRemarks: "FG", nOath: "G", nMarch: "G", nCycle: "FFG", nRule: "FFG", nCastle: "FFG", nBirds: "FFG"
 };
 const Truth = {
   units: s => s.split(/(?<=(?<!\b[A-Z])[.!?][»"”]?)\s+|(?<=;)\s+/), // "A. Thomasi" is not the end of a sentence
