@@ -172,8 +172,9 @@ size of the buildings are simplified. The walks are in `js/hill.js`.
 
 `assets/plates/city-night.webp`, the way down to Piazza Dante: the way, the rivers, the railways and the places follow [OpenStreetMap](https://www.openstreetmap.org/copyright),
 © OpenStreetMap contributors, ODbL; the way was drawn by the author (31 December 2026). `prototypes/city-night.py` composes it: ground, woods and houses are pieces of a picture by the
-author, made with an image generator; the Castle is the view of the visitor map already in the game (used with permission); Torre Verde, Torre Vanga, Piazza Duomo and the monument
-to Dante are drawings by the author, with an image generator, from photographs on Wikimedia Commons. The monuments are much bigger than in real life; the houses are placed at random.
+author, made with an image generator; the Castle, Torre Verde, Torre Vanga and Piazza Duomo are new drawings by the author, with an image generator, over simple models turned the right way
+(the Castle looks like the view of the visitor map, used with permission); the historic centre is larger than in reality; they and the monument
+to Dante are drawings by the author, with an image generator, from photographs on Wikimedia Commons. The monuments are bigger than in real life; the houses are placed at random.
 - [x] Torre Verde, Torre Vanga, Piazza Duomo: photographs by [Matteo Ianeselli](https://commons.wikimedia.org/wiki/User:Ianezz), Wikimedia Commons, CC BY-SA 4.0 & GFDL in his credit line
   (checked on the pages of [Torre Verde](https://commons.wikimedia.org/wiki/File:Trento-Torre_Verde_from_NW.jpg) and [Torre Vanga](https://commons.wikimedia.org/wiki/File:Trento-Torre_Vanga_1.jpg)).
 - [x] Monument to Dante, also in `plates/minos.webp`: photograph by [Niccolo Caranti](https://commons.wikimedia.org/wiki/User:Jaqen), Wikimedia Commons, CC BY-SA.

@@ -34,8 +34,8 @@ def fill(mask, boxes, size, edge=9):
             k = f[y0 - b:y1 - b, x0 - a:x1 - a, None]; p = src[v + y0 - b:v + y1 - b, u + x0 - a:u + x1 - a]; lay[y0:y1, x0:x1] = lay[y0:y1, x0:x1] * (1 - k) + p * k; wgt[y0:y1, x0:x1] = np.maximum(wgt[y0:y1, x0:x1], k[..., 0])
     m = N.gaussian_filter(mask.astype(float), 2.5)[..., None] * wgt[..., None].clip(0, 1); base[:] = base * (1 - m) + lay * m
 
-K = 1.2057
-P = lambda L: [(x * K, y * K + 24) for x, y in L]                                   # from the map with the pins (1327 x 707) to the plate
+# from the map with the pins (1327 x 707) to the plate: the historic centre is larger, so that the Castle fits along its street
+P = lambda L: [(float(np.interp(x, [-20, 60, 430, 1327, 1500], [-20, 60, 860, 1590, 1740])), float(np.interp(y, [-60, -30, 170, 560, 740], [-30, 0, 90, 790, 910]))) for x, y in L]
 O = lambda L: P([((x - 320) / 1.138 + 137, (y - 486) / 1.138 + 312) for x, y in L])   # from the first tracing on OpenStreetMap
 MEADOW = [(1190, 60, 1500, 125), (870, 90, 1030, 180), (1240, 170, 1320, 220), (640, 215, 745, 300)]
 TOWN = [(175, 590, 340, 770), (0, 640, 95, 740), (190, 700, 345, 900)]
@@ -48,7 +48,8 @@ base[:] = 0; fill(np.ones((H, W), bool), MEADOW, (70, 46))
 near = lambda L, w: band(L, w)
 fill(poly(P([(640, -30), (700, 60), (690, 160), (672, 130), (640, 60)]), [(0, -10), (330, -10), (250, 18), (0, 26)], [(860, -10), (1600, -10), (1600, 60), (1240, 30), (900, 22)]), WOOD, (96, 70))
 fill(near(FERSINA[:14], 118) | poly(P([(700, 440), (840, 430), (1000, 400), (1090, 345), (1130, 330), (1080, 430), (960, 470), (850, 520), (800, 600), (770, 720), (700, 720), (712, 580), (690, 540)]), P([(1240, 330), (1330, 290), (1330, 470), (1250, 430)]), P([(520, 420), (560, 470), (640, 450), (650, 540), (600, 560), (545, 520)]), P([(860, 215), (900, 250), (880, 300), (845, 270)])), WOOD, (96, 70))
-fill(poly([(-10, 430), (120, 400), (250, 420), (330, 405), (400, 400), (470, 505), (505, 590), (570, 660), (660, 700), (720, 735), (650, 830), (610, 910), (-10, 910)]), TOWN, (92, 66))
+OLD = P([(-30, 375), (262, 332), (300, 294), (322, 297), (345, 336), (372, 390), (402, 398), (425, 450), (470, 522), (530, 556), (575, 576), (600, 592), (655, 590), (560, 760), (-30, 760)])
+fill(poly(OLD), TOWN, (92, 66))
 fill(poly(P([(98, 215), (185, 215), (195, 285), (170, 330), (125, 345), (105, 300)]), P([(362, 400), (398, 400), (418, 455), (405, 500), (372, 520), (352, 490)])), [(150, 290, 240, 345), (175, 345, 242, 430)], (60, 46))
 def road(p, w, warm):
     m = N.gaussian_filter(band(p, w + 9).astype(float), 1.6)[..., None]; base[:] = base * (1 - .75 * m) + np.array([44, 26, 34]) * .75 * m
@@ -69,7 +70,7 @@ SIDE = [P([(1140, 110), (1090, 170), (1010, 260), (940, 320), (880, 322), (820, 
 for q in SIDE: road(smooth(q), 8, (138, 104, 84))
 # the houses of the hill, one by one, where there is room
 HOUSES = [(437, 97), (489, 125), (415, 62), (374, 148), (445, 173), (427, 213), (502, 263), (251, 306), (330, 312), (416, 310), (372, 378), (457, 430), (762, 320), (927, 206), (1166, 152), (906, 432), (1016, 474), (1074, 508), (1043, 570), (503, 658), (570, 712)]
-free = ~(band(way, 60) | band(smooth(FERSINA), 100) | band(RAIL1, 50) | band(RAIL2, 50) | poly([(400, 330), (800, 330), (800, 490), (440, 490)], [(60, 190), (250, 190), (250, 420), (60, 420)], [(-10, 390), (470, 400), (720, 735), (610, 910), (-10, 910)], [(960, 60), (1060, 60), (1060, 160), (960, 160)], [(700, 215), (880, 215), (880, 345), (700, 345)], [(985, 370), (1080, 370), (1080, 440), (985, 440)], [(310, 210), (420, 210), (420, 370), (310, 370)]))
+free = ~(band(way, 60) | band(smooth(FERSINA), 100) | band(RAIL1, 50) | band(RAIL2, 50) | poly([(600, 170), (760, 170), (880, 440), (780, 500), (600, 300)], [(130, 100), (320, 100), (320, 330), (130, 330)], OLD, [(520, 90), (650, 90), (650, 300), (520, 300)], *[[(x - 90, y - 75), (x + 90, y - 75), (x + 90, y + 75), (x - 90, y + 75)] for x, y in P([(831, 92), (653, 214), (857, 317)])]))
 for q in SIDE: free &= ~band(smooth(q), 44)
 def stamp(box, x, y, edge=8):
     u, v, w, h = box; p = src[v:v + h, u:u + w]; yy_, xx_ = np.mgrid[0:h, 0:w]; f = ((1 - np.hypot((xx_ - w / 2 + .5) / (w / 2), (yy_ - h / 2 + .5) / (h / 2))) * min(w, h) / 2 / edge).clip(0, 1); x0, y0 = int(x - w / 2), int(y - h / 2); a, b, c, d = max(0, x0), max(0, y0), min(W, x0 + w), min(H, y0 + h); f = f[b - y0:d - y0, a - x0:c - x0, None]; base[b:d, a:c] = base[b:d, a:c] * (1 - f) + p[b - y0:d - y0, a - x0:c - x0] * f
@@ -80,9 +81,9 @@ for (cx, cy), r, n in [(P([(840, 75)])[0], 190, 24), (P([(780, 285)])[0], 130, 1
         t, q = rng.uniform(0, 6.283), r * rng.random() ** .5; x, y = cx + np.cos(t) * q, cy + np.sin(t) * q * .7
         if not (30 < x < W - 30 and 30 < y < H - 24) or not free[int(y), int(x)] or any(np.hypot(x - a, (y - b) * 1.2) < 47 for a, b in done): continue
         done.append((x, y)); u, v = HOUSES[rng.integers(len(HOUSES))]; stamp((u - 27, v - 24, 54, 48), x, y); n -= 1
-stamp((1018, 120, 118, 122), 1002, 118); stamp((744, 338, 160, 122), 790, 285, 12); stamp((2, 322, 84, 74), 62, 300)
-i = Image.fromarray(base.clip(0, 255).astype('uint8')); d = ImageDraw.Draw(i); T = [(1010, 392), (1050, 384), (1062, 402), (1050, 420), (1014, 416)]; d.polygon([(x, y + 4) for x, y in T], fill=(40, 34, 52)); d.polygon(T, fill=(62, 140, 214), outline=(176, 164, 160)); d.line([(1018, 402), (1048, 396)], fill=(150, 205, 245), width=2); base[:] = np.array(i)   # the Vascone of San Dona
-road(way, 15, (205, 158, 112)); stamp((1484, 254, 84, 104), 1332, 226, 10)
+stamp((1018, 120, 118, 122), *P([(831, 100)])[0]); stamp((750, 356, 150, 100), *P([(660, 214)])[0], 12); stamp((2, 322, 84, 74), 92, 215)
+i = Image.fromarray(base.clip(0, 255).astype('uint8')); d = ImageDraw.Draw(i); vx, vy = P([(857, 322)])[0]; T = [(vx + a, vy + b) for a, b in ((-23, -10), (17, -18), (29, 0), (17, 18), (-19, 14))]; d.polygon([(x, y + 4) for x, y in T], fill=(40, 34, 52)); d.polygon(T, fill=(62, 140, 214), outline=(176, 164, 160)); d.line([(vx - 15, vy), (vx + 15, vy - 6)], fill=(150, 205, 245), width=2); base[:] = np.array(i)   # the Vascone of San Dona
+road(way, 15, (205, 158, 112)); hx, hy = way[0]; stamp((1484, 254, 84, 104), hx - 46, hy - 26, 10)
 
 # ---- the monuments
 def cut(f, shape, box=None):
@@ -104,29 +105,21 @@ def put(a, height, x, foot, glow=90, lamps=(), sharp=True):   # x = middle, foot
     for u, v, w, h in lamps: base[int(y0 + v * s[1]):int(y0 + v * s[1]) + h, int(x0 + u * s[0]):int(x0 + u * s[0]) + w] = (255, 206, 112)
     return x0, y0, s
 
-# the Castle: all its parts from the view of the game, on the page of 1600 x 900
-S = 'docs/assets/sprites/chapter-4/'; at = {}
-import re
-L = Image.new('RGBA', (1600, 900)); boxes = {k: json.loads(b) for k, b in re.findall(r'(\w+): (\[\d+, \d+, \d+, \d+\])', open('docs/js/castle.js').read())}
-for n in ['ground', 'wall', 'aquila', 'giunta', 'magno', 'castle']:
-    p = Image.open(S + 'view-' + n + '.webp').convert('RGBA'); L.alpha_composite(p, tuple(boxes[n][:2]))
-a = np.array(L); v = np.clip((xx * -.3 + yy - 0) / 900, 0, 1); a = night(a, .9, 0); c0 = np.array(L)[..., :3].astype(float)
-tilt = np.clip((yy - (240 + (1485 - xx) * .12)) / 330, 0, 1)[..., None] ** 1.2 * .62 + .16; tilt[(c0[..., 1] > c0[..., 0] + 12)] *= .3; a[..., :3] = (((c0 - 118) * 1.2 + 120) * [.50, .53, .88] * (1 - tilt) + ((c0 - 118) * 1.2 + 124) * [1.26, .88, .48] * tilt).clip(0, 255)
-dark = (c0.max(-1) < 92) & (a[..., 3] > 0); lab, n = N.label(dark); size = np.bincount(lab.ravel()); obj = N.find_objects(lab)
-for k, o in enumerate(obj, 1):   # some windows are lit
-    h, w = o[0].stop - o[0].start, o[1].stop - o[1].start
-    if 25 < size[k] < 220 and 7 <= h <= 24 and 5 <= w <= 16 and rng.random() < .55: a[o][lab[o] == k, :3] = (255, 204, 104)
-print('castle', put(a, 128, 612, 482, 80))
+# Castle, Piazza Duomo, Torre Verde, Torre Vanga: drawn by the author with an image generator over simple models already seen from this angle (01 to 04, 1600 x 1100).
+# o, k: origin and size of the model; O, k2: where that point stands on the plate, and how large.
+def stand(name, o, k, at, k2, glow):
+    i = np.array(Image.open(D + 'oriented/' + name + '.png').convert('RGB')).astype(int); g = i[..., 1] - np.maximum(i[..., 0], i[..., 2]); lab, _ = N.label(g > 70); e = np.unique(np.r_[lab[0], lab[-1], lab[:, 0], lab[:, -1]]); out = np.isin(lab, e[e > 0]); edge = N.binary_dilation(out, iterations=3)
+    cut_ = g > 70 if name != '03-TORRE-VERDE' else out; al = ~(cut_ | (edge & (g > 25))); hole = (g > 60) & al; i[hole] = (i[hole] * [.9, .52, 1.6] + [10, 0, 60]).astype(int); a = np.dstack([(i * 1.12 + 6).clip(0, 255), al * 255]).astype('uint8')
+    ys, xs = np.nonzero(al); s_ = k2 / k; x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1; print(name, put(a, round((y1 - y0) * s_), at[0] + ((x0 + x1) / 2 - o[0]) * s_, round(at[1] + (y1 - o[1]) * s_), glow))
+A0, A1 = P([(330, 292)])[0], P([(376, 383)])[0]; ang = np.arctan2(A1[1] - A0[1], A1[0] - A0[0]); long = np.hypot(A1[0] - A0[0], A1[1] - A0[1])
+stand('03-TORRE-VERDE', (800, 960), 14, P([(303, 262)])[0], 2.0, 60)
+stand('01-CASTLE', (480, 385), 7.2, (A0[0] + np.sin(ang) * 18 - 4, A0[1] - np.cos(ang) * 18 + 4), long * 1.03 / 100, 0)
+stand('04-TORRE-VANGA', (560, 700), 13, P([(70, 398)])[0], 2.0, 60)
+stand('02-PIAZZA-DUOMO', (420, 930), 6.8, P([(178, 560)])[0], 2.1, 0)
 
-a, sky = cut(D + 'torre-verde-separata.png', [(570, 10), (586, 10), (735, 385), (762, 470), (782, 760), (800, 860), (836, 1440), (760, 1512), (420, 1512), (325, 1440), (345, 880), (372, 560), (385, 470), (425, 395), (455, 330)])
-print('verde', put(night(drop_sky(a, sky, 700)), 128, 374, 350, 60, [(.62, .20, 2, 2), (.57, .32, 2, 2)]))
-a, sky = cut(D + 'torre-vanga-separata-v2.png', [(285, 285), (590, 300), (606, 880), (1010, 885), (1090, 1450), (980, 1500), (170, 1490), (165, 1440), (205, 880), (245, 880)]); g = a[..., :3].astype(int); leaf = (g[..., 1] > g[..., 0] + 14) & (np.arange(1600)[:, None] < 990); a[leaf, 3] = 0
-print('vanga', put(night(drop_sky(a, sky, 1000)), 122, 82, 528, 60, [(.30, .27, 2, 4), (.16, .76, 7, 5), (.60, .77, 4, 4), (.8, .77, 3, 4)]))
 def bronze(q): z = q[..., :3].astype(float); m = (z[..., 2] > z[..., 0] + 4) & (np.arange(q.shape[0])[:, None] < 1140); z[m] = z[m] * [1.5, 1.72, 1.32] + [12, 26, 18]; q[..., :3] = z.clip(0, 255); return q
-r = np.hypot((xx - 166) / 70, (yy - 268) / 70); base += np.clip(1 - r, 0, 1)[..., None] ** 1.2 * np.array([70, 76, 120])
+r = np.hypot((xx - P([(140, 284)])[0][0]) / 74, (yy - P([(140, 284)])[0][1] + 104) / 74); base += np.clip(1 - r, 0, 1)[..., None] ** 1.2 * np.array([70, 76, 120])
 a, sky = cut(D + 'monumento-dante-separato.png', [(440, 30), (700, 60), (830, 700), (940, 950), (1080, 1160), (1199, 1290), (1199, 1500), (1050, 1550), (120, 1550), (0, 1500), (0, 1290), (150, 1160), (270, 950), (380, 700), (440, 330)]); g = a[..., :3].astype(int); a[(g[..., 1] > g[..., 0] + 10) & (np.arange(1600)[:, None] > 700) & ((np.arange(1200)[None] < 300) | (np.arange(1200)[None] > 860)), 3] = 0
-print('dante', put(bronze(night(drop_sky(a, sky, 1100), 1.05)), 142, 166, 364, 80))
-a, sky = cut(D + 'piazza-duomo-separata-v2.png', [(385, 150), (560, 150), (560, 500), (760, 540), (860, 480), (1000, 440), (1100, 395), (1200, 470), (1500, 480), (1500, 260), (1615, 260), (1615, 770), (1640, 840), (1500, 899), (460, 899), (330, 840), (385, 760)]); g = a[..., :3].astype(int); a[:470, 562:1040, 3] = 0; q = np.arange(900)[:, None]; w = np.abs(np.arange(2000)[None] - 985) + (q - 790).clip(0) * 3.4; a[(q > 792) & (w > 640), 3] = 0; a[850:, :, 3] = 0; a[785:, :, :3] = (a[785:, :, :3] * np.array([.66, .72, .86])).astype('uint8')
-print('duomo', put(night(drop_sky(a, sky, 760), 1.15), 190, 214, 862, 90, [(.105, .20, 0, 0)]))
+print('dante', put(bronze(night(drop_sky(a, sky, 1100), 1.05)), 158, *[round(v) for v in P([(140, 284)])[0]], 80))
 Image.fromarray(base.clip(0, 255).astype('uint8')).save(OUT, quality=90, method=6)
 json.dump([[round(x), round(y)] for x, y in way], open(WAY, 'w'))
