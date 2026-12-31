@@ -42,6 +42,12 @@ map of the Castle and are published with permission of the Provincia autonoma
 di Trento. The CC-BY-4.0 licence does **not** cover them. To reuse them, ask
 the Provincia or the Castle.
 
+## Exception: the rooms of the Castello del Buonconsiglio
+
+The pictures of the inside of the Castle and of Torre Aquila (chapter 4) are published
+with the permission of the Castle, received by the author on 31 December 2026. Until the
+Castle names a licence, CC-BY-4.0 does **not** cover them. To reuse them, ask the Castle.
+
 ## Exception: Villa Gherta
 
 `docs/assets/plates/villa-gherta.webp` is drawn from a photograph by Trentino

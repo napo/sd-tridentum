@@ -1,4 +1,7 @@
-# Chapter 4 - outline (proposal, to be approved)
+# Chapter 4 - outline
+
+In progress since 31 December 2026: the Castle gave the author permission and prefers to see it published. The pictures of scenes 1, 2 and 4 are asked (`sd-tridentum-torre-aquila`); those of scene 5 need photographs of the cable car.
+**The room of the Months**: the frescoes are never redrawn. The plate leaves three empty panels, and a script puts there the reproductions of April, May and June (public domain). The corner of March stays bare plaster.
 
 Working title: IT *Il mese che manca* / EN *The missing month*.
 
@@ -56,7 +59,7 @@ Who painted the eleven little pictures of chapter 3: March did [INV]. IT *Li ho 
    The lines about the year painted around 1400, bishop George and 1407 move to scene 2. A bell rings: it is time to go in.
 1. **Twenty-one** - The Castle, the walkway on the walls that leads to the tower [H]. About twenty people at a time, with the staff [H]. The attendant counts twenty-one:
    there is a girl with untidy hair who leaves wet footprints [INV].
-2. **The room of the Months: only what is true** - Eleven months painted around 1400 [H]. March is lost: most pages say in a fire [H, the notebook says that the sources differ]. The attendant says it plainly: nothing is hidden, nobody has found it, that corner is empty.
+2. **The room of the Months: only what is true** - Eleven months painted around 1400 [H]. March is lost: many say in a fire, and there is no certain answer [H, asked to the Castle]. The attendant says it plainly: nothing is hidden, nobody has found it, that corner is empty.
    *Game: match each month with what is really painted there.* The girl looks at the empty corner and runs away.
 3. **Mad March** - They follow her through the town: sun, wind, rain [INV; "mad March" is a saying].
 4. **The door of Torre Verde** - The one seen from below in chapter 2 [INV]. The Bregostana helps (`G.choice`). Behind it, umbrellas, hats, kites. The girl speaks. IT: *Io non sono nel muro. Quello era un dipinto. Io sono il mese.* EN: *I am not in the wall. That was a painting. I am the month.*
@@ -80,7 +83,7 @@ Who painted the eleven little pictures of chapter 3: March did [INV]. IT *Li ho 
   Porta Aquila from the street and from above; the half-buried door and March's room; the cable car (lower station, cabin from inside with Trento below, terrace of Sardagna in the evening).
 - Characters: March (walk in 4 directions, 8 faces: sun, rain, wind, sulk, laugh, fear, shame, surprise), the attendant (same), twenty visitors from the crowd we already have.
 - Photographs by the author, on the spot: walkway, Porta Aquila, tower from Via San Marco, lower station, inside of the cabin, view from the cabin and from the terrace "Busa degli Orsi".
-- To ask the Castle (rules in [facts-to-check.md](facts-to-check.md)): whether they agree with a drawn version of the rooms, what may be published under an open licence, and whether somebody there would read the script.
+- The Castle: permission received (31 December 2026). Still to know: the licence of the drawn rooms and the wording of the credit.
 - To check with somebody who knows: Tratomarzo (Museo degli usi e costumi della gente trentina, San Michele), and whether a Trentino version of the lent days exists.
 
 ## Sources
