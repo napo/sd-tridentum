@@ -1,4 +1,6 @@
-# The ending - outline (proposal, to be approved)
+# The ending - outline
+
+Built on 1 January 2027 (`js/table.js`, `?scena=tavola`). Different from the text below: Orsola has no surname, she is "Orsola di Torre Verde", as in chapter 2; the table says sorry to her; the bowl goes round with "for those who..."; the bookseller sits at the table and says nothing, because his lines are only the agreed ones.
 
 Working title: IT *Un posto in più* / EN *One more seat*. Marks: [L] legend, [H] fact, [INV] invented.
 
@@ -34,10 +36,6 @@ Sunday 28 June 2026, evening: they come down from Sardagna. Not a chapter of its
 
 - Ready: the square (large plate), every character but March, the bowl, the music of the pact.
 - To make: the table laid for twenty in the evening square, the chairs, March (the same drawings as chapter 4). The plate of the square is ours, from the author's own photograph.
-
-## To decide
-
-1. That the ending is part of chapter 4. 2. That Calisio is cut. 3. The surname of Orsola said aloud, here for the first time.
 
 ## Sources
 

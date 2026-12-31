@@ -13,7 +13,7 @@ Read again from beginning to end on 31 December 2026. To be checked whenever a s
 | Fri 26 June, about 22 | Piazza Dante (empty: everybody is at the river), the labyrinth, the pact |
 | Fri 26 June, 23 | Torre Vanga, the fireworks of San Vigilio |
 | Sat 27 June | Chapter 3, from the morning to midnight |
-| Sun 28 June | Chapter 4, from the morning |
+| Sun 28 June | Chapter 4: the Castle in the morning, the run in the afternoon, Sardagna in the evening. Then the table in Piazza Duomo |
 
 ## Under the town
 

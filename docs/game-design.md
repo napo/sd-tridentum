@@ -38,7 +38,7 @@ What the game is today. The story, scene by scene, is in the scripts and outline
 | 2. The water calls | the same evening | Playable |
 | 3. The missing grain | Sat 27 June | Playable |
 | 4. The missing month | Sun 28 June | Playable |
-| Ending. One more seat | the same evening | [To be approved](chapter-5-outline.md) |
+| Ending. One more seat | the same evening | [Playable](chapter-5-outline.md) |
 
 The first plan had nine chapters. The ghost river and the labyrinth are now in chapter 2, Torre Aquila in chapter 4, the final table in the ending. Dropped: the silver of Monte Calisio, the visit to the MUSE, the mechanical crow and the stolen sheet, the games at the station kiosk.
 
