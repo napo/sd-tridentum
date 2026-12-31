@@ -32,6 +32,7 @@ calls it aloud, and keeps the promise made while calling.
 
 ## Scenes
 
+   The end of chapter 3 already points here: Alice draws the whole Castle and puts a red X on Torre Aquila (`c10.where` in `js/finale.js`). The sketch is made from our paper pieces, not from the visitor map of the Castle.
 0. **The paper Castle** (idea of the author, 31 December 2026) - Sunday morning, the entrance in Via Bernardo Clesio. One can walk. IT goal: *Entra nel Castello*. EN: *Go into the Castle*.
    At the ticket desk, the attendant. Torre Aquila has its own ticket, on top of the one for the Castle; one goes in every 45 minutes, with the staff [H]. While they wait she gives them an old folded leaflet [INV].
    It opens like a pop-up book and the Castle rises from the page, in the order in which it was built. The player opens each fold with a tap; it can be skipped; every fold becomes a page of the guide.
