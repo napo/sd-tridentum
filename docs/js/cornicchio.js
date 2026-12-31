@@ -87,7 +87,7 @@ const c5 = {
   // What the friar did for the brigand. Neither answer is wrong.
   choose() {
     UI.ask("jamie", "cq5", [["cq5a", () => UI.say([["jamie", "fr1"], ["scuro", "fr2"], ["jamie", "fr3"], ["scuro", "fr4"], ["scuro", "fr5"]], () => { Sound.click(); found(); set({ pity: "hand", ch2: "ferro" }); man.place(); })],
-      ["cq5b", () => UI.say([["jamie", "gu1"], ["scuro", "gu2"], ["scuro", "gu3"], ["salvanel", "gu4"]], () => { Sound.click(); found(); UI.panel = true; man.leave(() => { UI.panel = false; set({ pity: "wait", ch2: "ferro" }); }); })]]);
+      ["cq5b", () => UI.say([["jamie", "gu1"], ["scuro", "gu2"], ["jamie", "umA"], ["scuro", "umD"], ["scuro", "umC"], ["scuro", "gu3"], ["salvanel", "gu4"]], () => { Sound.click(); found(); UI.panel = true; man.leave(() => { UI.panel = false; set({ pity: "wait", ch2: "ferro" }); }); })]]);
   },
   wheel() { if (G.ch2 === "ponte") return UI.say([["alice", "wh0"]]); if (G.ch2 !== "ferro") return UI.say([["alice", "wh9"]]); UI.say([["alice", "fe1"], G.pity === "hand" ? ["scuro", "fe2"] : ["jamie", "fe2b"]], () => Wheel.start(() => { set({ ch2: "duetto" }); UI.say([["alice", "fe3"], ["salvanel", "fe4"], ["jamie", "fe5"], ["alice", "fe6"], ["jamie", "fe7"], ["alice", "fe8"]]); })); },
   pipe() {
@@ -96,7 +96,7 @@ const c5 = {
   },
   after() {
     scene.closeup = null; Sound.music("water"); set({ ch2: "libere" }); found();
-    UI.say([["alice", "sf0"], ["jamie", "sf1"], ...(G.pity === "hand" ? [["scuro", "sf2"], ["scuro", "sf3"]] : [["alice", "sf2b"], ["alice", "sf3b"]])], () => { scene.closeup = c5.chart; Sound.page(); UI.say([["alice", "sf4"], ["jamie", "sf5"], ["jamie", "sf6"]], () => { scene.closeup = null; set({ chart: true, end: true }); setTimeout(() => panel("end"), 900); }); });
+    UI.say([["alice", "sf0"], ["jamie", "sf1"], ...(G.pity === "hand" ? [["scuro", "sf2"], ["scuro", "sf3"], ["jamie", "umA"], ["scuro", "umB"], ["scuro", "umC"]] : [["alice", "sf2b"], ["alice", "sf3b"]])], () => { scene.closeup = c5.chart; Sound.page(); UI.say([["alice", "sf4"], ["jamie", "sf5"], ["jamie", "sf6"]], () => { scene.closeup = null; set({ chart: true, end: true }); setTimeout(() => panel("end"), 900); }); });
   },
   // Lights behind the bars: the sisters, waiting.
   sisters(x, a, b, r, k, T) { x.save(); x.beginPath(); x.arc(a, b, r, 0, 7); x.clip(); for (let n = 0; n < 7; n++) scene.glow(a + Math.sin(T * (.5 + n * .07) + n * 2.1) * r * .62, b + Math.cos(T * (.42 + n * .05) + n * 1.7) * r * .55, r * (.3 + (n % 3) * .08), k * (.55 + Math.sin(T * 2 + n) * .2), "150,225,255"); x.restore(); },
