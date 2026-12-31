@@ -13,7 +13,6 @@ Object.assign(Sound, {
 const Birds = {
   // Where they stop, in each place. The dipper keeps to the stones in the water, the wagtail to rails and ledges.
   HOME: {
-    sopra: [["wagtail", 32, [[470, 405], [398, 378], [545, 452]]]],
     forra: [["dipper", 42, [[506, 478], [610, 506], [430, 474]]], ["wagtail", 34, [[262, 396], [330, 432], [560, 372], [215, 362]]]],
     dietro: [["wagtail", 42, [[548, 354], [742, 366], [470, 352]]], ["dipper", 44, [[886, 352], [650, 360]]]]
   }, list: [], place: "",

@@ -11,7 +11,7 @@ class Scene {
     const loop = now => { const dt = Math.min(.05, (now - this.last) / 1000 || 0); this.last = now; this.time += dt; this.update(dt); this.draw(); requestAnimationFrame(loop); };
     requestAnimationFrame(loop);
   }
-  img(src) { if (!this.images[src]) { const i = new Image(); i.src = src; this.images[src] = i; } return this.images[src]; }
+  img(src) { if (!this.images[src]) { const i = new Image(); i.src = src; this.images[src] = i; } return G.scarf && src.includes("alice-") ? Bugs.wear(src, this.images[src]) : this.images[src]; }
   // Change place: dark, optional caption, wait for the pictures, light again.
   async go(def, player, caption, ready) {
     this.moving = true; this.target = null; this.keys = {}; this.held = false; this.barks = []; this.watch = null; if (typeof Sound === "object") Sound.stream(0); const wait = ms => new Promise(ok => setTimeout(ok, ms)), to = async v => { while (this.fade !== v) { this.fade = v ? Math.min(1, this.fade + .08) : Math.max(0, this.fade - .08); await wait(25); } };
@@ -151,14 +151,14 @@ class Scene {
     if (!bg.complete || !bg.naturalWidth) return;
     x.setTransform(this.k, 0, 0, this.k, -this.cam * this.k, -this.camY * this.k); x.drawImage(bg, 0, 0, this.W, this.H);
     if (this.def.under && !this.eyes) this.def.under(x, this);
-    const list = this.actors.filter(a => this.shown(a) && a.sprite).map(a => ({ y: a.y, f: () => this.body(a, a.sprite, this.scale(a.y) * (a.size || 1)) }));
+    const list = this.actors.filter(a => this.shown(a) && a.sprite).map(a => ({ y: a.y, sees: SEERS.includes(a.sprite), f: () => this.body(a, a.sprite, this.scale(a.y) * (a.size || 1)) }));
     for (const l of this.def.layers) if (!l.hidden || !l.hidden()) list.push({ y: l.y, f: () => { if (l.draw) return l.draw(x); const i = this.img(l.src); if (i.complete && i.naturalWidth) x.drawImage(i, l.x, l.top, l.w, l.h); } });
     const us = [{ y: this.player.y, f: () => this.body(this.player, "jamie", this.scale(this.player.y)) }]; if (this.friend) us.push({ y: this.friend.y, f: () => this.guise() });
     const paint = l => l.sort((a, b) => a.y - b.y).forEach(o => o.f());
     if (!this.eyes) paint(list.concat(us));
     else { // through the eyes of the companion: the world goes dark, what is magic shines
       paint(list); x.globalCompositeOperation = "multiply"; x.fillStyle = "rgb(62,52,150)"; x.fillRect(this.cam - 1, this.camY - 1, this.vw + 2, this.vh + 2); x.globalCompositeOperation = "source-over";
-      if (this.def.under) this.def.under(x, this); if (this.def.secret) this.def.secret(x, this); if (this.friend) this.glow(this.friend.x, this.friend.y - this.scale(this.friend.y) * .3, this.scale(this.friend.y) * .7, .35, "255,190,90"); paint(us);
+      if (this.def.under) this.def.under(x, this); if (this.def.secret) this.def.secret(x, this); if (this.friend) this.glow(this.friend.x, this.friend.y - this.scale(this.friend.y) * .3, this.scale(this.friend.y) * .7, .35, "255,190,90"); paint(us.concat(list.filter(o => o.sees))); // whoever honours the pact, like Alice, does not fade
     }
     if (this.sparkle && this.time - this.sparkle < 1.6 && this.friend) { const q = this.time - this.sparkle, f = this.friend; this.glow(f.x, f.y - 24, 70 * (1.2 - q * .5), Math.max(0, 1 - q / 1.4), "255,235,170"); x.fillStyle = "#fff3b8"; for (let i = 0; i < 18; i++) { const an = i * 2.4, d = q * (30 + i * 3); x.globalAlpha = Math.max(0, 1 - q / 1.6); x.fillRect(f.x + Math.cos(an) * d, f.y - 24 + Math.sin(an) * d * .8, 3, 3); } x.globalAlpha = 1; }
     if (this.def.over) this.def.over(x, this);

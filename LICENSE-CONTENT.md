@@ -48,6 +48,13 @@ the Provincia or the Castle.
 Film Commission and published with permission. The CC-BY-4.0 licence does
 **not** cover it. To reuse it, ask Trentino Film Commission.
 
+## Exception: the way into the Orrido di Ponte Alto (CC BY-SA 4.0)
+
+`docs/assets/plates/road/portone.webp`, `scalini.webp`, `scala.webp` and
+`passerella.webp` are drawn from photographs by Christian on
+[Mapillary](https://www.mapillary.com/) and are licensed, like them, under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
 ## Exception: provisional backgrounds
 
 Some backgrounds were redrawn from Google Street View or Google Maps, or have

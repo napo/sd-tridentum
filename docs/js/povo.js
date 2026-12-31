@@ -70,7 +70,7 @@ const Decode = {
 
 const c3 = {
   spot() { if (!SPOTS.some(s => s[0] === "povo")) SPOTS.push(["povo", ["fbk"], [352, 238]]); },
-  goal: () => G.ch2 === "lab" ? "oSolder" : G.ch2 === "mem" ? "oWho" : G.ch2 === "alto" ? "oAlto" : G.place !== "fbk" ? "oBack3" : !G.maiaSeen ? (G.asked ? "oNapo" : "oMaia") : !G.woke ? "oWake" : "oTalk",
+  goal: () => G.ch2 === "lab" ? "oSolder" : G.ch2 === "mem" ? "oWho" : G.ch2 === "alto" ? "oAlto" : G.place !== "fbk" ? "oBack3" : !G.maiaSeen ? (G.asked ? "oNapo" : "oMaia") : !G.woke ? "oWake" : G.solved ? "oBugs" : "oTalk",
   begin() { panel(null); G.end = false; G.travel = false; G.ch2 = "lab"; save(); if (G.place !== "river") return go("river"); c3.lab(); },
   lab() {
     const tall = scene.vh > scene.vw; scene.closeup = null; scene.eyes = false; hud(); Sound.stream(0); Sound.music("maia"); scene.full = { src: "assets/plates/mesiano-lab.webp", from: tall ? [.85, .5, 1] : [.62, .5, 1], to: tall ? [.86, .55, 1.12] : [.74, .56, 1.25], secs: 6, up: true, over: c3.people };
@@ -124,7 +124,8 @@ const c3 = {
     put("alice", 0, 1.04); put("jamie", .9, 1); put("salvanel", 1.7, .62);
   },
   // The player works out the place from the words.
-  where() { const no = k => () => UI.say([["alice", k]], c3.where); UI.ask("alice", "mq7", [["wh1", no("wn1")], ["wh2", () => { found(); UI.say([["alice", "mq8"], ["maia", "mq9"], ["salvanel", "mq10"], ["jamie", "mq11"], ["maia", "mq12"], ["jamie", "mq13"]], () => Bugs.offer(() => UI.say([["maia", "mq14"]], () => { Sound.off(); set({ ch2: "alto" }); setTimeout(c4.begin, 700); }))); }], ["wh3", no("wn3")]]); },
+  where() { const no = k => () => UI.say([["alice", k]], c3.where); UI.ask("alice", "mq7", [["wh1", no("wn1")], ["wh2", () => { found(); UI.say([["alice", "mq8"], ["maia", "mq9"], ["salvanel", "mq10"], ["jamie", "mq11"], ["maia", "mq12"], ["jamie", "mq13"]], () => Bugs.offer(c3.sleep)); }], ["wh3", no("wn3")]]); },
+  sleep() { UI.say([["maia", "mq14"]], () => { Sound.off(); set({ ch2: "alto" }); setTimeout(c4.begin, 700); }); },
   // Napo knows MAIA: three questions, in any order. Without him nobody would think of waking her.
   told: [],
   napo() {
@@ -154,7 +155,7 @@ const c3 = {
     UI.say([["jamie", "mw1"], ["salvanel", "mw2"]], () => { look(false); Boot.start(() => { set({ woke: true }); UI.say([["jamie", "mw3"], ["alice", "mw4"], ["napo", "np7"], ["salvanel", "mw5"]], c3.talk); }); });
   },
   talk() {
-    if (G.ch2 !== "povo") return Bugs.again(); if (!G.woke) return c3.asleep(); if (G.counted) return c3.where(); const ask = then => UI.say([["maia", then], ["salvanel", "mm3"], ["maia", "mm4"], ["alice", "mm5"], ["maia", "mm6"], ["jamie", "mm7"], ["maia", "mm8"]], () => Decode.start(() => UI.say([["jamie", "mq1"], ["maia", "mq2"], ["alice", "mq3"], ["maia", "mq4"], ["maia", "mq5"]], () => Decode.verse(() => UI.say([["alice", "mq6"]], () => { scene.closeup = null; set({ counted: true }); c3.where(); })))));
+    if (G.ch2 !== "povo") return Bugs.again(); if (!G.woke) return c3.asleep(); if (G.solved) return Bugs.offer(c3.sleep); if (G.counted) return c3.where(); const ask = then => UI.say([["maia", then], ["salvanel", "mm3"], ["maia", "mm4"], ["alice", "mm5"], ["maia", "mm6"], ["jamie", "mm7"], ["maia", "mm8"]], () => Decode.start(() => UI.say([["jamie", "mq1"], ["maia", "mq2"], ["alice", "mq3"], ["maia", "mq4"], ["maia", "mq5"]], () => Decode.verse(() => UI.say([["alice", "mq6"]], () => { scene.closeup = null; set({ counted: true }); c3.where(); })))));
     UI.say([["maia", "mm1"]], () => UI.ask("maia", "mm2", [["maYes", () => ask("mmYes")], ["maNo", () => ask("mmNo")]]));
   }
 };

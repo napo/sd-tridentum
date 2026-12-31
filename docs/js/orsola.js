@@ -36,10 +36,11 @@ const c6 = {
   on: () => c6.STATES.includes(G.ch2),
   above(dt, s) { if (c4.ready(dt, s) && G.ch2 === "torna" && !G.bare) UI.say([["alice", "ra1"], ["jamie", "ra2"], ["jamie", "ra3"], ["salvanel", "ra4"]], () => { found(); set({ bare: true }); }); },
   below(dt, s) { if (c4.ready(dt, s) && G.ch2 === "torna" && !G.voices) UI.say([["alice", "rb1"], ["jamie", "rb2"], ["anguana", "rb3"]], () => set({ voices: true })); },
-  choir() { UI.say([["anguana", "rc1"], ["jamie", "rc2"], ["anguana", "rc3"]], () => Choir.start(() => { Sound.music("water"); set({ ch2: "specchio" }); UI.say([["jamie", "rc4"], ["alice", "rc5"], ["anguana", "rc6"]]); })); },
+  choir() { if (!c4.sight()) return; UI.say([["anguana", "rc1"], ["jamie", "rc2"], ["anguana", "rc3"]], () => Choir.start(() => { Sound.music("water"); set({ ch2: "specchio" }); UI.say([["jamie", "rc4"], ["alice", "rc5"], ["anguana", "rc6"]]); })); },
   hermit: () => UI.say([["romit", "rz1"], ["romit", "rz2"]]),
   // The bowl on the worn stone, the third time. The water opens, and she comes.
   stone() {
+    if (!c4.sight()) return;
     if (G.ch2 !== "specchio") return UI.say([["jamie", G.ch2 === "saputo" ? "rs2" : "rs1"]]); UI.say([["jamie", "rs3"]], () => { c4.left = scene.time; UI.panel = true; Sound.music(null); Sound.magic(); setTimeout(() => { UI.panel = false; c4.mem = .1; scene.closeup = c6.lady; Sound.music("pact"); UI.say([["orsola", "or1"], ["jamie", "or2"], ["orsola", "or3"], ["alice", "or4"], ["orsola", "or5"]], c6.mirror); }, 2600); });
   },
   lady: (x, vw, vh) => c4.nymph(x, vw, vh, S2 + "orsola.webp", "orsola", "or16"),
@@ -67,7 +68,7 @@ const c6 = {
   },
   home(x, at, w) { const T = scene.time, [a, b] = at(.868, .885); for (let n = 0; n < 16; n++) { const q = (T * .5 + n / 16) % 1, s = n % 2 ? 1 : -1; x.fillStyle = `rgba(205,240,255,${(1 - q).toFixed(2)})`; x.fillRect(a + s * q * w * .018, b - Math.sin(q * Math.PI) * w * .022, 3, 5); } scene.glow(a, b, w * .035, .35 + Math.sin(T * 2) * .1, "170,230,255"); },
   // Bare feet, wet: they come from the water, and go back in.
-  feet(x, s) { if (G.ch2 !== "torna" && G.ch2 !== "specchio") return; const T = s.time; for (let n = 0; n < 9; n++) { const y = 508 - n * 14, a = 452 - n * 16 + (n % 2 ? 5 : -5), z = s.scale(y) / 100, k = .45 + Math.sin(T * 2 - n * .7) * .25; x.save(); x.translate(a, y); x.rotate(-.8); x.fillStyle = `rgba(170,225,255,${k.toFixed(2)})`; x.beginPath(); x.ellipse(0, 0, 2.6 * z, 5.2 * z, 0, 0, 7); x.fill(); for (let m = 0; m < 4; m++) { x.beginPath(); x.arc((m - 1.5) * 1.6 * z, -6.6 * z + Math.abs(m - 1.2) * .7 * z, .9 * z, 0, 7); x.fill(); } x.restore(); } },
+  feet(x, s) { if (G.ch2 !== "torna" && G.ch2 !== "specchio") return; const T = s.time; for (let n = 0; n < 9; n++) { const y = 506 - n * 10, a = 486 + n * 14 + (n % 2 ? 5 : -5), z = s.scale(y) / 100, k = .45 + Math.sin(T * 2 - n * .7) * .25; x.save(); x.translate(a, y); x.rotate(.8); x.fillStyle = `rgba(170,225,255,${k.toFixed(2)})`; x.beginPath(); x.ellipse(0, 0, 2.6 * z, 5.2 * z, 0, 0, 7); x.fill(); for (let m = 0; m < 4; m++) { x.beginPath(); x.arc((m - 1.5) * 1.6 * z, -6.6 * z + Math.abs(m - 1.2) * .7 * z, .9 * z, 0, 7); x.fill(); } x.restore(); } },
   lights(x, s) { if (!past("torna")) return; for (let n = 0; n < 5; n++) { const T = s.time, q = (T * .07 + n / 5) % 1; s.glow(410 + Math.sin(T * .8 + n * 2.3) * 32, 110 + q * 290, 20 + Math.sin(T * 2 + n) * 5, .75 * Math.sin(q * Math.PI), "170,232,255"); } }
 };
 

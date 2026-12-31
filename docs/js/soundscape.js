@@ -11,7 +11,7 @@ Object.assign(Sound, {
   WATER: { fall: [.62, 5200, .95], river: [.7, 1500, .8], fountain: [1, 7000, .62] },
   stream(v) {
     if (!this.ac || this.muted) return; if (!this.water) { if (v <= 0) return; const s = this.ac.createBufferSource(), f = this.ac.createBiquadFilter(), g = this.ac.createGain(); s.buffer = this.brook(); s.loop = true; f.type = "lowpass"; g.gain.value = 0; s.connect(f).connect(g).connect(this.out); s.start(); this.water = g; this.spring = [s, f]; }
-    const kind = ["sopra", "forra", "dietro", "cornicchio", "bocca"].includes(G.place) ? "fall" : ["fiume", "river", "notte", "aperta", "pietra"].includes(G.place) ? "river" : "fountain", [rate, cut, k] = this.WATER[kind], now = this.ac.currentTime; if (kind === this.kind && Math.abs(v - (this.wet || 0)) < .015 && now - (this.wetAt || 0) < 1) return; this.kind = kind; this.wetAt = now; this.spring[0].playbackRate.setTargetAtTime(rate, now, .2); this.spring[1].frequency.setTargetAtTime(cut, now, .2);
+    const kind = ["sopra", "scalini", "scala", "passerella", "forra", "dietro", "cornicchio", "bocca"].includes(G.place) ? "fall" : ["fiume", "river", "notte", "aperta", "pietra"].includes(G.place) ? "river" : "fountain", [rate, cut, k] = this.WATER[kind], now = this.ac.currentTime; if (kind === this.kind && Math.abs(v - (this.wet || 0)) < .015 && now - (this.wetAt || 0) < 1) return; this.kind = kind; this.wetAt = now; this.spring[0].playbackRate.setTargetAtTime(rate, now, .2); this.spring[1].frequency.setTargetAtTime(cut, now, .2);
     this.wet = v; this.water.gain.setTargetAtTime(Math.max(0, v) ** .8 * k * .78, now, .3); this.balance();
   },
   // The music makes room for loud water, for the big effects and, a little, for whoever is speaking.

@@ -1,5 +1,5 @@
 // Chapter 2, scene 4: Ponte Alto at night. The gate, the silent gorge, the drops that play half a song, the Anguana.
-const GORGE_ART = [S2 + "ivy-drops.webp", ...["ponte-alto-above", "ponte-alto-gorge", "ponte-alto-behind-dry", "ponte-alto-behind-water"].map(n => "assets/plates/" + n + ".webp"), NYMPH, DANCE, ...["bowl", "face-alice", "face-anguana", "face-salvanel", "face-guide", "face-romit", "face-eremita", "hermit", "hermit-talk", "alice-talk", "jamie-talk", "bird-dipper"].map(n => S2 + n + ".webp")];
+const GORGE_ART = [S2 + "ivy-drops.webp", ...["ponte-alto-gorge", "ponte-alto-behind-dry", "ponte-alto-behind-water"].map(n => "assets/plates/" + n + ".webp"), NYMPH, DANCE, ...["bowl", "face-alice", "face-anguana", "face-salvanel", "face-guide", "face-romit", "face-eremita", "hermit", "hermit-talk", "alice-talk", "jamie-talk", "bird-dipper"].map(n => S2 + n + ".webp")];
 
 // ---- the drops: each one is a note of grandma's half. The bowl goes under them; a missed drop comes back.
 const Drops = {
@@ -32,20 +32,22 @@ const Drops = {
 
 const STONE = { x: 640, y: 490 }, c4 = {
   STATES: ["sopra", "forra", "acqua", "romito", "chiuse"],
-  spot() { c3.spot(); if (!SPOTS.some(s => s[0] === "alto")) SPOTS.push(["alto", ["sopra", "forra", "dietro"], [366, 306]]); },
-  goal: () => G.ch2 === "chiuse" ? "oWeir" : G.place === "sopra" ? (G.ch2 === "sopra" ? "oGorge" : "oGorge") : !["forra", "dietro"].includes(G.place) ? "oBack4" : G.ch2 === "romito" ? "oHermit" : G.ch2 !== "acqua" ? "oSilence" : G.place === "dietro" ? "oLeave" : "oBehind",
+  spot() { c3.spot(); if (!SPOTS.some(s => s[0] === "alto")) SPOTS.push(["alto", ["sopra", "scalini", "scala", "passerella", "forra", "dietro"], [366, 306]]); },
+  goal: () => G.ch2 === "chiuse" ? "oWeir" : G.place === "sopra" ? "oGorge" : DOWN.includes(G.place) ? "oSteps" : !["forra", "dietro"].includes(G.place) ? "oBack4" : G.ch2 === "romito" ? "oHermit" : G.ch2 !== "acqua" ? "oSilence" : G.place === "dietro" ? "oLeave" : "oBehind",
   aim: () => G.place === "sopra" ? "gate" : G.place === "dietro" ? (G.ch2 === "acqua" ? "stone" : ["forra", "romito"].includes(G.ch2) && "back") : G.place === "forra" && (G.ch2 === "romito" ? "romit" : G.ch2 === "acqua" ? "balcony" : G.ch2 === "forra" && "drops"),
   begin() { panel(null); scene.full = null; G.end = false; G.travel = false; G.ch2 = "sopra"; c4.spot(); save(); Hill.walk("alto", 0, 1, () => go("sopra", "wAlto")); },
   wait: .8, ready(dt, s) { Sound.stream(s.closeup ? 0 : { sopra: .3, forra: .75, dietro: 1 }[G.place] || 0); if (s.moving || UI.busy() || open || s.full) return false; if ((c4.wait -= dt) > 0) return false; c4.wait = .8; return true; },
   above(dt, s) { if (c4.ready(dt, s) && G.ch2 === "sopra" && !G.quiet) UI.say([["alice", "ga1"], ["alice", "ga2"], ["jamie", "ga3"], ["alice", "ga4"]], () => set({ quiet: true })); },
-  gate() { if (G.ch2 !== "sopra") return go("forra"); UI.say([["jamie", "gt1"], ["salvanel", "gt1b"], ["alice", "gt2"], ["jamie", "gt3"], ["alice", "gt4"], ["alice", "gt5"]], () => { Sound.click(); Sound.thud(); found(); set({ ch2: "forra" }); go("forra"); }); },
+  gate() { if (G.ch2 !== "sopra") return go(G.ch2 === "forra" ? "scalini" : "forra"); /* who has already been down goes straight there */ UI.say([["jamie", "gt1"], ["salvanel", "gt1b"], ["alice", "gt2"], ["jamie", "gt3"], ["alice", "gt4"], ["alice", "gt5"]], () => { Sound.click(); Sound.thud(); found(); set({ ch2: "forra" }); go("scalini", "wSteps"); }); },
   shoes() { UI.say([["alice", "sh1"], ["jamie", "sh2"], ["salvanel", "sh3"]], () => { if (!G.shoes) { found(); set({ shoes: true }); } }); },
   below(dt, s) { // three knocks, every now and then
     if ((c4.tock = (c4.tock || 2) - dt) < 0) { c4.tock = 6.5; c4.tockAt = s.time; if (G.ch2 === "forra" && !UI.panel) for (let n = 0; n < 3; n++) setTimeout(() => { if (G.place === "forra") Sound.drip(); }, n * 620); }
     if (c4.ready(dt, s) && G.ch2 === "forra" && !G.knocks) UI.say([["jamie", "fo1"], ["alice", "fo2"], ["jamie", "fo3"], ["alice", "fo4"]], () => set({ knocks: true })); },
   drops() { if (G.ch2 !== "forra") return UI.say([["jamie", "dr6"]]); UI.say([["jamie", "dr1"], ["salvanel", "dr2"], ["jamie", "dr3"]], () => Drops.start(() => { set({ ch2: "acqua" }); Sound.music("gorge"); UI.say([["jamie", "dr4"], ["alice", "dr5"]]); })); },
+  // The Anguane are seen only with the eyes of the Salvanèl: without them nothing happens, and he says so.
+  sight() { if (scene.eyes) return true; UI.say([["salvanel", "eyNeed"], ["salvanel", "eyTap"]], () => { scene.quiet = 99; }); return false; },
   stone() {
-    if (G.ch2 === "forra") return UI.say([["jamie", "pi1"], ["salvanel", "pi2"]]); if (G.ch2 !== "acqua") return; UI.say([["jamie", "pi1"], ["salvanel", "pi2"], ["jamie", "pi3"]], () => { c4.left = scene.time; UI.panel = true; Sound.music(null); Sound.magic(); setTimeout(() => { UI.panel = false; c4.mem = .1; scene.closeup = c4.nymph; Sound.music("water"); UI.say([["anguana", "nn1"], ["jamie", "nn2"], ["anguana", "nn3"], ["anguana", "nn4"], ["jamie", "nn5"], ["anguana", "nn6"], ["jamie", "nn7"], ["anguana", "nn8"], ["jamie", "nn9"], ["anguana", "nn9b"], ["jamie", "nn9c"], ["anguana", "nn10"]], () => { scene.closeup = null; c4.left = 0; found(); UI.say([["alice", "af1"], ["jamie", "af2"], ["alice", "af3"], ["jamie", "af4"]], () => set({ ch2: "romito" })); }); }, 2600); });
+    if (G.ch2 === "forra") return UI.say([["jamie", "pi1"], ["salvanel", "pi2"]]); if (G.ch2 !== "acqua" || !c4.sight()) return; UI.say([["jamie", "pi1"], ["salvanel", "pi2"], ["jamie", "pi3"]], () => { c4.left = scene.time; UI.panel = true; Sound.music(null); Sound.magic(); setTimeout(() => { UI.panel = false; c4.mem = .1; scene.closeup = c4.nymph; Sound.music("water"); UI.say([["anguana", "nn1"], ["jamie", "nn2"], ["anguana", "nn3"], ["anguana", "nn4"], ["jamie", "nn5"], ["anguana", "nn6"], ["jamie", "nn7"], ["anguana", "nn8"], ["jamie", "nn9"], ["anguana", "nn9b"], ["jamie", "nn9c"], ["anguana", "nn10"]], () => { scene.closeup = null; c4.left = 0; scene.eyes = false; hud(); found(); UI.say([["alice", "af1"], ["jamie", "af2"], ["alice", "af3"], ["jamie", "af4"]], () => set({ ch2: "romito" })); }); }, 2600); });
   },
   // The hermit of the legend of Ponte Alto: once a brigand, saved by a friar. He speaks only to those who leave something first.
   romit() {
@@ -70,7 +72,7 @@ const STONE = { x: 640, y: 490 }, c4 = {
     for (let k = 0; k < 14; k++) { const q = (T * .16 + k * .618) % 1; x.fillStyle = `rgba(205,240,255,${(.8 * (1 - q)).toFixed(2)})`; x.beginPath(); x.arc(a + Math.sin(k * 4.7 + T * .5) * w * .7, b - q * h * 1.05, 2.2, 0, 7); x.fill(); }
   },
   lamps(l) { return (x, s) => { l.forEach(([a, b, r], n) => s.glow(a, b, r * (1 + Math.sin(s.time * (5 + n) + n * 2) * .07 + Math.sin(s.time * 11 + n) * .04), .5, "255,185,90")); }; },
-  underAbove(x, s) { c4.lit1(x, s); if (G.shoes || G.ch2 === "sopra") for (let n = 0; n < 6; n++) { const a = 360 + n * 9 - (n % 2) * 5, b = 496 - n * 15, z = s.scale(b) / 100; x.save(); x.translate(a, b); x.rotate(.35); x.fillStyle = "rgba(12,8,16,.6)"; x.beginPath(); x.ellipse(0, 0, 3.4 * z, 6.4 * z, 0, 0, 7); x.fill(); x.beginPath(); x.ellipse(.6, 8.4 * z, 2.4 * z, 2.8 * z, 0, 0, 7); x.fill(); x.restore(); } },
+  underAbove(x, s) { if (G.shoes || G.ch2 === "sopra") for (let n = 0; n < 6; n++) { const a = 492 + n * 17, b = 502 - n * 14 - (n % 2) * 7, z = s.scale(b) / 100; x.save(); x.translate(a, b); x.rotate(.8); x.fillStyle = "rgba(12,8,16,.6)"; x.beginPath(); x.ellipse(0, 0, 3.4 * z, 6.4 * z, 0, 0, 7); x.fill(); x.beginPath(); x.ellipse(.6, 8.4 * z, 2.4 * z, 2.8 * z, 0, 0, 7); x.fill(); x.restore(); } },
   underBelow(x, s) {
     const T = s.time; c4.lit2(x, s); c4.falls(x, T, [[424, 60], [462, 34], [470, 60], [412, 140], [420, 190], [458, 190], [458, 330], [448, 450], [352, 440], [346, 380], [384, 150]], 60, 346, 462, 40, 450, 11);
     if (G.ch2 === "forra") for (let n = 0; n < 3; n++) { const q = T - (c4.tockAt === undefined ? -9 : c4.tockAt) - n * .62, a = 296 + n * 11, y0 = 268 + n * 5; if (q > -.5 && q < 0) { x.fillStyle = "#d4f3ff"; x.fillRect(a - 1, y0 + (1 + q * 2) * (424 - y0), 2, 7); } if (q >= 0 && q < 1.3) { x.strokeStyle = `rgba(200,238,255,${(.9 * (1 - q / 1.3)).toFixed(2)})`; x.lineWidth = 1.4; x.beginPath(); x.ellipse(a, 426, 3 + q * 20, 1 + q * 5.5, 0, 0, 7); x.stroke(); } }
@@ -97,15 +99,29 @@ if (["alto", ...c4.STATES].includes(G.ch2)) c4.spot();
 
 const guidePoint = (id, at, mark) => ({ id: "info", x: at[0], y: at[1], box: [mark[0] - 22, mark[1] - 20, mark[0] + 22, mark[1] + 24], mark, stand: at, reach: 60, info: true, use: () => guide(id), ...named(id) });
 const aliceAt = (pts, k, hide) => ({ ...stroll("alice", 1, 26, pts, "bAlto", 1), id: "alice", face: true, reach: 42, get stand() { return [this.x + (this.x > 330 ? -46 : 46), this.y + 5]; }, use: () => UI.say([["alice", k]]), hidden: hide });
+// The real way in: the gate on the road, the steps in the ivy, the stone stairs along the rock, the covered walkway. Four pictures by the author from photos by Christian on Mapillary.
 PLACES.sopra = {
-  plate: P + "ponte-alto-above.webp", zoom: 1.2, light: "rgba(24,18,70,.3)", start: { x: 470, y: 506, dir: "left" }, also: GORGE_ART, tick: c4.above, under: c4.underAbove,
-  scale: y => 74 + (y - 380) * .42, sides: [138, 614], strip: x => [line([130, 505], [210, 440], [280, 388], [400, 386], [430, 412], [510, 470], [620, 520])(x), 530], solids: [], layers: [],
-  actors: [{ id: "gate", x: 303, y: 372, box: [258, 262, 352, 378], mark: [304, 278], stand: [306, 392], reach: 40, use: c4.gate }, { id: "shoes", x: 384, y: 462, box: [348, 412, 420, 504], mark: [384, 430], stand: [350, 474], reach: 42, use: c4.shoes, hidden: () => G.shoes }, guidePoint("alto", [452, 452], [520, 320]), aliceAt([[250, 452], [330, 434], [230, 484], [250, 452]], "aa0")]
+  plate: R + "portone.webp", zoom: 1.08, light: "rgba(24,18,70,.26)", start: { x: 330, y: 474, dir: "right" }, also: GORGE_ART, tick: c4.above, under: c4.underAbove,
+  scale: y => 104 + (y - 400) * .3, sides: [40, 920], strip: x => [line([40, 378], [420, 404], [560, 418], [650, 420], [920, 452])(x), 530], solids: [], layers: [],
+  actors: [{ id: "gate", x: 600, y: 400, box: [548, 236, 652, 410], mark: [600, 300], stand: [600, 424], reach: 46, use: c4.gate }, { id: "shoes", x: 530, y: 478, box: [482, 416, 588, 512], mark: [534, 436], stand: [470, 492], reach: 42, use: c4.shoes, hidden: () => G.shoes }, guidePoint("alto", [770, 446], [788, 300]), aliceAt([[400, 440], [470, 436], [430, 462], [400, 440]], "aa0")]
 };
+// Alice knows the way: she goes ahead by a few steps, and at the end of each stretch she is already round the corner.
+const leads = (from, to) => ({ id: "lead", sprite: "alice", size: PEOPLE.alice ? PEOPLE.alice.size : 1, x: from[0], y: from[1], step: 0, dir: to[1] < from[1] ? "back" : "front", hidden() { return this.q > .97; }, q: 0, at: -1, tick(dt) {
+  const p = scene.player, dx = to[0] - from[0], dy = to[1] - from[1], mine = Math.max(0, Math.min(1, ((p.x - from[0]) * dx + (p.y - from[1]) * dy) / (dx * dx + dy * dy))); if (this.at !== scene.arrived) { this.at = scene.arrived; this.q = Math.min(1, mine + .28); } const want = Math.min(1, mine + .3), was = this.q; if (!UI.busy()) this.q = Math.min(want, this.q + dt * .42); this.moving = this.q > was + 1e-4; if (this.moving) this.step += dt * 9; this.x = from[0] + dx * this.q; this.y = from[1] + dy * this.q;
+} });
+const DOWN = ["scalini", "scala", "passerella"], dim = { light: "rgba(24,18,70,.2)", trail: false }, before = (from, to) => { const d = Math.hypot(from[0] - to[0], from[1] - to[1]), k = Math.min(.3, 40 / d); return { x: to[0] + (from[0] - to[0]) * k, y: to[1] + (from[1] - to[1]) * k, stay: true }; };
+{
+  const A = [[430, 516], [404, 338]], B = [[446, 156], [290, 446]], C = [[446, 478], [458, 300]], back = (stand, mark, to) => ({ ...way("down", stand, mark, to), id: "back", sign: true });
+  PLACES.scalini = road("scalini", ...A, 305, [[290, 530], [345, 430], [375, 345], [395, 330], [430, 332], [470, 385], [560, 500], [600, 530]], () => go("scala"), { ...dim, k: .77, mark: [404, 300], actors: [leads(...A), back([520, 522], [520, 488], () => go("sopra", null, { x: 600, y: 446, dir: "front" }))] });
+  PLACES.scala = { ...road("scala", ...B, 27, [[110, 490], [470, 115]], () => go("passerella"), { ...dim, k: .49, mark: [290, 400], actors: [leads(...B), back([464, 124], [462, 84], () => go("scalini", null, { ...before(...A), dir: "front" }))] }), start: { x: B[0][0], y: B[0][1], dir: "front" },
+    strip: x => [line([110, 490], [190, 440], [240, 395], [300, 320], [345, 250], [400, 185], [440, 125], [470, 115])(x), line([110, 520], [330, 520], [380, 430], [420, 340], [455, 250], [472, 180], [474, 130])(x)] };
+  PLACES.passerella = road("passerella", ...C, 216, [[330, 480], [385, 400], [410, 330], [425, 284], [500, 284], [520, 330], [545, 400], [590, 480]], () => go("forra"), { ...dim, k: .97, mark: [458, 262], actors: [leads(...C), back([520, 520], [520, 486], () => go("scala", null, { ...before(...B), dir: "back" }))] });
+  for (const p of DOWN) { const P = PLACES[p]; P.tick = () => Sound.stream({ scalini: .32, scala: .42, passerella: .58 }[p]); P.also = [...P.also, ...GORGE_ART]; MUSIC[p] = "gorge"; P.chase = P.calm = true; }
+}
 PLACES.forra = {
   plate: P + "ponte-alto-gorge.webp", zoom: 1.28, light: "rgba(24,18,70,.26)", start: { x: 214, y: 420, dir: "right" }, also: GORGE_ART, tick: c4.below, under: c4.underBelow, over: c4.over, secret: c4.secret,
   scale: y => 76 + (y - 405) * .34, sides: [178, 572], strip: x => [line([175, 398], [240, 430], [345, 484], [470, 510], [590, 534])(x), line([175, 412], [205, 446], [228, 476], [236, 534])(x)], solids: [], layers: [],
-  actors: [{ id: "drops", x: 306, y: 440, box: [270, 170, 342, 432], mark: [306, 282], stand: [268, 456], reach: 44, use: c4.drops, hidden: () => past("romito") }, { ...way("right", [558, 526], [574, 478], () => go("dietro", G.balcony ? null : "wBehind")), id: "balcony" }, { id: "romit", x: 240, y: 440, box: [204, 150, 268, 250], mark: [238, 160], stand: [240, 452], reach: 44, use: c4.romit, hidden: () => G.ch2 !== "romito" }, guidePoint("alto", [214, 430], [180, 330]), aliceAt([[350, 508], [300, 500], [330, 528], [350, 508]], "as0"), way("left", [182, 404], [188, 356], () => go("sopra", null, { x: 306, y: 398, dir: "front" }), () => !past("chiuse") && G.ch2 !== "forra")]
+  actors: [{ id: "drops", x: 306, y: 440, box: [270, 170, 342, 432], mark: [306, 282], stand: [268, 456], reach: 44, use: c4.drops, hidden: () => past("romito") }, { ...way("right", [558, 526], [574, 478], () => go("dietro", G.balcony ? null : "wBehind")), id: "balcony" }, { id: "romit", x: 240, y: 440, box: [204, 150, 268, 250], mark: [238, 160], stand: [240, 452], reach: 44, use: c4.romit, hidden: () => G.ch2 !== "romito" }, guidePoint("alto", [214, 430], [180, 330]), aliceAt([[350, 508], [300, 500], [330, 528], [350, 508]], "as0"), way("left", [182, 404], [188, 356], () => go("sopra", null, { x: 600, y: 448, dir: "front" }), () => !past("chiuse") && G.ch2 !== "forra")]
 };
 PLACES.dietro = {
   plate: P + "ponte-alto-behind-water.webp", zoom: 1.02, light: "rgba(24,18,70,.2)", start: { x: 262, y: 462, dir: "right" }, also: GORGE_ART, tick: c4.behind, under: c4.underBehind, over: c4.over, secret: c4.secretBehind,
@@ -114,3 +130,4 @@ PLACES.dietro = {
 };
 Object.assign(MUSIC, { sopra: "gorge", forra: "gorge", dietro: "gorge", fbk: "maia" });
 Object.assign(MOOD, { ga1: 7, ga2: 0, ga3: 0, ga4: 7, gt1: 7, gt2: 4, gt3: 5, gt4: 4, gt5: 5, sh1: 5, sh2: 7, aa0: 0, fo1: 7, fo2: 5, fo3: 5, fo4: 7, lbA: 4, lb5: 0, lb8: 4, lb9: 7, lb4: 5, ms1: 7, ms2: 0, ms3: 0, ms4: 7, ms6: 7, mw1: 5, mw3: 5, mw4: 5, mm5: 0, mm7: 5, mq1: 5, mq3: 5, mq6: 5, mq7: 0, wn1: 0, wn3: 4, mq8: 5, mq11: 0, mq13: 5, alG: 7, pi3: 0, dr1: 0, di1: 5, di2: 7, as1: 0, dr3: 5, dr4: 5, dr5: 5, pi1: 0, as0: 7, af1: 5, af2: 5, af3: 7, af4: 4, af5: 5, af5b: 5, af6: 7, af7: 4, he3: 5, he3b: 7, he4: 0, he5: 4, he5b: 0, he5c: 7, he5d: 4, he5e: 7, he10: 5, lb6: 7, lb7: 5 });
+EYED.push("oLeave", "oChoir", "oBowl"); // here the eye button calls
