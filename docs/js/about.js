@@ -22,7 +22,7 @@ const Saves = {
   down() { save(); const a = document.createElement("a"), u = URL.createObjectURL(new Blob([JSON.stringify({ game: "sd-tridentum", when: Date.now(), G })], { type: "application/json" })); a.href = u; a.download = "sd-tridentum-" + new Date().toISOString().slice(0, 10) + ".json"; a.click(); setTimeout(() => URL.revokeObjectURL(u), 4000); },
   name(s) { const d = new Date(s.when), g = s.G || {}, n = NAMES[g.place] || (PLACES[g.place] && PLACES[g.place].name), chapter = CHAPTER_OF(g); return (G.lang ? "Chapter " : "Capitolo ") + chapter + (Array.isArray(n) ? ", " + n[G.lang] : "") + " · " + d.toLocaleString(G.lang ? "en-GB" : "it-IT", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); }
 };
-const CHAPTER_OF = g => ["castello", "biglietteria"].includes(g.place) || g.months ? (["castello", "biglietteria"].includes(g.place) ? 4 : 3) : g.inked || ["banchetto", "libreria", "palazzo", "atrio", "giura"].includes(g.place) ? 3 : g.ch2 ? 2 : 1;
+const CHAPTER_OF = g => ["castello", "biglietteria", "cammino", "mesi", "sepolta", "marzo"].includes(g.place) || g.ch4 ? 4 : g.months ? (g.leaflet ? 4 : 3) : g.inked || ["banchetto", "libreria", "palazzo", "atrio", "giura"].includes(g.place) ? 3 : g.ch2 ? 2 : 1;
 Pages.saves = (b, button) => {
   b.className = "paper"; const add = (tag, text, cls, to = b) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; to.appendChild(e); return e; }; add("h1", t("svTitle")); add("p", t("svAuto"));
   const note = add("p", "", "small"); note.setAttribute("aria-live", "polite"); note.hidden = true; const tell = k => { note.hidden = false; note.textContent = t(k); };

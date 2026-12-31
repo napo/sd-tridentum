@@ -9,12 +9,12 @@ Every scene can be opened by itself with `?scena=` (list in `js/visit.js`).
 - **Opening and chapter 1**: Nova Trento, flight and train, station, Piazza Dante, Via Belenzani, the Eagle Fountain, the chase, Piazza Fiera and the human chain, the ride to the Fersina.
 - **Chapter 2**: Fersina, Mesiano, Povo with MAIA and her silkworms, the gorge of Ponte Alto, Ponte Cornicchio, Orsola, the night walk, Minos, the labyrinth, the Minotaur, the canal, the pact, Torre Vanga, the fireworks of San Vigilio.
 - **Chapter 3**: free bottles, the bookshop, Palazzo Galasso, the walk by night, the oath, the remarks, the last box.
-- **Chapter 4**: only the entrance of the Castle and the leaflet.
+- **Chapter 4**: the Castle and the leaflet, the walkway, the room of the Months, the run with the umbrella, the door of Torre Verde, the room of March.
 - Notebook with clues, stories and guide, every part labelled as fact, legend or fiction. Map, saves, credits, privacy page.
 
 ## To do
 
-1. Approve the story of [chapter 4](chapter-4-outline.md) and of the [ending](chapter-5-outline.md), then make their pictures.
+1. Chapter 4, scene 5 (cable car and call), then the [ending](chapter-5-outline.md): pictures needed for both.
 2. Answers from outside: [facts-to-check.md](facts-to-check.md).
 3. Replace the backgrounds that come from Google with photographs by the author (list in [image-sources.md](image-sources.md)).
 4. Pictures asked and not arrived yet: the chain with the dog, the hermit, the flask.

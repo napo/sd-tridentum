@@ -215,7 +215,8 @@ people were recomposed from sheets that had been cut in two. The researchers are
 too: the rust on the wheel, the taller label on the back of the sensor, the green of the leaves and `sensor-mud.webp`.
 What is written on the sensor is drawn in code.
 
-`assets/social-preview.jpg` (the picture shown when the link is shared) is put together by script from
+`assets/social-card.jpg` (31 December 2026, the picture shown when the link is shared) is put together from `ponte-alto-behind-water` and the faces of Jamie, Alice and the Salvanèl; letters: Pixelify Sans and Inter, SIL Open Font License 1.1.
+`assets/social-preview.jpg` (the one before, kept for the links already shared; the picture shown when the link is shared) is put together by script from
 `piazza-duomo-large.webp` and the sprites of Jamie, Alice and the dog; the letters of the title are drawn by script.
 
 ## The mayor (29 December 2026)
@@ -359,3 +360,13 @@ same origin and same conditions as those plates. The suitcase of the Magnate is 
 - `canal`, `old-bed-verde`, `old-bed-vanga`, `vanga-room`, `vanga-outside`, `river-bank` (.webp) and `sprites/chapter-2/canal-boat.webp`: drawings by the author with an image generator, over references of the game; cut and corrected by `prototypes/old-bed.py` (the boat apart from its canal, a full moon in the window).
 - Models: the room, a photo of the Comune di Trento (CC BY 4.0, see above); the towers, photos by Matteo Ianeselli (CC BY-SA 4.0); the bank and the Doss Trento, the views from above by the author.
 - `sprites/chapter-2/sign-vanga.webp`, `sign-verde.webp`: drawn by `prototypes/tower-signs.py`; lettering Uncial Antiqua by Astigmatic (SIL Open Font License).
+
+## Chapter 4, Torre Aquila and March (31 December 2026)
+
+- `castle-walkway`, `months-room`, `verde-door-open`, `march-room` (plates) and `umbrella*`, `kite`, `hat`, `scarf`, `paper`, `lantern` (sprites/chapter-4): the author, with an image generator; cut by `prototypes/torre-aquila.py`.
+  The rooms of the Castle are published with permission (credits: Museo Castello del Buonconsiglio), not under CC-BY-4.0.
+- The frescoes in `months-room` and `month-*.webp`: reproductions of the real ones from Wikimedia Commons, public domain according to the author, only cut and made smaller. **Never** redrawn. `month-mar` is plaster.
+- `long-wall`: a piece of `castle-entrance`, repeated. `verde-door`: the former `torre-verde-door`, smaller.
+- `opening-orsola`: new version of 31 December 2026, invented by the author with an image generator: Torre Verde on the Adige before the river was moved, the Castle behind. It is not a historical view.
+- Cable car, not in the game yet: two drawings from photographs of the press office of the Provincia autonoma di Trento ([4 August 2025](https://www.ufficiostampa.provincia.tn.it/Comunicati/I-cent-anni-della-funivia-Trento-Sardagna), "Archivio Ufficio Stampa PAT").
+  The legal notes linked by that site give CC BY 4.0 unless stated otherwise ([notes](https://www.provincia.tn.it/Informative/Note-legali-e-crediti)). Both show the **lower** station, from the side and from the front. Missing: the cabin from inside, the terrace of Sardagna.
