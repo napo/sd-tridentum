@@ -95,3 +95,4 @@
   then dodge. They cannot be lost. First one at the gorge: a second, grey Bregostana (`?scena=bregostana`).
 - Labyrinth of mirrors below Piazza Dante (`js/labyrinth.js`, `?scena=labirinto`): 14 rooms, a map drawn by a silk thread from Alice's scarf, three reflections,
   and at the end the Minotaur, to be freed from four chains (`?scena=minotauro`). The Bregostana of Piazza Fiera comes to help.
+- People in the streets (feedback of a player, 31 December 2026): phrases dealt like cards, remarks on the red dog rare, news of the story, and who is tapped stops and answers. One language for all the saves and links (`sd-tridentum-lang`); the automatic translator of the browser is kept off.

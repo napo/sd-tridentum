@@ -60,7 +60,7 @@ class Scene {
       const [x, y] = at(e); let a = this.actors.filter(a => this.shown(a) && a.use && this.hit(a, x, y)).sort((p, q) => (q.first && q.first() ? 1 : 0) - (p.first && p.first() ? 1 : 0) || (p.info ? 1 : 0) - (q.info ? 1 : 0) || (p.info ? area(p) - area(q) : q.y - p.y))[0]; // of two notes the smaller wins: a detail on a palace
       if (e.pointerType === "touch" && a && a.info && this.found !== a) { this.found = a; this.foundAt = this.time; a = null; } // no hover on a phone: the first tap finds the sign, the second reads it
       const arrow = this.actors.find(q => q.auto && this.shown(q) && Math.hypot(...(this.lost() ? this.markAt(q) : q.mark || this.markAt(q)).map((v, i) => v - [x, y][i])) < 26); if (arrow) a = arrow; // the arrows can be tapped, also at the edge of the screen
-      if (!a || a.info) { const who = this.actors.find(q => q.chat && this.shown(q) && Math.abs(x - q.x) < this.scale(q.y) * .35 && y < q.y + 6 && y > q.y - this.scale(q.y) * (q.size || 1)); if (who) { who.chat(); a = null; } } // they talk, and Jamie keeps walking
+      if (!a || a.info) { const who = this.passer(x, y), p = this.player; if (who) { who.chat(); const d = who.x - p.x, near = Math.hypot(d, who.y - p.y) < 130; if (near) { this.target = null; p.dir = d < 0 ? "left" : "right"; } else this.target = { x: who.x - Math.sign(d) * 58, y: who.y + 4 }; return; } } // they stop and answer, and Jamie goes near them
       if (a && a.known && a.known()) { this.found = a; this.foundAt = this.time; if (a.far || a.info) return; } // already read: only its name
       if (a && a.far) return this.use(a); // signs and posters can be read from a distance
       this.target = a ? { actor: a } : { x, y }; this.held = !a; if (!a) try { this.c.setPointerCapture(e.pointerId); } catch (_) {}
@@ -70,6 +70,7 @@ class Scene {
     this.c.addEventListener("pointermove", e => { if (this.held && !this.ui.busy()) { const [x, y] = at(e); if (this.target && !this.target.actor) { this.target.x = x; this.target.y = y; } else this.target = { x, y }; } });
     for (const n of ["pointerup", "pointercancel"]) this.c.addEventListener(n, () => this.held = false);
   }
+  passer(x, y) { return this.actors.find(q => q.chat && this.shown(q) && Math.abs(x - q.x) < this.scale(q.y) * .35 && y < q.y + 6 && y > q.y - this.scale(q.y) * (q.size || 1)); }
   // Nobody is led by the hand: the way out is pointed at only after 20 seconds in the same place, or when the pointer passes over it.
   lost() { return this.quiet > 20; }
   // What the pointer is passing over: a way out, or something to know about the place.
@@ -167,7 +168,7 @@ class Scene {
     if (!this.ui.busy() && this.time - this.arrived < 4) { const p = this.player, y = p.y - this.scale(p.y) - 14 + Math.sin(this.time * 6) * 2; x.fillStyle = "#7fe0b0"; x.strokeStyle = "#14102a"; x.lineWidth = 2; x.beginPath(); x.moveTo(p.x - 7, y - 8); x.lineTo(p.x + 7, y - 8); x.lineTo(p.x, y + 3); x.closePath(); x.fill(); x.stroke(); } // here is Jamie
     if (!this.ui.busy()) { const n = this.near(); const h = this.over(), goal = this.lost() && this.aim && this.aim(); if (goal && goal !== n && !goal.auto) this.mark(goal); if (n) this.mark(n); for (const a of this.actors) if (a.auto && a !== n && this.shown(a) && (this.lost() || a === h || (a.sign && Math.hypot(this.player.x - a.mark[0], this.player.y - a.stand[1]) < 170))) this.mark(a); // two passages of the square are shown as soon as Jamie is near
       if (this.found && this.time - this.foundAt > 5) this.found = null; const below = this.actors.filter(a => a.info && Math.abs(a.mark[0] - this.player.x) < 34).sort((a, b) => Math.abs(a.mark[0] - this.player.x) - Math.abs(b.mark[0] - this.player.x))[0]; // Jamie walks under it
-      for (const a of new Set([h && !h.auto ? h : null, this.found, below])) if (a) this.badge(a); this.c.style.cursor = h ? "pointer" : "";  for (const b of this.barks) if (this.shown(b.a)) this.balloon(b.a, String(b.text)); }
+      for (const a of new Set([h && !h.auto ? h : null, this.found, below])) if (a) this.badge(a); this.c.style.cursor = h || this.pointer && this.passer(...this.toWorld(this.pointer)) ? "pointer" : "";  for (const b of this.barks) if (this.shown(b.a)) this.balloon(b.a, String(b.text)); }
     if (this.ui.near && !this.full && !this.closeup) { x.setTransform(this.k, 0, 0, this.k, 0, 0); this.ui.portrait(x, this.vw, this.vh); }
     if (this.full) this.picture(x, typeof this.full === "string" ? { src: this.full } : this.full);
     if (this.closeup) { x.setTransform(this.k, 0, 0, this.k, 0, 0); this.closeup(x, this.vw, this.vh); }

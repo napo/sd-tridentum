@@ -2,8 +2,9 @@
 const $ = id => document.getElementById(id), SAVE = "sd-tridentum-chapter-1" + VISIT;
 const fresh = () => ({ lang: 0, mute: false, coins: 0, prints: false, witness: false, tourist: 0, milk: false, met: false, eagle: false, opened: false, end: false, place: "platform", way: false, poster: false, dante: false, negrelli: false, trail: false, square: false, friend: false, spilt: false, seen: false, glow: false, spirits: false, awake: false, tale1: false, tale2: false, veil: false, dim: false, sworn: false, chase: false, two: false, angu: false, bread: false, hunt: 0, fiera: false, chain: false, pot: false, mask: false, told: false, choice: "", called: false, bags: 0, bike: false, wave: false, ch2: "", pools: [], carry: 0, saved: 0, dry: false, song: false, quiet: false, shoes: false, knocks: false, balcony: false, maiaSeen: false, andrea: false, roman: false, scarf: false, solved: false, lost: 0, bugs: false, silk: 0, counted: false, corni: false, photo: false, metman: false, pity: "", chart: false, bare: false, voices: false, verse: false, night: false, deep: false, filled: false, pactSeen: false, signed: false, woke: false, river: false, been: [], travel: false, months: false, guide: [], read: [], galasso: false, x: 0, y: 0 });
 let G = fresh(); try { const s = JSON.parse(localStorage.getItem(SAVE)); if (s && typeof s === "object") G = { ...G, ...s, place: s.place || (s.opened ? "duomo" : "platform") }; if (G.place === "duomo") G.square = true; if (G.end && G.spirits && !G.awake) Object.assign(G, { end: false, awake: true, place: "eagle", x: 500, y: 440 }); if (G.end && G.sworn && !G.river) G.end = false; if (G.end && !G.friend) Object.assign(G, { end: false, witness: true, milk: true, square: true, place: "duomo", x: 120, y: 366 }); if (!G.square && G.place === "dante" && G.x > 960) G.x = 0; } catch (_) {}
+const LANG = "sd-tridentum-lang"; try { const l = localStorage.getItem(LANG); if (l !== null) G.lang = +l ? 1 : 0; } catch (_) {} // one language for the whole game, whatever the save or the link
 if (G.tourist === 2) G.tourist = 3; // he was wandering when the page was closed
-const save = () => { if (scene && !scene.moving && scene.def === PLACES[G.place]) { G.x = Math.round(scene.player.x); G.y = Math.round(scene.player.y); } try { localStorage.setItem(SAVE, JSON.stringify(G)); } catch (_) {} Start.keep(); };
+const save = () => { if (scene && !scene.moving && scene.def === PLACES[G.place]) { G.x = Math.round(scene.player.x); G.y = Math.round(scene.player.y); } try { localStorage.setItem(LANG, G.lang); localStorage.setItem(SAVE, JSON.stringify(G)); } catch (_) {} Start.keep(); };
 const t = k => (Array.isArray(k) ? k : TEXT[k])[G.lang];
 
 // ---- sound (js/sound.js)
@@ -227,8 +228,13 @@ function drawPrint(x, vw, vh) { const w = 170, h = 210, a = vw / 2 - w / 2, b = 
 
 // ---- the square
 const P = "assets/plates/", R = P + "road/", wander = (a, dt) => { a.wait = (a.wait || 0) - dt; if (a.wait <= 0) { a.wait = 2 + Math.random() * 4; a.dir = ["front", "left", "right"][Math.floor(Math.random() * 3)]; } };
-const pick = k => { const l = CHATTER[k]; let n; do n = Math.floor(Math.random() * l.length); while (l.length > 1 && l.last === n); l.last = n; return l[n]; };
-const phrase = k => CHATTER[k] ? pick(G.friend && k !== "bSeller" && k !== "bOfficer" && k !== "bMayor" && Math.random() < .4 ? (G.chase && !G.fiera && Math.random() < .7 ? "ran" : "cute") : k) : k;
+// What people say. Each list is dealt like a pack of cards: nothing comes back before everything has been said.
+const pick = k => { const l = CHATTER[k]; if (!l.pack || !l.pack.length) { l.pack = l.map((_, n) => n).sort(() => Math.random() - .5); if (l.length > 1 && l.pack[l.pack.length - 1] === l.last) l.pack.unshift(l.pack.pop()); } l.last = l.pack.pop(); return l[l.last]; };
+// Mostly their own business; now and then the news of the town; the little red dog only once in a while.
+const OWN = ["bSeller", "bOfficer", "bMayor", "bNapo", "bAndrea", "bBook", "bElia", "bShopping"], news = () => G.ch2 === "firmato" && !G.months ? "newsWater" : G.mask ? "newsFiera" : "", phrase = k => {
+  if (!CHATTER[k]) return k; if (OWN.includes(k)) return pick(k); const T = scene ? scene.time : 0; if (G.chase && !G.fiera && Math.random() < .3) return pick("ran"); if (news() && Math.random() < .25) return pick(news());
+  if (G.friend && T - (phrase.dog === undefined ? -99 : phrase.dog) > 75 && Math.random() < (G.ch2 ? .08 : .16)) { phrase.dog = T; return pick("cute"); } return pick(k);
+};
 const gone = { x: 214, y: 362 }, home = { x: 690, y: 402 };
 const barkNear = (a, k, r = 170) => { a.b = (a.b || 1 + Math.random() * 3) - scene.dtBark; if (a.b <= 0) { a.b = 7 + Math.random() * 4; if (Math.hypot(scene.player.x - a.x, scene.player.y - a.y) < r) { const say = phrase(k); if (scene.bark(a, { toString: () => t(say) })) { if (k === "bEagle") Sound.drip(); if (k === "bDog" || k === "bDogman") Sound.bark(); } } } };
 // The Brazilian tourist asks everybody whether they speak Portuguese. Nobody does, except Jamie.
@@ -240,7 +246,8 @@ function lostTalk(a, dt) {
 }
 // Citizens strolling: they follow their points back and forth, resting at each end.
 function stroll(sprite, size, speed, pts, bark, start = 0, more = {}) {
-  let this_; return this_ = { ...more, chat: () => { const say = phrase(bark); scene.barks = scene.barks.filter(b => b.a.sprite !== sprite); scene.bark(this_, { toString: () => t(say) }); }, id: more.id || sprite, sprite, size, x: pts[0][0], y: pts[0][1], step: 0, n: 1, way: 1, rest: start, tick(dt) {
+  let this_; return this_ = { ...more, chat: () => { // tapped: they stop, turn to Jamie and answer him
+    const say = CHATTER[bark] ? pick(bark) : bark, p = scene.player; if (!say) return; this_.moving = false; this_.rest = this_.look = 4.4; this_.b = 9; this_.dir = Math.abs(p.x - this_.x) > 26 ? (p.x < this_.x ? "left" : "right") : p.y < this_.y ? "back" : "front"; scene.barks = scene.barks.filter(b => b.a !== this_ && Math.abs(b.a.x - this_.x) > 170); scene.barks.push({ a: this_, text: { toString: () => t(say) }, t: 4.2 }); }, id: more.id || sprite, sprite, size, x: pts[0][0], y: pts[0][1], step: 0, n: 1, way: 1, rest: start, tick(dt) {
     if (bark && !(more.quiet && more.quiet())) barkNear(this, bark, 150);
     if (UI.busy()) { this.moving = false; return; } if (this.use && Math.hypot(scene.player.x - this.x, scene.player.y - this.y) < 95) { this.moving = false; this.dir = "front"; return; }
     if ((this.rest -= dt) > 0) { if (this.moving) { this.dir = "front"; this.look = .8 + Math.random(); } this.moving = false; if ((this.look = (this.look || 1) - dt) < 0) { this.look = 1 + Math.random() * 1.6; this.dir = ["front", "left", "right", "front"][Math.floor(Math.random() * 4)]; } return; }
