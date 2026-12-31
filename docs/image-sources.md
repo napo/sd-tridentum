@@ -153,7 +153,7 @@ site says "all rights reserved": file here the written agreement, with the names
 photographers, before a picture made from these photos is published.
 
 - Texts and legend: [Le opere idrauliche sul torrente Fersina](https://ecoargentario.it/le-opere-idrauliche-sul-torrente-fersina/), Mauro Neri through METS; [leaflet](https://ecoargentario.it/wp-content/uploads/2024/11/orrido-di-ponte-alto.pdf), photos by Roberto Bellini. Used, in our own words, and credited in the game
-- [x] `plates/roman-bridge`: by the author from a photo granted by the Ecomuseo (note in the package of 31 December 2026: "Foto concessa da Ecomuseo dell Argentario"); photographer and written agreement still to be filed here; night by `prototypes/roman-bridge.py`; not CC BY
+- [x] `plates/roman-bridge`: by the author from a photo granted by the Ecomuseo (note in the package of 31 December 2026: "Foto concessa da Ecomuseo dell Argentario"); credit line chosen by the author: "Ecomuseo Argentario"; night by `prototypes/roman-bridge.py`; not CC BY
 - The small bridge now in the background of `plates/ponte-alto-gorge`: cut out by the author from a photo by Christian on Mapillary, CC BY-SA 4.0
 - [ ] [Bridge and weir](https://ecoargentario.it/wp-content/uploads/2022/03/PonteAlto_AndreaCarpentari2018-scaled.jpg), Andrea Carpentari, 2018
 - [ ] [Inside the waterfall, the balcony](https://ecoargentario.it/wp-content/uploads/2022/03/Orrido_di_Ponte_Alto_MatteoDeStefano4.jpg), Matteo De Stefano
