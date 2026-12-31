@@ -21,7 +21,7 @@ Under the following terms:
 ## Map data
 
 The roads, the railway and the stream in `docs/assets/plates/hill-night.webp` and `docs/js/hill.js`
-come from OpenStreetMap: © OpenStreetMap contributors, available under the
+and the shape of the tank in `docs/assets/plates/vascone.webp` come from OpenStreetMap: © OpenStreetMap contributors, available under the
 [Open Database License](https://www.openstreetmap.org/copyright).
 
 ## Exception: the photograph of the 1966 flood
@@ -54,6 +54,12 @@ Film Commission and published with permission. The CC-BY-4.0 licence does
 `passerella.webp` are drawn from photographs by Christian on
 [Mapillary](https://www.mapillary.com/) and are licensed, like them, under
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+## Exception: the old bridge seen from the gorge
+
+`docs/assets/plates/roman-bridge.webp` is drawn from a photograph granted by
+the Ecomuseo dell'Argentario. The CC-BY-4.0 licence does **not** cover it. To
+reuse it, ask the Ecomuseo.
 
 ## Exception: provisional backgrounds
 

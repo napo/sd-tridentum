@@ -1,5 +1,5 @@
 // Chapter 2, scene 4: Ponte Alto at night. The gate, the silent gorge, the drops that play half a song, the Anguana.
-const GORGE_ART = [S2 + "ivy-drops.webp", ...["ponte-alto-gorge", "ponte-alto-behind-dry", "ponte-alto-behind-water"].map(n => "assets/plates/" + n + ".webp"), NYMPH, DANCE, ...["bowl", "face-alice", "face-anguana", "face-salvanel", "face-guide", "face-romit", "face-eremita", "hermit", "hermit-talk", "alice-talk", "jamie-talk", "bird-dipper"].map(n => S2 + n + ".webp")];
+const GORGE_ART = ["assets/plates/roman-bridge.webp", S2 + "ivy-drops.webp", ...["ponte-alto-gorge", "ponte-alto-behind-dry", "ponte-alto-behind-water"].map(n => "assets/plates/" + n + ".webp"), NYMPH, DANCE, ...["bowl", "face-alice", "face-anguana", "face-salvanel", "face-guide", "face-romit", "face-eremita", "hermit", "hermit-talk", "alice-talk", "jamie-talk", "bird-dipper"].map(n => S2 + n + ".webp")];
 
 // ---- the drops: each one is a note of grandma's half. The bowl goes under them; a missed drop comes back.
 const Drops = {
@@ -44,6 +44,19 @@ const STONE = { x: 640, y: 490 }, c4 = {
     if ((c4.tock = (c4.tock || 2) - dt) < 0) { c4.tock = 6.5; c4.tockAt = s.time; if (G.ch2 === "forra" && !UI.panel) for (let n = 0; n < 3; n++) setTimeout(() => { if (G.place === "forra") Sound.drip(); }, n * 620); }
     if (c4.ready(dt, s) && G.ch2 === "forra" && !G.knocks) UI.say([["jamie", "fo1"], ["alice", "fo2"], ["jamie", "fo3"], ["alice", "fo4"]], () => set({ knocks: true })); },
   drops() { if (G.ch2 !== "forra") return UI.say([["jamie", "dr6"]]); UI.say([["jamie", "dr1"], ["salvanel", "dr2"], ["jamie", "dr3"]], () => Drops.start(() => { set({ ch2: "acqua" }); Sound.music("gorge"); UI.say([["jamie", "dr4"], ["alice", "dr5"]]); })); },
+  // Half way down one looks back: the old bridge where they passed, then the eye goes down to the water. They cross on the footbridge below it.
+  roman() {
+    const tall = scene.vh > scene.vw, g = GUIDE.romano; scene.eyes = false; hud(); scene.full = { src: "assets/plates/roman-bridge.webp", from: tall ? [.42, .16, 1.55] : [.5, .14, 1.02], to: tall ? [.42, .20, 1.5] : [.5, .2, 1], secs: 9, over: c4.crossing };
+    UI.say([["jamie", "ro1"], ["alice", "ro2"], ...g.it.map((v, i) => ["guide", [v, g.en[i]]])], () => {
+      set({ roman: true, guide: G.guide.includes("romano") ? G.guide : [...G.guide, "romano"] }); found(); UI.panel = true; scene.full = { src: "assets/plates/roman-bridge.webp", from: tall ? [.42, .20, 1.5] : [.5, .2, 1], to: tall ? [.40, .86, 1.25] : [.5, .84, 1], secs: 3.6 }; setTimeout(() => { UI.panel = false; UI.say([["jamie", "ro3"]], () => { scene.full = null; go("passerella"); }); }, 3700); });
+  },
+  // Three small figures behind the rail: whole above it, faint through its bars.
+  crossing(x, at, w) {
+    const k = w / 1200, T = scene.time - scene.full.t0, RAIL = [[90, -30], [425, 205], [690, 222]], P = [[150, 118], [425, 318], [690, 326]], len = [0, 340, 605]; for (const [n, late, tall] of [["salvanel", 210, .62], ["jamie", 115, 1], ["alice", 0, 1.02]]) {
+      const d = T * 74 - late - 40; if (d < 0 || d > 600) continue; const j = d < 340 ? 0 : 1, q = (d - len[j]) / (len[j + 1] - len[j]), a = P[j][0] + (P[j + 1][0] - P[j][0]) * q, b = P[j][1] + (P[j + 1][1] - P[j][1]) * q, i = scene.img(S2 + n + "-right-" + (1 + Math.floor(T * 7 + tall * 9) % 3) + ".webp"); if (!i.complete || !i.naturalWidth) continue;
+      const h = 158 * tall * k, W = h * i.naturalWidth / i.naturalHeight, [X, Y] = at(a / 1200, b / 1600), put = () => x.drawImage(i, X - W / 2, Y - h, W, h); x.globalAlpha = .45; put(); x.globalAlpha = 1; x.save(); x.beginPath(); RAIL.forEach(([c, e], m) => { const [u, v] = at(c / 1200, e / 1600); m ? x.lineTo(u, v) : x.moveTo(u, v); }); const [e0, f0] = at(690 / 1200, -.2), [e1] = at(90 / 1200, -.2); x.lineTo(e0, f0); x.lineTo(e1, f0); x.closePath(); x.clip(); put(); x.restore();
+    }
+  },
   // The Anguane are seen only with the eyes of the Salvanèl: without them nothing happens, and he says so.
   sight() { if (scene.eyes) return true; UI.say([["salvanel", "eyNeed"], ["salvanel", "eyTap"]], () => { scene.quiet = 99; }); return false; },
   stone() {
@@ -113,15 +126,15 @@ const DOWN = ["scalini", "scala", "passerella"], dim = { light: "rgba(24,18,70,.
 {
   const A = [[430, 516], [404, 338]], B = [[446, 156], [290, 446]], C = [[446, 478], [458, 300]], back = (stand, mark, to) => ({ ...way("down", stand, mark, to), id: "back", sign: true });
   PLACES.scalini = road("scalini", ...A, 305, [[290, 530], [345, 430], [375, 345], [395, 330], [430, 332], [470, 385], [560, 500], [600, 530]], () => go("scala"), { ...dim, k: .77, mark: [404, 300], actors: [leads(...A), back([520, 522], [520, 488], () => go("sopra", null, { x: 600, y: 446, dir: "front" }))] });
-  PLACES.scala = { ...road("scala", ...B, 27, [[110, 490], [470, 115]], () => go("passerella"), { ...dim, k: .49, mark: [290, 400], actors: [leads(...B), back([464, 124], [462, 84], () => go("scalini", null, { ...before(...A), dir: "front" }))] }), start: { x: B[0][0], y: B[0][1], dir: "front" },
+  PLACES.scala = { ...road("scala", ...B, 27, [[110, 490], [470, 115]], () => G.roman ? go("passerella") : c4.roman(), { ...dim, k: .49, mark: [290, 400], actors: [leads(...B), back([464, 124], [462, 84], () => go("scalini", null, { ...before(...A), dir: "front" }))] }), start: { x: B[0][0], y: B[0][1], dir: "front" },
     strip: x => [line([110, 490], [190, 440], [240, 395], [300, 320], [345, 250], [400, 185], [440, 125], [470, 115])(x), line([110, 520], [330, 520], [380, 430], [420, 340], [455, 250], [472, 180], [474, 130])(x)] };
   PLACES.passerella = road("passerella", ...C, 216, [[330, 480], [385, 400], [410, 330], [425, 284], [500, 284], [520, 330], [545, 400], [590, 480]], () => go("forra"), { ...dim, k: .97, mark: [458, 262], actors: [leads(...C), back([520, 520], [520, 486], () => go("scala", null, { ...before(...B), dir: "back" }))] });
   for (const p of DOWN) { const P = PLACES[p]; P.tick = () => Sound.stream({ scalini: .32, scala: .42, passerella: .58 }[p]); P.also = [...P.also, ...GORGE_ART]; MUSIC[p] = "gorge"; P.chase = P.calm = true; }
 }
 PLACES.forra = {
-  plate: P + "ponte-alto-gorge.webp", zoom: 1.28, light: "rgba(24,18,70,.26)", start: { x: 214, y: 420, dir: "right" }, also: GORGE_ART, tick: c4.below, under: c4.underBelow, over: c4.over, secret: c4.secret,
+  plate: P + "ponte-alto-gorge.webp", zoom: 1, light: "rgba(24,18,70,.26)", start: { x: 214, y: 420, dir: "right" }, also: GORGE_ART, tick: c4.below, under: c4.underBelow, over: c4.over, secret: c4.secret,
   scale: y => 76 + (y - 405) * .34, sides: [178, 572], strip: x => [line([175, 398], [240, 430], [345, 484], [470, 510], [590, 534])(x), line([175, 412], [205, 446], [228, 476], [236, 534])(x)], solids: [], layers: [],
-  actors: [{ id: "drops", x: 306, y: 440, box: [270, 170, 342, 432], mark: [306, 282], stand: [268, 456], reach: 44, use: c4.drops, hidden: () => past("romito") }, { ...way("right", [558, 526], [574, 478], () => go("dietro", G.balcony ? null : "wBehind")), id: "balcony" }, { id: "romit", x: 240, y: 440, box: [204, 150, 268, 250], mark: [238, 160], stand: [240, 452], reach: 44, use: c4.romit, hidden: () => G.ch2 !== "romito" }, guidePoint("alto", [214, 430], [180, 330]), aliceAt([[350, 508], [300, 500], [330, 528], [350, 508]], "as0"), way("left", [182, 404], [188, 356], () => go("sopra", null, { x: 600, y: 448, dir: "front" }), () => !past("chiuse") && G.ch2 !== "forra")]
+  actors: [{ id: "drops", x: 306, y: 440, box: [270, 170, 342, 432], mark: [306, 282], stand: [268, 456], reach: 44, use: c4.drops, hidden: () => past("romito") }, { ...way("right", [558, 526], [574, 478], () => go("dietro", G.balcony ? null : "wBehind")), id: "balcony" }, { id: "romit", x: 240, y: 440, box: [204, 150, 268, 250], mark: [238, 160], stand: [240, 452], reach: 44, use: c4.romit, hidden: () => G.ch2 !== "romito" }, guidePoint("alto", [214, 430], [180, 330]), { id: "info-romano", info: true, far: true, x: 366, y: 98, box: [300, 42, 412, 102], mark: [360, 92], stand: [-900, -900], use: () => guide("romano"), ...named("romano") }, { id: "info-serra", info: true, far: true, x: 408, y: 250, box: [376, 120, 452, 330], mark: [418, 168], stand: [-900, -900], use: () => guide("serra"), ...named("serra"), hidden: () => G.ch2 === "torna" }, aliceAt([[350, 508], [300, 500], [330, 528], [350, 508]], "as0"), way("left", [182, 404], [188, 356], () => go("sopra", null, { x: 600, y: 448, dir: "front" }), () => !past("chiuse") && G.ch2 !== "forra")]
 };
 PLACES.dietro = {
   plate: P + "ponte-alto-behind-water.webp", zoom: 1.02, light: "rgba(24,18,70,.2)", start: { x: 262, y: 462, dir: "right" }, also: GORGE_ART, tick: c4.behind, under: c4.underBehind, over: c4.over, secret: c4.secretBehind,

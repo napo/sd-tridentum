@@ -70,8 +70,8 @@ const Duet = {
 
 const c5 = {
   STATES: ["ponte", "ferro", "duetto", "libere"],
-  spot() { c4.spot(); if (!SPOTS.some(s => s[0] === "corni")) SPOTS.push(["corni", ["cornicchio", "bocca"], [326, 372]]); },
-  goal: () => G.ch2 === "libere" ? "oVoice" : !["cornicchio", "bocca"].includes(G.place) ? "oBack5" : G.place === "cornicchio" ? "oDown" : G.ch2 === "ponte" ? "oMan" : G.ch2 === "ferro" ? "oIron" : "oDuet",
+  spot() { c4.spot(); if (!SPOTS.some(s => s[0] === "corni")) SPOTS.push(["corni", ["cornicchio", "sentiero", "bocca"], [326, 372]]); },
+  goal: () => G.ch2 === "libere" ? "oVoice" : !["cornicchio", "sentiero", "bocca"].includes(G.place) ? "oBack5" : ["cornicchio", "sentiero"].includes(G.place) ? "oDown" : G.ch2 === "ponte" ? "oMan" : G.ch2 === "ferro" ? "oIron" : "oDuet",
   aim: () => G.ch2 === "libere" ? false : G.place === "cornicchio" ? "down" : G.place === "bocca" && { ponte: "man", ferro: "wheel", duetto: "pipe" }[G.ch2],
   begin() { panel(null); scene.full = null; G.end = false; G.travel = false; G.ch2 = "ponte"; c5.spot(); save(); Hill.walk("cornicchio", 0, 1, () => go("cornicchio", "wCorni")); },
   wait: .8, ready(dt, s, v) { Sound.stream(s.closeup ? .1 : v); if (s.moving || UI.busy() || open || s.full) return false; if ((c5.wait -= dt) > 0) return false; c5.wait = .8; return true; },
@@ -154,13 +154,18 @@ PLACES.cornicchio = {
   scale: y => 50 + (y - 296) * .46, sides: [176, 862], strip: x => [line([170, 528], [214, 500], [292, 424], [352, 376], [430, 330], [500, 300], [546, 300], [560, 366], [618, 408], [688, 442], [764, 464], [870, 504])(x), 534], solids: [], layers: [],
   actors: [{ id: "photo", x: 222, y: 430, box: [186, 398, 262, 448], mark: [222, 398], stand: [276, 456], reach: 46, use: c5.photo, hidden: () => G.photo }, guidePoint("cornicchio", [344, 398], [306, 356]),
     { ...stroll("scuro", 1.06, 18, [[300, 452], [330, 446], [312, 456]], "bScuro", 3), id: "waiting", hidden: () => G.pity !== "wait", face: true, reach: 48, use: () => UI.say([["scuro", past("libere") ? "sw2" : "sw3"]]) },
-    aliceCorni([[470, 440], [430, 410], [500, 470], [470, 440]], "ac1"), { ...way("right", [676, 446], [714, 330], () => go("bocca", G.metman ? null : "wBocca")), id: "down" }]
+    aliceCorni([[470, 440], [430, 410], [500, 470], [470, 440]], "ac1"), { ...way("right", [676, 446], [714, 330], () => go("sentiero", G.metman ? null : "wBocca")), id: "down" }]
 };
+// The path from the bridge to the bank: imagined, drawn to join the two real places.
+{ const A = [[600, 512], [392, 322]]; PLACES.sentiero = road("sentiero", ...A, 225, [[250, 480], [300, 440], [345, 400], [350, 335], [380, 314], [430, 312], [442, 385], [560, 425], [650, 465], [740, 530]], () => go("bocca"), { ...dim, k: .64, mark: [392, 262], actors: [leads(...A), { ...way("down", [700, 522], [700, 486], () => go("cornicchio", null, { x: 648, y: 452, dir: "left" })), id: "back", sign: true }] });
+  Object.assign(PLACES.sentiero, { chase: true, calm: true, tick: () => Sound.stream(.4) }); PLACES.sentiero.also = [...PLACES.sentiero.also, ...CORNI_ART]; MUSIC.sentiero = "gorge"; }
+// The three in front of the Vascone: along the gravel road, then they look at the water.
+c5.tank = (x, at, w) => { const k = w / 1600, T = scene.time - scene.full.t0; for (const [n, end, v, size] of [["salvanel", 610, 742, .62], ["jamie", 700, 756, 1], ["alice", 800, 776, 1.02]]) { const go = Math.min(1, T / 6), u = end - 520 + 520 * go, y = v - (end - u) * .28, i = scene.img(S2 + n + "-" + (go < 1 ? "right-" + (1 + Math.floor(T * 7) % 3) : "back-1") + ".webp"); if (!i.complete || !i.naturalWidth) continue; const [a, b] = at(u / 1600, y / 900), h = (92 + (y - 560) * .3) * size * k, W = h * i.naturalWidth / i.naturalHeight; x.fillStyle = "rgba(6,4,24,.5)"; x.beginPath(); x.ellipse(a, b, W * .4, h * .05, 0, 0, 7); x.fill(); x.drawImage(i, a - W / 2, b - h, W, h); } };
 PLACES.bocca = {
   plate: P + "cornicchio-gates.webp", zoom: 1.1, light: "rgba(24,18,70,.16)", start: { x: 530, y: 500, dir: "right" }, also: CORNI_ART, tick: c5.bank, under: c5.underBank, secret: c5.secretBank,
   scale: y => 108 + (y - 425) * .4, sides: [372, 880], strip: x => [line([366, 510], [470, 460], [540, 432], [640, 418], [706, 434], [764, 446], [840, 482], [886, 512])(x), 535], solids: [], layers: [],
   actors: [man, { id: "wheel", x: 596, y: 400, box: [556, 268, 640, 402], mark: [596, 300], stand: [604, 436], reach: 46, use: c5.wheel, hidden: () => past("libere") }, { id: "pipe", x: 765, y: 424, box: [704, 286, 828, 426], mark: [765, 278], stand: [772, 462], reach: 48, use: c5.pipe },
-    aliceCorni([[466, 498], [446, 506], [494, 512], [466, 498]], "ac2"), way("left", [384, 514], [396, 420], () => go("cornicchio", null, { x: 648, y: 452, dir: "left" }), () => G.ch2 === "ferro" && man.goal)]
+    aliceCorni([[466, 498], [446, 506], [494, 512], [466, 498]], "ac2"), way("left", [384, 514], [396, 420], () => go("sentiero", null, { x: 404, y: 344, dir: "front", stay: true }), () => G.ch2 === "ferro" && man.goal)]
 };
 Object.assign(MUSIC, { cornicchio: "gorge", bocca: "gorge" });
 if (c5.STATES.includes(G.ch2) || G.ch2 === "chiuse") c5.spot();
