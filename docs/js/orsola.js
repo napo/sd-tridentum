@@ -32,7 +32,7 @@ const c6 = {
   HERE: ["sopra", "forra", "dietro"],
   goal: () => G.ch2 === "saputo" ? "oPact" : !c6.HERE.includes(G.place) ? "oBack4" : G.ch2 === "torna" ? (G.place === "sopra" ? "oBare" : "oChoir") : G.place === "dietro" ? "oBowl" : "oBehind6",
   aim: () => G.ch2 === "saputo" ? false : G.place === "sopra" ? "gate" : G.place === "forra" ? (G.ch2 === "torna" ? "choir" : "balcony") : G.ch2 === "specchio" ? "stone" : "back",
-  begin() { panel(null); scene.full = null; G.end = false; G.travel = false; G.ch2 = "torna"; c5.spot(); save(); go("sopra", "wVoice"); },
+  begin() { panel(null); scene.full = null; G.end = false; G.travel = false; G.ch2 = "torna"; c5.spot(); save(); Hill.walk("cornicchio", 1, 0, () => go("sopra", "wVoice")); },
   on: () => c6.STATES.includes(G.ch2),
   above(dt, s) { if (c4.ready(dt, s) && G.ch2 === "torna" && !G.bare) UI.say([["alice", "ra1"], ["jamie", "ra2"], ["jamie", "ra3"], ["salvanel", "ra4"]], () => { found(); set({ bare: true }); }); },
   below(dt, s) { if (c4.ready(dt, s) && G.ch2 === "torna" && !G.voices) UI.say([["alice", "rb1"], ["jamie", "rb2"], ["anguana", "rb3"]], () => set({ voices: true })); },
