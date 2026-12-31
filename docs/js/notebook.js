@@ -14,14 +14,19 @@ const Book = {
     leaf.onpointerup = e => { if (x0 !== null && Math.abs(e.clientX - x0) > 45) { swiped = true; this.turn(e.clientX < x0 ? 1 : -1); } x0 = null; };
     this.show(this.tab, this.tab === "clues" ? 99 : this.page, 0); if (document.fonts && document.fonts.load) document.fonts.load("20px Hand").then(() => { if (open === "book") this.show(this.tab, this.page, 0); }).catch(() => {});
   },
-  item([, k, src, g]) {
-    const p = document.createElement("p"); if (g) { const h = document.createElement("b"); h.textContent = g.name[G.lang]; p.append(h, document.createElement("br"), (G.lang ? g.en : g.it).join(" ")); } else p.textContent = t(k);
-    if (src) for (const one of Array.isArray(src[0]) ? src : [src]) { const a = document.createElement("a"); a.href = one[1]; a.target = "_blank"; a.rel = "noopener"; a.draggable = false; a.textContent = t("source") + ": " + one[0]; p.append(document.createElement("br"), a); } return p;
+  // Each part of a note says what it is: real facts, legend of Trentino, fiction for the game (js/truth.js). `cut` = [from, to]: only some sentences, when a note is longer than a page.
+  lines([, k, , g]) { return g ? (G.lang ? g.en : g.it).map(s => ["F", s]) : Truth.list(k); },
+  item(n) {
+    const [, , src, g, cut] = n, p = document.createElement("p"), all = this.lines(n), [a, z] = cut || [0, all.length]; if (g) { const h = document.createElement("b"); h.textContent = g.name[G.lang] + (a ? " ..." : ""); p.append(h, document.createElement("br")); }
+    Truth.join(all.slice(a, z)).forEach(([l, s], i) => { if (i) p.append(document.createElement("br")); p.append(Truth.label(l), " " + s); });
+    if (src && z === all.length) for (const one of Array.isArray(src[0]) ? src : [src]) { const a = document.createElement("a"); a.href = one[1]; a.target = "_blank"; a.rel = "noopener"; a.draggable = false; a.textContent = t("source") + ": " + one[0]; p.append(document.createElement("br"), a); } return p;
   },
   // Notes are measured on the real page: when one does not fit, a new page starts.
   layout() {
     const s = $("sheet"), all = NOTES[this.tab]().filter(n => n[0]); this.pages = [[]]; s.innerHTML = "";
-    for (const n of all) { const e = this.item(n), last = this.pages[this.pages.length - 1]; s.appendChild(e); if (s.scrollHeight > s.clientHeight + 1 && last.length) { this.pages.push([n]); s.innerHTML = ""; s.appendChild(e); } else last.push(n); }
+    // A note longer than a page goes on in the next one, with its source at the end.
+    const fits = n => { s.innerHTML = ""; s.appendChild(this.item(n)); const ok = s.scrollHeight <= s.clientHeight + 1; s.innerHTML = ""; return ok; }, long = all.flatMap(n => { if (fits(n)) return [n]; const N = this.lines(n).length, out = []; let a = 0; while (a < N) { let z = N; while (z > a + 1 && !fits([n[0], n[1], n[2], n[3], [a, z]])) z--; out.push([n[0], n[1], n[2], n[3], [a, z]]); a = z; } return out; });
+    for (const n of long) { const e = this.item(n), last = this.pages[this.pages.length - 1]; s.appendChild(e); if (s.scrollHeight > s.clientHeight + 1 && last.length) { this.pages.push([n]); s.innerHTML = ""; s.appendChild(e); } else last.push(n); }
     s.innerHTML = "";
   },
   // Like a real notebook with the holes on the left: going on, the page lifts on the right and turns over to the left. Going back, it returns from the left.

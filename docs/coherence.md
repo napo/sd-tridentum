@@ -25,3 +25,7 @@ Piazza Dante (a port) - labyrinth - canal with the boat - old bed of the Adige: 
 - The false Anguana of chapter 1 is the Bregostana who helps in the labyrinth and under Torre Verde; chapter 4 should use her again at the same door.
 - The bowl with a flower of the lady of the bread: the Bregostana promises to bring it back. [ ] To be shown.
 - The box with eleven months in the last box of the Magnate. [ ] Nobody says why he had it.
+
+## What is true, said in the notebook
+
+Every part of every note carries a label: **Fatti reali** (real facts, with the source), **Leggenda trentina** (told in Trentino, with the source), **Finzione per il gioco** (invented by us). Only the Minotaur has a fourth one, **Mito greco**, because it is neither a fact nor a legend of Trentino. The letters are in `docs/js/truth.js`, one for each sentence; `tests/truth.test.mjs` fails when a note has none or when Italian and English do not match.
