@@ -92,18 +92,31 @@ const c3 = {
   travel() { Hill.walk("fbk", 0, Hill.HALT, c3.valoni); },
   valoni() {
     const tall = scene.vh > scene.vw; scene.closeup = null; scene.eyes = false; hud(); Sound.stream(0); Sound.music("maia"); scene.full = { src: "assets/plates/valoni-road.webp", from: tall ? [.3, .5, 1] : [.4, .7, 1.12], to: tall ? [.56, .5, 1] : [.56, .7, 1.12], secs: 13, up: true, over: c5.valoni };
-    UI.say([["jamie", "va1"], ["alice", "va2"], ["salvanel", "va3"]], () => Hill.walk("fbk", Hill.HALT, 1, c3.outside));
+    UI.say([["jamie", "va1"], ["alice", "va2"], ["salvanel", "va3"]], c3.villa);
+  },
+  // Villa Gherta, on via dei Valoni: they come along the drive, stop, and look up. The Salvanèl knows the garden.
+  villa() {
+    const tall = scene.vh > scene.vw, g = GUIDE.gherta; scene.closeup = null; scene.eyes = false; hud(); scene.full = { src: "assets/plates/villa-gherta.webp", from: tall ? [.22, .5, 1] : [.42, .75, 1.14], to: tall ? [.36, .5, 1] : [.44, .6, 1.04], secs: 11, up: true, over: c3.drive };
+    UI.say([["jamie", "vg1"], ["alice", "vg2"], ...g.it.map((v, i) => ["guide", [v, g.en[i]]]), ["salvanel", "vg3"]], () => { if (!G.guide.includes("gherta")) { found(); set({ guide: [...G.guide, "gherta"] }); } Hill.walk("fbk", Hill.HALT, 1, c3.outside); });
+  },
+  drive(x, at, w) {
+    const k = w / 1600, T = scene.time - scene.full.t0; for (const [n, end, v, size] of [["alice", 505, 872, 1.04], ["jamie", 395, 862, 1], ["salvanel", 300, 870, .62]]) {
+      const go = Math.min(1, T / 6.5), e = go < 1 ? go : 1, u = end - 620 + 620 * e, y = v - (end - u) * .09, i = scene.img(S2 + n + "-" + (go < 1 ? "right-" + (1 + Math.floor(T * 7) % 3) : "back-1") + ".webp"); if (!i.complete || !i.naturalWidth) continue;
+      const [a, b] = at(u / 1600, y / 900), hh = (122 + (y - 870) * .35) * size * k * (go < 1 ? 1 : 1 + Math.sin(scene.time * 2.4 + end) * .006), ww = hh * i.naturalWidth / i.naturalHeight; x.fillStyle = "rgba(6,4,24,.5)"; x.beginPath(); x.ellipse(a, b, ww * .4, hh * .05, 0, 0, 7); x.fill(); x.drawImage(i, a - ww / 2, b - hh, ww, hh);
+    }
+    const [a, b] = at(566 / 1600, 700 / 900); scene.glow(a, b, 130 * k, .16 + Math.sin(scene.time * 2.1) * .03, "255,196,110"); // the lamp at the door
   },
   outside() {
-    const tall = scene.vh > scene.vw, g = GUIDE.fbk; scene.closeup = null; scene.eyes = false; hud(); Sound.stream(0); Sound.music("maia"); scene.full = { src: "assets/plates/fbk-outside.webp", from: tall ? [.66, .5, 1] : [.5, .5, 1], to: tall ? [.36, .8, 1.5] : [.42, .88, 1.75], secs: 10, up: true, over: c3.arrive };
+    const tall = scene.vh > scene.vw, g = GUIDE.fbk; scene.closeup = null; scene.eyes = false; hud(); Sound.stream(0); Sound.music("maia"); scene.full = { src: "assets/plates/fbk-outside.webp", from: tall ? [.66, .5, 1] : [.5, .5, 1], to: tall ? [.42, .9, 1.9] : [.44, .9, 2.3], secs: 9, up: true, over: c3.arrive };
     UI.say(g.it.map((v, i) => ["guide", [v, g.en[i]]]), () => { found(); c3.spot(); G.guide = G.guide.includes("fbk") ? G.guide : [...G.guide, "fbk"]; set({ ch2: "povo" }); go("fbk", "wPovo"); });
   },
   // The three of them cross the forecourt towards the lights.
   // Researchers on their way home: [who, from x, to x, y, height, seconds to cross, start], or standing when the two x are the same.
-  PASSERS: [["r24", 268, 268, 838, 69, 0, 0], ["r28", 306, 306, 841, 70, 0, 0], ["r25", 640, 250, 846, 73, 17, .1], ["r16", 664, 664, 852, 76, 0, 0], ["r11", 1640, 800, 862, 80, 24, .1], ["r26", 1130, 700, 868, 83, 19, .1], ["r14", 1600, 960, 873, 86, 20, .2], ["r20", 760, 1660, 878, 88, 23, .1], ["r19", 700, 1660, 886, 92, 26, .3]],
+  PASSERS: [["r24", 262, 262, 838, 30.5, 0, 0], ["r28", 281, 281, 841, 30.9, 0, 0], ["r25", 640, 250, 846, 31.5, 17, .1], ["r16", 664, 664, 852, 32.2, 0, 0], ["r11", 1640, 800, 862, 33.5, 24, .1], ["r26", 1130, 700, 868, 34.2, 19, .1], ["r14", 1600, 960, 873, 34.9, 20, .2], ["r20", 760, 1660, 878, 35.5, 23, .1], ["r19", 700, 1660, 886, 36.5, 26, .3]],
   passers(x, at, list, W, H, k, t0) { const T = scene.time - t0; [...list].sort((a, b) => a[3] - b[3]).forEach(([who, from, to, v, h, secs, start], n) => { const i = scene.img("assets/sprites/people/" + who + ".webp"); if (!i.complete || !i.naturalWidth) return; const q = secs ? start + T / secs : 0; if (q > 1) return; const [a, b] = at((from + (to - from) * q) / W, v / H), hh = h * k, ww = hh * .64, row = secs ? (to < from ? 2 : 3) : 0, col = secs ? [0, 1, 0, 2][Math.floor(T * 6 + n) % 4] : 0; x.fillStyle = "rgba(10,5,30,.4)"; x.beginPath(); x.ellipse(a, b, ww * .36, hh * .045, 0, 0, 7); x.fill(); x.imageSmoothingEnabled = true; x.drawImage(i, col * 128, row * 200, 128, 200, a - ww / 2, b - hh, ww, hh); }); },
+  // Heights follow the lamp posts and the floors of the building: 37 px at the bottom, 18 at the door.
   // Along the lower path, then up between the two buildings: [x, y, height].
-  PATH: [[1120, 893, 95], [830, 872, 87], [620, 842, 74], [505, 824, 66], [560, 790, 52], [640, 758, 42], [696, 738, 35]],
+  PATH: [[1120, 893, 37.4], [830, 872, 34.8], [620, 842, 31.0], [505, 824, 28.8], [560, 790, 24.5], [640, 758, 20.5], [696, 738, 18.0]],
   arrive(x, at, w) {
     const k = w / 1600, T = scene.time, t0 = scene.full.t0, P = c3.PATH; for (const [a, b, r] of [[113, 740, 60], [360, 745, 60], [768, 757, 70], [727, 796, 70], [1537, 777, 110], [1074, 742, 80]]) { const [u, v] = at(a / 1600, b / 900); scene.glow(u, v, r * k, .2 + Math.sin(T * 2.1 + a) * .05, "255,190,110"); }
     c3.passers(x, at, c3.PASSERS, 1600, 900, k, t0);
@@ -147,7 +160,7 @@ const c3 = {
 };
 if (["povo", "alto"].includes(G.ch2)) c3.spot();
 
-// ---- MAIA wakes up: the breath of the Salvanèl, a modem that nobody plugged in, a screen of 1988
+// ---- MAIA wakes up: the breath of the Salvanèl, a modem with the battery disconnected, a screen of 1988
 const Boot = {
   on: false, at: 0, end: null, lines: [],
   start(end) { Object.assign(this, { on: true, at: scene.time, end, lines: t("bootText").split("|") }); UI.panel = true; Sound.music(null); Sound.magic(); scene.closeup = Boot.draw; this.id = setTimeout(() => Sound.modem(), 1900); this.over = setTimeout(() => this.stop(), 11800); if (!this.skip) this.skip = e => { if (scene.time - this.at > 2.5 && !(e.target.closest && e.target.closest("button")) && (e.type === "pointerdown" || (!e.repeat && [" ", "Enter", "e"].includes(e.key)))) { e.preventDefault(); this.stop(); } }; addEventListener("pointerdown", this.skip); addEventListener("keydown", this.skip); },

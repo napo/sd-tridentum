@@ -7,9 +7,10 @@ const Andrea = {
   look(s, x) { if (s.player.moving || s.target) this.walked = true; if (s.vw < 700 && !this.walked) { s.watch = { x, y: 480 }; this.led = true; } else this.free(s); },
   free(s) { if (this.led) { s.watch = null; this.led = false; } },
   tick(dt, s) {
-    if (this.at === 4) { // he is gone: Napo's turn
-      const n = s.actors.find(a => a.id === "napo"); if (!n || UI.busy() || (this.wait -= dt) < 0) { this.at = 5; this.free(s); return; } this.look(s, n.x - 30); n.dir = "front"; n.look = 2; s.barks = s.barks.filter(b => b.a === n);
-      if (!this.said && this.wait < 5) { this.said = true; s.barks = [{ a: n, text: "aborruso is my friend", t: 4.6 }]; } return; // in English in both languages
+    if (this.at === 0 && G.andrea && !G.aborruso && G.ch2 === "povo") { this.at = 4; this.wait = 6; } // the game was closed, or the place left, before Napo could speak
+    if (this.at === 4) { // he is gone: Napo's turn. While others talk he waits: the line is never lost
+      const n = s.actors.find(a => a.id === "napo"); if (!n) return; if (UI.busy()) { this.said = false; this.wait = 5.6; this.free(s); return; } if ((this.wait -= dt) < 0) { this.at = 5; this.free(s); return; } this.look(s, n.x - 30); n.dir = "front"; n.look = 2; s.barks = s.barks.filter(b => b.a === n && this.said);
+      if (!this.said && this.wait < 5.2) { this.said = true; s.barks = [{ a: n, text: "aborruso is my friend", t: 5 }]; } if (this.said && this.wait < 3) set({ aborruso: true }); return; // in English in both languages
     }
     if (this.hidden()) return; if (UI.busy()) { this.moving = false; this.free(s); for (const b of s.barks) if (b.a === this) b.t += dt; return; } // he waits while others talk
     if (this.at === 0) { if ((this.wait -= dt) > 0) return; const p = s.player.x, near = Math.min(112, s.vw * .34); this.stop = [Math.max(200, Math.min(610, p < 470 ? p + near : p - near)), 508]; this.path = [[478, 372], this.stop]; this.at = 1; }

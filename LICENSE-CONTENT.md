@@ -42,6 +42,12 @@ map of the Castle and are published with permission of the Provincia autonoma
 di Trento. The CC-BY-4.0 licence does **not** cover them. To reuse them, ask
 the Provincia or the Castle.
 
+## Exception: Villa Gherta
+
+`docs/assets/plates/villa-gherta.webp` is drawn from a photograph by Trentino
+Film Commission and published with permission. The CC-BY-4.0 licence does
+**not** cover it. To reuse it, ask Trentino Film Commission.
+
 ## Exception: provisional backgrounds
 
 Some backgrounds were redrawn from Google Street View or Google Maps, or have
