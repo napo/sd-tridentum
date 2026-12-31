@@ -64,7 +64,7 @@ const c7 = {
   river(dt, s) { if (c7.ready(dt, s, .45) && !G.deep) UI.say([["jamie", "nc1"], ["alice", "nc2"], ["alice", "nc3"], ["salvanel", "nc4"]], () => { found(); set({ deep: true }); }); },
   boat: () => UI.say([["jamie", "nd1"], ["alice", "nd2"], ["salvanel", "nd3"]]),
   fill() { if (G.filled) return UI.say([["jamie", "ne3"]]); UI.say([["salvanel", "ne1"], ["jamie", "ne2"]], () => { Sound.drip(); Sound.magic(); found(); set({ filled: true }); }); },
-  arch() { if (!G.filled) return UI.say([["salvanel", "ne0"]]); if (G.mino || G.pactSeen || G.ch2 === "firmato") return go("canale"); Maze.start(() => go("canale", "wCanal"), () => { Sound.music("gorge"); scene.player.x = 850; }); },
+  arch() { if (!G.filled) return UI.say([["salvanel", "ne0"]]); if (G.mino || G.pactSeen || G.ch2 === "firmato") return go("canale"); Maze.start(() => go("canale"), () => { Sound.music("gorge"); scene.player.x = 850; }); },
   room(dt, s) { if (c7.ready(dt, s, .25) && !G.pactSeen) UI.say([["jamie", "nf1"], ["alice", "nf2"], ["salvanel", "nf3"], ["jamie", "nf4"], ["salvanel", "nf5"]], () => set({ pactSeen: true })); },
   sign() {
     if (G.ch2 === "firmato") return UI.say([["alice", "nq0"]]); UI.say([["jamie", "nq1"], ["alice", "nq2"], ["orsola", "nq3"]], () => Pact.start(() => { G.ch2 = "firmato"; G.signed = false; save(); hud(); Sound.music("pact"); UI.say([["alice", "nh1"], ["salvanel", "nh2"], ["jamie", "nh3"], ["orsola", "nh4"], ["orsola", "nh5"], ["alice", "nh6"]], c7.news); }));

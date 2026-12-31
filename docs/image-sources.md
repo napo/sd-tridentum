@@ -358,3 +358,4 @@ same origin and same conditions as those plates. The suitcase of the Magnate is 
 
 - `canal`, `old-bed-verde`, `old-bed-vanga`, `vanga-room`, `vanga-outside`, `river-bank` (.webp) and `sprites/chapter-2/canal-boat.webp`: drawings by the author with an image generator, over references of the game; cut and corrected by `prototypes/old-bed.py` (the boat apart from its canal, a full moon in the window).
 - Models: the room, a photo of the Comune di Trento (CC BY 4.0, see above); the towers, photos by Matteo Ianeselli (CC BY-SA 4.0); the bank and the Doss Trento, the views from above by the author.
+- `sprites/chapter-2/sign-vanga.webp`, `sign-verde.webp`: drawn by `prototypes/tower-signs.py`; lettering Uncial Antiqua by Astigmatic (SIL Open Font License).
