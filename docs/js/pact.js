@@ -52,7 +52,7 @@ const c7 = {
   // The river under the stones: louder and brighter when Jamie gets close.
   listen(dt, s) {
     const p = s.player, d = Math.hypot(p.x - c7.SPOT[0], (p.y - c7.SPOT[1]) * 1.6), to = Math.max(0, 1 - d / 430); c7.near += (to - c7.near) * Math.min(1, dt * 4); const calm = c7.ready(dt, s, G.ch2 === "notte" ? .04 + c7.near ** 2 * .9 : .5); if (G.ch2 !== "notte") return; if (calm && !G.night) return UI.say([["alice", "na1"], ["jamie", "na2"], ["jamie", "na3"], ["salvanel", "na4"]], () => set({ night: true }));
-    if (G.night && !s.moving && !UI.busy() && !open && d < 40) { if ((c7.still += dt) > .7) { c7.still = 0; c7.open(); } } else c7.still = 0;
+    if (G.night && !s.moving && !UI.busy() && !open && (d < 40 || G.demo && !G.minos)) { if ((c7.still += dt) > .7) { c7.still = 0; c7.open(); } } else c7.still = 0;
   },
   open() { scene.player.dir = "front"; found(); const sing = () => UI.say([["jamie", "nb3"]], () => { UI.panel = true; Sound.music(null); c7.t0 = scene.time; scene.closeup = c7.door; Song.play("C"); setTimeout(() => { Sound.stone(); Sound.thud(); }, 3000); setTimeout(() => Sound.stone(), 3700); setTimeout(() => { UI.panel = false; scene.closeup = null; G.ch2 = "aperta"; c7.spot(); set({ ch2: "aperta" }); go("aperta", null, { x: 460, y: 476, dir: "left" }); }, 6200); });  UI.say([["jamie", "nb1"], ["alice", "nb2"]], () => G.minos ? sing() : Minos.start(sing)); },
   // The three verses are sung: the waves of the paving light up one by one, and the slab moves.
