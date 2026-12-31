@@ -33,7 +33,7 @@ Sunday 28 June 2026, evening: they come down from Sardagna. Not a chapter of its
 ## What is needed
 
 - Ready: the square (large plate), every character but March, the bowl, the music of the pact.
-- To make: the table laid for twenty in the evening square, the chairs, March (the same drawings as chapter 4). The plate of the square comes from Street View: it needs the author's own photograph.
+- To make: the table laid for twenty in the evening square, the chairs, March (the same drawings as chapter 4). The plate of the square is ours, from the author's own photograph.
 
 ## To decide
 
