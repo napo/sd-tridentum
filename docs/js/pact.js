@@ -1,5 +1,5 @@
 // Chapter 2, scene 7: Piazza Dante at night. Listen to the ground, find the old river, sign the pact.
-const PACT_ART = [...["dante-night", "dante-door", "old-river", "pact-room", "pact-stone", "pact-hand", "pact-wave", "pact-crack", "piazza-duomo-large", "cornicchio-bridge"].map(n => "assets/plates/" + n + ".webp"), "assets/sprites/people/scuro.webp", ...["bowl", "two-shadows", "face-ombra1", "face-ombra2", "face-scuro", "scuro-talk", "face-alice", "face-jamie", "face-salvanel", "face-orsola", "face-guide", "alice-talk", "jamie-talk"].map(n => S2 + n + ".webp")];
+const PACT_ART = [...["city-night", "dante-night", "dante-door", "old-river", "pact-room", "pact-stone", "pact-hand", "pact-wave", "pact-crack", "piazza-duomo-large", "cornicchio-bridge"].map(n => "assets/plates/" + n + ".webp"), "assets/sprites/people/scuro.webp", ...["bowl", "two-shadows", "face-ombra1", "face-ombra2", "face-scuro", "scuro-talk", "face-alice", "face-jamie", "face-salvanel", "face-orsola", "face-guide", "alice-talk", "jamie-talk"].map(n => S2 + n + ".webp")];
 
 // ---- the stone: hold the hand in its print, let the water into the wave, then lead the light along the crack. It cannot be lost.
 const Pact = {
@@ -47,7 +47,7 @@ const c7 = {
   spot() { c5.spot(); const d = SPOTS.find(s => s[0] === "dante"); if (!d[1].includes("notte")) d[1].unshift("notte", "aperta", "fiume", "pietra"); if (G.ch2 !== "notte") d[1] = ["aperta", ...d[1].filter(p => p !== "aperta")]; },
   goal: () => G.ch2 === "firmato" ? "oThree" : !c7.HERE.includes(G.place) ? "oBack7" : G.ch2 === "notte" ? "oGround" : G.place === "aperta" || G.place === "notte" ? "oStairs" : !G.filled ? "oFill" : G.place === "fiume" ? "oArch" : "oSign",
   aim: () => G.ch2 === "firmato" ? false : { notte: "ground", aperta: "stairs", fiume: G.filled ? "arch" : "stream", pietra: G.filled ? "stone" : "exit" }[G.place],
-  begin() { panel(null); scene.full = null; G.end = false; G.travel = false; G.ch2 = "notte"; c7.spot(); save(); go("notte", "wNight"); },
+  begin() { panel(null); scene.full = null; G.end = false; G.travel = false; G.ch2 = "notte"; c7.spot(); save(); Hill.walk("dante", 0, 1, () => go("notte", "wNight")); },
   wait: .8, ready(dt, s, v) { Sound.stream(s.closeup ? 0 : v); if (s.moving || UI.busy() || open || s.full) return false; if ((c7.wait -= dt) > 0) return false; c7.wait = .8; return true; },
   // The river under the stones: louder and brighter when Jamie gets close.
   listen(dt, s) {

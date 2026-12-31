@@ -170,6 +170,12 @@ story does not use it, and its place follows the "Ascensore di Mesiano" of OpenS
 It is under construction in 2026: the map shows it as it will be. It is a drawing, not a map to walk with: distances, houses and the
 size of the buildings are simplified. The walks are in `js/hill.js`.
 
+`assets/plates/city-night.webp`, the way down to Piazza Dante: the base is by the author, with an image generator (31 December 2026), over a
+sketch traced on [OpenStreetMap](https://www.openstreetmap.org/copyright), © OpenStreetMap contributors, ODbL. `prototypes/city-night.py`
+replaces its monuments: the Castle is the view of the visitor map already in the game (used with permission), Torre Verde, Torre Vanga,
+Piazza Duomo and the monument to Dante are separate drawings by the author, with an image generator (their source photographs are to be noted).
+The monuments are much bigger than in real life and a little out of place; the last part of the road, below the Castle, is drawn by hand.
+
 ## Chapter 1, redrawn on 29 December 2026
 
 `pull-jamie.webp` (four poses): the author, with an image generator, from the sprites of the game;

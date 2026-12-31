@@ -20,7 +20,7 @@ Under the following terms:
 
 ## Map data
 
-The roads, the railway and the stream in `docs/assets/plates/hill-night.webp` and `docs/js/hill.js`
+The roads, the railway and the stream in `docs/assets/plates/hill-night.webp`, `docs/assets/plates/city-night.webp` and `docs/js/hill.js`
 and the shape of the tank in `docs/assets/plates/vascone.webp` come from OpenStreetMap: © OpenStreetMap contributors, available under the
 [Open Database License](https://www.openstreetmap.org/copyright).
 
