@@ -287,6 +287,15 @@ The suitcase, the phones, the bottles and the letter are drawn in `js/finale.js`
 `plates/night/*.webp` are the plates of the same streets of chapter 1, and `palace-gate.webp`, with other light (`prototypes/street-night.py`):
 same origin and same conditions as those plates. The suitcase of the Magnate is drawn in `js/finale.js`.
 
+## Chapter 4, scene 0, and the old Adige (31 December 2026)
+
+- `sprites/chapter-1/adige-1855.webp`: a detail of the Austrian land register map of Trento, about 1855, from
+  [tm-online.it](https://www.tm-online.it/wp-content/uploads/2021/05/06-Mappa-Catastale-1855.jpg); **CC0** according to the author. The red mark and the handwritten names are drawn by the game.
+- `plates/castle-entrance.webp`, `plates/castle-ticket.webp`, `sprites/chapter-4/*`: the author, with an image generator; the entrance from his own photograph, the ticket room is invented,
+  the paper pieces are new frontal drawings of the buildings. The pictures given to the generator as information included views from above based on Google. Cut by `prototypes/paper-castle.py`.
+- `people/march`, `people/custode`, `chapter-1/march-*`, `chapter-1/custode-talk`, `chapter-1/face-march`, `chapter-1/face-custode`: the author, with an image generator; invented characters. Cut by `prototypes/march-attendant.py`,
+  which also gives the walking sheet of the attendant the skin of her portraits.
+
 ## The months and the box, chapter 3 (30 December 2026)
 
 `months.webp`, `months-box-wide.webp`, `months-box-tall.webp`: the author, with an image generator, from a prompt that asked for original pictures and not for the frescoes of Torre Aquila.

@@ -3,7 +3,7 @@
 Working title: IT *Il mese che manca* / EN *The missing month*.
 
 Sunday 28 June 2026, the morning after chapter 3. Marks: [L] legend or tradition, [H] history or fact, [INV]
-invented. Sources at the end. Nothing of this chapter is built yet.
+invented. Sources at the end. Built so far: scene 0 (`js/castle.js`, preview at `?scena=castello`).
 
 **In one line.** Nobody stole March: people stopped calling her. What is forgotten comes back only if somebody
 calls it aloud, and keeps the promise made while calling.
@@ -37,6 +37,7 @@ calls it aloud, and keeps the promise made while calling.
    It opens like a pop-up book and the Castle rises from the page, in the order in which it was built. The player opens each fold with a tap; it can be skipped; every fold becomes a page of the guide.
    **Who tells it: the attendant.** Short sentences, what she has said a thousand times. Jamie asks. Alice only where it is her field (the road to Aquileia). The Salvanel was there, and has his own version.
    **No spoilers:** the frescoes are not shown here, and the pictures in the box of chapter 3 stay the ones we made. The player sees the real Months for the first time inside the tower, in scene 2.
+   Between 1400 and 1528 there is one more fold: 1475, the loggia of bishop Hinderbach ([Università di Verona](https://www.dcuci.univr.it/documenti/OccorrenzaIns/matdid/matdid299079.pdf): 1472-1475) [H].
    - *At the desk.* IT Attendant: Torre Aquila? Un biglietto in più. Si entra ogni quarantacinque minuti, e si entra con me. - Jamie: E intanto? - Attendant: Intanto c'è questo. Si apre piano: è vecchio.
      EN: Torre Aquila? One more ticket. You go in every forty-five minutes, and you go in with me. - And meanwhile? - Meanwhile there is this. Open it slowly: it is old.
    1. *Castelvecchio, 1200s* [H]. IT Attendant: Il pezzo più vecchio. Milleduecento: una fortezza, vicino alle mura. EN: The oldest piece. The 1200s: a fortress, by the town walls.
