@@ -32,10 +32,10 @@ calls it aloud, and keeps the promise made while calling.
 
 ## Scenes
 
-   The end of chapter 3 already points here: Alice draws the whole Castle and puts a red X on Torre Aquila (`c10.where` in `js/finale.js`). The sketch is made from our paper pieces, not from the visitor map of the Castle.
-0. **The paper Castle** (idea of the author, 31 December 2026) - Sunday morning, the entrance in Via Bernardo Clesio. One can walk. IT goal: *Entra nel Castello*. EN: *Go into the Castle*.
+   The end of chapter 3 already points here: Alice shows the map of the whole Castle and puts a red X on Torre Aquila (`c10.where` in `js/finale.js`).
+0. **The Castle takes its colours** (idea of the author, 31 December 2026) - Sunday morning, the entrance in Via Bernardo Clesio. One can walk. IT goal: *Entra nel Castello*. EN: *Go into the Castle*.
    At the ticket desk, the attendant. Torre Aquila has its own ticket, on top of the one for the Castle; one goes in every 45 minutes, with the staff [H]. While they wait she gives them an old folded leaflet [INV].
-   It opens like a pop-up book and the Castle rises from the page, in the order in which it was built. The player opens each fold with a tap; it can be skipped; every fold becomes a page of the guide.
+   It is the illustrated visitor map of the Castle (used with permission), faint like an old print: each part takes its colours, in the order in which it was built, and at the end a red X marks Torre Aquila. The player opens each fold with a tap; it can be skipped; every fold becomes a page of the guide.
    **Who tells it: the attendant.** Short sentences, what she has said a thousand times. Jamie asks. Alice only where it is her field (the road to Aquileia). The Salvanel was there, and has his own version.
    **No spoilers:** the frescoes are not shown here, and the pictures in the box of chapter 3 stay the ones we made. The player sees the real Months for the first time inside the tower, in scene 2.
    Between 1400 and 1528 there is one more fold: 1475, the loggia of bishop Hinderbach ([Università di Verona](https://www.dcuci.univr.it/documenti/OccorrenzaIns/matdid/matdid299079.pdf): 1472-1475) [H].
@@ -49,7 +49,7 @@ calls it aloud, and keeps the promise made while calling.
       EN: Bishop Bernardo Cles wanted a palace. He got it in eight years. - The Devil built the other one in one night.
    4. *Giunta Albertiana, 1686* [H]. IT Attendant: E questo unisce i due. Una cucitura. - Jamie: Tre palazzi che fanno finta di essere uno.
       EN: And this one joins the two. A seam. - Three palaces pretending to be one.
-   What stood there before each part is our reconstruction, and the notebook says so. The outer wall with the bastions belongs to the works of Bernardo Cles [H].
+   The outer wall with the bastions belongs to the works of Bernardo Cles [H].
    The lines about the year painted around 1400, bishop George and 1407 move to scene 2. A bell rings: it is time to go in.
 1. **Twenty-one** - The Castle, the walkway on the walls that leads to the tower [H]. Visits are at fixed times, with the
    staff, about twenty people at a time [H]. The attendant counts: twenty-one. Again: twenty-one. *Mini-game: the group moves,

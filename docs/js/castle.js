@@ -1,5 +1,5 @@
-// Chapter 4, scene 0: Sunday morning at the Castello del Buonconsiglio. The attendant gives Jamie an old leaflet, and the Castle rises from the page (?scena=castello).
-// The buildings and their dates are real; the ticket room, the attendant and the leaflet are invented, and what stood there before is our reconstruction.
+// Chapter 4, scene 0: Sunday morning at the Castello del Buonconsiglio. The attendant gives Jamie an old leaflet, and the Castle takes its colours one part at a time (?scena=castello).
+// The buildings and their dates are real; the ticket room, the attendant and the old leaflet are invented, and the view is the illustrated visitor map, used with permission.
 Object.assign(TEXT, {
   custode: ["La custode", "The attendant"], march: ["Marzo", "March"], wCast: ["Il mese che manca", "The missing month"], wDesk: ["La biglietteria", "The ticket desk"],
   ogIn: ["Entra nel Castello", "Go into the Castle"], ogDesk: ["Parla con la custode", "Talk to the attendant"], ogWait: ["Continua: Torre Aquila", "To be continued: Torre Aquila"], h_ogIn: ["Sali la scala, fino al portone.", "Go up the steps, to the gate."], h_ogDesk: ["È dietro il bancone.", "She is behind the desk."], h_oFour: ["Il capitolo 3 è finito. Il capitolo 4 arriva presto.", "Chapter 3 is over. Chapter 4 is coming soon."], h_ogWait: ["Il resto del capitolo 4 arriva presto.", "The rest of chapter 4 is coming soon."],
@@ -8,54 +8,52 @@ Object.assign(TEXT, {
   kp1: ["Il pezzo più vecchio. Milleduecento: una fortezza, vicino alle mura.", "The oldest piece. The 1200s: a fortress, by the town walls."], kp2: ["E quella, tutta sola in fondo?", "And that one, all alone at the end?"], kp3: ["Torre Aquila. Quella dopo, con me.", "Torre Aquila. That one later, with me."], kp4: ["Si chiama così perché c'era un'aquila!", "It is called that because there was an eagle!"], kp5: ["No. Perché da lì, probabilmente, partiva la strada per Aquileia.", "No. Because the road to Aquileia probably started there."], kp6: ["Io ve l'avevo detto: porta il nome dell'aquila. Quasi.", "I told you: it is named after the eagle. Almost."],
   kp7: ["Il vescovo Hinderbach voleva una loggia, per guardare la città.", "Bishop Hinderbach wanted a loggia, to look at the town."], kp8: ["Il vescovo Bernardo Cles voleva un palazzo. L'ha avuto in otto anni.", "Bishop Bernardo Cles wanted a palace. He got it in eight years."], kp9: ["Il Diavolo l'altro l'ha fatto in una notte.", "The Devil built the other one in one night."], kp10: ["E questo unisce i due. Una cucitura.", "And this one joins the two. A seam."], kp11: ["Tre palazzi che fanno finta di essere uno.", "Three palaces pretending to be one."],
   kq1: ["È quasi ora. Prima vi conto.", "It is almost time. First I count you."], kq2: ["Rileggi il pieghevole?", "Read the leaflet again?"], kqYes: ["Sì, da capo", "Yes, from the start"], kqNo: ["No, grazie", "No, thank you"], kq3: ["Di là si va alla torre. Si aspetta il turno.", "That is the way to the tower. We wait for our turn."],
-  kCap0: ["Prima", "Before"], kCap1: ["Duecento", "The 1200s"], kCap2: ["1400 circa", "around 1400"], kCap3: ["1475", "1475"], kCap4: ["1528-1536", "1528-1536"], kCap5: ["1686", "1686"], kOpen: ["Il pieghevole della custode", "The attendant's leaflet"],
-  nCastle: ["Il Castello è cresciuto un pezzo alla volta: Castelvecchio nel Duecento, la loggia nel 1475, il Magno Palazzo nel 1528-1536, la Giunta Albertiana nel 1686. Com'era il posto prima di ogni pezzo lo abbiamo ricostruito noi. La biglietteria, la custode e il pieghevole sono inventati.", "The Castle grew one piece at a time: Castelvecchio in the 1200s, the loggia in 1475, the Magno Palazzo in 1528-1536, the Giunta Albertiana in 1686. How the place looked before each piece is our reconstruction. The ticket room, the attendant and the leaflet are invented."]
+  kCap1: ["Castelvecchio, Duecento", "Castelvecchio, the 1200s"], kCap2: ["Torre Aquila, 1400 circa", "Torre Aquila, around 1400"], kCap3: ["La loggia, 1475", "The loggia, 1475"], kCap4: ["Magno Palazzo, 1528-1536", "Magno Palazzo, 1528-1536"], kCap5: ["Giunta Albertiana, 1686", "Giunta Albertiana, 1686"], kCap6: ["Torre Aquila", "Torre Aquila"], kp12: ["E noi andiamo qui.", "And this is where we are going."],
+  nCastle: ["Il Castello è cresciuto un pezzo alla volta: Castelvecchio nel Duecento, la loggia nel 1475, il Magno Palazzo nel 1528-1536, la Giunta Albertiana nel 1686. La veduta è la mappa illustrata per i visitatori, usata con il permesso della Provincia autonoma di Trento. La biglietteria, la custode e il pieghevole sono inventati.", "The Castle grew one piece at a time: Castelvecchio in the 1200s, the loggia in 1475, the Magno Palazzo in 1528-1536, the Giunta Albertiana in 1686. The view is the illustrated visitor map, used with permission of the Autonomous Province of Trento. The ticket room, the attendant and the leaflet are invented."]
 });
 Object.assign(PEOPLE, { custode: { size: .97, says: "bQueue" }, march: { size: .75, says: "bQueue" } });
 Object.assign(TALL, { custode: .97, march: .75 });
 Object.assign(NEAR, { kd2: 1, kd4: 3, kq1: 2, kq3: 1 });
 { const old = NOTES.tales; NOTES.tales = () => [...old(), [G.leaflet, "nCastle", [["Castello del Buonconsiglio", "https://www.buonconsiglio.it/en/castello-del-buonconsiglio/"], ["Comune di Trento", "https://old.comune.trento.it/Aree-tematiche/Cultura-e-turismo/Visitare/Musei/Schloss-Buonconsiglio/(language)/eng-GB"]]]]; }
 
-// The leaflet: pieces of card that stand up on the page, one century after the other.
+// The leaflet: the view of the whole Castle, faint like an old print. Each part takes its colours when the attendant names it.
 const S4 = "assets/sprites/chapter-4/";
 const Paper = {
-  // name: middle and base on the page (1600 x 900), scale
-  AT: { cloud: [330, 300, .62], cloud2: [1040, 270, .5], mountain: [700, 520, 1.7], vines: [930, 585, .8], house: [560, 575, .6], house2: [1080, 640, .55], wall: [1180, 590, .82], old: [302, 640, .82], castle: [344, 642, .82], giunta: [636, 650, .78], magno: [930, 646, .74], gate: [1385, 630, .64], aquila: [1385, 630, .8], garden: [1210, 690, .5], outer: [780, 778, 1.1], tree: [180, 735, .66], tree2: [1290, 735, .6], crane: [650, 665, .85] },
+  BOX: { ground: [137, 238, 1479, 769], aquila: [1425, 240, 1491, 399], wall: [1071, 240, 1434, 404], giunta: [649, 346, 784, 519], magno: [652, 243, 1109, 498], castle: [362, 274, 673, 548] }, // where the parts lie on the page of 1600 x 900
+  TOWER: [1459, 318], LOGGIA: [532, 424, 622, 447],
   FOLDS: [
-    { show: ["mountain", "cloud", "cloud2", "vines", "house", "house2", "tree", "tree2"], x: 800, cap: "kCap0", lines: [] },
-    { show: ["wall", "gate", "crane", "old"], x: 330, cap: "kCap1", lines: [["custode", "kp1"]] },
-    { show: ["aquila"], hide: ["gate"], x: 1330, cap: "kCap2", lines: [["jamie", "kp2"], ["custode", "kp3"], ["jamie", "kp4"], ["alice", "kp5"], ["salvanel", "kp6"]] },
-    { show: ["castle"], hide: ["old", "crane"], x: 372, cap: "kCap3", lines: [["custode", "kp7"]] },
-    { show: ["magno", "garden", "outer"], hide: ["house", "house2", "vines", "tree", "tree2"], x: 900, cap: "kCap4", lines: [["custode", "kp8"], ["salvanel", "kp9"]] },
-    { show: ["giunta"], x: 650, cap: "kCap5", lines: [["custode", "kp10"], ["jamie", "kp11"]] } ],
-  open(end) { Object.assign(this, { end, up: {}, down: {}, n: -1, x: 800, t0: scene.time }); scene.closeup = (...a) => this.draw(...a); UI.panel = true; Sound.page(); setTimeout(() => this.fold(0), 700); },
-  // One fold: what goes lies down, what comes stands up with a rustle, and only then somebody speaks.
+    { show: ["castle"], x: 500, cap: "kCap1", lines: [["custode", "kp1"]] },
+    { show: ["wall", "aquila"], x: 1300, cap: "kCap2", lines: [["jamie", "kp2"], ["custode", "kp3"], ["jamie", "kp4"], ["alice", "kp5"], ["salvanel", "kp6"]] },
+    { show: [], ring: true, x: 560, cap: "kCap3", lines: [["custode", "kp7"]] },
+    { show: ["magno", "ground"], x: 860, cap: "kCap4", lines: [["custode", "kp8"], ["salvanel", "kp9"]] },
+    { show: ["giunta"], x: 700, cap: "kCap5", lines: [["custode", "kp10"], ["jamie", "kp11"]] },
+    { show: [], cross: true, x: 1250, cap: "kCap6", lines: [["custode", "kp12"]] } ],
+  open(end) { Object.assign(this, { end, up: {}, n: -1, x: 800, z: 0, was: 0, ring: 0, cross: 0, last: false }); scene.closeup = (...a) => this.draw(...a); UI.panel = true; Sound.page(); setTimeout(() => this.fold(0), 1300); },
+  // One part at a time: it gets its colours from the ground up, in a cloud of dust, and only then somebody speaks.
   fold(n) {
-    if (scene.closeup === null) return; const f = this.FOLDS[n]; if (!f) return this.shut(); this.n = n; this.t1 = scene.time; UI.panel = true; for (const k of f.hide || []) { this.down[k] = scene.time; }
-    const wait = f.hide ? 380 : 120; f.show.forEach((k, i) => { this.up[k] = scene.time + (wait + i * (n ? 260 : 110)) / 1000; setTimeout(() => { if (scene.closeup) { Sound.page(); if (n && i === f.show.length - 1) Sound.stone(); } }, wait + i * (n ? 260 : 110)); });
-    setTimeout(() => { UI.panel = false; if (f.lines.length) UI.say(f.lines, () => this.fold(n + 1)); else this.fold(n + 1); }, wait + f.show.length * (n ? 260 : 110) + 900);
+    if (scene.closeup === null) return; const f = this.FOLDS[n]; if (!f) return this.shut(); this.n = n; this.t1 = scene.time; UI.panel = true;
+    f.show.forEach((k, i) => { this.up[k] = scene.time + .5 + i * .5; setTimeout(() => { if (scene.closeup) Sound.stone(); }, 500 + i * 500); }); if (f.ring) this.ring = scene.time + .5; if (f.cross) { this.cross = scene.time + .5; setTimeout(() => Sound.pencil(), 500); }
+    setTimeout(() => { UI.panel = false; UI.say(f.lines, () => this.fold(n + 1)); }, 1500 + f.show.length * 350);
   },
-  shut() { UI.panel = true; Sound.page(); this.x1 = scene.time; setTimeout(() => { UI.panel = false; scene.closeup = null; this.end(); }, 1500); },
-  // Standing: 0 flat on the page, 1 upright; it swings a little past the middle, like card.
-  stand(k) { const T = scene.time, u = this.up[k], d = this.down[k]; if (u === undefined || T < u) return 0; let q = Math.min(1, (T - u) / .55) - 1, s = 1 + 2.7 * q ** 3 + 1.7 * q ** 2; if (d !== undefined && d > u) s = Math.max(0, 1 - (T - d) / .3); return s; },
+  shut() { UI.panel = true; this.last = true; setTimeout(() => { UI.panel = false; scene.closeup = null; this.end(); }, 1500); },
+  // Two strokes of a red pencil, also at the end of chapter 3. k: from 0 to 1.
+  mark(x, [X, Y], k, R = 62) { if (k <= 0) return; const go = (p, r, s, v, f) => { if (f <= 0) return; x.beginPath(); x.moveTo(p, r); x.quadraticCurveTo((p + s) / 2 + 5, (r + v) / 2 - 6, p + (s - p) * f, r + (v - r) * f); x.stroke(); }; x.lineCap = "round"; for (const [c, w] of [["#fff3d6", 26], ["#c1121f", 16]]) { x.strokeStyle = c; x.lineWidth = w; go(X - R, Y - R, X + R, Y + R, Math.min(1, k * 2)); go(X + R, Y - R, X - R, Y + R, Math.min(1, k * 2 - 1)); } },
   draw(x, vw, vh) {
-    const T = scene.time, tall = vh > vw, page = scene.img(S4 + "page.webp"), ok = i => i.complete && i.naturalWidth, f = this.FOLDS[Math.max(0, this.n)], last = this.x1 && this.x1 > this.t0;
-    x.fillStyle = "#24130b"; x.fillRect(0, 0, vw, vh); const s = tall ? vw / 780 : Math.max(vw / 1600, Math.min(vh / 900, vw / 1500)), want = tall ? (last ? 800 : f.x) : 800, e = Math.min(1, (T - (this.was || T)) * 2.4); this.was = T; this.x += (want - this.x) * e;
-    const zoom = tall && (last || this.n < 1) ? vw / 1560 / s : 1; this.z = (this.z || zoom) + (zoom - (this.z || zoom)) * e; const k = s * this.z, half = vw / 2 / k, cx = half * 2 >= 1600 ? 800 : Math.max(half, Math.min(1600 - half, this.x)); x.save(); x.translate(vw / 2 - cx * k, vh * (tall ? .56 : .55) - 450 * k); x.scale(k, k); x.imageSmoothingEnabled = true;
-    if (ok(page)) x.drawImage(page, 0, 0, 1600, 900);
-    const list = Object.entries(this.AT).map(([n, [a, b, z]]) => ({ n, a, b, z, q: this.stand(n) })).filter(o => o.q > .01).sort((p, r) => p.b - r.b);
-    for (const o of list) {
-      const i = scene.img(S4 + o.n.replace("2", "") + ".webp"); if (!ok(i)) continue; const w = i.naturalWidth * o.z, h = i.naturalHeight * o.z, sky = o.n.startsWith("cloud"), a = o.a + (sky ? Math.sin(T * .35 + o.a) * 10 : 0);
-      if (!sky) { x.save(); x.translate(a, o.b - 3); x.transform(1, 0, -.55, 1, 0, 0); x.fillStyle = "rgba(70,38,14,.24)"; x.fillRect(-w * .47, -h * .28 * Math.min(1, o.q), w * .94, h * .28 * Math.min(1, o.q)); x.restore(); }
-      x.save(); x.translate(a, o.b); x.transform(1, 0, (1 - Math.min(1, o.q)) * .25 + Math.sin(T * 1.1 + o.a) * .004, o.q, 0, 0); x.drawImage(i, -w / 2, -h, w, h); x.restore();
+    const T = scene.time, tall = vh > vw, ok = i => i.complete && i.naturalWidth, f = this.FOLDS[Math.max(0, this.n)], wide = this.last || this.n < 0, e = Math.min(1, (T - (this.was || T)) * 2.2); this.was = T;
+    x.fillStyle = "#24130b"; x.fillRect(0, 0, vw, vh); const s = Math.max(vw / 1600, Math.min(vh / 900, vw / 1500)), z = wide ? 1 : tall ? 2.1 : 1.12, to = wide ? 800 : f.x; this.z = (this.z || 1) + (z - (this.z || 1)) * e; this.x += (to - this.x) * e;
+    const k = s * this.z, half = vw / 2 / k, cx = half * 2 >= 1600 ? 800 : Math.max(half, Math.min(1600 - half, this.x)), top = vh * (tall ? .56 : .54) - 470 * k; x.save(); x.translate(vw / 2 - cx * k, top); x.scale(k, k); x.imageSmoothingEnabled = true; const base = scene.img(S4 + "view-faint.webp"); if (ok(base)) x.drawImage(base, 0, 0, 1600, 900);
+    for (const n of ["ground", "castle", "wall", "aquila", "magno", "giunta"]) {
+      const u = this.up[n], i = scene.img(S4 + "view-" + n + ".webp"); if (u === undefined || T < u || !ok(i)) continue; const [a, b, c, d] = this.BOX[n], w = c - a, h = d - b, q = Math.min(1, (T - u) / 1.1), y = d - h * q; x.save(); x.beginPath(); x.rect(a, y, w, h * q + 1); x.clip(); x.drawImage(i, a, b, w, h); if (q === 1 && T - u < 1.7) { x.globalCompositeOperation = "source-atop"; x.globalAlpha = (1.7 - T + u) * .5; x.drawImage(i, a, b, w, h); } x.restore();
+      if (q < 1) for (let m = 0; m < 26; m++) { const r = Math.sin(m * 91.7 + Math.floor(T * 9) * 13.1) * .5 + .5, v = Math.sin(m * 37.3 + Math.floor(T * 9) * 7.7) * .5 + .5, g = 8 + v * 20; x.fillStyle = `rgba(232,214,180,${.35 + v * .4})`; x.fillRect(Math.round((a + r * w) / 6) * 6, Math.round((y - 12 + (v - .4) * 46) / 6) * 6, Math.round(g / 6) * 6, Math.round(g / 6) * 6); }
     }
-    x.restore();
-    const cap = t(last ? "kOpen" : f.cap), z = Math.max(24, Math.min(46, vw * .07)), y = tall ? vh * .56 - 450 * k - z * .9 : vh - z * .95, on = this.n < 0 ? 0 : Math.min(1, (T - this.t1) * 2); x.globalAlpha = on; x.font = z + "px Hand, cursive"; x.textAlign = "center"; x.textBaseline = "middle"; x.lineJoin = "round"; x.lineWidth = z * .2; x.strokeStyle = "#24130b"; x.strokeText(cap, vw / 2, y); x.fillStyle = "#ffe08a"; x.fillText(cap, vw / 2, y); x.globalAlpha = 1;
+    if (this.ring && T > this.ring && this.n === 2) { const [a, b, c, d] = this.LOGGIA, q = Math.min(1, (T - this.ring) * 1.6); x.strokeStyle = "#fff3d6"; x.lineWidth = 11; x.lineCap = "round"; for (let m = 0; m < 2; m++) { x.beginPath(); x.ellipse((a + c) / 2, (b + d) / 2, (c - a) * .72, (d - b) * 1.35, -.08, -1.2, -1.2 + 6.5 * q); x.stroke(); x.strokeStyle = "#c1121f"; x.lineWidth = 5.5; } }
+    if (this.cross) this.mark(x, this.TOWER, Math.min(1, (T - this.cross) / .7)); x.restore();
+    if (this.n < 0 || this.last) return; const cap = t(f.cap), h = Math.max(24, Math.min(46, vw * .07)), y = tall ? Math.max(170, top + 250 * k - h) : vh - h * .95; x.globalAlpha = Math.min(1, (T - this.t1) * 2); x.font = h + "px Hand, cursive"; x.textAlign = "center"; x.textBaseline = "middle"; x.lineJoin = "round"; x.lineWidth = h * .24; x.strokeStyle = "#24130b"; x.strokeText(cap, vw / 2, y, vw - 20); x.fillStyle = "#ffe08a"; x.fillText(cap, vw / 2, y, vw - 20); x.globalAlpha = 1;
   }
 };
 const c12 = {
   HERE: ["castello", "biglietteria"],
-  ART: [...["face-custode", "custode-talk", "face-alice", "alice-talk", "jamie-talk", "salvanel-talk"].map(n => S2 + n + ".webp"), ...["custode", "c19", "c14", "r28", "p13", "c25"].map(n => "assets/sprites/people/" + n + ".webp"), ...["page", "old", "castle", "magno", "giunta", "gate", "aquila", "wall", "garden", "outer", "tree", "vines", "cloud", "mountain", "crane", "house"].map(n => S4 + n + ".webp")],
+  ART: [...["face-custode", "custode-talk", "face-alice", "alice-talk", "jamie-talk", "salvanel-talk"].map(n => S2 + n + ".webp"), ...["custode", "c19", "c14", "r28", "p13", "c25"].map(n => "assets/sprites/people/" + n + ".webp"), ...["faint", "ground", "castle", "wall", "aquila", "magno", "giunta"].map(n => S4 + "view-" + n + ".webp")],
   read() { Paper.open(() => { found(); set({ leaflet: true }); Sound.ding(); UI.say([["custode", "kq1"]]); }); },
   desk() {
     if (!G.leaflet) return UI.say([["jamie", "kd1"], ["custode", "kd2"], ["jamie", "kd3"], ["custode", "kd4"]], () => c12.read());

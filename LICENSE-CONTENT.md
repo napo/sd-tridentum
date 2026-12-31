@@ -35,6 +35,13 @@ The graphics of the bookshop «due punti» (the sign, the decorated cargo bike, 
 `docs/assets/plates/bookshop-door.webp` and `bookshop-river-door.webp` are by Alice Lotti, who agreed to
 their appearing in the game. The CC-BY-4.0 licence does **not** cover her designs. To reuse them, ask her.
 
+## Exception: the view of the Castello del Buonconsiglio
+
+`docs/assets/sprites/chapter-4/view-*.webp` come from the illustrated visitor
+map of the Castle and are published with permission of the Provincia autonoma
+di Trento. The CC-BY-4.0 licence does **not** cover them. To reuse them, ask
+the Provincia or the Castle.
+
 ## Exception: provisional backgrounds
 
 Some backgrounds were redrawn from Google Street View or Google Maps, or have
