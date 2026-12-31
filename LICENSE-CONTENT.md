@@ -48,12 +48,6 @@ the Provincia or the Castle.
 Film Commission and published with permission. The CC-BY-4.0 licence does
 **not** cover it. To reuse it, ask Trentino Film Commission.
 
-## Exception: Minos (CC BY-SA 3.0)
-
-`docs/assets/plates/minos.webp`, `docs/assets/sprites/chapter-2/minos-*.webp` and `docs/assets/sprites/chapter-1/face-minosse.webp`
-are made from a [photograph by Niccolò Caranti](https://commons.wikimedia.org/wiki/File:Minosse.jpg) and are available under
-[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), like the photograph.
-
 ## Exception: the way into the Orrido di Ponte Alto (CC BY-SA 4.0)
 
 `docs/assets/plates/road/portone.webp`, `scalini.webp`, `scala.webp` and
