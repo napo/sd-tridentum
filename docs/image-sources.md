@@ -176,6 +176,14 @@ replaces its monuments: the Castle is the view of the visitor map already in the
 Piazza Duomo and the monument to Dante are separate drawings by the author, with an image generator (their source photographs are to be noted).
 The monuments are much bigger than in real life and a little out of place; the last part of the road, below the Castle, is drawn by hand.
 
+## Minos, the statue below Dante
+
+`assets/plates/minos.webp`, `assets/sprites/chapter-2/minos-*.webp`, `assets/sprites/chapter-1/face-minosse.webp`: by the author, with an image generator
+(31 December 2026), from [Minosse.jpg](https://commons.wikimedia.org/wiki/File:Minosse.jpg) by Niccolò Caranti, 1 May 2009,
+[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), changed: turned to night, eyes and mouth animated. Same licence. The statue is by
+Cesare Zocchi (1851-1922). Colours by `prototypes/minos.py`; the tail that moves is drawn by `js/minos.js`. The souls are the passers-by of the game, tinted.
+
+
 ## Chapter 1, redrawn on 29 December 2026
 
 `pull-jamie.webp` (four poses): the author, with an image generator, from the sprites of the game;
