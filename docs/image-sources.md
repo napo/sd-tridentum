@@ -353,3 +353,8 @@ same origin and same conditions as those plates. The suitcase of the Magnate is 
 - Facts: fireworks on 26 June 2026 at 23 ([l'Adige](https://www.ladige.it/territori/trento/2026/06/04/feste-vigiliane-2026-corteo-rinnovato-magica-notte-e-fuochi-finali-1.4379899)); in 2025 from the former quarry of Maso Mirabel, with thousands of people along the Adige ([l'Adige](https://www.ladige.it/foto/i-fuochi-chiudono-le-vigiliane-lo-spettacolo-di-luci-1.4111707)).
 - Room of Torre Vanga (model for a drawing): [photo of the Comune di Trento](https://spazicomuni.comune.trento.it/var/comunetn/storage/images/aree-tematiche/turismo/visitare/edifici-storici/torre-vanga/torre-vanga4/11792110-1-ita-IT/Torre-Vanga_imagefullwide.jpg), CC BY 4.0
 - [x] Licence of that photo: CC BY 4.0, confirmed to the author by the Comune di Trento (told by the author on 31 December 2026). Credit: "Comune di Trento, CC BY 4.0", and say that it was changed
+
+## The old bed of the Adige (31 December 2026)
+
+- `canal`, `old-bed-verde`, `old-bed-vanga`, `vanga-room`, `vanga-outside`, `river-bank` (.webp) and `sprites/chapter-2/canal-boat.webp`: drawings by the author with an image generator, over references of the game; cut and corrected by `prototypes/old-bed.py` (the boat apart from its canal, a full moon in the window).
+- Models: the room, a photo of the Comune di Trento (CC BY 4.0, see above); the towers, photos by Matteo Ianeselli (CC BY-SA 4.0); the bank and the Doss Trento, the views from above by the author.

@@ -1,0 +1,27 @@
+# Coherence of the story
+
+Read again from beginning to end on 31 December 2026. To be checked whenever a scene is added.
+
+## The clock
+
+| When | What |
+|---|---|
+| Tue 23 June 2026, Nova Trento | The grandmother, the bowl, the fountain that breathes |
+| 24-26 June | Two planes, the train along the Adige |
+| Fri 26 June, afternoon | Chapter 1. In Piazza Fiera they rehearse: the real Disfida is that evening at 20 |
+| Fri 26 June, evening | The Fersina stops. Chapter 2: Mesiano, Povo, Ponte Alto, Ponte Cornicchio, Ponte Alto again |
+| Fri 26 June, about 22 | Piazza Dante (empty: everybody is at the river), the labyrinth, the pact |
+| Fri 26 June, 23 | Torre Vanga, the fireworks of San Vigilio |
+| Sat 27 June | Chapter 3, from the morning to midnight |
+| Sun 28 June | Chapter 4, from the morning |
+
+## Under the town
+
+Piazza Dante (a port) - labyrinth - canal with the boat - old bed of the Adige: Torre Verde on the left (door buried, no way out), the stone of the pact, Torre Vanga on the right - ladder - room - street.
+
+## Threads that come back
+
+- "First you leave, then you ask": grandmother, portella, stone of Ponte Alto, hermit, lady of Via Mazzini.
+- The false Anguana of chapter 1 is the Bregostana who helps in the labyrinth and under Torre Verde; chapter 4 should use her again at the same door.
+- The bowl with a flower of the lady of the bread: the Bregostana promises to bring it back. [ ] To be shown.
+- The box with eleven months in the last box of the Magnate. [ ] Nobody says why he had it.

@@ -85,3 +85,6 @@ is licensed under the GNU Affero General Public License v3 or later
 
 `docs/assets/plates/vigilio-1.webp` to `vigilio-4.webp` are drawings by Maurizio Napolitano (CC BY 4.0), made from the terrain model of the
 Provincia autonoma di Trento (CC0) and the orthophoto of the Comune di Trento (CC BY), changed. Whoever uses them again must also credit the Comune di Trento.
+
+`docs/assets/plates/vanga-outside.webp`, `old-bed-verde.webp` and `old-bed-vanga.webp` show Torre Vanga and Torre Verde as drawn from the photographs by
+Matteo Ianeselli named above: they are under CC BY-SA 4.0 too. `vanga-room.webp` is drawn from a photograph by the Comune di Trento (CC BY 4.0), changed.

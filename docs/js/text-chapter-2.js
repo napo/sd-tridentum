@@ -142,7 +142,7 @@ Object.assign(TEXT, {
   um14: ["I sensori servono a questo: a sentirla arrivare in tempo.", "That is what sensors are for: to hear it coming in time."],
   um15: ["...Avvisavano. E io ho chiuso la bocca a chi avvisava.", "...Warning us. And I shut the mouths of those who warned."],
   um16: ["E la Bregostana? L'hai comprata col pane!", "And the Bregostana? You bought her with bread!"],
-  um17: ["Aveva fame. Il pane gliel'ho portato davvero, ogni giorno.", "She was hungry. I really did bring her bread, every day."],
+  um17: ["Aveva fame. Il pane gliel'ho portato per due giorni. Poi mi sono vergognato.", "She was hungry. I brought her bread for two days. Then I was ashamed."],
   um18: ["E adesso? Cosa fate di me?", "And now? What will you do with me?"],
   cq5: ["Il romito ha detto: ricordatevi del frate.", "The hermit said: remember the friar."],
   cq5a: ["Gli chiedo di aiutarci", "Ask him to help us"],
@@ -312,7 +312,7 @@ Object.assign(TEXT, {
   ombra1: ["Un'ombra larga", "A wide shadow"],
   ombra2: ["Un'ombra alta", "A tall shadow"],
   goPact: ["Scena 7: piazza Dante", "Scene 7: Piazza Dante"],
-  wNight: ["Piazza Dante, notte fonda", "Piazza Dante, late at night"],
+  wNight: ["Piazza Dante, la notte di San Vigilio", "Piazza Dante, the night of San Vigilio"],
   wOld: ["Sotto la piazza", "Under the square"],
   wPact: ["La pietra del patto", "The stone of the pact"],
   end7Title: ["Fine del capitolo 2", "End of chapter 2"],
@@ -339,8 +339,8 @@ Object.assign(TEXT, {
   nb2: ["Tre metri di ghiaia e poi acqua. Lo sente anche il sensore.", "Three metres of gravel and then water. The sensor hears it too."],
   nb3: ["E adesso cantiamo. Tutte e tre le strofe.", "And now we sing. All three verses."],
   nc1: ["È enorme! Era qui, sotto i giardini?", "It is huge! Was it here, under the gardens?"],
-  nc2: ["È il letto del vecchio Adige. Prima che lo spostassero.", "It is the bed of the old Adige. Before they moved it."],
-  nc3: ["Anelli per le barche. Questo era un porto!", "Rings for the boats. This was a port!"],
+  nc2: ["È un porto del vecchio Adige. Di prima che lo spostassero.", "It is a port of the old Adige. From before they moved it."],
+  nc3: ["Anelli per le barche. Il fiume passava qui vicino!", "Rings for the boats. The river ran close by!"],
   nc4: ["E che porto! Il pesce migliore lo rubavo qui.", "And what a port! I used to steal the best fish here."],
   nd1: ["Una barca. A cinquanta metri dalla stazione dei treni.", "A boat. Fifty metres from the railway station."],
   nd2: ["Il fiume lo spostarono proprio per far posto alla ferrovia.", "They moved the river precisely to make room for the railway."],
@@ -374,10 +374,10 @@ Object.assign(TEXT, {
   ni4: ["Buonanotte. E grazie dell'avviso.", "Good night. And thank you for the warning."],
   nj1: ["Zitti! Passi, qua sopra. Scarpe care.", "Hush! Steps, up there. Expensive shoes."],
   nj2: ["Chi c'è in piazza a quest'ora?", "Who is in the square at this hour?"],
-  nk1: ["È qui sotto, le dico. La carta parlava chiaro.", "It is down here, I tell you. The map was clear."],
+  nk1: ["È qui sotto, le dico. Una pietra, con una mano e un'onda.", "It is down here, I tell you. A stone, with a hand and a wave."],
   nk2: ["La carta non c'è più. Il suo vecchio amico l'ha data via.", "The map is gone. Your old friend gave it away."],
   nk3: ["Ci basta la porta. Io firmo, lei imbottiglia.", "The door is enough. I sign, you bottle it."],
-  nk4: ["«Acqua del Patto». Diecimila bottiglie al giorno.", "\"Pact Water\". Ten thousand bottles a day."],
+  nk4: ["«Acqua del Patto», con la mano e l'onda. Diecimila bottiglie al giorno.", "\"Pact Water\", with the hand and the wave. Ten thousand bottles a day."],
   nk5: ["E quando è finita, è finita.", "And when it is over, it is over."],
   nl1: ["Vogliono vendere il fiume che si ricorda!", "They want to sell the river that remembers!"],
   nl2: ["Ci hanno visti?", "Did they see us?"],
@@ -392,7 +392,7 @@ Object.assign(TEXT, {
   nz6: ["Non la metto nel database. Questa la racconto e basta.", "I will not put it in the database. This one I will just tell."],
   nPort: ["Fino al 1858 l'Adige girava intorno a Trento e la città aveva due porti: uno a San Martino, uno a Torre Vanga. Poi il fiume fu spostato, per far posto alla ferrovia. La grotta sotto piazza Dante, la barca e la porta le abbiamo inventate noi.", "Until 1858 the Adige went round Trento and the town had two ports: one at San Martino, one at Torre Vanga. Then the river was moved, to make room for the railway. The cave under Piazza Dante, the boat and the door are our invention."],
   nPact: ["Il patto: la città ascolta l'acqua, l'acqua avvisa la città. Jamie e Alice l'hanno firmato di nuovo. La crepa è rimasta, ma è d'oro. Lo abbiamo inventato noi; ascoltare i fiumi per tempo, invece, serve davvero.", "The pact: the town listens to the water, the water warns the town. Jamie and Alice have signed it again. The crack is still there, but it is gold. We made it up; listening to rivers in time, though, is really useful."],
-  nShadows: ["Indizio: due ombre in piazza Dante. Una firma, l'altra imbottiglia. Vogliono vendere l'acqua del vecchio fiume.", "Clue: two shadows in Piazza Dante. One signs, the other bottles. They want to sell the water of the old river."]
+  nShadows: ["Indizio: due ombre vicino a Torre Vanga. Una firma, l'altra imbottiglia. Vogliono vendere l'acqua del vecchio fiume.", "Clue: two shadows near Torre Vanga. One signs, the other bottles. They want to sell the water of the old river."]
 });
 Object.assign(CHATTER, { bPact: [["Il segnale sale.", "The signal is rising."], ["Senti com'è fresco.", "Feel how cool it is."], ["Quaranta sensori, e nessuno qui sotto.", "Forty sensors, and none down here."]] });
 GUIDE.fiume = { it: ["Fino al 1858 l'Adige passava accanto alla città.", "Trento aveva due porti: San Martino e Torre Vanga.", "Poi il fiume fu spostato, per far posto alla ferrovia.", "Al posto della vecchia ansa oggi ci sono anche questi giardini."], en: ["Until 1858 the Adige ran right by the town.", "Trento had two ports: San Martino and Torre Vanga.", "Then the river was moved, to make room for the railway.", "Where the old bend was, today there are also these gardens."], name: ["Il vecchio Adige", "The old Adige"], src: [["il Dolomiti, quando San Martino era un porto", "https://www.ildolomiti.it/cronaca/quando-san-martino-era-un-porto-e-accoglieva-i-profughi-delle-valli"], ["il Dolomiti, il vecchio percorso e la ferrovia", "https://www.ildolomiti.it/cronaca/2024/ladige-si-alza-e-con-lui-le-falde-lungo-il-vecchio-percorso-pompa-extra-in-azione-a-torre-vanga"]] };

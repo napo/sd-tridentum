@@ -16,8 +16,8 @@ class Scene {
   async go(def, player, caption, ready) {
     const cut = this.cut; this.cut = null; // no dark: a picture that moves is already joining the two places
     this.moving = true; this.target = null; this.keys = {}; this.held = false; this.barks = []; this.watch = null; if (typeof Sound === "object") Sound.stream(0); const wait = ms => new Promise(ok => setTimeout(ok, ms)), to = async v => { while (this.fade !== v) { this.fade = v ? Math.min(1, this.fade + .08) : Math.max(0, this.fade - .08); await wait(25); } };
-    if (!cut) await to(1); this.caption = caption || ""; await Promise.all([this.preload(def), wait(cut ? 0 : caption ? 1900 : 150)]);
-    this.caption = ""; this.full = null; this.def = def; this.W = def.width || 960; this.actors = def.actors; this.tints = {}; this.player = { dir: "front", step: 0, moving: false, ...player }; if (this.friend) this.joined(this.friend.sprite); this.resize(); if (ready) ready(); await to(0); this.moving = false; this.arrived = this.time; this.quiet = 0; this.found = null; if (cut) { this.closeup = null; cut(); }
+    if (!cut || cut.dark) await to(1); this.caption = caption || ""; await Promise.all([this.preload(def), wait(cut && !cut.dark ? 0 : caption ? 1900 : 150)]);
+    this.caption = ""; this.full = null; this.def = def; this.W = def.width || 960; this.actors = def.actors; this.tints = {}; this.player = { dir: "front", step: 0, moving: false, ...player }; if (this.friend) this.joined(this.friend.sprite); this.resize(); if (ready) ready(); if (cut && cut.dark) cut(); /* they are already moving when the light comes back */ await to(0); if (!this.parade) this.moving = false; this.arrived = this.time; this.quiet = 0; this.found = null; if (cut && !cut.dark) { this.closeup = null; cut(); }
   }
   // A companion who walks behind the player.
   joined(sprite, at) { const p = this.player; this.friend = { sprite, size: .66, dir: p.dir, step: 0, moving: false, x: at ? at.x : p.x - 8, y: at ? at.y : p.y - 1 }; }
@@ -27,7 +27,7 @@ class Scene {
   }
   // Everything is downloaded before playing, so nobody blinks at the first step.
   preload(d) {
-    const list = [d.plate, ...d.layers.map(l => l.src), ...(d.also || [])], base = "assets/sprites/chapter-1/";
+    const list = [d.plate, ...d.layers.map(l => l.src).filter(Boolean), ...(d.also || [])], base = "assets/sprites/chapter-1/";
     for (const [n, dirs] of [["jamie", null], ...d.actors.filter(a => a.sprite && !PEOPLE[a.sprite]).map(a => [a.sprite, a.only ? [a.only] : null])]) for (const dir of dirs || ["front", "back", "left", "right"]) for (const f of [1, 2, 3]) list.push(base + n + "-" + dir + "-" + f + ".webp");
     for (const a of d.actors) if (PEOPLE[a.sprite]) list.push("assets/sprites/people/" + a.sprite + ".webp");
     let done = 0; const all = [...new Set(list)];
@@ -81,7 +81,7 @@ class Scene {
   }
   shown(a) { return !a.hidden || !a.hidden(); }
   scale(y) { return this.def.scale(y); }
-  hit(a, x, y) { if (a.box) return x > a.box[0] && x < a.box[2] && y > a.box[1] && y < a.box[3]; const h = a.tall || this.scale(a.y) * (a.size || 1), w = a.wide || h * .7; return Math.abs(x - a.x) < Math.max(30, w / 2 + 8) && y > a.y - Math.max(h, 50) - 8 && y < a.y + 22; }
+  hit(a, x, y) { if (a.mark && a.use && !a.info && Math.hypot(x - a.mark[0], y - a.mark[1] + 3) < 17) return true; /* the arrow above a thing is the thing */ if (a.box) return x > a.box[0] && x < a.box[2] && y > a.box[1] && y < a.box[3]; const h = a.tall || this.scale(a.y) * (a.size || 1), w = a.wide || h * .7; return Math.abs(x - a.x) < Math.max(30, w / 2 + 8) && y > a.y - Math.max(h, 50) - (a.use ? 30 : 8) && y < a.y + 22; }
   spot(a) { return a.stand || [a.x, a.y]; }
   near() { const p = this.player; let b = null, bd = 1e9; for (const a of this.actors) if (a.use && this.shown(a)) { const [x, y] = this.spot(a), d = Math.hypot(p.x - x, (p.y - y) * 1.5); if (d < (a.reach || 62) && d < bd) { b = a; bd = d; } } return b; }
   use(a) { if (a.known && a.known()) { this.target = null; this.found = a; this.foundAt = this.time; return; } this.target = null; this.keys = {}; this.held = false; this.player.moving = false; const dx = a.x - this.player.x, dy = a.y - this.player.y; this.player.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? "left" : "right") : (dy < 0 ? "back" : "front"); if (a.face) a.dir = Math.abs(dx) > 14 ? (dx > 0 ? "left" : "right") : "front"; a.use(); }
@@ -143,7 +143,7 @@ class Scene {
   body(o, name, h) {
     if (o.paint) return o.paint(this.x, o, h); // drawn in moving pieces
     const x = this.x, dir = o.only || o.dir || "front", i = this.sprite(name, dir, o.moving ? Math.floor(o.step) : 0); if (!i) return; const w = h * i.width / i.height;
-    x.fillStyle = "rgba(10,5,30,.4)"; x.beginPath(); x.ellipse(o.x, o.y, w * .4, Math.max(2, h * .05), 0, 0, 7); x.fill();
+    if (!o.air) { x.fillStyle = "rgba(10,5,30,.4)"; x.beginPath(); x.ellipse(o.x, o.y, w * .4, Math.max(2, h * .05), 0, 0, 7); x.fill(); }
     x.save(); x.translate(o.x, o.y + h * .02); if (o.flip) x.scale(-1, 1);
     if (!o.moving) { if (o.pulse === undefined) o.pulse = Math.random() * 9; const T = this.time + o.pulse, hop = (T * .23) % 1; x.transform(1, 0, Math.sin(T * 1.25) * .018, 1 + Math.sin(T * 2.7) * .016, 0, hop < .05 ? -Math.sin(hop / .05 * Math.PI) * h * .025 : 0); } // nobody is a statue: they breathe, sway, shift their weight
     x.drawImage(i, -w / 2, -h, w, h); if (o.holds) o.holds(x, o, i, w, h); x.restore();
@@ -153,9 +153,9 @@ class Scene {
     if (!bg.complete || !bg.naturalWidth) return;
     x.setTransform(this.k, 0, 0, this.k, -this.cam * this.k, -this.camY * this.k); x.drawImage(bg, 0, 0, this.W, this.H);
     if (this.def.under && !this.eyes) this.def.under(x, this);
-    const list = this.actors.filter(a => this.shown(a) && a.sprite && !(this.parade && a.id === "alice")).map(a => ({ y: a.y, sees: SEERS.includes(a.sprite), f: () => this.body(a, a.sprite, this.scale(a.y) * (a.size || 1)) }));
+    const list = this.actors.filter(a => this.shown(a) && a.sprite && !((this.parade || this.aboard) && a.id === "alice")).map(a => ({ y: a.y, sees: SEERS.includes(a.sprite), f: () => this.body(a, a.sprite, this.scale(a.y) * (a.size || 1)) }));
     for (const l of this.def.layers) if (!l.hidden || !l.hidden()) list.push({ y: l.y, f: () => { if (l.draw) return l.draw(x); const i = this.img(l.src); if (i.complete && i.naturalWidth) x.drawImage(i, l.x, l.top, l.w, l.h); } });
-    const us = this.parade ? Stairs.figures(this.parade) : [{ y: this.player.y, f: () => this.body(this.player, "jamie", this.scale(this.player.y)) }]; if (this.friend && !this.parade) us.push({ y: this.friend.y, f: () => this.guise() });
+    const us = this.aboard ? [] : this.parade ? Stairs.figures(this.parade) : [{ y: this.player.y, f: () => this.body(this.player, "jamie", this.scale(this.player.y)) }]; if (this.friend && !this.parade && !this.aboard) us.push({ y: this.friend.y, f: () => this.guise() });
     const paint = l => l.sort((a, b) => a.y - b.y).forEach(o => o.f());
     if (!this.eyes) paint(list.concat(us));
     else { // through the eyes of the companion: the world goes dark, what is magic shines
@@ -173,7 +173,7 @@ class Scene {
     if (this.ui.near && !this.full && !this.closeup) { x.setTransform(this.k, 0, 0, this.k, 0, 0); this.ui.portrait(x, this.vw, this.vh); }
     if (this.full) this.picture(x, typeof this.full === "string" ? { src: this.full } : this.full);
     if (this.closeup) { x.setTransform(this.k, 0, 0, this.k, 0, 0); this.closeup(x, this.vw, this.vh); }
-    if (this.fade) { x.setTransform(this.k, 0, 0, this.k, 0, 0); x.fillStyle = "rgba(13,11,26," + this.fade + ")"; x.fillRect(0, 0, this.vw, this.vh); if (this.caption) { x.fillStyle = "#fff8e6"; x.font = "600 20px system-ui, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(this.caption, this.vw / 2, this.vh / 2); } }
+    if (this.fade) { x.setTransform(this.k, 0, 0, this.k, 0, 0); x.fillStyle = "rgba(13,11,26," + this.fade + ")"; x.fillRect(0, 0, this.vw, this.vh); if (this.caption) { x.fillStyle = "#fff8e6"; x.font = "600 20px system-ui, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; const L = [""]; for (const w of this.caption.split(" ")) { const n = L[L.length - 1] ? L[L.length - 1] + " " + w : w; if (L[L.length - 1] && x.measureText(n).width > this.vw - 28) L.push(w); else L[L.length - 1] = n; } L.forEach((l, i) => x.fillText(l, this.vw / 2, this.vh / 2 + (i - (L.length - 1) / 2) * 27)); } }
   }
   // Soft light, drawn once and reused.
   glow(px, py, r, alpha, rgb = "160,235,255") {

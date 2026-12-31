@@ -10,7 +10,7 @@ const Stairs = {
   },
   at(P, d) { const { path, L } = P; d = Math.max(0, Math.min(P.end, d)); let i = 1; while (i < L.length - 1 && d > L[i]) i++; const k = (d - L[i - 1]) / (L[i] - L[i - 1] || 1), a = path[i - 1], b = path[i]; return { x: a[0] + (b[0] - a[0]) * k, y: a[1] + (b[1] - a[1]) * k, h: a[2] + (b[2] - a[2]) * k, in: a[3] && b[3], dx: b[0] - a[0], dy: b[1] - a[1] }; },
   place(P) {
-    for (const m of P.team) { const d = P.d - m.lag, p = this.at(P, d); m.h = p.h * m.k; m.in = p.in; m.seen = (d >= 0 || m.from) && (P.arrive || d < P.end); if (d < 0 && m.from) { const k = P.d / m.lag, [a, b, h] = m.from; p.dx = p.x - a; p.dy = p.y - b; p.x = a + p.dx * k; p.y = b + p.dy * k; m.h = (h + (p.h - h) * k) * m.k; } const o = m.o; o.x = p.x; o.y = p.y; o.moving = d < P.end; o.step = P.d / 9; o.dir = Math.abs(p.dx) > Math.abs(p.dy) * .9 ? (p.dx < 0 ? "left" : "right") : p.dy < 0 ? "back" : "front"; }
+    for (const m of P.team) { const d = P.d - m.lag, p = this.at(P, d); m.h = p.h * m.k; m.in = p.in; m.seen = (d >= 0 || m.from) && (P.arrive || d < P.end); if (d < 0 && m.from) { const k = P.d / m.lag, [a, b, h] = m.from; p.dx = p.x - a; p.dy = p.y - b; p.x = a + p.dx * k; p.y = b + p.dy * k; m.h = (h + (p.h - h) * k) * m.k; } const o = m.o; o.x = p.x; o.y = p.y; o.moving = d < P.end; o.step = P.d / 9; o.air = !!p.in; o.dir = P.face && p.in ? P.face : Math.abs(p.dx) > Math.abs(p.dy) * .9 ? (p.dx < 0 ? "left" : "right") : p.dy < 0 ? "back" : "front"; }
   },
   update(dt) { // called by the scene
     const P = scene.parade; P.d += P.speed * dt; const s = Math.floor(P.d / 24); if (s !== P.steps) { P.steps = s; Sound.step(s); } this.place(P); if (P.d >= P.end + (P.arrive ? 0 : Math.max(...P.team.map(m => m.lag)))) { scene.parade = null; scene.moving = false; UI.panel = false; P.done(); }
@@ -24,7 +24,7 @@ const Stairs = {
   river: () => [[69, 190, 54], [84, 226, 62], [118, 292, 82], [150, 352, 100], [172, 398, scene.scale(400)], [250, 432, scene.scale(432)], [330, 446, scene.scale(446)]],
   down() { const h = scene.scale(420), p = scene.player; this.walk([[p.x, p.y, scene.scale(p.y)], ...this.hole(h)], 120, this.RIM, () => this.pass(true, () => { scene.cut = () => { this.walk(this.river(), 92, null, () => this.settle(), true); }; go("fiume", null, { x: 69, y: 190, dir: "front" }); })); },
   up() { const p = scene.player, r = this.river().reverse().slice(2); this.walk([[p.x, p.y, scene.scale(p.y)], ...r], 104, null, () => this.pass(false, () => { scene.cut = () => { this.walk([...this.hole(scene.scale(420)).reverse(), [420, 458, scene.scale(458)], [490, 482, scene.scale(482)]], 120, this.RIM, () => this.settle(), true); }; go("aperta", null, { x: 284, y: 560, dir: "back" }); })); },
-  settle() { scene.player.moving = false; if (scene.friend) scene.friend.moving = false; const a = scene.actors.find(a => a.id === "alice"); if (a) { a.moving = false; a.rest = 1.5; } save(); hud(); },
+  settle() { for (const o of [scene.player, scene.friend, ...scene.actors]) if (o) o.air = false; scene.player.moving = false; if (scene.friend) scene.friend.moving = false; const a = scene.actors.find(a => a.id === "alice"); if (a) { a.moving = false; a.rest = 1.5; } save(); hud(); },
 
   // The earth between the two pictures, with the stairs cut in it. The rock is that of the vault of the old river.
   FLIGHTS: [[286, 0], [286, 34], [430, 160], [176, 330], [96, 330]],

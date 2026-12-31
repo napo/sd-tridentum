@@ -2,7 +2,7 @@
 // Jamie and the Salvanel comment; the booksellers say nothing here.
 Object.assign(TEXT, {
   bnIn: ["Quanti libri! Ne guardo qualcuno.", "So many books! I will look at a few."],
-  bn1: ["In copertina c'è la Torre Verde!", "Torre Verde is on the cover!"], bn1b: ["Centoundici luoghi. Noi siamo a dieci.", "A hundred and eleven places. We have done ten."],
+  bn1: ["In copertina c'è la Torre Verde!", "Torre Verde is on the cover!"], bn1b: ["Centoundici luoghi. E noi quanti ne abbiamo visti?", "A hundred and eleven places. And how many have we seen?"],
   bn2: ["Un libro sull'acqua. Questo è per Alice.", "A book about water. This one is for Alice."], bn2b: ["No, per me. Io ci sto attento, all'acqua.", "No, for me. I watch over the water."],
   bn3: ["La storia di una montagna, raccontata per intero.", "The story of a mountain, told from start to finish."], bn3b: ["Le montagne le conosco di persona.", "I know the mountains in person."],
   bn4: ["Anche lui ci ha messo un po' a tornare a casa.", "He took a while to get home, too."], bn4b: ["Vent'anni! E il cane l'ha riconosciuto subito.", "Twenty years! And the dog knew him at once."],
