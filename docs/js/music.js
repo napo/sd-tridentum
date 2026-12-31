@@ -25,6 +25,21 @@ const THEMES = {
   joy: { bpm: 138, beats: 6, lead: "accordion", gain: 1, comp: "tarantella", chords: "C G Am F C G F G F C Dm Am F G C C", tune: "E5:1 G5:1 A5:1 G5:2 D5:1|D5:1 G5:1 B5:1 G5:3|A5:1 G5:1 E5:1 C5:3|A5:2 F5:1 A5:3|E5:1 G5:1 C6:1 G5:3|B5:1 A5:1 G5:1 D5:3|D5:1 E5:1 A5:1 E5:2 C5:1|D5:3 G5:3|A5:1 C6:1 A5:1 F5:3|G5:1 E5:1 G5:1 C6:3|D5:1 F5:1 A5:1 D6:3|C6:2 A5:1 E5:3|F5:1 A5:1 C6:1 A5:3|B5:1 G5:1 B5:1 D6:3|C6:2 G5:1 E5:3|C5:5 r:1" },
   // The bottles are full: grandma's song in a major key, at the pace of a walk home.
   serene: { bpm: 84, beats: 8, lead: "whistle", gain: 1, comp: "stroll", pad: true, chords: "C F C G Am F C G F C Dm C F G C C", tune: "E5:2 G5:2 A5:3 G5:1|A5:2 G5:2 C5:4|E5:2 G5:2 C6:3 B5:1|D5:6 r:2|C5:2 E5:2 A5:3 G5:1|F5:3 E5:1 C5:4|G5:3 E5:1 C5:2 D5:2|D5:6 r:2|A5:3 G5:1 F5:4|G5:3 E5:1 C5:4|D5:2 E5:2 F5:2 A5:2|G5:6 r:2|A5:2 C6:2 A5:2 F5:2|G5:2 B5:2 D6:4|C6:3 G5:1 E5:4|C5:6 r:2" },
+  // The market in Piazza Fiera, by day: voices, crates, people
+  fair: { bpm: 126, beats: 8, lead: "accordion", gain: .92, comp: "stroll", chords: "G C D G G C A D Em C D G C G D G", tune: "D5:1 G5:1 B5:2 A5:1 G5:1 E5:2|E5:1 G5:1 C6:2 B5:1 A5:1 G5:2|A5:1 F#5:1 D5:2 E5:1 F#5:1 A5:2|G5:4 r:4|B5:1 B5:1 A5:1 G5:1 D5:2 G5:2|C6:1 B5:1 A5:1 G5:1 E5:4|C#5:1 E5:1 A5:2 G5:1 E5:1 C#5:2|D5:5 r:3|E5:2 G5:1 B5:1 A5:2 G5:2|E5:2 G5:2 C6:4|A5:2 F#5:1 D5:1 F#5:2 A5:2|B5:6 r:2|C6:2 B5:1 A5:1 G5:2 E5:2|D5:2 G5:2 B5:4|A5:2 C6:1 B5:1 A5:2 F#5:2|G5:5 r:3" },
+  // The bookshop: a small waltz for a music box, as if somebody turned the pages
+  books: { bpm: 92, beats: 6, lead: "box", gain: 1, comp: "waltz", pad: true, chords: "F Dm Gm C F A Dm G C Am Dm G F Bb C F", tune: "A5:2 C6:1 A5:3|F5:2 A5:1 D5:3|G5:2 Bb5:1 G5:2 D5:1|E5:4 r:2|C5:1 F5:1 A5:1 C6:3|A5:2 E5:1 C#5:3|D5:2 F5:1 A5:3|B5:2 G5:1 D5:3|E5:2 G5:1 C6:3|A5:2 C6:1 E5:3|F5:1 E5:1 D5:1 F5:3|G5:3 B5:3|A5:2 C6:1 F5:3|D5:2 F5:1 Bb5:3|A5:1 G5:1 E5:1 G5:3|F5:5 r:1" },
+  // The Magnate receives: a minuet that thinks it is very elegant
+  palace: { bpm: 112, beats: 6, lead: "accordion", gain: .95, comp: "waltz", chords: "Gm D Gm Gm Dm A Dm D Bb F Gm D Gm Fm6 D Gm", tune: "D5:1 r:1 D5:1 G5:3|F#5:1 r:1 A5:1 D5:3|G5:1 A5:1 Bb5:1 D6:3|Bb5:2 G5:1 D5:3|F5:1 r:1 F5:1 A5:3|G5:1 E5:1 C#5:1 A4:3|D5:1 F5:1 A5:1 D6:3|C6:1 A5:1 F#5:1 D5:3|D6:1 r:1 Bb5:1 F5:3|A5:1 r:1 C6:1 F5:3|G5:1 Bb5:1 A5:1 G5:3|A5:1 F#5:1 D5:1 F#5:3|G5:1 D5:1 Bb4:1 D5:3|Ab5:3 F5:3|F#5:1 A5:1 C6:1 F#5:3|G5:3 r:3" },
+  // ---- the stories. "now": no introduction, the tune starts with the first picture
+  // The eagle as the lady tells it: old, dark, a friend betrayed
+  legend: { now: true, bpm: 66, beats: 8, lead: "flute", gain: 1.05, comp: "harp", pad: true, chords: "Dm C Bb A Dm Gm A Dm", tune: "A4:2 D5:2 E5:2 F5:2|E5:3 D5:1 C5:4|D5:2 F5:2 Bb5:4|A5:6 r:2|F5:3 E5:1 D5:4|Bb5:3 A5:1 G5:4|E5:2 C#5:2 A4:4|D5:6 r:2" },
+  // The same eagle as the child tells it: wax crayons
+  crayon: { now: true, bpm: 132, beats: 8, lead: "box", gain: 1.1, comp: "stroll", chords: "C F C G C F G C", tune: "E5:1 E5:1 G5:1 r:1 C6:2 G5:2|A5:1 A5:1 C6:1 r:1 A5:4|G5:1 E5:1 C5:1 E5:1 G5:2 E5:2|D5:1 r:1 D5:1 E5:1 D5:4|E5:1 E5:1 G5:1 r:1 C6:2 G5:2|A5:1 C6:1 A5:1 F5:1 A5:4|B5:1 A5:1 G5:1 F5:1 E5:1 D5:1 B4:2|C5:2 E5:2 C5:4" },
+  // The hermit: one voice in a cave
+  hermit: { now: true, bpm: 56, beats: 8, lead: "whistle", gain: 1.05, comp: "drops", pad: true, chords: "Am Em F C Dm Am E Am", tune: "A4:3 B4:1 C5:4|B4:2 G4:2 E5:4|A5:3 G5:1 F5:4|E5:6 r:2|F5:2 D5:2 A5:4|E5:3 D5:1 C5:4|B4:2 D5:2 G#4:4|A4:6 r:2" },
+  // The Salvanel in the mountain hut, and his red jacket
+  farm: { now: true, bpm: 120, beats: 6, lead: "whistle", gain: 1, comp: "tarantella", chords: "D G D A D G A D", tune: "A5:1 F#5:1 D5:1 F#5:3|B5:1 A5:1 G5:1 D5:3|F#5:1 A5:1 D6:1 A5:3|G5:1 E5:1 C#5:1 A4:3|A5:1 F#5:1 D5:1 A5:3|B5:1 D6:1 B5:1 G5:3|E5:1 C#5:1 E5:1 G5:3|D5:5 r:1" },
   // The Castle: an old dance for lute and recorder, in the D mode. Twelve bars, one for each month: in the third there is only a drum, because March is missing.
   // Sound.heat, from 0 to 5, adds an instrument for every part of the Castle that takes its colours.
   castle: { bpm: 92, beats: 6, lead: "flute", gain: 1, comp: "lute", gap: 2, get pad() { return Sound.heat >= 4; }, chords: "Dm C Dm F C Dm F G Am C Bb Dm", tune: "D5:2 F5:1 G5:2 F5:1|E5:2 D5:1 C5:3|r:6|A5:2 G5:1 F5:2 A5:1|G5:3 E5:3|F5:1 E5:1 D5:1 D5:3|C6:2 A5:1 F5:2 A5:1|B5:2 A5:1 G5:3|A5:2 G5:1 E5:2 G5:1|G5:1 F5:1 E5:1 C5:3|F5:1 G5:1 F5:1 D5:2 E5:1|F5:1 E5:1 C5:1 D5:3" },
@@ -37,13 +52,13 @@ Object.assign(Sound, {
   strings: {}, room: null, stage: [], heat: 0,
   // The room: a soft tail of two seconds, shared by all the instruments.
   bus() {
-    const ac = this.ac; if (!this.room) { const n = Math.floor(ac.sampleRate * 2.1), b = ac.createBuffer(2, n, ac.sampleRate); for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); let y = 0; for (let i = 0; i < n; i++) { const t = i / n; y += (Math.random() * 2 - 1 - y) * (.55 - .42 * t); d[i] = y * (1 - t) ** 3.2 * (i < 900 ? i / 900 : 1); } } this.room = ac.createConvolver(); this.room.buffer = b; const g = ac.createGain(); g.gain.value = .5; this.room.connect(g).connect(this.out); }
-    const g = ac.createGain(); g.connect(this.out); g.connect(this.room);
+    const ac = this.ac; if (!this.room) { const n = Math.floor(ac.sampleRate * 2.1), b = ac.createBuffer(2, n, ac.sampleRate); for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); let y = 0; for (let i = 0; i < n; i++) { const t = i / n; y += (Math.random() * 2 - 1 - y) * (.55 - .42 * t); d[i] = y * (1 - t) ** 3.2 * (i < 900 ? i / 900 : 1); } } this.room = ac.createConvolver(); this.room.buffer = b; const g = ac.createGain(); g.gain.value = .5; this.room.connect(g).connect(this.mus); }
+    const g = ac.createGain(); g.connect(this.mus); g.connect(this.room);
     // three places on the stage, shared by all the notes: a panner for each note is too much for a phone
     this.stage = [-.4, 0, .4].map(v => { if (!ac.createStereoPanner) return g; const p = ac.createStereoPanner(); p.pan.value = v; p.connect(g); return p; }); return g;
   },
   music(name) {
-    if (this.name === name) return; this.name = name; this.bar = 0; this.next = 0;
+    if (this.name === name) return; this.name = name; this.bar = name && THEMES[name].now ? 2 : 0; /* the stories start singing at once */ this.next = 0;
     if (this.gain) { const old = this.gain; old.gain.setTargetAtTime(0, this.ac.currentTime, .35); setTimeout(() => old.disconnect(), 3000); this.gain = this.bus(); }
     clearInterval(this.timer); if (name) { this.timer = setInterval(() => this.ahead(), 120); this.ahead(); }
   },
@@ -77,7 +92,7 @@ Object.assign(Sound, {
       machine: () => { ba(c[0], 0, 1.4, .16); ba(c[0], 3, 1, .11); ba(c[0] + 7, 6, 1, .11); [1, 2, 3, 2, 1, 2, 3, 2].forEach((q, b) => this.chip(HZ(c[q] + 12), t0 + b * e, e * .45, .016 * G, b % 2 ? .4 : -.4)); [2, 6].forEach(b => dr("rim", b, .035)); [0, 1, 2, 3, 4, 5, 6, 7].forEach(b => dr("shaker", b, .012)); }
     })[m.comp]();
     if (m.pad) this.pad(c.slice(1).map(HZ), t0, m.beats * e, .021 * G);
-    if (sings) { let b = 0; const soft = again ? .8 : 1, who = again && m.lead === "flute" ? "whistle" : m.lead; for (const [k, l] of m.tune[i]) { if (k) this[who](HZ(k), t0 + b * e + late(), l * e, soft * G, .12); if (k && again && l > 1) { const under = c.slice(1).map(q => q + (k - q > 14 ? 12 : 0)).filter(q => q < k - 2).pop(); if (under) this.pluck(HZ(under), t0 + b * e + .02, l * e, .06 * G, .45); } b += l; } }
+    if (sings) { let b = 0; const soft = again ? .8 : 1, turn = Math.floor(n / loop) % 2, who = turn ? { flute: "whistle", whistle: "accordion", accordion: "whistle", box: "flute", chip: "chip" }[m.lead] : again && m.lead === "flute" ? "whistle" : m.lead; /* the second time round another instrument sings */ for (const [k, l] of m.tune[i]) { if (k) this[who](HZ(k), t0 + b * e + late(), l * e, soft * G, .12); if (k && again && l > 1) { const under = c.slice(1).map(q => q + (k - q > 14 ? 12 : 0)).filter(q => q < k - 2).pop(); if (under) this.pluck(HZ(under), t0 + b * e + .02, l * e, .06 * G, .45); } b += l; } }
     return m.beats * e;
   },
   // ---- the instruments

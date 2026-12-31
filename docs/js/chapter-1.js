@@ -153,8 +153,8 @@ const act = {
   eagle() {
     if (G.awake) return UI.say([["jamie", G.sworn ? "a4" : "a5"]]);
     if (G.spirits && !scene.eyes) return UI.say([["jamie", "x5"]]);
-    if (G.spirits) { const t0 = scene.time; scene.full = { src: P + "eagle-fountain.webp", from: [.44, .5, 1], to: [.4, .1, 1.7], drop: .09, secs: 3, dark: "rgb(84,72,170)", over: (x, at, w, W, H) => { const q = scene.time - t0; eagleHead(x, W, H, Math.max(0, Math.min(3, (q - 3.2) / .5)), Math.min(1, (q - 2.2) / .5)); } };
-      Sound.stone(); return UI.say([["jamie", "q4"], ["salvanel", "q5"], ["jamie", "q6"]], () => { scene.full = null; look(false); UI.say([["jamie", "q7"]], () => set({ awake: true })); }); }
+    if (G.spirits) { const t0 = scene.time; scene.full = { src: P + "eagle-fountain.webp", from: [.44, .5, 1], to: [.4, .1, 1.7], drop: .09, secs: 3, dark: "rgb(84,72,170)", over: (x, at, w, W, H) => { const q = scene.time - t0; eagleHead(x, W, H, Math.max(0, Math.min(3, (q - 1.7) / .55)), Math.min(1, (q - .9) / .5)); } };
+      UI.panel = true; return setTimeout(() => { UI.panel = false; UI.say([["jamie", "q4"], ["salvanel", "q5"], ["jamie", "q6"]], () => { scene.full = null; look(false); UI.say([["jamie", "q7"]], () => set({ awake: true })); }); }, 3300); } // first the eye opens, then they speak
     scene.full = { src: P + "eagle-fountain.webp", from: [.44, .78, 1], to: [.44, .2, 1.05], secs: 6 }; UI.say([["jamie", "a1"], ["jamie", "a2"], ["jamie", "a3"]], () => { scene.full = null; if (!G.eagle) { found(); set({ eagle: true }); } }); }, neptune() {
     if (!G.glow || G.spirits) return guide("neptune"); if (!scene.eyes) return UI.say([["jamie", "x0"]]);
     UI.say([["jamie", "x1"], ["salvanel", "x2"], ["jamie", "x3"], ["salvanel", "x4"]], () => { found(); set({ spirits: true }); });

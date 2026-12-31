@@ -10,7 +10,7 @@ const Sound = {
     } catch (_) { return false; }
   },
   attach(ac) {
-    this.ac = ac; this.out = ac.createDynamicsCompressor(); this.out.connect(ac.destination); this.gain = ac.createGain(); this.gain.connect(this.out);
+    this.ac = ac; this.out = ac.createDynamicsCompressor(); this.out.connect(ac.destination); this.mus = ac.createGain(); this.mus.gain.value = .62; this.mus.connect(this.out); /* the music has its own volume, below the sounds of the scene */ this.gain = ac.createGain(); this.gain.connect(this.out);
     const b = this.noiseBuf = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
   },
   mute(v) { this.muted = v; if (this.ac) { if (v) this.ac.suspend(); else { this.next = 0; this.ac.resume(); } } },
@@ -19,7 +19,8 @@ const Sound = {
     g.gain.setValueAtTime(.0001, n); g.gain.linearRampToValueAtTime(v, n + .008); g.gain.exponentialRampToValueAtTime(.0005, n + d); o.connect(g).connect(bus || this.out); o.start(n); o.stop(n + d + .02);
   },
   noise(f, d, v, at = 0, to = null, q = 1) {
-    if (!this.on()) return; const s = this.ac.createBufferSource(), b = this.ac.createBiquadFilter(), g = this.ac.createGain(), n = this.ac.currentTime + at; s.buffer = this.noiseBuf; b.type = "bandpass"; b.Q.value = q; b.frequency.setValueAtTime(f, n); if (to) b.frequency.exponentialRampToValueAtTime(to, n + d);
+    if (!this.on()) return; v *= Math.max(1, Math.min(4, (1600 / f) ** .75)); /* a low band of noise holds little energy: stones and thuds were almost silent */
+    const s = this.ac.createBufferSource(), b = this.ac.createBiquadFilter(), g = this.ac.createGain(), n = this.ac.currentTime + at; s.buffer = this.noiseBuf; b.type = "bandpass"; b.Q.value = q; b.frequency.setValueAtTime(f, n); if (to) b.frequency.exponentialRampToValueAtTime(to, n + d);
     g.gain.setValueAtTime(v, n); g.gain.exponentialRampToValueAtTime(.0005, n + d); s.connect(b).connect(g).connect(this.out); s.start(n, Math.random()); s.stop(n + d + .02);
   },
   // ---- effects
@@ -37,12 +38,12 @@ const Sound = {
   slurp() { [0, .22, .44, .7, .92].forEach(a => this.noise(520, .13, .16, a, 1500, 5)); },
   magic() { [587, 740, 880, 1175, 1480].forEach((f, i) => this.tone(f, .5, .05, i * .07, "sine")); },
   sight(on) { this.tone(on ? 260 : 780, .35, .07, 0, "sine", on ? 1040 : 260); },
-  stone() { this.noise(160, .5, .3, 0, 70, 1.2); this.noise(900, .12, .12, .08, 300, 2); },
+  stone() { this.noise(160, .6, .5, 0, 70, .9); this.noise(900, .16, .3, .08, 300, 1.5); this.tone(68, .5, .16, 0, "sine", 38); },
   jingle(good) { (good ? [1760, 2093, 2637, 2093] : [900, 760]).forEach((f, i) => this.tone(f, good ? .5 : .15, good ? .06 : .05, i * .06, "sine")); },
   sing() { [2093, 2637, 2349, 3136, 2794, 2637].forEach((f, i) => this.tone(f, .14, .035, i * .13, "sine", f * 1.12)); },
   pencil() { [0, .16, .3, .5].forEach(a => this.noise(3800, .1, .05, a, 2600, 3)); },
   click() { this.noise(3200, .04, .14, 0, 1800, 2); this.noise(1500, .05, .12, .07, 800, 2); },
-  thud() { this.noise(130, .16, .26, 0, 60, 1.4); this.tone(120, .14, .1, 0, "sine", 55); },
+  thud() { this.noise(130, .2, .4, 0, 60, 1); this.tone(110, .2, .24, 0, "sine", 48); },
   ding() { this.tone(2093, .35, .06, 0, "sine"); this.tone(2093, .4, .06, .16, "sine"); },
   // Ring ring: two short trills of a bell, a pause, and again.
   phone(times = 2) { for (let n = 0; n < times; n++) for (const a of [0, .46]) for (let b = 0; b < 7; b++) { const f = b % 2 ? 1397 : 1109, at = n * 1.25 + a + b * .05; this.tone(f, .075, .05, at, "triangle"); this.tone(f * 2.76, .06, .012, at, "sine"); } },
