@@ -23,7 +23,7 @@ calls it aloud, and keeps the promise made while calling.
 ## Rules
 
 - **The fresco is not healed.** The corner stays empty, as it is in reality. March comes back to the town, not to the wall.
-- The frescoes are not copied or redrawn, and Jamie does not walk inside them. We use our eleven little pictures of chapter 3.
+- The frescoes are shown only inside Torre Aquila, as they are, never "completed", and Jamie does not walk inside them. In the box of chapter 3 stay our eleven little pictures.
 - Always June: March brings wind, sun and quick rain, never snow or bare trees.
 - The rooms above and below the Months are closed to the public [H]: Jamie enters only with the attendant, and the notebook says so.
 - The attendant is invented, resembles no real person, and does her job well.
@@ -32,21 +32,23 @@ calls it aloud, and keeps the promise made while calling.
 
 ## Scenes
 
-0. **The Castle, one piece at a time** (idea of the author, 31 December 2026) - The chapter opens on one large picture of the Castello del Buonconsiglio, on Sunday morning. The view moves slowly and
-   stops four times; at each stop that part lights up and a date appears. Jamie, Alice and the Salvanel comment. It can be skipped with a tap, and every stop becomes a page of the guide.
-   **How it looks (31 December 2026):** the Castle grows. One view, five moments: about 1250, about 1400, 1536, 1686, today. Each part rises from the ground in a cloud of dust, with its line of dialogue.
-   What stood there before each part is our reconstruction, and the notebook says so. The outer wall with the bastions belongs to the works of Bernardo Cles [H].
-   1. *Castelvecchio, 1200s* [H]. IT Alice: Il pezzo più vecchio. Milleduecento: una fortezza, vicino alle mura. EN: The oldest piece. The 1200s: a fortress, by the town walls.
-   2. *Magno Palazzo, 1528-1536* [H]. IT Alice: Il vescovo Bernardo Cles voleva un palazzo. In otto anni! - Salvanèl: Il Diavolo l'altro l'ha fatto in una notte.
-      EN: Bishop Bernardo Cles wanted a palace. In eight years! - The Devil built the other one in one night.
-   3. *Giunta Albertiana, 1686* [H]. IT Alice: E questo unisce i due. Una cucitura. - Jamie: Tre palazzi che fanno finta di essere uno.
-      EN: And this one joins the two. A seam. - Three palaces pretending to be one.
-   4. *Torre Aquila* [H]. IT Jamie: E quella, tutta sola in fondo? - Salvanèl: Torre Aquila. - Jamie: Perché c'era un'aquila! - Alice: No. Perché da lì, probabilmente, partiva la strada per Aquileia.
+0. **The paper Castle** (idea of the author, 31 December 2026) - Sunday morning, the entrance in Via Bernardo Clesio. One can walk. IT goal: *Entra nel Castello*. EN: *Go into the Castle*.
+   At the ticket desk, the attendant. Torre Aquila has its own ticket, on top of the one for the Castle; one goes in every 45 minutes, with the staff [H]. While they wait she gives them an old folded leaflet [INV].
+   It opens like a pop-up book and the Castle rises from the page, in the order in which it was built. The player opens each fold with a tap; it can be skipped; every fold becomes a page of the guide.
+   **Who tells it: the attendant.** Short sentences, what she has said a thousand times. Jamie asks. Alice only where it is her field (the road to Aquileia). The Salvanel was there, and has his own version.
+   **No spoilers:** the frescoes are not shown here, and the pictures in the box of chapter 3 stay the ones we made. The player sees the real Months for the first time inside the tower, in scene 2.
+   - *At the desk.* IT Attendant: Torre Aquila? Un biglietto in più. Si entra ogni quarantacinque minuti, e si entra con me. - Jamie: E intanto? - Attendant: Intanto c'è questo. Si apre piano: è vecchio.
+     EN: Torre Aquila? One more ticket. You go in every forty-five minutes, and you go in with me. - And meanwhile? - Meanwhile there is this. Open it slowly: it is old.
+   1. *Castelvecchio, 1200s* [H]. IT Attendant: Il pezzo più vecchio. Milleduecento: una fortezza, vicino alle mura. EN: The oldest piece. The 1200s: a fortress, by the town walls.
+   2. *Torre Aquila, around 1400* [H]. IT Jamie: E quella, tutta sola in fondo? - Attendant: Torre Aquila. Quella dopo, con me. - Jamie: Si chiama così perché c'era un'aquila! - Alice: No. Perché da lì, probabilmente, partiva la strada per Aquileia.
       - Salvanèl: Io ve l'avevo detto: porta il nome dell'aquila. Quasi.
-      EN: And that one, all alone at the end? - Torre Aquila. - Because there was an eagle! - No. Because the road to Aquileia probably started there. - I told you: it is named after the eagle. Almost.
-   5. *The Cycle of the Months, around 1400* [H]. The eleven little pictures of the box appear one by one, and the empty place. IT Alice: Dentro c'è un anno intero, dipinto verso il 1400. - Jamie: Un anno di undici mesi.
-      - Salvanèl: Lo pagò il vescovo Giorgio. Poi, nel 1407, la città lo cacciò. EN: Inside there is a whole year, painted around 1400. - A year of eleven months. - Bishop George paid for it. Then, in 1407, the town threw him out.
-   Then Jamie is in front of the entrance, in Via Bernardo Clesio, and one can walk. IT goal: *Entra nel Castello*. EN: *Go into the Castle*.
+      EN: And that one, all alone at the end? - Torre Aquila. That one later, with me. - It is called that because there was an eagle! - No. Because the road to Aquileia probably started there. - I told you: it is named after the eagle. Almost.
+   3. *Magno Palazzo, 1528-1536* [H]. IT Attendant: Il vescovo Bernardo Cles voleva un palazzo. L'ha avuto in otto anni. - Salvanèl: Il Diavolo l'altro l'ha fatto in una notte.
+      EN: Bishop Bernardo Cles wanted a palace. He got it in eight years. - The Devil built the other one in one night.
+   4. *Giunta Albertiana, 1686* [H]. IT Attendant: E questo unisce i due. Una cucitura. - Jamie: Tre palazzi che fanno finta di essere uno.
+      EN: And this one joins the two. A seam. - Three palaces pretending to be one.
+   What stood there before each part is our reconstruction, and the notebook says so. The outer wall with the bastions belongs to the works of Bernardo Cles [H].
+   The lines about the year painted around 1400, bishop George and 1407 move to scene 2. A bell rings: it is time to go in.
 1. **Twenty-one** - The Castle, the walkway on the walls that leads to the tower [H]. Visits are at fixed times, with the
    staff, about twenty people at a time [H]. The attendant counts: twenty-one. Again: twenty-one. *Mini-game: the group moves,
    find who has no ticket: only one leaves wet footprints.* She runs into the tower.
@@ -105,6 +107,7 @@ Read = page read; Excerpt = only the text shown by the search.
   [Ministero della Cultura](https://cultura.gov.it/luogo/castello-del-buonconsiglio) (Excerpt). One page of the Touring Club says 1668 for the Giunta: the date of the museum is used.
 - The name of Torre Aquila: [Trentino Cultura](https://www.cultura.trentino.it/Luoghi/Tutti-i-luoghi-della-cultura/Palazzi-storici/Torre-Aquila) (Excerpt: "probably", the road to Aquileia); same in [Castelli del Trentino](http://www.castellideltrentino.it/Siti/Torre-dell-Aquila) (Excerpt).
 - The outer wall, 1500s, and the plan of 1837 to pull down Castelvecchio, refused by the town council: [Provincia, 2015](https://www.ufficiostampa.provincia.tn.it/Comunicati/LA-CINTA-MURARIA-DEL-BUONCONSIGLIO-TORNERA-A-SPLENDERE) (Excerpt).
+- Separate ticket for the tower, visits every 45 minutes: [Castello del Buonconsiglio](https://www.buonconsiglio.it/en/castello-del-buonconsiglio/plan-your-visit-to-buonconsiglio-castle/); with the staff, at fixed times: [dolomiti.it](https://www.dolomiti.it/it/castelli-e-fortezze/castello-del-buonconsiglio) (Excerpts).
 - March, on wood, lost in a fire: [Catalogo generale dei beni culturali](https://catalogo.cultura.gov.it/approfondimento/il-ciclo-mesi-torre-aquila-trento/l-alternarsi-mesi-e-stagioni) (Excerpt).
   The south-east corner and the stair: [Progetto Storia dell'Arte](https://www.progettostoriadellarte.it/2020/09/05/torre-aquila-e-il-ciclo-dei-mesi/) (Excerpt). Other pages say "probably": the notebook must say so too.
 - What each month shows, and George of Liechtenstein in 1407: [Finestre sull'Arte](https://www.finestresullarte.info/es/obras-y-artistas/el-ciclo-de-los-meses-de-torre-aquila-en-el-castillo-del-buonconsiglio-una-obra-maestra-del-gotico-internacional-en-trento) (Read).
