@@ -58,7 +58,7 @@ const UI = {
     $("options").innerHTML = ""; options.forEach(([label, act]) => { const b = document.createElement("button"); b.textContent = t(label); b.onclick = () => { this.choice = null; $("options").innerHTML = ""; this.hide(); act(); }; $("options").appendChild(b); }); },
   hide() { $("talk").classList.remove("on", "ask"); clearInterval(this.timer); this.near = null; if (this.tale) { this.tale = ""; scene.full = null; } },
   // Never cover the people who are talking.
-  place() { $("talk").classList.toggle("up", scene.full ? !!scene.full.up : (scene.player.y - scene.camY) / scene.vh > .62); },
+  place() { $("talk").classList.toggle("up", typeof Hill === "object" && Hill.on ? true : scene.full ? !!scene.full.up : (scene.player.y - scene.camY) / scene.vh > .62); },
   step(n) { Sound.step(n); },
   progress(v) { const b = $("load"); if (b) b.style.width = Math.round(v * 100) + "%"; },
   refresh() { if (this.queue.length) { const [who, k] = this.queue[0]; $("who").textContent = t(who); this.text = t(k); this.shown = this.text.length; clearInterval(this.timer); $("line").textContent = this.text; $("line").setAttribute("aria-label", this.text); } else if (this.choice) this.ask(this.choice.who, this.choice.k, this.choice.options); }
