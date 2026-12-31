@@ -29,7 +29,7 @@ const Pages = {
     Pages.from = "menu";
     b.className = "paper"; b.innerHTML = ""; const h = document.createElement("h1"); h.textContent = t("menu"); b.appendChild(h); const row = (k, f, label) => { const e = button(k, f); if (label) e.textContent = label; e.classList.add("wide"); return e; };
     row("mHelp", () => panel("help")); row("map", () => panel("map")); row("svTitle", () => panel("saves")); row("mute", () => { G.mute = !G.mute; Sound.mute(G.mute); save(); panel("menu"); }, (G.mute ? "🔇 " : "🔊 ") + t(G.mute ? "soundOff" : "soundOn")); row("lang", () => { G.lang = 1 - G.lang; hud(); UI.refresh(); save(); panel("menu"); }, G.lang ? "Italiano" : "English"); if (canFull) row("full", () => { fullscreen(!document.fullscreenElement); panel(null); });
-    row("abTitle", () => panel("about")); row("credits", () => panel("credits")); row("again", () => panel("sure")).classList.add("quiet"); button("close", () => panel(null));
+    row("abTitle", () => panel("about")); row("credits", () => panel("credits")); row("prvTitle", () => panel("privacy")); row("again", () => panel("sure")).classList.add("quiet"); button("close", () => panel(null));
   },
   // Who made it, whose stories and photos it uses. The sources of the notebook are collected by themselves.
   credits(b, button) {
