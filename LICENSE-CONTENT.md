@@ -39,13 +39,13 @@ their appearing in the game. The CC-BY-4.0 licence does **not** cover her design
 
 `docs/assets/sprites/chapter-4/view-*.webp` come from the illustrated visitor
 map of the Castle and are published with permission of the Provincia autonoma
-di Trento. The CC-BY-4.0 licence does **not** cover them. To reuse them, ask
+di Trento. Credits: Museo Castello del Buonconsiglio. The CC-BY-4.0 licence does **not** cover them. To reuse them, ask
 the Provincia or the Castle.
 
 ## Exception: the rooms of the Castello del Buonconsiglio
 
 The pictures of the inside of the Castle and of Torre Aquila (chapter 4) are published
-with the permission of the Castle, received by the author on 31 December 2026. Until the
+with the permission of the Castle, received by the author on 31 December 2026. Credits: Museo Castello del Buonconsiglio. Until the
 Castle names a licence, CC-BY-4.0 does **not** cover them. To reuse them, ask the Castle.
 
 ## Exception: Villa Gherta

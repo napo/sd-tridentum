@@ -83,7 +83,7 @@ Who painted the eleven little pictures of chapter 3: March did [INV]. IT *Li ho 
   Porta Aquila from the street and from above; the half-buried door and March's room; the cable car (lower station, cabin from inside with Trento below, terrace of Sardagna in the evening).
 - Characters: March (walk in 4 directions, 8 faces: sun, rain, wind, sulk, laugh, fear, shame, surprise), the attendant (same), twenty visitors from the crowd we already have.
 - Photographs by the author, on the spot: walkway, Porta Aquila, tower from Via San Marco, lower station, inside of the cabin, view from the cabin and from the terrace "Busa degli Orsi".
-- The Castle: permission received (31 December 2026). Still to know: the licence of the drawn rooms and the wording of the credit.
+- The Castle: permission received (31 December 2026). Credit to be shown: "Credits: Museo Castello del Buonconsiglio". Still to know: the licence of the drawn rooms.
 - To check with somebody who knows: Tratomarzo (Museo degli usi e costumi della gente trentina, San Michele), and whether a Trentino version of the lent days exists.
 
 ## Sources

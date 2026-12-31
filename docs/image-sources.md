@@ -329,7 +329,7 @@ same origin and same conditions as those plates. The suitcase of the Magnate is 
 - `plates/castle-entrance.webp`, `plates/castle-ticket.webp`, `sprites/chapter-4/*`: the author, with an image generator; the entrance from his own photograph, the ticket room is invented,
   the paper pieces are new frontal drawings of the buildings. The pictures given to the generator as information included views from above based on Google. Cut by `prototypes/paper-castle.py`.
 - `sprites/chapter-4/view-*.webp`: from the illustrated visitor map of the Castello del Buonconsiglio, cleaned by the author with an image generator, adapted by `prototypes/castle-view.py`.
-  Published with permission of the Provincia autonoma di Trento, received by the author on 31 December 2026. **Not** covered by CC-BY-4.0. To do: the name of the illustrator and the wording of the credit.
+  Published with permission of the Provincia autonoma di Trento, received by the author on 31 December 2026. **Not** covered by CC-BY-4.0. Wording of the credit, given by the author: "Credits: Museo Castello del Buonconsiglio". To do: the name of the illustrator.
 - `sprites/chapter-4/hand.webp`: ours, the hand of the attendant from her third portrait, cut by `prototypes/attendant-hand.py`; the rest of the sleeve is drawn by the script.
 - `sprites/chapter-4/sketch.webp` and the other paper pieces are no longer shown by the game.
 - `people/march`, `people/custode`, `chapter-1/march-*`, `chapter-1/custode-talk`, `chapter-1/face-march`, `chapter-1/face-custode`: the author, with an image generator; invented characters. Cut by `prototypes/march-attendant.py`,
