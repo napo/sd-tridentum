@@ -20,7 +20,7 @@ Object.assign(NEAR, { kd2: 1, kd4: 3, kq1: 2, kq3: 1 });
 const S4 = "assets/sprites/chapter-4/";
 const Paper = {
   BOX: { ground: [137, 238, 1479, 769], aquila: [1425, 240, 1491, 399], wall: [1071, 240, 1434, 404], giunta: [649, 346, 784, 519], magno: [652, 243, 1109, 498], castle: [362, 274, 673, 548] }, // where the parts lie on the page of 1600 x 900
-  TOWER: [1459, 318], LOGGIA: [532, 424, 622, 447],
+  TOWER: [1459, 318], LOGGIA: [530, 406, 606, 432],
   FOLDS: [
     { show: ["castle"], x: 500, cap: "kCap1", lines: [["custode", "kp1"]] },
     { show: ["wall", "aquila"], x: 1300, cap: "kCap2", lines: [["jamie", "kp2"], ["custode", "kp3"], ["jamie", "kp4"], ["alice", "kp5"], ["salvanel", "kp6"]] },
