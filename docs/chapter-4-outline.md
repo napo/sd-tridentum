@@ -5,23 +5,18 @@ Working title: IT *Il mese che manca* / EN *The missing month*.
 Sunday 28 June 2026, the morning after chapter 3. Marks: [L] legend or tradition, [H] history or fact, [INV]
 invented. Sources at the end. Built so far: scene 0 (`js/castle.js`, preview at `?scena=castello`).
 
-**In one line.** Nobody stole March: people stopped calling her. What is forgotten comes back only if somebody
-calls it aloud, and keeps the promise made while calling.
+**In one line.** A painting can be lost for ever; a custom comes back if somebody does it again. For three chapters the water called and somebody answered: now it is our turn to call.
 
 ## The idea
 
-- March was painted on wood, near the spiral stair, and burned [H]. In the game he is also **somebody** [INV]: a girl
-  with wet shoes and untidy hair, who changes mood every ten seconds. When the stair burned she ran away. Everybody looks for a boy. Her first line, by the
-  author: IT *Sì, sì... lo so. Marzo sembra un nome da maschio. Ma anche Andrea, no?* EN *Yes, yes... I know. March sounds like a boy's name.
+- March is a girl with wet shoes and untidy hair [INV]. She is the month, not the painting. Everybody looks for a boy. Her first line, by the author: IT *Sì, sì... lo so. Marzo sembra un nome da maschio. Ma anche Andrea, no?* EN *Yes, yes... I know. March sounds like a boy's name.
   But so does Charlie, right?* (in English Andrea is a woman's name, so the joke needs another one)
-- In Trentino, between February and March, young men climbed a hill, lit a fire and shouted to the village: it is the
-  *Tratomarzo* [L]. From the 1500s the synods and the prince-bishop forbade it many times [H]. So nobody called her any more.
-- March has a debt: in the tale of the "lent days" she borrowed three days from April to take her revenge on an old
-  woman [L, Northern Italy, no Trentino version found]. She never gave them back [INV]. That is why she hides.
-- There is no villain. After the Magnate, who promised too much, here is somebody who is ashamed of one promise.
+- Jamie understands her: his people left Trento in 1875 and were forgotten here, but in Nova Trento they kept the dialect and the stories.
 
 ## Rules
 
+- **Nothing false about a real thing** (rule of the author, 31 December 2026). History and legends are told as the sources tell them. What is invented concerns only our characters, and is declared: somebody says it in the scene, and the notebook says it on the page.
+  Nobody may leave the game thinking that March is hidden in Torre Aquila.
 - **The fresco is not healed.** The corner stays empty, as it is in reality. March comes back to the town, not to the wall.
 - The frescoes are shown only inside Torre Aquila, as they are, never "completed", and Jamie does not walk inside them. In the box of chapter 3 stay our eleven little pictures.
 - Always June: March brings wind, sun and quick rain, never snow or bare trees.
@@ -53,45 +48,24 @@ calls it aloud, and keeps the promise made while calling.
       EN: And this one joins the two. A seam. - Three palaces pretending to be one.
    The outer wall with the bastions belongs to the works of Bernardo Cles [H].
    The lines about the year painted around 1400, bishop George and 1407 move to scene 2. A bell rings: it is time to go in.
-1. **Twenty-one** - The Castle, the walkway on the walls that leads to the tower [H]. Visits are at fixed times, with the
-   staff, about twenty people at a time [H]. The attendant counts: twenty-one. Again: twenty-one. *Mini-game: the group moves,
-   find who has no ticket: only one leaves wet footprints.* She runs into the tower.
-2. **Eleven months** - The room. The guide: around 1400, prince-bishop George of Liechtenstein, probably Master Wenceslas [H].
-   The little pictures of the box start to tremble: in each there is one thing out of place. *Mini-game: find in each
-   picture what belongs to March* (a kite in August, a violet in December, an umbrella in July). Each month has kept a piece of her: nobody took the whole.
-3. **The burned corner** - The south-east corner, where March was [H]. The Salvanel smells the soot and goes quiet: he remembers her.
-   The wet footprints go down the spiral stair.
-   **Seen in the author's pictures:** the trapdoor is really there, a small dark square in the vault of Porta Aquila, and can be seen by anyone who walks under it. Above the arch there is a painted shield with a black eagle,
-   so the Salvanel can answer Alice: IT *E quella lì, allora?* EN *And what is that, then?* From below, two eyes look out of the hole: it is March.
-4. **The trapdoor** - With the attendant, in the old guard room. In the floor there is a trapdoor over the gate below, from which the
-   guards watched who came and went [H]. *Mini-game: seen from above, everybody is a hat: recognise March among the people who go through Porta Aquila.*
-5. **Mad March** - Via San Marco and the walls. She runs, and the weather runs with her. *Mini-game: cross the street with the umbrella: open for
-   the rain, closed for the wind, hat for the sun.* It cannot be lost: one only gets wet.
-6. **The half-buried door** - At Torre Verde, on the side where the Adige used to run [H]. The door [INV] is stuck. **Here the choice of chapter 1 comes back:**
-   - `G.choice === "bread"`: the false Anguana is there and holds the door. IT: *Prima si lascia, poi si chiede. Tu hai lasciato.*
-     EN: *First you leave, then you ask. You left.*
-   - `G.choice === "run"`: nobody comes. Jamie does it alone, with a longer game. The game does not comment.
-   A save without the choice counts as "run".
-7. **March's room** - Behind the door [INV]: umbrellas, hats, kites, single gloves, all that the wind has taken from the town. She tells of the hill, the
-   shouting, the ban. IT: *Prima mi chiamavano. Poi l'hanno vietato. Poi se ne sono dimenticati.* EN: *They used to call me. Then it was forbidden. Then they
-   forgot.* And the debt: three days. "I cannot come back without them."
-8. **Three days** - Who has a day to give? Not money: time. *Three people give a day for the water, and each asks for something small:* clean a
-   bowl at a fountain, check a sensor, put the lost umbrellas back in the hands of their owners. The manager of the bottling plant gives the first one.
-9. **The cable car and the call** - The author's idea: they go up to Sardagna with the cable car, open since 4 August 1925 [H]. Four minutes in the cabin over the Adige: Trento
-   gets smaller and Jamie recognises from above every place of the game. From the terrace "Busa degli Orsi" (real bears lived there [H]) the whole town can be seen.
-   Evening, lanterns, pans and cowbells. *Mini-game of rhythm: shout, wait for the echo, make noise.*
-   Each shouts a promise; for each one a window lights up in Trento. The last is Jamie's. Then a silence. Then wind.
-   **The joke is real:** on very windy days the cable car does not run and a bus takes its place [H]. March has come, so they go home by bus. IT: *Ha sentito.* EN: *She heard.*
-10. **Towards chapter 5** - March gives April her three days: it rains, one real June rain. She passes Torre Verde, laughing, and where she has walked water comes out between the
-    stones: the Adige, that has not run there since the 1800s [H]. In the tower the attendant counts the visitors: twenty. She looks at the empty corner, and leaves the
-    window open.
+1. **Twenty-one** - The Castle, the walkway on the walls that leads to the tower [H]. About twenty people at a time, with the staff [H]. The attendant counts twenty-one:
+   there is a girl with untidy hair who leaves wet footprints [INV].
+2. **The room of the Months: only what is true** - Eleven months painted around 1400 [H]. March is lost: most pages say in a fire [H, the notebook says that the sources differ]. The attendant says it plainly: nothing is hidden, nobody has found it, that corner is empty.
+   *Game: match each month with what is really painted there.* The girl looks at the empty corner and runs away.
+3. **Mad March** - They follow her through the town: sun, wind, rain [INV; "mad March" is a saying].
+4. **The door of Torre Verde** - The one seen from below in chapter 2 [INV]. The Bregostana helps (`G.choice`). Behind it, umbrellas, hats, kites. The girl speaks. IT: *Io non sono nel muro. Quello era un dipinto. Io sono il mese.* EN: *I am not in the wall. That was a painting. I am the month.*
+   She tells of *Ciamar Marzo*, or *Trato Marzo* [H]: young people on a hill, a fire, shouts and noise at the end of February; the bans from the 1500s on; in some valleys they still do it.
+5. **The call** - By cable car to Sardagna. This time it is the town that calls [INV: it is June, and nothing says that it was done at Sardagna]. In the real custom they shouted engagements, true or invented; here they shout promises. Wind, a June rain, home by bus.
+   In the tower the attendant counts twenty. The corner stays empty.
+
+**Dropped:** pieces of March hidden in the other eleven months (it would make people believe something false about a real work of art); the second trapdoor; the three days owed to April; the days collected in town; March as the reason why there is less water.
 
 ## To decide
 
 1. Decided by the author on 30 December 2026: March is a girl, and she is seen.
 2. The hill: Sardagna with the cable car, idea of the author (31 December 2026), to be confirmed.
 3. The title.
-4. Length: ten scenes, six games. If it is too long, scene 5 and scene 8 can become one.
+4. The five scenes above: proposal of 31 December 2026, to be approved.
 
 ## What we have, what is needed
 
@@ -118,6 +92,8 @@ Read = page read; Excerpt = only the text shown by the search.
 - Guard room, trapdoor, closed rooms: [Archeologia voci dal passato](https://archeologiavocidalpassato.com/tag/torre-aquila-castello-del-buonconsiglio/) (Read),
   [Ministero della Cultura](https://cultura.gov.it/evento/i-segreti-del-castello-del-buonconsiglio-e-le-sue-collezioni-sui-social) (Excerpt).
 - Visits with the staff, about twenty people: [Castello del Buonconsiglio](https://www.buonconsiglio.it/en/castello-del-buonconsiglio/plan-your-visit-to-buonconsiglio-castle/) (Excerpt). Open on Sundays: [Trento.info](https://www.trento.info/dettaglio-attrazione/-/c/n/torre-aquila--castello-del-buonconsiglio_8caa7013-79f3-51e1-ba45-79ac399c8ae5) (Excerpt).
+- "Calling March", *Ciamar Marzo*, *Trato Marzo*, still done: [Visit Trentino](https://www.visittrentino.info/en/guide/what-to-do/events/trato-marzo_e_107934307) (Excerpt).
+- March lost in a fire: [Musei online](https://www.museionline.info/trentino-alto-adige-musei-monumenti/castello-del-buonconsiglio) (Excerpt); "at an unspecified time": [Arte.it](https://www.arte.it/calendario-arte/trento/mostra-camera-picta-77757) (Excerpt).
 - Tratomarzo and its bans: [Museo degli usi e costumi della gente trentina, on Vivoscuola](https://www.vivoscuola.it/content/view/pdf/112913) (Read).
 - The lent days: [Quotidiano.net](https://www.quotidiano.net/magazine/giorni-vecchia-cosa-sono-quando-rk54wuc8) (Excerpt).
 - The cable car: [Provincia, the hundred years](https://www.ufficiostampa.provincia.tn.it/content/view/pdf/281217) (Excerpt), time and wind: [Trentino per tutti](https://www.trentinopertutti.com/funivia-trento-sardagna/) (Excerpt),
