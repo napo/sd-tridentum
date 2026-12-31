@@ -98,7 +98,7 @@ const Bugs = {
     if (q > 1.5) say(S.score + t("bgPts") + (won ? "" : " - " + t("bgRec") + S.beat), mid, S.H - 10, won ? 11 : 9, "center", S.A[3]); if (won && q > 2.2 && Math.sin(q * 9) > -.4) say(t("bgRec") + "!!!", mid, 27, 10, "center", "#ffd76a");
   },
   play(then) { this.start(() => { Sound.music("maia"); if (this.how !== "quit") { if (!G.bugs) found(); set({ bugs: true, silk: Math.max(G.silk || 0, this.score) }); } then(this.how); }); },
-  // The riddle is solved: MAIA asks for a game. Whoever does not feel like it, or loses, goes on with the story.
+  // The riddle is solved: MAIA asks for a game. Without her scarf the story does not go on: its silk is the thread of the labyrinth (js/labyrinth.js).
   // The prize of whoever fills five cocoons: a silk scarf. Jamie gives it to Alice, who wears it from then on.
   prize(then) { if (G.scarf) return then(); UI.say([["maia", "bgPz1"], ["jamie", "bgPz2"], ["alice", "bgPz3"]], () => { found(); set({ scarf: true }); scene.tints = {}; UI.say([["salvanel", "bgPz4"]], then); }); },
   // Drawn over Alice: in the pixels of her picture 400 high (the band round the neck, then the ends), and of her large face, 290 x 525.

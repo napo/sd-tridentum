@@ -6,7 +6,7 @@ In progress since 31 December 2026: the Castle gave the author permission and pr
 Working title: IT *Il mese che manca* / EN *The missing month*.
 
 Sunday 28 June 2026, the morning after chapter 3. Marks: [L] legend or tradition, [H] history or fact, [INV]
-invented. Sources at the end. Built so far: scene 0 (`js/castle.js`, `?scena=castello`) and scenes 1 to 4 (`js/march.js`, `?scena=torre-aquila`, `marzo`, `stanza-marzo`). To do: scene 5 and the ending.
+invented. Sources at the end. Built so far: scene 0 (`js/castle.js`, `?scena=castello`) scenes 1 to 4 (`js/march.js`, `?scena=torre-aquila`, `marzo`, `stanza-marzo`) and scene 5 (`js/sardagna.js`, `?scena=funivia`, `chiamata`). To do: the ending.
 
 **In one line.** A painting can be lost for ever; a custom comes back if somebody does it again. For three chapters the water called and somebody answered: now it is our turn to call.
 

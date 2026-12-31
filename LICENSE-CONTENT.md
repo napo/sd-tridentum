@@ -48,6 +48,12 @@ The pictures of the inside of the Castle and of Torre Aquila (chapter 4) are pub
 with the permission of the Castle, received by the author on 31 December 2026. Credits: Museo Castello del Buonconsiglio. Until the
 Castle names a licence, CC-BY-4.0 does **not** cover them. To reuse them, ask the Castle.
 
+## Exception: the cable car and the terrace of Sardagna
+
+`docs/assets/plates/cable-station.webp` is drawn from photographs by Trentino Trasporti; `terrace.webp` and
+`terrace-far.webp` from photographs by TrentoToday. Thanks to both. The CC-BY-4.0 licence does **not** cover
+these pictures. To reuse them, ask Trentino Trasporti and TrentoToday.
+
 ## Exception: Villa Gherta
 
 `docs/assets/plates/villa-gherta.webp` is drawn from a photograph by Trentino
