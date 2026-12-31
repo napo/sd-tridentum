@@ -1,5 +1,5 @@
 // Chapter 2, scene 7: Piazza Dante at night. Listen to the ground, find the old river, sign the pact.
-const PACT_ART = [...Minos.ART, ...["city-night", "dante-night", "dante-door", "old-river", "pact-room", "pact-stone", "pact-hand", "pact-wave", "pact-crack", "piazza-duomo-large", "cornicchio-bridge"].map(n => "assets/plates/" + n + ".webp"), "assets/sprites/people/scuro.webp", ...["bowl", "two-shadows", "face-ombra1", "face-ombra2", "face-scuro", "scuro-talk", "face-alice", "face-jamie", "face-salvanel", "face-orsola", "face-guide", "alice-talk", "jamie-talk"].map(n => S2 + n + ".webp")];
+const PACT_ART = [...Minos.ART, ...Maze.ART, ...["city-night", "dante-night", "dante-door", "old-river", "pact-room", "pact-stone", "pact-hand", "pact-wave", "pact-crack", "piazza-duomo-large", "cornicchio-bridge"].map(n => "assets/plates/" + n + ".webp"), "assets/sprites/people/scuro.webp", ...["bowl", "two-shadows", "face-ombra1", "face-ombra2", "face-scuro", "scuro-talk", "face-alice", "face-jamie", "face-salvanel", "face-orsola", "face-guide", "alice-talk", "jamie-talk"].map(n => S2 + n + ".webp")];
 
 // ---- the stone: hold the hand in its print, let the water into the wave, then lead the light along the crack. It cannot be lost.
 const Pact = {
@@ -45,7 +45,7 @@ const c7 = {
   STATES: ["notte", "aperta", "firmato"], HERE: ["notte", "aperta", "fiume", "pietra"], SPOT: [246, 456], near: 0, still: 0,
   on: () => c7.STATES.includes(G.ch2),
   spot() { c5.spot(); const d = SPOTS.find(s => s[0] === "dante"); if (!d[1].includes("notte")) d[1].unshift("notte", "aperta", "fiume", "pietra"); if (G.ch2 !== "notte") d[1] = ["aperta", ...d[1].filter(p => p !== "aperta")]; },
-  goal: () => Minos.on ? "oTail" : G.ch2 === "firmato" ? "oThree" : !c7.HERE.includes(G.place) ? "oBack7" : G.ch2 === "notte" ? "oGround" : G.place === "aperta" || G.place === "notte" ? "oStairs" : !G.filled ? "oFill" : G.place === "fiume" ? "oArch" : "oSign",
+  goal: () => Minos.on ? "oTail" : Clash.on ? "oClash" : Maze.on ? "oMaze" : G.ch2 === "firmato" ? "oThree" : !c7.HERE.includes(G.place) ? "oBack7" : G.ch2 === "notte" ? "oGround" : G.place === "aperta" || G.place === "notte" ? "oStairs" : !G.filled ? "oFill" : G.place === "fiume" ? "oArch" : "oSign",
   aim: () => G.ch2 === "firmato" ? false : { notte: "ground", aperta: "stairs", fiume: G.filled ? "arch" : "stream", pietra: G.filled ? "stone" : "exit" }[G.place],
   begin() { panel(null); scene.full = null; G.end = false; G.travel = false; G.ch2 = "notte"; c7.spot(); save(); Hill.walk("dante", 0, 1, () => go("notte", "wNight")); },
   wait: .8, ready(dt, s, v) { Sound.stream(s.closeup ? 0 : v); if (s.moving || UI.busy() || open || s.full) return false; if ((c7.wait -= dt) > 0) return false; c7.wait = .8; return true; },
@@ -64,7 +64,7 @@ const c7 = {
   river(dt, s) { if (c7.ready(dt, s, .45) && !G.deep) UI.say([["jamie", "nc1"], ["alice", "nc2"], ["alice", "nc3"], ["salvanel", "nc4"]], () => { found(); set({ deep: true }); }); },
   boat: () => UI.say([["jamie", "nd1"], ["alice", "nd2"], ["salvanel", "nd3"]]),
   fill() { if (G.filled) return UI.say([["jamie", "ne3"]]); UI.say([["salvanel", "ne1"], ["jamie", "ne2"]], () => { Sound.drip(); Sound.magic(); found(); set({ filled: true }); }); },
-  arch() { if (!G.filled) return UI.say([["salvanel", "ne0"]]); go("pietra", "wPact"); },
+  arch() { if (!G.filled) return UI.say([["salvanel", "ne0"]]); if (G.mino || G.pactSeen || G.ch2 === "firmato") return go("pietra", "wPact"); Maze.start(() => go("pietra", "wPact"), () => { Sound.music("gorge"); scene.player.x = 850; }); },
   room(dt, s) { if (c7.ready(dt, s, .25) && !G.pactSeen) UI.say([["jamie", "nf1"], ["alice", "nf2"], ["salvanel", "nf3"], ["jamie", "nf4"], ["salvanel", "nf5"]], () => set({ pactSeen: true })); },
   sign() {
     if (G.ch2 === "firmato") return UI.say([["alice", "nq0"]]); UI.say([["jamie", "nq1"], ["alice", "nq2"], ["orsola", "nq3"]], () => Pact.start(() => { G.ch2 = "firmato"; save(); hud(); Sound.music("pact"); UI.say([["alice", "nh1"], ["salvanel", "nh2"], ["jamie", "nh3"], ["orsola", "nh4"], ["orsola", "nh5"], ["alice", "nh6"]], c7.news); }));

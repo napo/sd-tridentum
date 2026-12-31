@@ -173,7 +173,8 @@ size of the buildings are simplified. The walks are in `js/hill.js`.
 `assets/plates/city-night.webp`, the way down to Piazza Dante: the base is by the author, with an image generator (31 December 2026), over a
 sketch traced on [OpenStreetMap](https://www.openstreetmap.org/copyright), © OpenStreetMap contributors, ODbL. `prototypes/city-night.py`
 replaces its monuments: the Castle is the view of the visitor map already in the game (used with permission), Torre Verde, Torre Vanga,
-Piazza Duomo and the monument to Dante are separate drawings by the author, with an image generator (their source photographs are to be noted).
+Piazza Duomo and the monument to Dante are separate drawings by the author, with an image generator from photographs on Wikimedia Commons.
+- [ ] Authors, file pages and licences of the photographs of Torre Verde, Torre Vanga and Piazza Duomo; source of the one of the monument to Dante.
 The monuments are much bigger than in real life and a little out of place; the last part of the road, below the Castle, is drawn by hand.
 
 ## Minos, the statue below Dante
@@ -182,6 +183,12 @@ The monuments are much bigger than in real life and a little out of place; the l
 (31 December 2026), from [Minosse.jpg](https://commons.wikimedia.org/wiki/File:Minosse.jpg) by Niccolò Caranti, 1 May 2009,
 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), changed: turned to night, eyes and mouth animated. Same licence. The statue is by
 Cesare Zocchi (1851-1922). Colours by `prototypes/minos.py`; the tail that moves is drawn by `js/minos.js`. The souls are the passers-by of the game, tinted.
+
+## The labyrinth and the clashes
+
+`assets/plates/maze-*.webp`, `assets/sprites/chapter-2/minotaur-*.webp`, `reflection-*.webp`, `sprites/chapter-1/face-minotauro*.webp`: new designs by the
+author, with an image generator (31 December 2026), cut by `prototypes/labyrinth.py`. `grey-*.webp` and `face-grigia.webp` are the Bregostana of
+Piazza Fiera with grey fur, made by the same script. The chains are drawn by `js/foes.js`.
 
 
 ## Chapter 1, redrawn on 29 December 2026

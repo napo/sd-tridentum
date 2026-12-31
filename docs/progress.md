@@ -91,4 +91,7 @@
 - Chapter 2: MAIA has a game of her time, `Bugs` (`js/bugs.js`, preview `?scena=bachi`): silkworms to raise, five cocoons to win, no shooting. IRST is written out in full.
 - Chapter 2: the walk from Ponte Alto down to Piazza Dante, on a night map with the monuments of the game (`Hill`, way `dante`).
 - Chapter 2: Minos wakes up before the slab opens, and Jamie winds his tail (`js/minos.js`, preview `?scena=minosse`; the walk is `?scena=discesa`).
-- Proposed, not built: the labyrinth between the old port and the room of the pact, with the Minotaur, and turn-based clashes like SD Snatcher (choose the part, tools instead of weapons), one of them at the gorge; the silk scarf as the thread of Ariadne.
+- Clashes in turns, like SD Snatcher, without weapons (`js/clash.js`; who one meets is in `js/foes.js`): choose a tool (bell, light, water, song) and a part,
+  then dodge. They cannot be lost. First one at the gorge: a second, grey Bregostana (`?scena=bregostana`).
+- Labyrinth of mirrors below Piazza Dante (`js/labyrinth.js`, `?scena=labirinto`): 14 rooms, a map drawn by a silk thread from Alice's scarf, three reflections,
+  and at the end the Minotaur, to be freed from four chains (`?scena=minotauro`). The Bregostana of Piazza Fiera comes to help.
