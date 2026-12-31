@@ -23,3 +23,9 @@ put(ARM, 0, 0, True); put(HAND, 0, 0)
 px *= (.95, .86, .8); edge = N.binary_dilation(al, iterations=5) & ~al; px[edge] = (52, 24, 30); al |= edge
 im = Image.fromarray(np.dstack([px, al * 255.]).clip(0, 255).astype('uint8'), 'RGBA'); b = im.getbbox(); im = im.crop(b); im = im.resize((im.width // 2, im.height // 2), Image.BOX)
 im.save('docs/assets/sprites/chapter-4/hand.webp', quality=92, method=6); print(im.size, 'tip', ((284 - b[0]) / 2, (300 - b[1]) / 2))
+# Jamie's hand: the same drawing, with his skin and the sleeve of his green jacket. It rubs the mud off the sensor (js/call.js).
+q = np.array(im).astype(float); r, g, b2 = q[..., 0], q[..., 1], q[..., 2]; l = r * .3 + g * .59 + b2 * .11; on = q[..., 3] > 0; wool = on & (g > r + 14); skin = on & (r > g + 18) & (r > 110)
+for n, (lo, hi) in enumerate(zip((8, 92, 80), (64, 208, 176))): q[..., n] = np.where(wool, lo + (hi - lo) * np.clip((l - 40) / 90, 0, 1), q[..., n])
+ramp = [(60, (92, 44, 30)), (120, (176, 104, 66)), (165, (236, 168, 112)), (215, (255, 208, 150))]
+for n in range(3): q[..., n] = np.where(skin, np.interp(l, [k for k, _ in ramp], [c[n] for _, c in ramp]), q[..., n])
+j = Image.fromarray(q.clip(0, 255).astype('uint8'), 'RGBA').crop((0, 0, 470, 560)); j.save('docs/assets/sprites/chapter-1/jamie-hand.webp', quality=92, method=6)

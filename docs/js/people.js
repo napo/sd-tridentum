@@ -32,7 +32,7 @@ CHATTER.bBook = [["Ancora due pagine...", "Just two more pages..."], ["Questa ta
 PEOPLE.veiled = { size: 1.12, says: "bVeil" };
 Object.assign(CHATTER, { bElia: [["Bici elettrica, eh. Mica magia.", "Electric bike, eh. Not magic."], ["Batteria piena. Finalmente.", "Battery full. At last."], ["Una passata di straccio e brilla.", "One wipe and it shines."], ["Sul porfido ci vuole la gomma larga.", "Porphyry needs wide tyres."], ["Alice è in ritardo. Misura, misura...", "Alice is late. Always measuring..."]], bShopping: [["Ragazzo! Mi dai una mano?", "Young man! A hand, please?"], ["Che borsa! E che gambe...", "What a bag! And what legs..."], ["Porri, pane, patate. Uff!", "Leeks, bread, potatoes. Phew!"]] });
 // The twelve Strozzere, who cook the polenta and defend it with their brooms.
-[1, .96, 1.04, .94, .98, 1.02, 1.02, .94, 1, 1, 1.02, .96].forEach((size, i) => PEOPLE["stro" + String(i + 1).padStart(2, "0")] = { size, says: "strozzera" });
+[1.08, 1.04, 1.12, 1.02, 1.06, 1.1, 1.1, 1.02, 1.08, 1.08, 1.1, 1.04].forEach((size, i) => PEOPLE["stro" + String(i + 1).padStart(2, "0")] = { size, says: "strozzera" });
 Object.assign(PEOPLE, { strozzera: { size: 1.36, says: "strozzera" }, brego: { size: .74, says: "brego" } });
 // The two teams of the Disfida, twelve each.
 for (let n = 1; n < 13; n++) { const k = String(n).padStart(2, "0"); PEOPLE["ciuso" + k] = { size: n === 11 ? 1.05 : 1, says: "ciuso" }; PEOPLE["gobo" + k] = { size: 1.02, says: "gobj" }; }

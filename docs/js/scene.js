@@ -1,6 +1,7 @@
 // Exploration scenes: the player walks freely on a painted plate, talks and examines things.
 // World units are those of the plate (960x540). The scene fills the screen and the camera follows the player.
 const area = a => (a.box[2] - a.box[0]) * (a.box[3] - a.box[1]);
+const SEERS = ["alice", "orsola", "romit", "eremita", "anguana", "bird", "brego", "march"]; // who honours the old pact, or belongs to it
 class Scene {
   constructor(canvas, def, ui) {
     this.c = canvas; this.x = canvas.getContext("2d"); this.def = def; this.ui = ui; this.W = def.width || 960; this.H = 540; this.fade = 0; this.caption = ""; this.friend = null; this.eyes = false; this.arrived = 0; this.quiet = 0; this.found = null; this.foundAt = -9; this.pointer = null;
@@ -130,6 +131,13 @@ class Scene {
   }
   bark(a, text, t = 3) { if (!this.moving && !this.ui.busy() && this.barks.length < 2 && !this.barks.some(b => b.a === a || Math.abs(b.a.x - a.x) < 170)) return this.barks.push({ a, text, t }); }
   sprite(name, dir, step) { if (PEOPLE[name]) return this.tint("assets/sprites/people/" + name + ".webp", [0, 1, 0, 2][step % 4], ["front", "back", "left", "right"].indexOf(dir)); return this.tint("assets/sprites/chapter-1/" + name + "-" + dir + "-" + [1, 2, 1, 3][step % 4] + ".webp"); }
+  // To the eyes of the city the Salvanèl is a little red dog. One sees him as he is with his own eyes (the eye button), or while talking with him or with someone who can see him.
+  guise() {
+    const f = this.friend, T = this.time, talk = this.ui.busy(), cast = this.ui.cast || []; if (f.sprite !== "salvanel") return this.body(f, f.sprite, this.scale(f.y) * f.size);
+    if (talk) f.seen = cast.includes("salvanel") || cast.some(w => SEERS.includes(w)) ? T : -9; const elf = this.eyes || (this.sparkle && T - this.sparkle < 4) || (f.seen !== undefined && T - f.seen < .8); if (elf !== f.elf) { f.turned = f.elf === undefined ? -9 : T; f.elf = elf; }
+    const q = T - f.turned, h = this.scale(f.y); if (q >= 0 && q < .5) this.glow(f.x, f.y - h * .3, h * .8, 1 - q * 2, "255,232,170"); if (elf) return this.body(f, "salvanel", h * f.size);
+    if (f.dir === "left" || f.dir === "right") f.side = f.dir; f.flip = f.side === "left"; f.only = "right"; if (this.sprite("dog", "right", 0)) this.body(f, "dog", h * .5); f.flip = false; f.only = undefined;
+  }
   body(o, name, h) {
     if (o.paint) return o.paint(this.x, o, h); // drawn in moving pieces
     const x = this.x, dir = o.only || o.dir || "front", i = this.sprite(name, dir, o.moving ? Math.floor(o.step) : 0); if (!i) return; const w = h * i.width / i.height;
@@ -145,7 +153,7 @@ class Scene {
     if (this.def.under && !this.eyes) this.def.under(x, this);
     const list = this.actors.filter(a => this.shown(a) && a.sprite).map(a => ({ y: a.y, f: () => this.body(a, a.sprite, this.scale(a.y) * (a.size || 1)) }));
     for (const l of this.def.layers) if (!l.hidden || !l.hidden()) list.push({ y: l.y, f: () => { if (l.draw) return l.draw(x); const i = this.img(l.src); if (i.complete && i.naturalWidth) x.drawImage(i, l.x, l.top, l.w, l.h); } });
-    const us = [{ y: this.player.y, f: () => this.body(this.player, "jamie", this.scale(this.player.y)) }]; if (this.friend) us.push({ y: this.friend.y, f: () => this.body(this.friend, this.friend.sprite, this.scale(this.friend.y) * this.friend.size) });
+    const us = [{ y: this.player.y, f: () => this.body(this.player, "jamie", this.scale(this.player.y)) }]; if (this.friend) us.push({ y: this.friend.y, f: () => this.guise() });
     const paint = l => l.sort((a, b) => a.y - b.y).forEach(o => o.f());
     if (!this.eyes) paint(list.concat(us));
     else { // through the eyes of the companion: the world goes dark, what is magic shines

@@ -2,36 +2,46 @@
 // The number is invented: 7 as the sensor, 1875 as the year the ship left.
 const Dial = {
   NUMBER: "71875", on: false, step: "front", turn: 0, mud: 1, typed: "", wrong: 0, end: null, box: null, keys: [], pressed: "", pressAt: 0,
-  start(end) { Object.assign(this, { on: true, step: "front", turn: 0, mud: 1, typed: "", wrong: 0, end, keys: [], pressed: "" }); scene.eyes = false; hud(); UI.panel = true; scene.closeup = Dial.draw; this.listen(true); },
+  start(end) { Object.assign(this, { on: true, step: "front", turn: 0, mud: 1, typed: "", wrong: 0, end, keys: [], pressed: "", dirt: null, hand: null, rub: 0, auto: 0 }); scene.eyes = false; hud(); UI.panel = true; scene.closeup = Dial.draw; this.listen(true); },
   listen(on) {
     if (!this.tap) {
-      this.tap = e => { if (e.target.closest && e.target.closest("button")) return; const r = scene.c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * scene.vw, y = (e.clientY - r.top) / r.height * scene.vh; if (this.step === "dial") { const k = this.keys.find(([, a, b, w, h]) => x > a && x < a + w && y > b && y < b + h); if (k) this.press(k[0]); } else this.touch(); };
-      this.key = e => { const k = e.key; if (e.repeat || (e.target.closest && e.target.closest("button"))) return; if (this.step === "dial") { if (/^\d$/.test(k)) this.press(k); else if (k === "Backspace") this.press("<"); else return; } else if ([" ", "Enter", "e"].includes(k)) this.touch(); else return; e.preventDefault(); };
+      this.tap = e => { if (e.target.closest && e.target.closest("button")) return; const r = scene.c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * scene.vw, y = (e.clientY - r.top) / r.height * scene.vh; if (this.step === "dial") { const k = this.keys.find(([, a, b, w, h]) => x > a && x < a + w && y > b && y < b + h); if (k) this.press(k[0]); } else if (this.step === "front") this.touch(); else { this.held = true; this.wipe(x, y); } };
+      this.slide = e => { const r = scene.c.getBoundingClientRect(); this.wipe((e.clientX - r.left) / r.width * scene.vw, (e.clientY - r.top) / r.height * scene.vh, e.pointerType === "mouse" || this.held); }; this.drop = () => { this.held = false; };
+      this.key = e => { const k = e.key; if (e.repeat || (e.target.closest && e.target.closest("button"))) return; if (this.step === "dial") { if (/^\d$/.test(k)) this.press(k); else if (k === "Backspace") this.press("<"); else return; } else if ([" ", "Enter", "e"].includes(k)) { if (this.step === "front") this.touch(); else this.auto = scene.time; } else return; e.preventDefault(); };
     }
-    const f = on ? addEventListener : removeEventListener; f("pointerdown", this.tap); f("keydown", this.key);
+    const f = on ? addEventListener : removeEventListener; f("pointerdown", this.tap); f("pointermove", this.slide); f("pointerup", this.drop); f("keydown", this.key); if (!on) scene.c.style.cursor = "";
   },
   // First it is turned round, then the mud is rubbed off. What Jamie reads there is why he calls.
   touch() {
     if (!UI.panel || UI.queue.length) return;
     if (this.step === "front") { this.step = "back"; this.turn = scene.time; Sound.click(); return; }
-    if (this.step === "back" && scene.time - this.turn > .5) { this.mud = Math.max(0, this.mud - .34); Sound.noise(1500, .16, .1, 0, 700, 2); if (this.mud > .01) return; this.mud = 0; this.step = "read"; found(); setTimeout(() => { UI.panel = false; UI.say([["jamie", "dl1"], ["jamie", "dl2"], ["salvanel", "dl3"], ["jamie", "dl4"]], () => { UI.panel = true; this.step = "dial"; }); }, 700); }
+  },
+  // Jamie's hand follows the mouse or the finger and takes the mud away where it passes. 0 to 294 and 0 to 112: the place of the mud on the box.
+  wipe(x, y, rubs = true) {
+    const was = this.hand; this.hand = [x, y]; if (this.step !== "back" || scene.time - this.turn < .5 || !UI.panel || UI.queue.length || !this.dirt || !rubs || !this.geo) return; const [cx, cy, u] = this.geo, put = ([a, b]) => { const p = (a - cx) / u + 58; return [p + 150, (b - cy) / u - .053 * p - 18]; }, [a, b] = put(this.hand), [c, d] = put(was || this.hand), g = this.dirt.getContext("2d");
+    if (a < -40 || a > 334 || b < -40 || b > 152) return; g.globalCompositeOperation = "destination-out"; g.lineCap = "round"; g.lineWidth = 46; g.beginPath(); g.moveTo(c, d); g.lineTo(a + .1, b); g.stroke(); const len = Math.hypot(a - c, b - d); this.rub += len; this.fizz = (this.fizz || 0) + len; if (this.fizz > 60) { this.fizz = 0; Sound.noise(1500 + Math.random() * 600, .12, .16, 0, 800, 2); }
+    if (this.rub < 260) return; const px = g.getImageData(0, 0, 294, 112).data; let left = 0, all = 0; for (let n = 3; n < px.length; n += 4 * 13) { all++; if (px[n] > 40) left++; } this.mud = left / all; if (this.mud > .09) return;
+    this.mud = 0; this.step = "read"; Sound.magic(); found(); setTimeout(() => { scene.c.style.cursor = ""; UI.panel = false; UI.say([["jamie", "dl1"], ["jamie", "dl2"], ["salvanel", "dl3"], ["jamie", "dl4"]], () => { UI.panel = true; this.step = "dial"; }); }, 700);
   },
   press(k) {
     if (this.typed.length >= 5 || this.wrong > scene.time) return; this.pressed = k; this.pressAt = scene.time;
     if (k === "<") { this.typed = this.typed.slice(0, -1); Sound.blip(); return; } const n = +k; Sound.tone([941, 697, 770, 852][Math.ceil(n / 3)], .13, .05, 0, "sine"); Sound.tone([1336, 1209, 1336, 1477][n ? (n - 1) % 3 + 1 : 0], .13, .05, 0, "sine"); this.typed += k; if (this.typed.length < 5) return;
-    if (this.typed === this.NUMBER) { this.listen(false); setTimeout(() => { this.on = false; this.end(); }, 550); } else { this.wrong = scene.time + 1.7; Sound.jingle(false); setTimeout(() => { this.typed = ""; }, 1700); }
+    if (this.typed === this.NUMBER) { this.listen(false); setTimeout(() => { this.on = false; this.end(); }, 550); } else { this.wrong = scene.time + 1.7; Sound.jingle(false); setTimeout(() => { this.typed = ""; }, 2350); }
   },
   draw(x, vw, vh) {
     const D = Dial, T = scene.time, tall = vh > vw, dial = D.step === "dial", q = D.step === "front" ? 0 : Math.min(1, (T - D.turn) / .5), back = q > .5; x.fillStyle = "rgba(20,12,44,.9)"; x.fillRect(0, 0, vw, vh);
-    const w = Math.min(tall ? vw * (dial ? .66 : .9) : vw * .34, dial ? 330 : 380), cx = tall || !dial ? vw / 2 : vw * .3, cy = tall ? vh * (dial ? .315 : .48) : vh * .56; scene.glow(cx, cy, w * .9, .3, "160,235,255");
+    const w = Math.min(tall ? vw * (dial ? .66 : .74) : vw * .34, dial ? 330 : 300), cx = tall || !dial ? vw / 2 : vw * .3, cy = tall ? vh * (dial ? .315 : .48) : vh * .56; scene.glow(cx, cy, w * .9, .3, "160,235,255");
     // The box, 562 x 556, seen a little from the left: what is written follows the slope of its front. u: one pixel of the picture
     x.save(); x.translate(cx, cy + Math.sin(T * 1.8) * 3); x.scale(Math.max(.04, Math.abs(Math.cos(q * Math.PI))), 1); const u = w / 562, box = scene.img("assets/sprites/chapter-1/sensor-box-" + (back ? "back" : "front") + ".webp"), text = (s, y, z, f = 600, c = "#221836", max = 292 * u) => { x.fillStyle = c; x.font = f + " " + Math.max(9, z * u) + "px system-ui, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(s, 0, y * u, max); };
     x.imageSmoothingEnabled = true; if (box.complete && box.naturalWidth) x.drawImage(box, -281 * u, -278 * u, w, 556 * u); x.translate(-58 * u, 0); x.transform(1, .053, 0, 1, 0, 0);
     if (!back) { text("A. THOMASI", -56, 46, 700); text("UNITN · Mesiano", 8, 34); text(t("sensorNo"), 62, 27, 500); }
     else { // the last days of the river: up and down, like a breath
       x.strokeStyle = "#7df0d0"; x.lineWidth = 2; x.beginPath(); for (let n = 0; n <= 60; n++) { const a = (n / 60 - .5) * 276 * u, b = (-81 - Math.sin(n * .5 + T * 1.4) * 32 * (1.15 - n / 85)) * u; if (n) x.lineTo(a, b); else x.moveTo(a, b); } x.stroke();
-      text(t("sensorCall"), 34, 27); text("7 1875", 90, 70, 700); const mud = scene.img("assets/sprites/chapter-1/sensor-mud.webp"); if (mud.complete && mud.naturalWidth) { x.imageSmoothingEnabled = false; for (let n = 0; n < 3; n++) if (D.mud > .05 + n * .33) x.drawImage(mud, n * 300, 0, 300, 180, (-150 + n * 98) * u, 18 * u, 108 * u, 112 * u); x.imageSmoothingEnabled = true; } }
-    x.restore(); const say = D.step === "front" ? "dlTurn" : D.step === "back" ? "dlRub" : dial ? (D.wrong > T ? "dlWrong" : "dlDial") : ""; D.keys = [];
+      text(t("sensorCall"), 34, 27); text("7 1875", 90, 70, 700); const mud = scene.img("assets/sprites/chapter-1/sensor-mud.webp"); if (mud.complete && mud.naturalWidth) { x.imageSmoothingEnabled = false; if (!D.dirt) { D.dirt = document.createElement("canvas"); D.dirt.width = 294; D.dirt.height = 112; const g = D.dirt.getContext("2d", { willReadFrequently: true }); g.imageSmoothingEnabled = false; for (let n = 0; n < 3; n++) g.drawImage(mud, n * 300, 0, 300, 180, n * 93, 0, 108, 112); } if (D.step === "back") x.drawImage(D.dirt, -150 * u, 18 * u, 294 * u, 112 * u); x.imageSmoothingEnabled = true; } }
+    x.restore(); D.geo = [cx, cy + Math.sin(T * 1.8) * 3, u];
+    if (D.auto && D.step === "back") { const q = (T - D.auto) * 1.1, a = -130 + 260 * (.5 - .5 * Math.cos(q * 5)), b = 30 + Math.min(1, q / 2.6) * 90; D.wipe(cx + (a - 58 + 30) * u, cy + (b + .053 * a) * u); } // with the keyboard the hand goes by itself
+    if (!dial && D.step !== "read") { const i = scene.img("assets/sprites/chapter-1/jamie-hand.webp"), h = D.hand || [cx + w * .3, cy + w * .34 + Math.sin(T * 3) * 6], z = Math.min(.62, w / 520); if (D.hand) scene.c.style.cursor = "none"; if (i.complete && i.naturalWidth) { x.save(); x.translate(h[0], h[1]); x.rotate(D.held ? Math.sin(T * 20) * .03 : 0); x.shadowColor = "rgba(10,4,24,.5)"; x.shadowBlur = 10; x.shadowOffsetX = 6; x.shadowOffsetY = 8; x.drawImage(i, -40 * z, 2 * z, i.naturalWidth * z, i.naturalHeight * z); x.restore(); } }
+    const say = D.step === "front" ? "dlTurn" : D.step === "back" ? "dlRub" : dial ? (D.wrong > T ? "dlWrong" : "dlDial") : ""; D.keys = [];
     if (dial) { // the phone, with its keys
       const kh = tall ? Math.min(vh * .092, 58) : Math.min(vh * .125, 64), kw = kh * 1.45, px = tall ? vw / 2 : vw * .7, top = tall ? vh * .47 : vh * .23, pw = kw * 3 + 34, ph = kh * 4 + 74; x.fillStyle = "#1a1730"; x.strokeStyle = "#f4c542"; x.lineWidth = 2.5; x.beginPath(); x.roundRect(px - pw / 2, top, pw, ph, 16); x.fill(); x.stroke();
       x.fillStyle = "#0d2a30"; x.beginPath(); x.roundRect(px - pw / 2 + 12, top + 12, pw - 24, 40, 7); x.fill(); x.fillStyle = D.wrong > T ? "#ff8a7a" : "#9ff5dc"; x.font = "700 25px ui-monospace, monospace"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText((D.typed + "_____").slice(0, 5).split("").join(" "), px, top + 33);
@@ -54,7 +64,7 @@ const elia = { id: "elia", x: 128, y: 366, sprite: "c18", size: 1.02, step: 0, d
     const ask = () => UI.ask("elia", "el4", [["elCall", elia.call], ["elWait", () => {}]]); if (elia.met) return ask(); UI.say([["jamie", "el1"], ["elia", "el2"], ["jamie", "el3"]], () => { elia.met = true; ask(); });
   },
   // Jamie calls her back and puts her on speaker.
-  call() { UI.panel = true; scene.closeup = act7.split; Sound.phone(); setTimeout(() => { UI.panel = false; UI.say([["jamie", "ec1"], ["alice", "ec2"], ["elia", "ec3"], ["alice", "ec4"], ["elia", "ec5"], ["alice", "ec6"]], () => { scene.closeup = null; UI.say([["elia", "el5"], ["elia", "el6"], ["elia", "el7"], ["jamie", "el8"]], () => { found(); set({ bike: true }); act7.ride(); }); }); }, 1700); }
+  call() { UI.panel = true; scene.closeup = act7.split; Sound.phone(); setTimeout(() => { UI.panel = false; UI.say([["jamie", "ec1"], ["alice", "ec2"], ["elia", "ec3"], ["alice", "ec4"], ["elia", "ec5"], ["alice", "ec6"]], () => { scene.closeup = null; UI.say([["elia", "el5"], ["elia", "el6"], ["elia", "el7"], ["jamie", "el8"]], () => { found(); set({ bike: true }); act7.ride(); }); }); }, 2350); }
 };
 const lent = () => G.bike && !G.river;
 

@@ -40,13 +40,14 @@ const Sound = {
   sight(on) { this.tone(on ? 260 : 780, .35, .07, 0, "sine", on ? 1040 : 260); },
   stone() { this.noise(160, .6, .5, 0, 70, .9); this.noise(900, .16, .3, .08, 300, 1.5); this.tone(68, .5, .16, 0, "sine", 38); },
   jingle(good) { (good ? [1760, 2093, 2637, 2093] : [900, 760]).forEach((f, i) => this.tone(f, good ? .5 : .15, good ? .06 : .05, i * .06, "sine")); },
-  sing() { [2093, 2637, 2349, 3136, 2794, 2637].forEach((f, i) => this.tone(f, .14, .035, i * .13, "sine", f * 1.12)); },
+  // A nightingale: long whistles that grow, a fast trill, a last call. The music steps back.
+  sing() { if (this.room4) this.room4(3.4); [0, .3, .58, .84].forEach((a, i) => this.tone(2050, .24, .07 + i * .035, a, "sine", 2250)); for (let i = 0; i < 16; i++) this.tone(i % 2 ? 3100 : 2500, .06, .15 - i * .003, 1.2 + i * .055, "sine", i % 2 ? 2700 : 2900); [2349, 2960, 2637, 3520].forEach((f, i) => this.tone(f, .2, .15, 2.3 + i * .2, "sine", f * 1.1)); },
   pencil() { [0, .16, .3, .5].forEach(a => this.noise(3800, .1, .05, a, 2600, 3)); },
   click() { this.noise(3200, .04, .14, 0, 1800, 2); this.noise(1500, .05, .12, .07, 800, 2); },
   thud() { this.noise(130, .2, .4, 0, 60, 1); this.tone(110, .2, .24, 0, "sine", 48); },
   ding() { this.tone(2093, .35, .06, 0, "sine"); this.tone(2093, .4, .06, .16, "sine"); },
   // Ring ring: two short trills of a bell, a pause, and again.
-  phone(times = 2) { for (let n = 0; n < times; n++) for (const a of [0, .46]) for (let b = 0; b < 7; b++) { const f = b % 2 ? 1397 : 1109, at = n * 1.25 + a + b * .05; this.tone(f, .075, .05, at, "triangle"); this.tone(f * 2.76, .06, .012, at, "sine"); } },
+  phone(times = 2) { if (this.room4) this.room4(times * 1.25); if (navigator.vibrate && !this.muted) try { navigator.vibrate([350, 110, 350, 440, 350, 110, 350]); } catch (_) {} for (let n = 0; n < times; n++) for (const a of [0, .46]) for (let b = 0; b < 7; b++) { const f = b % 2 ? 1397 : 1109, at = n * 1.25 + a + b * .05; this.tone(f, .085, .2, at, "triangle"); this.tone(f * 2, .07, .08, at, "square"); this.tone(f * 2.76, .06, .05, at, "sine"); } },
   hush() { this.stream(0); this.noise(900, 1.4, .12, 0, 80, .8); },
   dash() { [0, .09, .18, .27, .36].forEach(a => this.noise(1200, .05, .07, a, 500, 2)); },
   drums() { [0, .47, .7, .94, 1.41, 1.53].forEach((a, i) => { this.tone(i % 3 ? 150 : 95, .22, i % 3 ? .07 : .13, a, "sine", 50); this.noise(i % 3 ? 420 : 200, .07, .06, a, 120, 2); }); },

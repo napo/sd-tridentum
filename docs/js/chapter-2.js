@@ -160,8 +160,7 @@ PLACES.river = {
   actors: [
     ...POOLS.map((p, i) => ({ id: "pool" + i, x: p.x, y: p.y, box: [p.x - p.rx - 8, p.y - p.ry - 16, p.x + p.rx + 8, p.y + p.ry + 10], mark: [p.x, p.y - p.ry - 18], stand: [p.x + (i ? 0 : 30), i ? p.y - p.ry - 14 : p.y + 24], reach: 62, use: () => c2.pool(i), hidden: () => G.ch2 !== "pools" || G.pools.includes(i) })),
     { id: "deep", x: 164, y: 246, box: [122, 214, 216, 262], mark: [164, 222], stand: [172, 280], reach: 46, use: c2.deep, hidden: () => G.ch2 !== "pools" },
-    { ...stroll("alice", 1, 38, [[560, 452], [640, 420], [600, 388], [560, 452]], "bAlice2", 1), id: "alice", face: true, reach: 40, get stand() { return [this.x - 66, this.y + 6]; }, use: c2.alice, hidden: () => G.ch2 !== "pools" },
-    stroll("c17", .98, 44, [[930, 420], [800, 380], [720, 350], [860, 340]], "bDry", 1), stroll("p27", .95, 26, [[820, 480], [880, 500], [930, 470]], "bDry", 3), stroll("c22", .66, 70, [[700, 500], [780, 440], [860, 470], [740, 390]], "bDry", 0)
+    { ...stroll("alice", 1, 38, [[560, 452], [640, 420], [600, 388], [560, 452]], "bAlice2", 1), id: "alice", face: true, reach: 40, get stand() { return [this.x - 66, this.y + 6]; }, use: c2.alice, hidden: () => G.ch2 !== "pools" }
   ]
 };
 MUSIC.river = "water"; PLACES.eagle.also.push("assets/sprites/chapter-1/face-elia.webp");

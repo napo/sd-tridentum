@@ -87,7 +87,7 @@ const Months = {
 };
 
 // How tall they are, Jamie = 1: the figure is measured from the shoes to the hair, because in some sheets it does not fill its cell.
-const TALL = Object.fromEntries(Object.entries({ alice: [.96, 1], elia: [1.03, 1], strozzera: [.95, .97], child: [.72, 1], napo: [.99, .97], libraio: [1.08, .96], direttrice: [.98, .95], magnate: [1.05, .95], seller: [.93, 1], eremita: [.97, .96] }).map(([k, [tall, fills]]) => [k, tall / fills]));
+const TALL = Object.fromEntries(Object.entries({ alice: [.96, 1], elia: [1.03, 1], strozzera: [1.03, .97], child: [.72, 1], napo: [.99, .97], libraio: [1.08, .96], direttrice: [.98, .95], magnate: [1.05, .95], seller: [.93, 1], eremita: [.97, .96] }).map(([k, [tall, fills]]) => [k, tall / fills]));
 
 const c10 = {
   HERE: ["giura", "mezzanotte"], WHO: { elia: ["ye1", "ye2"], strozzera: ["fs1", "fs2"], child: ["fc1", "fc2"], seller: ["fv1", "fv2"], eremita: ["yr1", "yr2"], napo: ["fn1", "fn2"] },

@@ -56,7 +56,7 @@ const act5 = {
   gobj() { UI.say(G.mask ? [["gobj", "gb4"]] : [["gobj", "gb1"], ["jamie", "gb2"], ["gobj", "gb3"]]); },
   ciuso() { if (G.pot) return UI.ask("ciuso", "ch8", [["chYes", () => Chain.start(act5.held)], ["chNo", () => {}]]); UI.say([["ciuso", "cs1"], ["ciuso", "cs2"]]); },
   held(all, then) { UI.say([["gobj", all ? "ch4" : "ch5"]], () => { if (all && !G.chain) { pay(1); set({ chain: true }); } if (then) then(); }); },
-  pot() { UI.say(G.mask ? [["strozzera", G.choice === "bread" ? "sz8" : "sz6"]] : G.pot ? [["strozzera", "sz5"]] : [["strozzera", "sz1"], ["strozzera", "sz7"], ["jamie", "sz2"], ["ciuso", "ch1"], ["strozzera", "ch2"], ["gobj", "ch3"]], () => { if (!G.pot) Chain.start(all => act5.held(all, act5.missing)); }); },
+  pot() { UI.say(G.mask ? [["strozzera", G.choice === "bread" ? "sz8" : "sz6"]] : G.pot ? [["strozzera", "sz5"]] : [["strozzera", "sz1"], ["strozzera", "sz7"], ["jamie", "sz2"], ["ciuso", "ch1"], ["gobj", "ch2"], ["jamie", "ch2b"], ["gobj", "ch3"]], () => { if (!G.pot) Chain.start(all => act5.held(all, act5.missing)); }); },
   // The circle held, yet a portion is gone: somebody small went under the legs.
   missing() { UI.say([["strozzera", "sz3"], ["jamie", "ch6"], ["salvanel", "ch7"], ["strozzera", "sz4"]], () => { found(); thief.x = 990; set({ pot: true }); }); },
   brego() { if (!G.told) return act6.tell(); if (!G.choice) return act6.ask(); UI.say([["brego", "rv6"]]); },

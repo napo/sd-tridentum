@@ -16,7 +16,7 @@ const NEAR = { z1: 5, z1b: 4, sv1: 4, sv5: 6, z3: 7, z5: 7, sv7: 0, z6: 4, y2: 0
 const TOLD = { sv2: ["salvanel-farm", [.42, .5, 1.05], [.45, .62, 1.4], [.38, .5, 1], [.47, .5, 1]], sv3: ["salvanel-jacket", [.4, .5, 1.02], [.66, .6, 1.4], [.4, .5, 1], [.68, .5, 1]] }; TOLD.sv4 = TOLD.sv3;
 // The two tales of the eagle: a fresco for the lady with the hat, a crayon drawing for the child.
 Object.assign(TOLD, {
-  ta1: ["eagle-tale-a1", [.38, .55, 1.12], [.52, .56, 1.45], [.3, .5, 1], [.62, .5, 1]], ta2: ["eagle-tale-a2", [.45, .62, 1.5], [.6, .42, 1.3], [.47, .5, 1], [.67, .5, 1]],
+  ta1: ["eagle-tale-a1", [.38, .55, 1.12], [.52, .56, 1.45], [.3, .5, 1], [.62, .5, 1]], ta2: ["eagle-tale-a2", [.45, .62, 1.5], [.6, .42, 1.3], [.47, .5, 1], [.67, .5, 1]], ta2b: ["eagle-tale-a2", [.6, .42, 1.3], [.62, .4, 1.4], [.67, .5, 1], [.67, .5, 1.1]],
   ta3: ["eagle-tale-a3", [.53, .5, 1.6], [.56, .32, 2.1], [.5, .55, 1.15], [.56, .4, 1.4], petrify], ta4: ["eagle-tale-a3", [.56, .32, 2.1], [.5, .55, 1.25], [.56, .4, 1.4], [.42, .5, 1]],
   tb1: ["eagle-tale-b1", [.5, .6, 1.1], [.46, .6, 1.4], [.47, .5, 1], [.47, .55, 1.1]], tb2: ["eagle-tale-b1", [.46, .6, 1.4], [.56, .3, 1.35], [.47, .55, 1.1], [.6, .4, 1.1]], tb3: ["eagle-tale-b2", [.5, .16, 2], [.5, .42, 1.12], [.5, .2, 1.5], [.45, .5, 1]]
 });
@@ -46,7 +46,7 @@ const UI = {
   },
   queue: [], done: null, choice: null, text: "", shown: 0, timer: 0, panel: false,
   busy() { return this.panel || !!this.queue.length || !!this.choice; },
-  say(lines, done) { this.queue = lines.slice(); this.done = done || null; this.line(); },
+  say(lines, done) { this.queue = lines.slice(); this.cast = lines.map(l => l[0]); this.done = done || null; this.line(); },
   line() { const [who, k] = this.queue[0]; $("talk").classList.toggle("mono", who === "maia"); $("face").src = "assets/sprites/chapter-1/face-" + who + ".webp"; $("who").textContent = t(who); this.text = t(k); this.shown = 0; $("options").innerHTML = ""; $("more").hidden = false; this.stage(k); this.place(); $("talk").classList.add("on"); $("line").setAttribute("aria-label", this.text); clearInterval(this.timer); this.timer = setInterval(() => this.type(), 18); this.type(); },
   type() { this.shown = Math.min(this.text.length, this.shown + 1); $("line").textContent = this.text.slice(0, this.shown); if (this.shown % 3 === 1 && this.queue.length) Sound.voice(this.queue[0][0], this.shown); if (this.shown >= this.text.length) clearInterval(this.timer); },
   advance() {
@@ -100,7 +100,7 @@ function swear() {
 }
 function nightingale(x, s) {
   const q = s.time - bird.t; if (!G.awake || G.sworn || (q > 1e3 && !G.veil && !(G.tale1 && G.tale2)) || q < 0) return; const f = Math.min(1, q / 1.6), e = 1 - (1 - f) ** 2, px = 860 + (512 - 860) * e, py = 90 + (207 - 90) * e + Math.sin(f * 9) * 14 * (1 - f), i = s.img("assets/sprites/chapter-1/nightingale.webp"); if (!i.complete || !i.naturalWidth) return;
-  const sing = f === 1 && (q < 9 || Math.sin(s.time * .7) > .55), k = Math.floor(s.time * (f < 1 ? 13 : sing ? 7 : 1.1)), row = f < 1 ? 0 : sing ? 2 : 1, col = sing ? [0, 1, 2, 3, 2, 1][k % 6] : f < 1 ? k % 4 : [0, 0, 1, 0, 3, 0, 2][k % 7]; x.imageSmoothingEnabled = true; x.drawImage(i, col * 160, row * 160, 160, 160, px - 24, py - (f < 1 ? 28 : 40), 48, 48);
+  const sing = f === 1 && (q < 9 || Math.sin(s.time * .7) > .55), k = Math.floor(s.time * (f < 1 ? 13 : sing ? 7 : 1.1)), row = f < 1 ? 0 : sing ? 2 : 1, col = sing ? [0, 1, 2, 3, 2, 1][k % 6] : f < 1 ? k % 4 : [0, 0, 1, 0, 3, 0, 2][k % 7]; const z = 48 + 26 * Math.max(0, Math.min(1, 1.5 - Math.abs(q - 7) / 6)); if (q < 14) s.glow(px, py - 18, 46, .5, "255,236,150"); x.imageSmoothingEnabled = true; x.drawImage(i, col * 160, row * 160, 160, 160, px - z / 2, py - z * (f < 1 ? .58 : .833), z, z);
   if (f === 1 && q < 9) { x.fillStyle = "#fff3b8"; x.font = "700 15px system-ui, sans-serif"; for (let k = 0; k < 3; k++) { const u = (s.time * .6 + k / 3) % 1; x.globalAlpha = 1 - u; x.fillText("♪", px - 14 - u * 26 + Math.sin(u * 8 + k) * 5, py - 22 - u * 34); } x.globalAlpha = 1; }
 }
 // Double view: Jamie's eyes or the Salvanèl's eyes.
@@ -141,9 +141,9 @@ const act = {
   galasso() { scene.full = { src: P + "arrival-palazzo-galasso.webp", from: [.4, .8, 1.5], to: [.32, .3, 1.7], secs: 6 }; UI.say([["jamie", "q1"], ["jamie", "q2"], ["jamie", "q3"], ["jamie", "q0"]], () => { scene.full = null; if (!G.galasso) { found(); set({ galasso: true }); } }); },
   dante() { scene.full = { src: R + "dante.webp", from: [.7, .75, 1.4], to: [.7, .25, 1.9], secs: 6 }; UI.say([["jamie", "m1"], ["jamie", "m2"]], () => { scene.full = null; if (!G.dante) { found(); set({ dante: true }); } }); },
   // Scene 3: two tales, a nightingale, a false oath.
-  tale1() { UI.say(G.sworn ? [["showy", "ta5"]] : [...(G.tale1 ? [] : [["showy", "ta0"]]), ["showy", "ta1"], ["showy", "ta2"], ["showy", "ta3"], ["showy", "ta4"]], () => { set({ tale1: true }); act.tales(); }); },
+  tale1() { UI.say(G.sworn ? [["showy", "ta5"]] : [...(G.tale1 ? [] : [["showy", "ta0"]]), ["showy", "ta1"], ["showy", "ta2"], ["showy", "ta2b"], ["showy", "ta3"], ["showy", "ta4"]], () => { set({ tale1: true }); act.tales(); }); },
   tale2() { UI.say(G.sworn ? [["child", "tb4"]] : [["child", "tb1"], ["child", "tb2"], ["child", "tb3"]], () => { set({ tale2: true }); act.tales(); }); },
-  tales() { if (!G.tale1 || !G.tale2 || G.veil) return; UI.say([["jamie", "ta6"]], () => { UI.panel = true; bird.t = scene.time; Sound.sing(); setTimeout(() => { UI.panel = false; UI.say([["bird", "ta7"], ["jamie", "ta8"]], enter); }, 2600); }); },
+  tales() { if (!G.tale1 || !G.tale2 || G.veil) return; UI.say([["jamie", "ta6"]], () => { UI.panel = true; bird.t = scene.time; Sound.sing(); setTimeout(() => { UI.panel = false; UI.say([["bird", "ta7"], ["bird", "ta7b"], ["jamie", "ta8"]], enter); }, 3600); }); },
   veiled() {
     if (!scene.eyes && !G.dim) return UI.say([["jamie", "ve5"], ["salvanel", "ve6"]]);
     if (!G.dim) return UI.say([["jamie", "ve7"], ["salvanel", "ve8"]], () => { found(); set({ dim: true }); act.ask(); });
@@ -422,7 +422,7 @@ const EAGLE_TOP = { x: 252, y: 330 }; PLACES.eagle.also.push(P + "eagle-fountain
 function go(place, caption, start) {
   const to = PLACES[place], first = place === "duomo" && !G.square;
   UI.panel = false; scene.go(to, start || to.start, caption && t(caption), () => { G.place = place; if (!G.been.includes(place)) G.been.push(place); if (place === "duomo") G.square = true; hud(); Sound.music(MUSIC[place] || "water"); if (place === "platform") { Sound.train(); setTimeout(() => Sound.chime(), 2600); } }).then(() => {
-    save(); if (first) { bell(); scene.target = { x: 610, y: 470 }; } else if (to.walk && (!G.square || to.chase)) scene.target = { ...(to.hide < G.hunt ? { x: to.actors.at(-1).stand[0], y: to.actors.at(-1).stand[1] } : to.walk) };
+    save(); if (first) { bell(); scene.target = { x: 610, y: 470 }; } else if (to.walk && !(start && start.stay) && (!G.square || to.chase)) scene.target = { ...(to.hide < G.hunt ? { x: to.actors.at(-1).stand[0], y: to.actors.at(-1).stand[1] } : to.walk) };
   });
 }
 let scene = null;
@@ -452,7 +452,7 @@ function panel(kind) {
   const add = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; b.appendChild(e); return e; }, button = (k, f) => { const e = add("button", t(k)); e.onclick = f; return e; };
   const again = () => panel("sure"); if (Pages[kind]) Pages[kind](b, button);
   if (kind === "start") { add("h1", t("title")); add("p", t("help")); const old = G.opened || G.prints || G.witness || G.coins || G.tourist; const bar = add("div", "", "bar"), fill = document.createElement("div"); fill.id = "load"; bar.appendChild(fill); let gone = false;
-    scene.ready.then(() => { if (open !== "start" || gone || !bar.isConnected) return; gone = true; bar.remove(); button(old ? "resume" : "start", () => { panel(null); fullscreen(true); if (!G.opened) openingStep(0); else { Sound.music(MUSIC[G.place] || "water"); if (G.place === "duomo") bell(); } }); if (old) button("restart", again); const l = button("lang", () => { G.lang = 1 - G.lang; hud(); save(); panel("start"); }); l.textContent = G.lang ? "Italiano" : "English"; l.classList.add("quiet"); b.querySelector("button").focus(); }); }
+    scene.ready.then(() => { if (open !== "start" || gone || !bar.isConnected) return; gone = true; bar.remove(); button(old ? "resume" : "start", () => { panel(null); fullscreen(true); if (!G.opened) openingStep(0); else { Sound.music(MUSIC[G.place] || "water"); if (G.place === "duomo") bell(); } }); if (old) button("restart", again); const l = button("lang", () => { G.lang = 1 - G.lang; hud(); save(); panel("start"); }); l.textContent = G.lang ? "Italiano" : "English"; l.classList.add("quiet"); const from = k => () => { Pages.from = "start"; panel(k); }; button("svTitle", from("saves")).classList.add("quiet"); button("abTitle", from("about")).classList.add("quiet"); b.querySelector("button").focus(); }); }
   if (kind === "end") { const more = DONE2.includes(G.ch2); add("h1", t(G.months ? "end9Title" : G.ch2 === "firmato" ? "end7Title" : more ? "end2Title" : "endTitle")); if (G.months) { const c = add("canvas", ""); c.width = 720; c.height = 405; c.style.cssText = "display:block;width:100%;border-radius:8px;margin:0 0 10px"; c.setAttribute("role", "img"); c.setAttribute("aria-label", t("yuCap") + ". " + t("yuTower")); const paint = () => { const x = c.getContext("2d"); x.scale(2, 2); c10.sketch(x, 360, 202.5, 1, 1, true); }, i = scene.img("assets/sprites/chapter-4/view-full.webp"); if (i.complete && i.naturalWidth) paint(); else i.addEventListener("load", paint, { once: true }); } add("p", t(G.months ? "end9Text" : G.ch2 === "firmato" ? "end7Text" : G.ch2 === "saputo" ? "end6Text" : G.ch2 === "libere" ? "end5Text" : G.ch2 === "chiuse" ? "end4Text" : G.ch2 === "alto" ? "end3Text" : more ? "end2Text" : "endText")); add("p", t("guideTitle") + ": " + G.guide.length + "/" + Object.keys(GUIDE).length); if (!more) button("two", c2.begin); if (G.ch2 === "gate") button("goLab", c3.begin); if (G.ch2 === "alto") button("goGorge", c4.begin); if (G.ch2 === "chiuse") button("goCorni", c5.begin); if (G.ch2 === "libere") button("goVoice", c6.begin); if (G.ch2 === "saputo") button("goPact", c7.begin); if (G.ch2 === "firmato" && !G.months) button("goThree", c10.begin); button("explore", () => { G.end = false; save(); panel(null); scene.full = null; Sound.music(MUSIC[G.place] || "water"); hud(); }); button("restart", again); }
   if (kind === "book") Book.open(b);
   const f = b.querySelector("button"); if (f) f.focus(); b.scrollTop = 0;
