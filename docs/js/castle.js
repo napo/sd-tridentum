@@ -20,7 +20,7 @@ Object.assign(NEAR, { kd2: 1, kd4: 3, kq1: 2, kq3: 1 });
 const S4 = "assets/sprites/chapter-4/";
 const Paper = {
   BOX: { ground: [137, 238, 1479, 769], aquila: [1425, 240, 1491, 399], wall: [1071, 240, 1434, 404], giunta: [649, 346, 784, 519], magno: [652, 243, 1109, 498], castle: [362, 274, 673, 548] }, // where the parts lie on the page of 1600 x 900
-  TOWER: [1459, 318], LOGGIA: [530, 406, 606, 432],
+  TOWER: [1459, 318], TIP: [40.5, -2.5], LOGGIA: [530, 406, 606, 432],
   FOLDS: [
     { show: ["castle"], x: 500, cap: "kCap1", lines: [["custode", "kp1"]] },
     { show: ["wall", "aquila"], x: 1300, cap: "kCap2", lines: [["jamie", "kp2"], ["custode", "kp3"], ["jamie", "kp4"], ["alice", "kp5"], ["salvanel", "kp6"]] },
@@ -32,12 +32,17 @@ const Paper = {
   // One part at a time: it gets its colours from the ground up, in a cloud of dust, and only then somebody speaks.
   fold(n) {
     if (scene.closeup === null) return; const f = this.FOLDS[n]; if (!f) return this.shut(); this.n = n; this.t1 = scene.time; UI.panel = true;
-    f.show.forEach((k, i) => { this.up[k] = scene.time + .5 + i * .5; setTimeout(() => { if (scene.closeup) Sound.stone(); }, 500 + i * 500); }); if (f.ring) this.ring = scene.time + .5; if (f.cross) { this.cross = scene.time + .5; setTimeout(() => Sound.pencil(), 500); }
+    f.show.forEach((k, i) => { this.up[k] = scene.time + .5 + i * .5; setTimeout(() => { if (scene.closeup) Sound.stone(); }, 500 + i * 500); }); if (f.ring) this.ring = scene.time + .5; if (f.cross) { this.cross = scene.time + .5; [1500, 1950].forEach(ms => setTimeout(() => scene.closeup && Sound.click(), ms)); }
     setTimeout(() => { UI.panel = false; UI.say(f.lines, () => this.fold(n + 1)); }, 1500 + f.show.length * 350);
   },
   shut() { UI.panel = true; this.last = true; setTimeout(() => { UI.panel = false; scene.closeup = null; this.end(); }, 1500); },
   // Two strokes of a red pencil, also at the end of chapter 3. k: from 0 to 1.
   mark(x, [X, Y], k, R = 62) { if (k <= 0) return; const go = (p, r, s, v, f) => { if (f <= 0) return; x.beginPath(); x.moveTo(p, r); x.quadraticCurveTo((p + s) / 2 + 5, (r + v) / 2 - 6, p + (s - p) * f, r + (v - r) * f); x.stroke(); }; x.lineCap = "round"; for (const [c, w] of [["#fff3d6", 26], ["#c1121f", 16]]) { x.strokeStyle = c; x.lineWidth = w; go(X - R, Y - R, X + R, Y + R, Math.min(1, k * 2)); go(X + R, Y - R, X - R, Y + R, Math.min(1, k * 2 - 1)); } },
+  // Her hand comes in from the edge, taps the tower twice and stays there.
+  point(x, t) {
+    const i = scene.img(S4 + "hand.webp"); if (t < 0 || !i.complete || !i.naturalWidth) return; const q = 1 - (1 - Math.min(1, t / .6)) ** 3, tap = t > .6 && t < 1.5 ? Math.abs(Math.sin((t - .6) / .45 * Math.PI)) : 0, rest = t > 1.5 ? Math.sin((t - 1.5) * 2.2) * 2.5 : 0, z = .74, d = (1 - q) * 420 + tap * 26 + rest, X = 1474 + d * .62, Y = 372 + d;
+    x.save(); x.translate(X, Y); x.scale(z, z); x.imageSmoothingEnabled = true; x.shadowColor = "rgba(40,18,8,.45)"; x.shadowBlur = 14; x.shadowOffsetX = 10 + tap * 14; x.shadowOffsetY = 14 + tap * 16; x.drawImage(i, -this.TIP[0], -this.TIP[1]); x.restore();
+  },
   draw(x, vw, vh) {
     const T = scene.time, tall = vh > vw, ok = i => i.complete && i.naturalWidth, f = this.FOLDS[Math.max(0, this.n)], wide = this.last || this.n < 0, e = Math.min(1, (T - (this.was || T)) * 2.2); this.was = T;
     x.fillStyle = "#24130b"; x.fillRect(0, 0, vw, vh); const s = Math.max(vw / 1600, Math.min(vh / 900, vw / 1500)), z = wide ? 1 : tall ? 2.1 : 1.12, to = wide ? 800 : f.x; this.z = (this.z || 1) + (z - (this.z || 1)) * e; this.x += (to - this.x) * e;
@@ -47,13 +52,13 @@ const Paper = {
       if (q < 1) for (let m = 0; m < 26; m++) { const r = Math.sin(m * 91.7 + Math.floor(T * 9) * 13.1) * .5 + .5, v = Math.sin(m * 37.3 + Math.floor(T * 9) * 7.7) * .5 + .5, g = 8 + v * 20; x.fillStyle = `rgba(232,214,180,${.35 + v * .4})`; x.fillRect(Math.round((a + r * w) / 6) * 6, Math.round((y - 12 + (v - .4) * 46) / 6) * 6, Math.round(g / 6) * 6, Math.round(g / 6) * 6); }
     }
     if (this.ring && T > this.ring && this.n === 2) { const [a, b, c, d] = this.LOGGIA, q = Math.min(1, (T - this.ring) * 1.6); x.strokeStyle = "#fff3d6"; x.lineWidth = 11; x.lineCap = "round"; for (let m = 0; m < 2; m++) { x.beginPath(); x.ellipse((a + c) / 2, (b + d) / 2, (c - a) * .72, (d - b) * 1.35, -.08, -1.2, -1.2 + 6.5 * q); x.stroke(); x.strokeStyle = "#c1121f"; x.lineWidth = 5.5; } }
-    if (this.cross) this.mark(x, this.TOWER, Math.min(1, (T - this.cross) / .7)); x.restore();
+    if (this.cross) this.point(x, T - this.cross); x.restore();
     if (this.n < 0 || this.last) return; const cap = t(f.cap), h = Math.max(24, Math.min(46, vw * .07)), y = tall ? Math.max(170, top + 250 * k - h) : vh - h * .95; x.globalAlpha = Math.min(1, (T - this.t1) * 2); x.font = h + "px Hand, cursive"; x.textAlign = "center"; x.textBaseline = "middle"; x.lineJoin = "round"; x.lineWidth = h * .24; x.strokeStyle = "#24130b"; x.strokeText(cap, vw / 2, y, vw - 20); x.fillStyle = "#ffe08a"; x.fillText(cap, vw / 2, y, vw - 20); x.globalAlpha = 1;
   }
 };
 const c12 = {
   HERE: ["castello", "biglietteria"],
-  ART: [...["face-custode", "custode-talk", "face-alice", "alice-talk", "jamie-talk", "salvanel-talk"].map(n => S2 + n + ".webp"), ...["custode", "c19", "c14", "r28", "p13", "c25"].map(n => "assets/sprites/people/" + n + ".webp"), ...["faint", "ground", "castle", "wall", "aquila", "magno", "giunta"].map(n => S4 + "view-" + n + ".webp")],
+  ART: [...["face-custode", "custode-talk", "face-alice", "alice-talk", "jamie-talk", "salvanel-talk"].map(n => S2 + n + ".webp"), ...["custode", "c19", "c14", "r28", "p13", "c25"].map(n => "assets/sprites/people/" + n + ".webp"), ...["faint", "ground", "castle", "wall", "aquila", "magno", "giunta"].map(n => S4 + "view-" + n + ".webp"), S4 + "hand.webp"],
   read() { Paper.open(() => { found(); set({ leaflet: true }); Sound.ding(); UI.say([["custode", "kq1"]]); }); },
   desk() {
     if (!G.leaflet) return UI.say([["jamie", "kd1"], ["custode", "kd2"], ["jamie", "kd3"], ["custode", "kd4"]], () => c12.read());
