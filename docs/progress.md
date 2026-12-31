@@ -96,3 +96,5 @@
 - Labyrinth of mirrors below Piazza Dante (`js/labyrinth.js`, `?scena=labirinto`): 14 rooms, a map drawn by a silk thread from Alice's scarf, three reflections,
   and at the end the Minotaur, to be freed from four chains (`?scena=minotauro`). The Bregostana of Piazza Fiera comes to help.
 - People in the streets (feedback of a player, 31 December 2026): phrases dealt like cards, remarks on the red dog rare, news of the story, and who is tapped stops and answers. One language for all the saves and links (`sd-tridentum-lang`); the automatic translator of the browser is kept off.
+- Stairs are walked (`js/stairs.js`, `?scena=scale`): the party goes down one behind the other into the opening of Piazza Dante, the picture follows them through the earth, and they come out on the stairs of the old river. The same way back up.
+- Decided, images asked: the door of the Minotaur opens on a canal that leads to the old bed of the Adige. Torre Verde at its left end (door buried, the Bregostana points to the right), the stone of the pact in the middle, Torre Vanga at the right end: ladder, trapdoor, the room of the tower, the street.
