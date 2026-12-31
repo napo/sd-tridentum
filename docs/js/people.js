@@ -23,10 +23,12 @@ CHATTER.research = [["Il mio articolo? Quasi finito. Da marzo.", "My paper? Almo
 PEOPLE.sindaco = { size: 1.04, says: "bMayor" };
 CHATTER.bMayor = [["Benvenuti a Trento!", "Welcome to Trento!"], ["È un piacere vedere tanta gente in giro per la città.", "It is a pleasure to see so many people around the city."], ["Buone Feste Vigiliane! Godetevi la serata.", "Happy Feste Vigiliane! Enjoy the evening."], ["Lavoriamo ogni giorno per questa città.", "We work every day for this city."]];
 PEOPLE.napo = { size: 1.03, says: "bNapo" };
-// Andrea Borruso, a real person, with his consent: only this one line, once (js/andrea.js).
+// The stall keeper of Piazza Duomo and the hermit of Ponte Alto
+Object.assign(PEOPLE, { seller: { size: .95, says: "bSeller" }, eremita: { size: .99 } });
+// Andrea Borruso, a real person, with his consent: this line, once (js/andrea.js), and the hashtag at the last table (js/table.js).
 PEOPLE.andrea = { size: 1.02, says: "bAndrea" };
 CHATTER.bAndrea = [["I dati aperti non servono a vincere: servono a far leggere la stessa pagina a tutti.", "Open data is not for winning: it is for letting everybody read the same page."]];
-// The bookseller, a real person: only the lines agreed for him (bBook, lw1 to lw5; bk1 to bk5 in chapter-3.js).
+// The bookseller, a real person: the lines agreed for him are bBook, lw1 to lw5, and bk1 to bk5 in chapter-3.js; t3d in table.js was asked for by the author on 1 January 2027.
 PEOPLE.libraio = { size: 1.13, says: "bBook" };
 CHATTER.bBook = [["Ancora due pagine...", "Just two more pages..."], ["Questa targa ha un errore.", "This plaque has a mistake."], ["Bella serata per leggere.", "A lovely evening for reading."]];
 PEOPLE.veiled = { size: 1.12, says: "bVeil" };

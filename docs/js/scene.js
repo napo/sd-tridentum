@@ -30,6 +30,7 @@ class Scene {
     const list = [d.plate, ...d.layers.map(l => l.src).filter(Boolean), ...(d.also || [])], base = "assets/sprites/chapter-1/";
     for (const [n, dirs] of [["jamie", null], ...d.actors.filter(a => a.sprite && !PEOPLE[a.sprite]).map(a => [a.sprite, a.only ? [a.only] : null])]) for (const dir of dirs || ["front", "back", "left", "right"]) for (const f of [1, 2, 3]) list.push(base + n + "-" + dir + "-" + f + ".webp");
     for (const a of d.actors) if (PEOPLE[a.sprite]) list.push("assets/sprites/people/" + a.sprite + ".webp");
+    if (this.friend) for (const dir of ["front", "back", "left", "right"]) for (const f of [1, 2, 3, 4]) list.push(base + "dog-" + dir + "-" + f + ".webp");
     let done = 0; const all = [...new Set(list)];
     return Promise.all(all.map(src => new Promise(ok => { const i = this.img(src), end = () => { done++; if (this.ui.progress) this.ui.progress(done / all.length); ok(); }; if (i.complete && i.naturalWidth) end(); else { i.addEventListener("load", end, { once: true }); i.addEventListener("error", end, { once: true }); } })));
   }
@@ -132,13 +133,13 @@ class Scene {
     this.barks = this.barks.filter(b => (b.t -= dt) > 0);
   }
   bark(a, text, t = 3) { if (!this.moving && !this.ui.busy() && this.barks.length < 2 && !this.barks.some(b => b.a === a || Math.abs(b.a.x - a.x) < 170)) return this.barks.push({ a, text, t }); }
-  sprite(name, dir, step) { if (PEOPLE[name]) return this.tint("assets/sprites/people/" + name + ".webp", [0, 1, 0, 2][step % 4], ["front", "back", "left", "right"].indexOf(dir)); return this.tint("assets/sprites/chapter-1/" + name + "-" + dir + "-" + [1, 2, 1, 3][step % 4] + ".webp"); }
+  sprite(name, dir, step) { if (PEOPLE[name]) return this.tint("assets/sprites/people/" + name + ".webp", [0, 1, 0, 2][step % 4], ["front", "back", "left", "right"].indexOf(dir)); return this.tint("assets/sprites/chapter-1/" + name + "-" + dir + "-" + (name === "dog" ? [1, 2, 3, 4] : [1, 2, 1, 3])[step % 4] + ".webp"); }
   // To the eyes of the city the Salvanèl is a little red dog. One sees him as he is with his own eyes (the eye button), or while talking with him or with someone who can see him.
   guise() {
     const f = this.friend, T = this.time, talk = this.ui.busy(), cast = this.ui.cast || []; if (f.sprite !== "salvanel") return this.body(f, f.sprite, this.scale(f.y) * f.size);
     if (talk) f.seen = cast.includes("salvanel") || cast.some(w => SEERS.includes(w)) ? T : -9; const elf = this.eyes || (this.sparkle && T - this.sparkle < 4) || (f.seen !== undefined && T - f.seen < .8); if (elf !== f.elf) { f.turned = f.elf === undefined ? -9 : T; f.elf = elf; }
     const q = T - f.turned, h = this.scale(f.y); if (q >= 0 && q < .5) this.glow(f.x, f.y - h * .3, h * .8, 1 - q * 2, "255,232,170"); if (elf) return this.body(f, "salvanel", h * f.size);
-    if (f.dir === "left" || f.dir === "right") f.side = f.dir; f.flip = f.side === "left"; f.only = "right"; if (this.sprite("dog", "right", 0)) this.body(f, "dog", h * .5); f.flip = false; f.only = undefined;
+    if (this.sprite("dog", f.dir, 0)) this.body(f, "dog", h * .5);
   }
   body(o, name, h) {
     if (o.paint) return o.paint(this.x, o, h); // drawn in moving pieces

@@ -18,7 +18,7 @@ Every scene can be opened by itself with `?scena=` (list in `js/visit.js`).
 1. Play everything from the beginning to the end in one go, on a real phone too.
 2. Answers from outside: [facts-to-check.md](facts-to-check.md).
 3. Replace the backgrounds that come from Google with photographs by the author (list in [image-sources.md](image-sources.md)).
-4. Pictures asked and not arrived yet: the chain with the dog, the hermit, the flask.
+4. The three last kits (chain and dog, hermit and stall keeper, bottle) are in the game since 1 January 2027. Waiting for the author: his own line at the last table (now `t3f`, a line he already had).
 5. Play chapter 2 from beginning to end in one go; try a real phone; listen to all the sounds.
 6. Lighter images: about 15 MB in `docs/assets` seem unused. Show the list to the author before deleting.
 

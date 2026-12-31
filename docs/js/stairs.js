@@ -16,7 +16,7 @@ const Stairs = {
     const P = scene.parade; P.d += P.speed * dt; const s = Math.floor(P.d / 24); if (s !== P.steps) { P.steps = s; Sound.step(s); } this.place(P); if (P.d >= P.end + (P.arrive ? 0 : Math.max(...P.team.map(m => m.lag)))) { scene.parade = null; scene.moving = false; UI.panel = false; P.done(); }
   },
   figures(P) { return P.team.filter(m => m.seen).map(m => ({ y: m.o.y, f: () => this.figure(m, P.clip) })); },
-  figure(m, clip) { const x = scene.x, o = m.o; x.save(); if (m.in && clip) { x.beginPath(); clip.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.clip(); } if (m.n === "dog") { const was = [o.flip, o.only]; o.flip = o.dir === "left"; o.only = "right"; scene.body(o, "dog", m.h); [o.flip, o.only] = was; } else scene.body(o, m.n, m.h); x.restore(); },
+  figure(m, clip) { const x = scene.x, o = m.o; x.save(); if (m.in && clip) { x.beginPath(); clip.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.clip(); } scene.body(o, m.n, m.h); x.restore(); },
 
   // ---- Piazza Dante and the old river
   RIM: [[90, 0], [420, 0], [350, 436], [339, 444], [322, 456], [300, 468], [262, 473], [231, 474], [229, 457], [210, 444], [156, 445], [90, 445]], DEEP: 380,

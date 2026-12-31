@@ -277,9 +277,9 @@ const actors = [
       if (d > 3) { const v = Math.min(d, 85 * dt); this.x += dx / d * v; this.y += dy / d * v; this.moving = true; this.step += dt * 8; this.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? "left" : "right") : (dy < 0 ? "back" : "front"); this.away = false; }
       else if (leaving && to === gone) this.away = true; else if (to !== home) this.x = leaving ? 589 : 581; else { this.away = false; wander(this, dt); if (this.use) lostTalk(this, dt); }
     } },
-  { id: "seller", x: 876, y: 459, size: .86, sprite: "seller", only: "front", box: [814, 378, 938, 470], mark: [876, 330], stand: [876, 488], reach: 66, use: act.seller, tick() { if (!G.milk) barkNear(this, "bSeller"); } },
+  { id: "seller", x: 876, y: 459, size: .9, sprite: "seller", dir: "front", box: [814, 378, 938, 470], mark: [876, 330], stand: [876, 488], reach: 66, use: act.seller, tick() { if (!G.milk) barkNear(this, "bSeller"); } },
   { id: "portella", x: 100, y: 358, tall: 48, wide: 60, stand: [104, 366], reach: 34, use: act.portella, hidden: () => !G.witness || G.friend },
-  { id: "dog", x: 58, y: 368, sprite: "dog", only: "right", size: .5, use: act.dog, reach: 26, hidden: () => !G.milk || G.friend, tick() { barkNear(this, "bDog", 200); } },
+  { id: "dog", x: 58, y: 368, sprite: "dog", dir: "right", face: true, size: .5, use: act.dog, reach: 26, hidden: () => !G.milk || G.friend, tick() { barkNear(this, "bDog", 200); } },
   info("cazuffi", [400, 110, 640, 290], [560, 165]),
   // Round the Neptune the other way: from the portella, going right, to the Eagle Fountain. Only for who walks to the right.
   { id: "passage", auto: true, point: "right", x: 214, y: 364, stand: [214, 364], mark: [206, 326], sign: true, tall: 60, wide: 50, reach: 26, use: () => go("eagle", null, { x: 70, y: 470, dir: "right" }), pass: true, hidden: () => scene.player.x > 230 || scene.player.y > 380 || scene.player.dir === "left" },
@@ -316,7 +316,7 @@ function anguane(x, s) {
 const PIAZZA = {
   secret: (x, s) => { s.glow(100, 345, 34 + Math.sin(s.time * 2) * 3, .7, "255,205,110"); anguane(x, s); },
   tick: (dt, s) => { act4.start(s); act7.tick(dt, s); Sound.stream(s.full ? .15 : Math.max(.12, 1 - Math.hypot(s.player.x - 280, s.player.y - 420) / 520)); },
-  plate: P + "piazza-duomo-large.webp", zoom: 1.25, also: [...["jamie", "lady", "traveller", "seller", "dog"].map(n => "assets/sprites/chapter-1/face-" + n + ".webp")], start: { x: 452, y: 367, dir: "right" }, actors, under,
+  plate: P + "piazza-duomo-large.webp", zoom: 1.25, also: [...["jamie", "lady", "traveller", "seller", "dog"].map(n => "assets/sprites/chapter-1/face-" + n + ".webp"), "assets/sprites/chapter-1/seller-talk.webp"], start: { x: 452, y: 367, dir: "right" }, actors, under,
   scale: y => 40 + (Math.max(355, y) - 355) / 150 * 62,
   strip: x => [x < 700 || x > 770 ? 362 : 378, 512], // on the right a passage opens behind the flower bed, the tree and the tower
   behind: p => p.y < 400 && p.x > 20 && p.x < 520,
