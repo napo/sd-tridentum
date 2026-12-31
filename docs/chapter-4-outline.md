@@ -34,6 +34,8 @@ calls it aloud, and keeps the promise made while calling.
 
 0. **The Castle, one piece at a time** (idea of the author, 31 December 2026) - The chapter opens on one large picture of the Castello del Buonconsiglio, on Sunday morning. The view moves slowly and
    stops four times; at each stop that part lights up and a date appears. Jamie, Alice and the Salvanel comment. It can be skipped with a tap, and every stop becomes a page of the guide.
+   **How it looks (31 December 2026):** the Castle grows. One view, five moments: about 1250, about 1400, 1536, 1686, today. Each part rises from the ground in a cloud of dust, with its line of dialogue.
+   What stood there before each part is our reconstruction, and the notebook says so. The outer wall with the bastions belongs to the works of Bernardo Cles [H].
    1. *Castelvecchio, 1200s* [H]. IT Alice: Il pezzo più vecchio. Milleduecento: una fortezza, vicino alle mura. EN: The oldest piece. The 1200s: a fortress, by the town walls.
    2. *Magno Palazzo, 1528-1536* [H]. IT Alice: Il vescovo Bernardo Cles voleva un palazzo. In otto anni! - Salvanèl: Il Diavolo l'altro l'ha fatto in una notte.
       EN: Bishop Bernardo Cles wanted a palace. In eight years! - The Devil built the other one in one night.
@@ -53,6 +55,8 @@ calls it aloud, and keeps the promise made while calling.
    picture what belongs to March* (a kite in August, a violet in December, an umbrella in July). Each month has kept a piece of her: nobody took the whole.
 3. **The burned corner** - The south-east corner, where March was [H]. The Salvanel smells the soot and goes quiet: he remembers her.
    The wet footprints go down the spiral stair.
+   **Seen in the author's pictures:** the trapdoor is really there, a small dark square in the vault of Porta Aquila, and can be seen by anyone who walks under it. Above the arch there is a painted shield with a black eagle,
+   so the Salvanel can answer Alice: IT *E quella lì, allora?* EN *And what is that, then?* From below, two eyes look out of the hole: it is March.
 4. **The trapdoor** - With the attendant, in the old guard room. In the floor there is a trapdoor over the gate below, from which the
    guards watched who came and went [H]. *Mini-game: seen from above, everybody is a hat: recognise March among the people who go through Porta Aquila.*
 5. **Mad March** - Via San Marco and the walls. She runs, and the weather runs with her. *Mini-game: cross the street with the umbrella: open for
@@ -100,6 +104,7 @@ Read = page read; Excerpt = only the text shown by the search.
 - The parts of the Castle: [Castello del Buonconsiglio](https://www.buonconsiglio.it/en/castello-del-buonconsiglio/) (Excerpt: 1686, 1528), [Comune di Trento](https://old.comune.trento.it/Aree-tematiche/Cultura-e-turismo/Visitare/Musei/Schloss-Buonconsiglio/(language)/eng-GB) (Excerpt: 1528-1536),
   [Ministero della Cultura](https://cultura.gov.it/luogo/castello-del-buonconsiglio) (Excerpt). One page of the Touring Club says 1668 for the Giunta: the date of the museum is used.
 - The name of Torre Aquila: [Trentino Cultura](https://www.cultura.trentino.it/Luoghi/Tutti-i-luoghi-della-cultura/Palazzi-storici/Torre-Aquila) (Excerpt: "probably", the road to Aquileia); same in [Castelli del Trentino](http://www.castellideltrentino.it/Siti/Torre-dell-Aquila) (Excerpt).
+- The outer wall, 1500s, and the plan of 1837 to pull down Castelvecchio, refused by the town council: [Provincia, 2015](https://www.ufficiostampa.provincia.tn.it/Comunicati/LA-CINTA-MURARIA-DEL-BUONCONSIGLIO-TORNERA-A-SPLENDERE) (Excerpt).
 - March, on wood, lost in a fire: [Catalogo generale dei beni culturali](https://catalogo.cultura.gov.it/approfondimento/il-ciclo-mesi-torre-aquila-trento/l-alternarsi-mesi-e-stagioni) (Excerpt).
   The south-east corner and the stair: [Progetto Storia dell'Arte](https://www.progettostoriadellarte.it/2020/09/05/torre-aquila-e-il-ciclo-dei-mesi/) (Excerpt). Other pages say "probably": the notebook must say so too.
 - What each month shows, and George of Liechtenstein in 1407: [Finestre sull'Arte](https://www.finestresullarte.info/es/obras-y-artistas/el-ciclo-de-los-meses-de-torre-aquila-en-el-castillo-del-buonconsiglio-una-obra-maestra-del-gotico-internacional-en-trento) (Read).
