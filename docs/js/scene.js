@@ -63,7 +63,7 @@ class Scene {
       const k = e.key.toLowerCase(), onButton = e.target.closest && e.target.closest("button,a");
       if (this.moving) return; if (this.ui.busy()) { if (!onButton && (k === "e" || k === " " || k === "enter")) { e.preventDefault(); if (!e.repeat) this.ui.advance(); } return; }
       if (map[k]) { this.keys[map[k]] = 1; this.target = null; e.preventDefault(); }
-      if (!onButton && !e.repeat && (k === "e" || k === " " || k === "enter")) { e.preventDefault(); let t = this.near(); const v = t && t.exit && { left: [-1, 0], right: [1, 0], back: [0, -1], front: [0, 1] }[this.player.dir]; if (v && v[0] * (t.x - this.player.x) + v[1] * (t.y - 30 - this.player.y) <= 4) t = null; /* a way out is taken only by who looks at it */ const who = (!t || t.auto || t.exit) && this.beside(); if (who) { const d = who.x - this.player.x; who.chat(); this.player.dir = d < 0 ? "left" : "right"; } else if (t) this.use(t); }
+      if (!onButton && !e.repeat && (k === "e" || k === " " || k === "enter")) { e.preventDefault(); let t = this.near(); const v = t && t.exit && { left: [-1, 0], right: [1, 0], back: [0, -1], front: [0, 1] }[this.player.dir]; if (v && v[0] * (t.x - this.player.x) + v[1] * (t.y - 30 - this.player.y) <= 4 || t && t.auto && { left: "right", right: "left", up: "front", down: "back" }[t.point] === this.player.dir) t = null; /* a way out is taken only by who looks at it */ const who = (!t || t.auto || t.exit) && this.beside(); if (who) { const d = who.x - this.player.x; who.chat(); this.player.dir = d < 0 ? "left" : "right"; } else if (t) this.use(t); }
     });
     addEventListener("keyup", e => { const m = map[e.key.toLowerCase()]; if (m) this.keys[m] = 0; });
     addEventListener("blur", () => { this.keys = {}; this.held = false; });

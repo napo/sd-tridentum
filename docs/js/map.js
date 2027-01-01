@@ -23,7 +23,7 @@ const Pages = {
     b.innerHTML = `<h1>${t("map")}</h1>${svg}<p class="small">${t(free ? "mapFree" : "mapHelp")}</p>`; button("close", () => panel(null));
     if (free) b.querySelectorAll("g.go").forEach(g => { const f = () => { const s = SPOTS.find(q => q[0] === g.dataset.spot), p = s[1].find(q => q === "geremia" || q === "laghetto" || q === "exterior") || s[1][0]; G.travel = true; G.end = false; panel(null); scene.full = null; go(p); }; g.onclick = f; g.onkeydown = e => { if (e.key === "Enter") f(); }; });
   },
-  help(b, button) { scene.quiet = 99; const k = goal(); /* who asks for help also gets the arrows */ b.className = "paper"; b.innerHTML = ""; const h = document.createElement("h1"), p = document.createElement("p"), q = document.createElement("p"); h.textContent = t(k); p.textContent = t("h_" + k.slice(1)); q.textContent = t("help"); q.className = "small"; b.append(h, p, q); button("map", () => panel("map")); button("close", () => panel(null)); },
+  help(b, button) { scene.quiet = 99; const k = goal(); /* who asks for help also gets the arrows */ b.className = "paper"; b.innerHTML = ""; const h = document.createElement("h1"), p = document.createElement("p"), q = document.createElement("p"); h.textContent = t(k); p.textContent = t(["h_" + k.slice(1), "h_" + k].find(h => TEXT[h]) || ["", ""]); /* chapter 4 keeps the whole name */ q.textContent = t("help"); q.className = "small"; b.append(h, p, q); button("map", () => panel("map")); button("close", () => panel(null)); },
   from: "menu", // the page that Save and The project go back to: the menu, or the first screen
   menu(b, button) {
     Pages.from = "menu";
