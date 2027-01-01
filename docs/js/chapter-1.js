@@ -140,7 +140,7 @@ const act = {
     UI.say([["jamie", "l1"], ["jamie", "l2"], ["jamie", "c3"], ["jamie", "c4"]], () => { scene.full = null; scene.closeup = drawPrint; UI.say([["jamie", "p1"], ["jamie", "p5"], ["jamie", "p6"]], () => { scene.closeup = null; found(); trailAt = scene.time; Sound.drip(); set({ trail: true }); }); });
   },
   galasso() { scene.full = { src: P + "arrival-palazzo-galasso.webp", from: [.4, .8, 1.5], to: [.32, .3, 1.7], secs: 6 }; UI.say([["jamie", "q1"], ["jamie", "q2"], ["jamie", "q3"], ["jamie", "q0"]], () => { scene.full = null; if (!G.galasso) { found(); set({ galasso: true }); } }); },
-  dante() { scene.full = { src: R + "dante.webp", from: [.7, .75, 1.4], to: [.7, .25, 1.9], secs: 6 }; UI.say([["jamie", "m1"], ["jamie", "m2"]], () => { scene.full = null; if (!G.dante) { found(); set({ dante: true }); } }); },
+  dante() { scene.full = { src: P + "dante-monument.webp", from: [.5, .68, 1], to: [.5, .12, 1.15], secs: 7 }; UI.say([["jamie", "m1"], ["jamie", "m2"]], () => { scene.full = null; if (!G.dante) { found(); set({ dante: true }); } }); },
   // Scene 3: two tales, a nightingale, a false oath.
   tale1() { UI.say(G.sworn ? [["showy", "ta5"]] : [...(G.tale1 ? [] : [["showy", "ta0"]]), ["showy", "ta1"], ["showy", "ta2"], ["showy", "ta2b"], ["showy", "ta3"], ["showy", "ta4"]], () => { set({ tale1: true }); act.tales(); }); },
   tale2() { UI.say(G.sworn ? [["child", "tb4"]] : [["child", "tb1"], ["child", "tb2"], ["child", "tb3"]], () => { set({ tale2: true }); act.tales(); }); },
@@ -368,11 +368,11 @@ function pond(x, s) {
 }
 const deep = (far, k = .75, low = 4) => y => low + Math.max(0, y - far) * k; // height of a person, from the horizon of each picture
 const DANTE = {
-  plate: R + "dante.webp", zoom: 1.12, light: "rgba(60,36,70,.10)", start: { x: 470, y: 522, dir: "back" }, also: ["assets/sprites/chapter-1/face-jamie.webp", R + "negrelli.webp"], tick: dt => birds(dt),
+  plate: R + "dante.webp", zoom: 1.12, light: "rgba(60,36,70,.10)", start: { x: 470, y: 522, dir: "back" }, also: ["assets/sprites/chapter-1/face-jamie.webp", R + "negrelli.webp", P + "dante-monument.webp"], tick: dt => birds(dt),
   scale: deep(362, .72), sides: [14, 946], strip: edge([[0, 396], [330, 390], [420, 408], [600, 480], [960, 514]]), solids: [], layers: [],
   actors: [
     { id: "negrelli", x: 40, y: 430, box: [0, 330, 110, 470], mark: [34, 380], point: "left", auto: true, stand: [30, 430], reach: 60, use: act.negrelli, hidden: () => G.negrelli },
-    { id: "dante", x: 660, y: 415, box: [560, 75, 800, 420], mark: [665, 70], stand: [560, 474], reach: 70, use: once("dante", act.dante), ...named("dante") },
+    { id: "dante", x: 660, y: 415, box: [605, 55, 850, 420], mark: [726, 50], stand: [560, 474], reach: 70, use: once("dante", act.dante), ...named("dante") },
     ...crowd(["c20", [[640, 508], [641, 508]]], ["c21", [[-60, 440], [200, 420], [350, 395]], 40], [27, [[300, 394], [240, 450], [-60, 500]], 32], ["c28", [[420, 410], [470, 460], [560, 520]], 54], ["c22", [[180, 470], [260, 440], [120, 430]], 74], ["c08", [[1010, 524], [620, 500], [400, 420]], 48]),
     ...crowd(["c27", [[380, 394], [420, 440], [700, 516], [1010, 522]], 48]), ...crowd(["r07", [[-50, 440], [180, 430], [330, 400]], 44]),
     ...crowd(["r12", [[-60, 470], [300, 480], [620, 512], [1010, 522]], 62]), ...crowd(["p19", [[380, 392], [330, 440], [200, 522]], 90]), ...crowd(["c23", [[350, 392], [300, 440], [140, 522]], 90]),

@@ -44,7 +44,7 @@ const Unmask = {
     if (U.flash) { x.globalAlpha = U.flash * .85; x.fillStyle = "#fff"; x.fillRect(0, 0, vw, vh); x.globalAlpha = 1; }
   },
   icon(x, id, cx, cy) {
-    if (id === "polenta") { const i = scene.img("assets/sprites/chapter-1/portion.webp"); if (i.complete && i.naturalWidth) { x.imageSmoothingEnabled = false; x.drawImage(i, cx - 17, cy - 13, 34, 25); x.imageSmoothingEnabled = true; } return; }
+    if (id === "polenta") { const i = scene.img("assets/sprites/chapter-1/portion.webp"); if (i.complete && i.naturalWidth) { x.imageSmoothingEnabled = true; x.drawImage(i, cx - 18, cy - 14, 36, 27); x.imageSmoothingEnabled = true; } return; }
     if (id === "bell") { const i = scene.img("assets/sprites/chapter-1/bell.webp"); if (i.complete && i.naturalWidth) { x.imageSmoothingEnabled = true; x.drawImage(i, 0, 0, 240, 240, cx - 23, cy - 25, 46, 46); } return; }
     x.fillStyle = "#3b3648"; x.strokeStyle = "#0c0a14"; x.lineWidth = 2; x.beginPath(); x.roundRect(cx - 9, cy - 13, 18, 26, 3); x.fill(); x.stroke(); x.fillStyle = "#8fd8ff"; x.fillRect(cx - 6, cy - 9, 12, 16); x.fillStyle = "#fff"; x.beginPath(); x.arc(cx, cy - 1, 4, 0, 7); x.fill();
   }

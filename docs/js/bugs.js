@@ -121,13 +121,23 @@ const Bugs = {
     left: [130, [[84, 130], [104, 141], [132, 138], [160, 125], [167, 138], [140, 153], [104, 156], [81, 146]], [[84, 144], [71, 174], [86, 180], [97, 150]], [[90, 146], [95, 178], [108, 172], [101, 148]]], talk: [0, [[78, 322], [102, 345], [140, 358], [176, 346], [204, 318], [236, 326], [214, 362], [180, 390], [140, 399], [98, 386], [66, 352]], [[132, 388], [104, 482], [146, 496], [160, 398]], [[146, 392], [172, 484], [208, 466], [176, 384]]] },
   scarf(x, dir, h) {
     const talk = dir === "talk", mir = dir === "right", d = this.SCARF[mir ? "left" : dir]; if (!d) return; const s = h / (talk ? 525 : 400), z = talk ? 1.7 : 1; x.save(); if (mir) x.scale(-1, 1); x.scale(s, s); if (!talk) x.translate(-d[0], -400); x.lineJoin = "round";
-    d.slice(1).reverse().forEach((p, n, all) => { const band = n === all.length - 1; x.beginPath(); p.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.closePath(); x.strokeStyle = "#2a1024"; x.lineWidth = 7 * z; x.stroke(); x.fillStyle = band ? "#d8385a" : "#b32848"; x.fill(); x.save(); x.clip(); x.strokeStyle = band ? "#ff8b98" : "#e25a74"; x.lineWidth = 4.5 * z; x.beginPath(); (band ? p.slice(0, Math.ceil(p.length / 2)) : [p[0], p[1]]).forEach(([a, b], i) => { const u = a + (band ? 0 : 7 * z), v = b + (band ? 8 * z : 0); i ? x.lineTo(u, v) : x.moveTo(u, v); }); x.stroke(); x.restore(); }); x.restore();
+    // the colours of the scarf that comes out of the drawer, with its folds
+    d.slice(1).reverse().forEach((p, n, all) => {
+      const band = n === all.length - 1, path = () => { x.beginPath(); p.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.closePath(); }, rope = (k, col, w) => { x.strokeStyle = col; x.lineWidth = w * z; x.beginPath(); const m = p.length / 2; for (let i = 0; i < m; i++) { const a = p[i], b = p[p.length - 1 - i]; x[i ? "lineTo" : "moveTo"](a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k); } x.stroke(); };
+      path(); x.strokeStyle = "#3a0c24"; x.lineWidth = 6 * z; x.stroke(); x.fillStyle = band ? "#cf3a5e" : "#b02f52"; x.fill(); x.save(); x.clip();
+      if (band) { rope(.9, "#84203f", 5); rope(.62, "#a82c4e", 2.5); rope(.2, "#ee6a86", 4); rope(.42, "#e04f70", 2); }
+      else { rope(.85, "#7a1c3a", 5); rope(.5, "#8e2545", 2); rope(.18, "#d84a6c", 3.5); const [a, b] = [p[1], p[2]]; x.strokeStyle = "#3a0c24"; x.lineWidth = 1.6 * z; for (let q = 1; q < 5; q++) { const u = a[0] + (b[0] - a[0]) * q / 5, v = a[1] + (b[1] - a[1]) * q / 5; x.beginPath(); x.moveTo(u, v + 2 * z); x.lineTo(u + (p[0][0] - a[0]) * .16, v - 11 * z); x.stroke(); } }
+      x.restore();
+    }); x.restore();
   },
   // The same pictures of Alice, everywhere in the game, with the scarf already on. Ready once, then reused.
   worn: {},
   wear(src, i) {
     const m = src.match(/alice-(front|back|left|right|talk)/); if (!m || !i.complete || !i.naturalWidth) return i; if (this.worn[src]) return this.worn[src]; const c = document.createElement("canvas"), W = c.width = i.naturalWidth, H = c.height = i.naturalHeight, x = c.getContext("2d"); x.drawImage(i, 0, 0);
-    if (m[1] === "talk") for (let n = 0; n < 8; n++) { x.save(); x.beginPath(); x.rect(n % 4 * 290, Math.floor(n / 4) * 525, 290, 525); x.clip(); x.translate(n % 4 * 290, Math.floor(n / 4) * 525); this.scarf(x, "talk", 525); x.restore(); } else { x.translate(W / 2, H); this.scarf(x, m[1], H); }
+    // drawn small and then enlarged, so that it has pixels as large as hers
+    const big = m[1] === "talk", g = big ? 3 : Math.max(1, Math.round(H / 170)), e = document.createElement("canvas"), y = e.getContext("2d", { willReadFrequently: true }); e.width = Math.ceil(W / g); e.height = Math.ceil(H / g); y.scale(1 / g, 1 / g);
+    if (big) for (let n = 0; n < 8; n++) { y.save(); y.beginPath(); y.rect(n % 4 * 290, Math.floor(n / 4) * 525, 290, 525); y.clip(); y.translate(n % 4 * 290, Math.floor(n / 4) * 525); this.scarf(y, "talk", 525); y.restore(); } else { y.translate(W / 2, H); this.scarf(y, m[1], H); }
+    const px = y.getImageData(0, 0, e.width, e.height); for (let n = 3; n < px.data.length; n += 4) px.data[n] = px.data[n] > 120 ? 255 : 0; y.putImageData(px, 0, 0); x.imageSmoothingEnabled = false; x.drawImage(e, 0, 0, e.width * g, e.height * g);
     Object.defineProperties(c, { complete: { value: true }, naturalWidth: { value: W }, naturalHeight: { value: H } }); return this.worn[src] = c;
   },
   face(who) {

@@ -20,7 +20,7 @@ const TEXT = {
   i6: ["Verona, Rovereto... e il treno risale l'Adige.", "Verona, Rovereto... and the train climbs along the Adige."],
   i5: ["Due giorni di viaggio. Arrivo giusto per San Vigilio.", "Two days of travel. Just in time for Saint Vigilius."],
   // arrival
-  oExit: ["Esci dalla stazione", "Leave the station"], oAsk: ["Chiedi la strada al vigile", "Ask the officer the way"], oLeft: ["Vai in piazza Dante, a sinistra", "Go to Piazza Dante, on the left"], oNegrelli: ["Guarda il monumento a sinistra", "Look at the monument on the left"], oCross: ["Attraversa la piazza, poi a destra", "Cross the square, then right"], oLake: ["Un gocciolio: guarda il laghetto", "A dripping sound: look at the pond"], oOn: ["Segui le impronte, verso il centro", "Follow the prints, towards the centre"],
+  oExit: ["Esci dalla stazione", "Leave the station"], oAsk: ["Chiedi la strada al vigile", "Ask the officer the way"], oLeft: ["Vai in piazza Dante, a sinistra", "Go to Piazza Dante, on the left"], oNegrelli: ["Guarda il monumento a Dante", "Look at the monument to Dante"], oCross: ["Attraversa la piazza, poi a destra", "Cross the square, then right"], oLake: ["Un gocciolio: guarda il laghetto", "A dripping sound: look at the pond"], oOn: ["Segui le impronte, verso il centro", "Follow the prints, towards the centre"],
   g1: ["Trento. Ci sono davvero, nonna.", "Trento. I am really here, grandma."],
   g3: ["Lassù c'è gente che lavora. E due si tirano palle di neve!", "People at work up there. And two throwing snowballs!"],
   g4: ["Sembra un calendario. Chissà se vuol dire qualcosa.", "It looks like a calendar. I wonder if it means something."],

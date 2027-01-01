@@ -62,7 +62,7 @@ Film Commission and published with permission. The CC-BY-4.0 licence does
 
 ## Exception: the map of the way down, and Minos (CC BY-SA 4.0)
 
-`docs/assets/plates/city-night.webp`, `docs/assets/plates/minos.webp` and `docs/assets/sprites/chapter-1/face-minosse.webp` contain drawings made
+`docs/assets/plates/city-night.webp`, `docs/assets/plates/minos.webp`, `docs/assets/plates/minos-close.webp`, `docs/assets/plates/dante-monument.webp`, `docs/assets/plates/dante-night.webp`, `docs/assets/plates/dante-door.webp`, `docs/assets/plates/road/dante.webp` and `docs/assets/sprites/chapter-1/face-minosse.webp` contain drawings made
 from photographs on Wikimedia Commons by [Matteo Ianeselli](https://commons.wikimedia.org/wiki/User:Ianezz) (Torre Verde, Torre Vanga, Piazza Duomo) and
 [Niccolò Caranti](https://commons.wikimedia.org/wiki/User:Jaqen) (the monument to Dante), changed and turned to night. They are available under
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The Castello del Buonconsiglio in the map is **not** covered: see its own exception.

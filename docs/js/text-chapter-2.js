@@ -311,8 +311,8 @@ Object.assign(TEXT, {
 });
 // Chapter 2, scene 7: the pact.
 Object.assign(TEXT, {
-  ombra1: ["Un'ombra larga", "A wide shadow"],
-  ombra2: ["Un'ombra alta", "A tall shadow"],
+  ombra1: ["Un'ombra in giacca", "A shadow in a jacket"],
+  ombra2: ["Un'ombra con la penna", "A shadow with a pen"],
   goPact: ["Scena 7: piazza Dante", "Scene 7: Piazza Dante"],
   wNight: ["Piazza Dante, la notte di San Vigilio", "Piazza Dante, the night of San Vigilio"],
   end7Title: ["Fine del capitolo 2", "End of chapter 2"],
