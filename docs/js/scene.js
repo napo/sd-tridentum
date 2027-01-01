@@ -63,7 +63,7 @@ class Scene {
       const k = e.key.toLowerCase(), onButton = e.target.closest && e.target.closest("button,a");
       if (this.moving) return; if (this.ui.busy()) { if (!onButton && (k === "e" || k === " " || k === "enter")) { e.preventDefault(); if (!e.repeat) this.ui.advance(); } return; }
       if (map[k]) { this.keys[map[k]] = 1; this.target = null; e.preventDefault(); }
-      if (!onButton && !e.repeat && (k === "e" || k === " " || k === "enter")) { e.preventDefault(); const t = this.near(); if (t) this.use(t); }
+      if (!onButton && !e.repeat && (k === "e" || k === " " || k === "enter")) { e.preventDefault(); let t = this.near(); const v = t && t.exit && { left: [-1, 0], right: [1, 0], back: [0, -1], front: [0, 1] }[this.player.dir]; if (v && v[0] * (t.x - this.player.x) + v[1] * (t.y - 30 - this.player.y) <= 4) t = null; /* a way out is taken only by who looks at it */ const who = (!t || t.auto || t.exit) && this.beside(); if (who) { const d = who.x - this.player.x; who.chat(); this.player.dir = d < 0 ? "left" : "right"; } else if (t) this.use(t); }
     });
     addEventListener("keyup", e => { const m = map[e.key.toLowerCase()]; if (m) this.keys[m] = 0; });
     addEventListener("blur", () => { this.keys = {}; this.held = false; });
@@ -73,7 +73,8 @@ class Scene {
       const [x, y] = at(e); let a = this.actors.filter(a => this.shown(a) && a.use && this.hit(a, x, y)).sort((p, q) => (q.first && q.first() ? 1 : 0) - (p.first && p.first() ? 1 : 0) || (p.info ? 1 : 0) - (q.info ? 1 : 0) || (p.info ? area(p) - area(q) : q.y - p.y))[0]; // of two notes the smaller wins: a detail on a palace
       if (e.pointerType === "touch" && a && a.info && this.found !== a) { this.found = a; this.foundAt = this.time; a = null; } // no hover on a phone: the first tap finds the sign, the second reads it
       const arrow = this.actors.find(q => q.auto && this.shown(q) && Math.hypot(...(this.lost() ? this.markAt(q) : q.mark || this.markAt(q)).map((v, i) => v - [x, y][i])) < 26); if (arrow) a = arrow; // the arrows can be tapped, also at the edge of the screen
-      if (!a || a.info) { const who = this.passer(x, y), p = this.player; if (who) { who.chat(); const d = who.x - p.x, near = Math.hypot(d, who.y - p.y) < 130; if (near) { this.target = null; p.dir = d < 0 ? "left" : "right"; } else this.target = { x: who.x - Math.sign(d) * 58, y: who.y + 4 }; return; } } // they stop and answer, and Jamie goes near them
+      const exit = q => q.auto || q.exit, onMark = a && a.mark && Math.hypot(x - a.mark[0], y - a.mark[1] + 3) < 20;
+      if (!a || a.info || exit(a) && !arrow && !onMark) { const who = this.passer(x, y), p = this.player; if (who) { who.chat(); const d = who.x - p.x, near = Math.hypot(d, who.y - p.y) < 130 || this.actors.some(q => exit(q) && this.shown(q) && Math.hypot(this.spot(q)[0] - who.x, this.spot(q)[1] - who.y) < 110); /* whoever stands on a way out is a person, not the way out */ if (near) { this.target = null; p.dir = d < 0 ? "left" : "right"; } else this.target = { x: who.x - Math.sign(d) * 58, y: who.y + 4 }; return; } } // they stop and answer, and Jamie goes near them
       if (a && a.known && a.known()) { this.found = a; this.foundAt = this.time; if (a.far || a.info) return; } // already read: only its name
       if (a && a.far) return this.use(a); // signs and posters can be read from a distance
       this.target = a ? { actor: a } : { x, y }; this.held = !a; if (!a) try { this.c.setPointerCapture(e.pointerId); } catch (_) {}
@@ -83,7 +84,9 @@ class Scene {
     this.c.addEventListener("pointermove", e => { if (this.held && !this.ui.busy()) { const [x, y] = at(e); if (this.target && !this.target.actor) { this.target.x = x; this.target.y = y; } else this.target = { x, y }; } });
     for (const n of ["pointerup", "pointercancel"]) this.c.addEventListener(n, () => this.held = false);
   }
-  passer(x, y) { return this.actors.find(q => q.chat && this.shown(q) && Math.abs(x - q.x) < this.scale(q.y) * .35 && y < q.y + 6 && y > q.y - this.scale(q.y) * (q.size || 1)); }
+  passer(x, y) { const h = q => Math.max(40, this.scale(q.y) * (q.size || 1)); return this.actors.filter(q => q.chat && this.shown(q) && Math.abs(x - q.x) < Math.max(16, this.scale(q.y) * .35) && y < q.y + 8 && y > q.y - h(q)).sort((a, b) => Math.hypot(x - a.x, y - a.y + h(a) / 2) - Math.hypot(x - b.x, y - b.y + h(b) / 2))[0]; } // far away they are small: never less than a fingertip
+  // With the keys: the passer-by next to Jamie, if he is turned towards them.
+  beside() { const p = this.player, to = { left: [-1, 0], right: [1, 0], back: [0, -1], front: [0, 1] }[p.dir] || [0, 1]; return this.actors.filter(q => q.chat && !q.use && this.shown(q) && Math.hypot(q.x - p.x, (q.y - p.y) * 1.5) < 64 && (q.x - p.x) * to[0] + (q.y - p.y) * to[1] > -6).sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y))[0]; }
   // Nobody is led by the hand: the way out is pointed at only after 20 seconds in the same place, or when the pointer passes over it.
   lost() { return this.quiet > 20; }
   // What the pointer is passing over: a way out, or something to know about the place.
