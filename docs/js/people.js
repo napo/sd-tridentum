@@ -23,6 +23,7 @@ CHATTER.research = [["Il mio articolo? Quasi finito. Da marzo.", "My paper? Almo
 PEOPLE.sindaco = { size: 1.2, says: "bMayor" };
 CHATTER.bMayor = [["Benvenuti a Trento!", "Welcome to Trento!"], ["È un piacere vedere tanta gente in giro per la città.", "It is a pleasure to see so many people around the city."], ["Buone Feste Vigiliane! Godetevi la serata.", "Happy Feste Vigiliane! Enjoy the evening."], ["Lavoriamo ogni giorno per questa città.", "We work every day for this city."]];
 PEOPLE.napo = { size: 1.03, says: "bNapo" };
+PEOPLE["jamie-bowl"] = { size: 1 }; // Jamie with Orsola's bowl in his hands (js/crock.js)
 // The stall keeper of Piazza Duomo and the hermit of Ponte Alto
 Object.assign(PEOPLE, { seller: { size: .95, says: "bSeller" }, eremita: { size: .99 } });
 // Andrea Borruso, a real person, with his consent: this line, once (js/andrea.js), and the hashtag at the last table (js/table.js).

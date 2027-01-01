@@ -61,7 +61,7 @@ const Clash = {
   },
   heart_(x, a, b, r, full) { x.fillStyle = full ? "#ff6f7f" : "rgba(20,16,42,.75)"; x.strokeStyle = "#fff3cf"; x.lineWidth = 1.5; x.beginPath(); x.moveTo(a, b + r); x.bezierCurveTo(a - r * 1.8, b - r * .2, a - r * .9, b - r * 1.4, a, b - r * .4); x.bezierCurveTo(a + r * .9, b - r * 1.4, a + r * 1.8, b - r * .2, a, b + r); x.fill(); x.stroke(); },
   icon(x, id, a, b) {
-    if (id === "Bell") return Unmask.icon(x, "bell", a, b); if (id === "Water") { const i = scene.img(S2 + "bowl.webp"); if (i.complete && i.naturalWidth) { x.imageSmoothingEnabled = false; x.drawImage(i, a - 21, b - 14, 42, 27); x.imageSmoothingEnabled = true; x.fillStyle = "#4b93cc"; x.beginPath(); x.ellipse(a, b - 7.5, 15.5, 3.6, 0, 0, 7); x.fill(); } return; }
+    if (id === "Bell") return Unmask.icon(x, "bell", a, b); if (id === "Water") { Crock.orsola(x, 3, a, b + 13, 40); return; }
     if (id === "Light") return Unmask.icon(x, "photo", a, b); x.fillStyle = "#c2457f"; x.font = "700 27px serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("♫", a, b + 1);
   },
   effect(x, A, [u, v, r], vw, vh, low) {

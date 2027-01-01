@@ -29,9 +29,8 @@ const hiding = (k, spots, lead, out) => ({
 const act4 = {
   // The Bregostana keeps her word: from the morning of chapter 3 the bowl is back, clean, with a real flower in it.
   home: () => G.ch2 === "firmato" && G.signed !== false,
-  flower(x, a, b, w) {
-    const i = scene.img("assets/sprites/chapter-1/bowl.webp"), h = w * 78 / 122, u = w / 30, dot = (c, p, q, r) => { x.fillStyle = c; x.beginPath(); x.arc(a + p * u, b + q * u, r * u, 0, 7); x.fill(); }, bloom = (c, p, q, r) => { for (let n = 0; n < 5; n++) dot(c, p + Math.cos(n * 1.257 - 1.57) * r, q + Math.sin(n * 1.257 - 1.57) * r, r * .72); dot("#ffd257", p, q, r * .6); }; if (!i.complete || !i.naturalWidth) return;
-    x.strokeStyle = "#2f7a3a"; x.lineWidth = 1.8 * u; x.beginPath(); x.moveTo(a + 2 * u, b - 12 * u); x.quadraticCurveTo(a + 3 * u, b - 20 * u, a + 7 * u, b - 25 * u); x.stroke(); x.imageSmoothingEnabled = false; x.drawImage(i, a - w / 2, b - h, w, h); x.imageSmoothingEnabled = true; bloom("#c1121f", 0, -6.5, 2.1); bloom("#f7f2ff", 7, -26, 3);
+  flower(x, a, b, w) { // on a stool by the door
+    x.fillStyle = "rgba(10,5,30,.4)"; x.beginPath(); x.ellipse(a, b, w * .62, w * .12, 0, 0, 7); x.fill(); Crock.rest(x, 3, a, b + w * .06, w * 1.75); Crock.put(x, "flower", 1, a, b - w * .92, w);
   },
   bread() { if (act4.home()) return UI.say([["baker", "pn7"], ["baker", "pn8"], ["jamie", "pn9"], ["baker", "pn10"]], () => { if (!G.flower) { found(); set({ flower: true }); } }); UI.say(G.bread ? [["baker", "pn6"]] : [["baker", "pn1"], ["baker", "pn2"], ["jamie", "pn3"], ["baker", "pn4"], ["baker", "pn5"]], () => { if (!G.bread) { found(); set({ bread: true }); } }); },
   arch() {
@@ -113,7 +112,7 @@ function chasePlaces() {
   };
   const faces = n => n.map(f => "assets/sprites/chapter-1/face-" + f + ".webp"), dog = ["front", "back", "left", "right"].flatMap(d => [1, 2, 3].map(f => "assets/sprites/chapter-1/salvanel-" + d + "-" + f + ".webp"));
   for (const p of Object.values(places)) p.also = [...p.also, ...dog, ...faces(["salvanel", "veil", "guide"])];
-  places.bivio.also.push(NYMPH, ...faces(["anguana"])); places.mazzini1.also.push("assets/sprites/chapter-1/bowl.webp", ...faces(["baker"]));
+  places.bivio.also.push(NYMPH, ...faces(["anguana"])); places.mazzini1.also.push(...faces(["baker"]));
   places.fiera.also.push(...["ciuso07", "gobo07", "gobo09", "gobo10", "stro04"].map(n => "assets/sprites/people/" + n + ".webp"), ...faces(["gobj", "ciuso", "strozzera", "brego"]), ...["bregostana-veil", "bregostana-ears", "bregostana-revealed", "portion", "sensor"].map(n => "assets/sprites/chapter-1/" + n + ".webp"), ...Ring.files(), ...["banished", "hunger", "bread"].map(n => P + "shadow-" + n + ".webp"), ...["fersina-1", "fersina-2", "fersina-3", "riverside"].map(n => P + "ride/" + n + ".webp"), ...["face-alice", "alice-phone", "jamie-phone", "chain-people", "strozzera-parts", "pull-ciuso", "pull-gobj", "pull-jamie", "shopping-bag", "jamie-hand", "jamie-front-1", "sensor-box-front", "sensor-box-back", "sensor-mud", "bell", "bird-heron", "bird-mallards", "bird-dipper", "fish-barbel", "sensor-placed", ...["bike-side", "bike-front", "alice-front"].flatMap(n => [1, 2, 3].map(f => n + "-" + f))].map(n => "assets/sprites/chapter-1/" + n + ".webp")); places.fiera.solids = Ring.solids();
   places.fiera.layers = [...Ring.layers(), TUG];
   places.bivio.secret = (x, s) => { s.glow(697, 420, 70 + Math.sin(s.time * 2) * 4, .8); nymph(x, s, 716, 456 + Math.sin(s.time * 1.6) * 3, 104); };

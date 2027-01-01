@@ -32,7 +32,7 @@ class Scene {
   }
   // Everything is downloaded before playing, so nobody blinks at the first step.
   preload(d, quiet) {
-    const list = [d.plate, ...d.layers.map(l => l.src).filter(Boolean), ...(d.also || [])], base = "assets/sprites/chapter-1/";
+    const list = [d.plate, ...d.layers.map(l => l.src).filter(Boolean), ...(d.also || []), ...Crock.files()], base = "assets/sprites/chapter-1/";
     for (const [n, dirs] of [["jamie", null], ...d.actors.filter(a => a.sprite && !PEOPLE[a.sprite]).map(a => [a.sprite, a.only ? [a.only] : null])]) for (const dir of dirs || ["front", "back", "left", "right"]) for (const f of [1, 2, 3]) list.push(base + n + "-" + dir + "-" + f + ".webp");
     for (const a of d.actors) if (PEOPLE[a.sprite]) list.push("assets/sprites/people/" + a.sprite + ".webp");
     if (this.friend) for (const dir of ["front", "back", "left", "right"]) for (const f of [1, 2, 3, 4]) list.push(base + "dog-" + dir + "-" + f + ".webp");
@@ -161,7 +161,7 @@ class Scene {
     if (this.def.under && !this.eyes) this.def.under(x, this);
     const list = this.actors.filter(a => this.shown(a) && a.sprite && !((this.parade || this.aboard) && a.id === "alice")).map(a => ({ y: a.y, sees: SEERS.includes(a.sprite), f: () => this.body(a, a.sprite, this.scale(a.y) * (a.size || 1)) }));
     for (const l of this.def.layers) if (!l.hidden || !l.hidden()) list.push({ y: l.y, f: () => { if (l.draw) return l.draw(x); const i = this.img(l.src); if (i.complete && i.naturalWidth) x.drawImage(i, l.x, l.top, l.w, l.h); } });
-    const us = this.aboard ? [] : this.parade ? Stairs.figures(this.parade) : [{ y: this.player.y, f: () => this.body(this.player, "jamie", this.scale(this.player.y)) }]; if (this.friend && !this.parade && !this.aboard) us.push({ y: this.friend.y, f: () => this.guise() });
+    const us = this.aboard ? [] : this.parade ? Stairs.figures(this.parade) : [{ y: this.player.y, f: () => this.body(this.player, Crock.hero(), this.scale(this.player.y)) }]; if (this.friend && !this.parade && !this.aboard) us.push({ y: this.friend.y, f: () => this.guise() });
     const paint = l => l.sort((a, b) => a.y - b.y).forEach(o => o.f());
     if (!this.eyes) paint(list.concat(us));
     else { // through the eyes of the companion: the world goes dark, what is magic shines
@@ -170,7 +170,7 @@ class Scene {
     }
     if (this.sparkle && this.time - this.sparkle < 1.6 && this.friend) { const q = this.time - this.sparkle, f = this.friend; this.glow(f.x, f.y - 24, 70 * (1.2 - q * .5), Math.max(0, 1 - q / 1.4), "255,235,170"); x.fillStyle = "#fff3b8"; for (let i = 0; i < 18; i++) { const an = i * 2.4, d = q * (30 + i * 3); x.globalAlpha = Math.max(0, 1 - q / 1.6); x.fillRect(f.x + Math.cos(an) * d, f.y - 24 + Math.sin(an) * d * .8, 3, 3); } x.globalAlpha = 1; }
     if (this.def.over) this.def.over(x, this);
-    if (this.def.behind && !this.parade && this.def.behind(this.player)) { x.globalAlpha = .4; this.body(this.player, "jamie", this.scale(this.player.y)); x.globalAlpha = 1; } // still visible behind the fountain
+    if (this.def.behind && !this.parade && this.def.behind(this.player)) { x.globalAlpha = .4; this.body(this.player, Crock.hero(), this.scale(this.player.y)); x.globalAlpha = 1; } // still visible behind the fountain
     if (this.target && !this.target.actor && !this.held && this.target.goal) { x.strokeStyle = "#ffd96a"; x.lineWidth = 2; x.beginPath(); x.ellipse(...this.target.goal, 10, 4, 0, 0, 7); x.stroke(); }
     if (!this.ui.busy() && this.time - this.arrived < 4) { const p = this.player, y = p.y - this.scale(p.y) - 14 + Math.sin(this.time * 6) * 2; x.fillStyle = "#7fe0b0"; x.strokeStyle = "#14102a"; x.lineWidth = 2; x.beginPath(); x.moveTo(p.x - 7, y - 8); x.lineTo(p.x + 7, y - 8); x.lineTo(p.x, y + 3); x.closePath(); x.fill(); x.stroke(); } // here is Jamie
     if (!this.ui.busy()) { const n = this.near(); const h = this.over(), goal = this.lost() && this.aim && this.aim(); if (goal && goal !== n && !goal.auto) this.mark(goal); if (n) this.mark(n); for (const a of this.actors) if (a.auto && a !== n && this.shown(a) && (this.lost() || a === h || (a.sign && Math.hypot(this.player.x - a.mark[0], this.player.y - a.stand[1]) < 170))) this.mark(a); // two passages of the square are shown as soon as Jamie is near
