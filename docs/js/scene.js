@@ -4,10 +4,10 @@ const area = a => (a.box[2] - a.box[0]) * (a.box[3] - a.box[1]);
 const SEERS = ["alice", "orsola", "romit", "eremita", "anguana", "bird", "brego", "march"]; // who honours the old pact, or belongs to it
 class Scene {
   constructor(canvas, def, ui) {
-    this.c = canvas; this.x = canvas.getContext("2d"); this.def = def; this.ui = ui; this.W = def.width || 960; this.H = 540; this.fade = 0; this.caption = ""; this.friend = null; this.eyes = false; this.arrived = 0; this.quiet = 0; this.found = null; this.foundAt = -9; this.pointer = null;
+    this.c = canvas; this.x = canvas.getContext("2d", { alpha: false }); this.def = def; this.ui = ui; this.W = def.width || 960; this.H = 540; this.fade = 0; this.caption = ""; this.friend = null; this.eyes = false; this.arrived = 0; this.quiet = 0; this.found = null; this.foundAt = -9; this.pointer = null;
     this.player = { ...def.player, dir: "front", step: 0, moving: false }; this.actors = def.actors; this.keys = {}; this.target = null; this.held = false;
     this.time = 0; this.last = 0; this.cam = null; this.camY = 0; this.vw = this.W; this.vh = this.H; this.watch = null; this.barks = []; this.closeup = null; this.full = null; this.images = {}; this.used = {}; this.tints = {};
-    this.input(); this.ready = this.preload(def); this.resize(); addEventListener("resize", () => this.resize());
+    this.input(); this.ready = this.preload(!G.opened && def === PLATFORM ? { ...def, actors: [], also: def.first } : def); this.resize(); addEventListener("resize", () => this.resize());
     const loop = now => { const dt = Math.min(.05, (now - this.last) / 1000 || 0); this.last = now; this.time += dt; this.update(dt); this.draw(); requestAnimationFrame(loop); };
     requestAnimationFrame(loop);
   }
@@ -37,8 +37,9 @@ class Scene {
     for (const a of d.actors) if (PEOPLE[a.sprite]) list.push("assets/sprites/people/" + a.sprite + ".webp");
     if (this.friend) for (const dir of ["front", "back", "left", "right"]) for (const f of [1, 2, 3, 4]) list.push(base + "dog-" + dir + "-" + f + ".webp");
     let done = 0; const all = [...new Set(list)];
-    return Promise.all(all.map(src => new Promise(ok => { const i = this.img(src), end = () => { done++; if (this.ui.progress && !quiet) this.ui.progress(done / all.length); ok(); }; if (i.complete && i.naturalWidth) end(); else { i.addEventListener("load", end, { once: true }); i.addEventListener("error", end, { once: true }); } })));
+    return Promise.all(all.map(src => this.load(src).then(() => { done++; if (this.ui.progress && !quiet) this.ui.progress(done / all.length); })));
   }
+  load(src) { return new Promise(ok => { const i = this.img(src); if (i.complete && i.naturalWidth) return ok(); i.addEventListener("load", ok, { once: true }); i.addEventListener("error", ok, { once: true }); }); }
   // Sprites are tinted once to belong to the dusk light.
   tint(src, col, row) {
     const id = src + (row === undefined ? "" : "#" + col + row); if (this.tints[id]) return this.tints[id];
@@ -154,9 +155,9 @@ class Scene {
     if (!o.moving) { if (o.pulse === undefined) o.pulse = Math.random() * 9; const T = this.time + o.pulse, hop = (T * .23) % 1; x.transform(1, 0, Math.sin(T * 1.25) * .018, 1 + Math.sin(T * 2.7) * .016, 0, hop < .05 ? -Math.sin(hop / .05 * Math.PI) * h * .025 : 0); } // nobody is a statue: they breathe, sway, shift their weight
     x.drawImage(i, -w / 2, -h, w, h); if (o.holds) o.holds(x, o, i, w, h); x.restore();
   }
-  draw() {
-    const x = this.x, bg = this.img(this.def.plate); x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = "#120e24"; x.fillRect(0, 0, this.c.width, this.c.height);
-    if (!bg.complete || !bg.naturalWidth) return;
+  // A picture on the whole screen hides the place: then it is not painted at all.
+  covered() { if (!this.full) return false; const i = this.img(this.full.src || this.full); return i.complete && i.naturalWidth > 0; }
+  world(x, bg) {
     x.setTransform(this.k, 0, 0, this.k, -this.cam * this.k, -this.camY * this.k); x.drawImage(bg, 0, 0, this.W, this.H);
     if (this.def.under && !this.eyes) this.def.under(x, this);
     const list = this.actors.filter(a => this.shown(a) && a.sprite && !((this.parade || this.aboard) && a.id === "alice")).map(a => ({ y: a.y, sees: SEERS.includes(a.sprite), f: () => this.body(a, a.sprite, this.scale(a.y) * (a.size || 1)) }));
@@ -176,6 +177,11 @@ class Scene {
     if (!this.ui.busy()) { const n = this.near(); const h = this.over(), goal = this.lost() && this.aim && this.aim(); if (goal && goal !== n && !goal.auto) this.mark(goal); if (n) this.mark(n); for (const a of this.actors) if (a.auto && a !== n && this.shown(a) && (this.lost() || a === h || (a.sign && Math.hypot(this.player.x - a.mark[0], this.player.y - a.stand[1]) < 170))) this.mark(a); // two passages of the square are shown as soon as Jamie is near
       if (this.found && this.time - this.foundAt > 5) this.found = null; const below = this.actors.filter(a => a.info && Math.abs(a.mark[0] - this.player.x) < 34).sort((a, b) => Math.abs(a.mark[0] - this.player.x) - Math.abs(b.mark[0] - this.player.x))[0]; // Jamie walks under it
       for (const a of new Set([h && !h.auto ? h : null, this.found, below])) if (a) this.badge(a); this.c.style.cursor = h || this.pointer && this.passer(...this.toWorld(this.pointer)) ? "pointer" : "";  for (const b of this.barks) if (this.shown(b.a)) this.balloon(b.a, String(b.text)); }
+  }
+  draw() {
+    const x = this.x, bg = this.img(this.def.plate); x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = "#120e24"; x.fillRect(0, 0, this.c.width, this.c.height);
+    if (!bg.complete || !bg.naturalWidth) return;
+    if (!this.covered() && opening < 0) this.world(x, bg); // in the opening it stays dark until the next picture is there
     if (this.ui.near && !this.full && !this.closeup) { x.setTransform(this.k, 0, 0, this.k, 0, 0); this.ui.portrait(x, this.vw, this.vh); }
     if (this.full) this.picture(x, typeof this.full === "string" ? { src: this.full } : this.full);
     if (this.closeup) { x.setTransform(this.k, 0, 0, this.k, 0, 0); this.closeup(x, this.vw, this.vh); }

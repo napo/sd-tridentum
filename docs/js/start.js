@@ -1,6 +1,6 @@
 // The last file: the first place is opened and the page starts to listen.
 const here = PLACES[G.place] || PLATFORM; here.player = G.x ? { x: G.x, y: G.y } : here.start; scene = new Scene($("c"), here, UI); scene.aim = aim;
-scene.ready.then(() => scene.ahead()); // the next places arrive while playing
+scene.ready.then(async () => { if (!G.opened) await openingRest(); scene.ahead(); }); // the next places arrive while playing
  scene.dtBark = 1 / 60;
 $("talk").onclick = e => { if (!e.target.closest("#options")) UI.advance(); };
 $("skip").onclick = openingEnd;

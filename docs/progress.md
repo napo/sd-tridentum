@@ -26,7 +26,7 @@ Every scene can be opened by itself with `?scena=` (list in `js/visit.js`).
 2. Replace the backgrounds that come from Google with photographs by the author (list in [image-sources.md](image-sources.md)).
 3. Written permissions: the licence of the Castle for the drawn rooms, Trentino Trasporti, TrentoToday.
 4. The bookseller and Andrea Borruso must see their lines at the last table, `t3d` and `t3e`.
-5. Unused pictures in `docs/assets`, about 15 MB: show the list to the author before deleting.
+5. Pictures used only by the old prototype pages, or by nothing, in `docs/assets`: more than 20 MB. The player never downloads them. Ask the author before deleting.
 
 ## Tests
 
@@ -36,5 +36,7 @@ Every scene can be opened by itself with `?scena=` (list in `js/visit.js`).
 
 Measured on a 390 x 700 screen: drawing one frame takes about 0.3 ms of script, so the drawing code was left as it is. The weight was in the downloads: the game fetched every place at the start (65 MB, 690 files) and never let a picture go (about 1.2 GB if all were decoded).
 Now `Scene.ahead` fetches the next three places only, and drops what has not been seen for two minutes: 10 MB at the start, 295 MB at most after walking through all 91 places. If a place is slow to arrive, the dark says "Un attimo...". Six heavy plates were saved again at quality 84.
+
+Second round, same day. On a slow phone (4 times slower processor, 10 Mbit/s) the button to start the game appears after 3.4 seconds instead of 5.5: only the first two pictures of the opening are awaited, and the others come while one reads (`openingRest`). 64 sheets saved without loss are now at quality 92 with exact edges: 4.9 MB less. A place hidden by a picture on the whole screen is no longer painted (`Scene.covered`). No function of the game is unused; four dead texts and one written twice were taken away.
 
 No React: the game is a canvas redrawn 60 times a second, and React manages page elements, which here are few (dialogue box, notebook, menu).

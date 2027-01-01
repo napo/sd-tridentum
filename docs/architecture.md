@@ -46,7 +46,9 @@ The first lines of each file say what it does.
 
 ## Loading
 
-When a place opens, `Scene.ahead` fetches the next three. Pictures not seen for two minutes are let go. At the start the game downloads about 10 MB.
+When a place opens, `Scene.ahead` fetches the next three. Pictures not seen for two minutes are let go. Before the first tap only the first two pictures of the opening are awaited (`PLATFORM.first`, `openingRest`).
+
+Sheets and portraits are saved at quality 90 or more with exact edges (`alpha_quality=100`), never without loss: they weigh three times as much and look the same.
 
 ## Notes of the notebook
 

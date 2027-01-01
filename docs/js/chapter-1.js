@@ -193,6 +193,7 @@ function openingStep(n) {
   if (n >= OPENING.length) return openingEnd();
   opening = n; Sound.stream(0); const o = OPENING[n]; const tall = scene.vh > scene.vw; scene.full = { ...o, ...(tall && o.tall ? { from: o.tall[0], to: o.tall[1] } : {}), secs: o.secs * (tall ? .55 : .8) }; Sound.music("travel"); $("skip").hidden = false; $("skip").classList.toggle("low", !!o.up); $("where").textContent = o.where ? t(o.where) : ""; $("where").classList.toggle("on", !!o.where); $("where").classList.toggle("low", !!o.up); hud(); UI.say(o.lines, () => openingStep(n + 1));
 }
+async function openingRest() { for (const o of OPENING) { if (G.opened) return; await scene.load(o.src); } await scene.preload(PLATFORM, true); }
 function openingEnd() { if (opening < 0) return; opening = -1; Sound.stream(0); $("where").classList.remove("on"); UI.queue = []; UI.done = null; UI.hide(); $("skip").hidden = true; set({ opened: true }); go("platform", "wTrento"); }
 
 // ---- the wet print: pixel shape used on the ground and in the close-up
@@ -330,7 +331,8 @@ const line = (...p) => x => { let i = 1; while (i < p.length - 1 && x > p[i][0])
 const way = (point, stand, mark, to, hidden) => ({ id: "exit", auto: true, point, x: stand[0], y: stand[1], stand, mark, tall: 90, wide: 70, reach: 40, use: to, hidden });
 const DAY = "rgba(70,40,60,.08)", edge = f => { const g = line(...f); return x => [g(x), 520]; };
 const PLATFORM = {
-  plate: P + "arrival-platform.webp", zoom: 1.12, light: DAY, start: { x: 792, y: 404 }, also: [STILL, ...OPENING.map(o => o.src), ...["jamie", "grandma"].map(n => "assets/sprites/chapter-1/face-" + n + ".webp")],
+  plate: P + "arrival-platform.webp", zoom: 1.12, light: DAY, start: { x: 792, y: 404 }, first: [STILL, OPENING[0].src, OPENING[1].src, ...["jamie", "grandma"].map(n => "assets/sprites/chapter-1/face-" + n + ".webp")], // enough to begin: the rest comes while one reads (openingRest)
+  also: ["assets/sprites/chapter-1/face-jamie.webp"],
   scale: y => 8 + (y - 345) * .72, sides: [590, 935], strip: edge([[600, 519], [640, 497], [775, 402], [862, 402], [868, 494], [960, 494]]), solids: [], layers: [],
   actors: [{ id: "sign", far: true, x: 462, y: 290, box: [430, 245, 512, 305], mark: [478, 248], stand: [650, 505], reach: 70, use: once("sign", act.sign), ...named("sign") },
     ...crowd([1, [[846, 456], [856, 446]], 20], [22, [[848, 400], [862, 420], [858, 486], [850, 516]], 44], [27, [[858, 408], [862, 470], [900, 515]], 34], [20, [[640, 512], [700, 500], [760, 512]], 50], [8, [[840, 402], [856, 440], [820, 515]], 62], [28, [[676, 498], [677, 498]]], [2, [[700, 512], [780, 470], [846, 404]], 50], [25, [[852, 396], [860, 430], [861, 430]], 50], [14, [[880, 516], [858, 470], [846, 400]], 46]), way("right", [922, 508], [930, 440], () => go("hall"))]
