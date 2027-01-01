@@ -1,6 +1,6 @@
 # The ending - outline
 
-Built on 1 January 2027 (`js/table.js`, `?scena=tavola`). Different from the text below: Orsola has no surname, she is "Orsola di Torre Verde", as in chapter 2; the table says sorry to her; the bowl goes round with "for those who..."; the bookseller sits at the table and says nothing, because his lines are only the agreed ones.
+Built on 1 January 2027 (`js/table.js`, `?scena=tavola`). Different from the text below: Orsola has no surname, she is "Orsola di Torre Verde", as in chapter 2; the table says sorry to her; the bowl goes round with "for those who..."; the bookseller sits at the table with one line, `t3d`, written on request of the author (1 January 2027), for him to see. Andrea Borruso and Napo are at the table too: Napo says that creativity builds on the past, and that what we know goes on the table like bread (`t3f`, `t3g`).
 
 Working title: IT *Un posto in più* / EN *One more seat*. Marks: [L] legend, [H] fact, [INV] invented.
 

@@ -1,8 +1,8 @@
 # Chapter 2 - The still river / Il fiume fermo
 
-The Fersina has stopped. Jamie and Alice look for who closed the water. Scenes 1,
-2 and 3 are playable; the others are an outline. Code: `js/chapter-2.js` and
-`js/povo.js`, texts in `js/text-chapter-2.js`. [INV] marks what we made up.
+The Fersina has stopped. Jamie and Alice look for who closed the water. All the scenes
+are playable. The files of the chapter are listed in [architecture.md](architecture.md),
+most of the texts are in `js/text-chapter-2.js`. [INV] marks what we made up.
 
 ## Scene 1 - The fish in the pools [INV]
 

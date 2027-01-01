@@ -1,6 +1,6 @@
 # Game design
 
-What the game is today. The story, scene by scene, is in the scripts and outlines of the chapters; the clock and the open threads are in [coherence.md](coherence.md).
+What the game is today. The story, scene by scene, is in the scripts and outlines of the chapters; the code is in [architecture.md](architecture.md); the clock and the open threads are in [coherence.md](coherence.md).
 
 ## Pillars
 
@@ -28,6 +28,7 @@ What the game is today. The story, scene by scene, is in the scripts and outline
 - **The Magnate** ("E.C.", no other name): he sells the water before he has it. He is not a partner of the man in the dark suit. **The plant manager** works for him until she finds out that she is not paid either.
 - **Asterius**, the Minotaur, in the labyrinth: nobody ever asked him his name.
 - **March**: a girl with wet shoes (chapter 4).
+- **Real people**, with their consent or by their own hand: the bookseller, Andrea Borruso, Napo. They say only agreed lines.
 
 ## Structure
 

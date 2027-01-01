@@ -1,28 +1,29 @@
 # Zones
 
-Main zones, in story order:
+The places of the game, in the order of the story. They are real unless marked *invented*.
 
-1. Nova Trento, Brazil — prologue
-2. Trento station — Jamie arrives
-3. Piazza Dante — Dante, Negrelli and Chini monuments, lake
-4. Mirror labyrinth — cistern beneath the Piazza Dante gardens
-5. Piazza Duomo — Fontana del Nettuno, Case Cazuffi-Rella, Torre Civica
-6. Petrified eagle — Piazza Duomo, start of Via Belenzani
-7. Vivane portelle — where food is left to honour the pact
-8. Fersina river and Alice's sensors
-9. Torre Vanga
-10. Castello del Buonconsiglio and Torre Aquila — Cycle of the Months,
-    lost March
-11. Old Adige course and Torre Verde — the ghost river
-12. Monte Calisio — silver mines and canòpe
-13. Piazza Fiera — Disfida dei Ciusi e Gobj, 26 June
-14. UNITN, Mesiano — environmental engineering campus where Alice graduated
-15. Final Ganzega — place still to decide
+| Place | Chapter | What happens |
+|---|---|---|
+| Nova Trento, Brazil | Opening | The grandmother, the bowl, the fountain |
+| Railway station, Piazza Dante, Via Belenzani | 1 | Jamie arrives and follows wet footprints |
+| Piazza Duomo, Eagle Fountain | 1 | The portella (its place here is *invented*), the legend of the eagle |
+| Via Garibaldi, Via San Vigilio, Via Mazzini | 1, 3 | The chase, and the run by night |
+| Piazza Fiera | 1, 3 | The Disfida dei Ciusi e Gobj, the human chain, the free bottles |
+| The Fersina | 1, 2 | The ride, the river that stops, the fish |
+| Mesiano, UNITN | 2 | Alice's lab |
+| Povo, FBK | 2 | MAIA |
+| Ponte Alto, its gorge | 2 | The drops, the Anguana, the hermit |
+| Ponte Cornicchio | 2 | The iron wheel |
+| Below Piazza Dante | 2 | Minos, the labyrinth, the canal, the stone of the pact: *invented* |
+| Old bed of the Adige, Torre Verde, Torre Vanga | 2 | The river was moved in 1854-1858; what is left under the town is *invented* |
+| Doss Trento, seen from above | 2 | The fireworks of San Vigilio |
+| Bookshop "due punti", San Martino | 3 | The book with the answer |
+| Palazzo Fugger Galasso | 3 | The reception and the hundred boxes: *invented* |
+| Castello del Buonconsiglio, Torre Aquila | 4 | The Cycle of the Months, where March is lost |
+| The room behind the door of Torre Verde | 4 | March: *invented* |
+| Cable car and terrace of Sardagna | 4 | The call. The inside of the cabin is *invented* |
+| Piazza Duomo, the last table | Ending | One more seat |
 
-Surrounding and global-map places: Piedicastello, Ponte San Lorenzo,
-Doss Trento, Sardagna cable car, MUSE, Povo, Via Belenzani and the
-Vigiliane stalls.
+Dropped from the first plan: Monte Calisio and its silver mines, a visit to the MUSE.
 
-Reference rule: real places are drawn from reference photographs.
-Piazza Fiera and the petrified eagle still need reference photos before
-their scenes are redrawn.
+Backgrounds are drawn from reference photographs: [image-sources.md](image-sources.md) says which.

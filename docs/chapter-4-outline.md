@@ -1,12 +1,12 @@
 # Chapter 4 - outline
 
-In progress since 31 December 2026: the Castle gave the author permission and prefers to see it published. The pictures of scenes 1, 2 and 4 are asked (`sd-tridentum-torre-aquila`); those of scene 5 need photographs of the cable car.
+Built: the whole chapter is playable since 1 January 2027, and the ending follows it ([chapter-5-outline.md](chapter-5-outline.md)). The Castle gave the author permission and prefers to see it published. The lists "To decide" and "What is needed" below are the history of the work.
 **The room of the Months**: the frescoes are never redrawn. The plate leaves three empty panels, and a script puts there the reproductions of April, May and June (public domain). The corner of March stays bare plaster.
 
 Working title: IT *Il mese che manca* / EN *The missing month*.
 
 Sunday 28 June 2026, the morning after chapter 3. Marks: [L] legend or tradition, [H] history or fact, [INV]
-invented. Sources at the end. Built so far: scene 0 (`js/castle.js`, `?scena=castello`) scenes 1 to 4 (`js/march.js`, `?scena=torre-aquila`, `marzo`, `stanza-marzo`) and scene 5 (`js/sardagna.js`, `?scena=funivia`, `chiamata`). To do: the ending.
+invented. Sources at the end. Built so far: scene 0 (`js/castle.js`, `?scena=castello`) scenes 1 to 4 (`js/march.js`, `?scena=torre-aquila`, `marzo`, `stanza-marzo`) and scene 5 (`js/sardagna.js`, `?scena=funivia`, `chiamata`).
 
 **In one line.** A painting can be lost for ever; a custom comes back if somebody does it again. For three chapters the water called and somebody answered: now it is our turn to call.
 

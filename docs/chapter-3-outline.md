@@ -1,4 +1,6 @@
-# Chapter 3 - outline (proposal, to be approved)
+# Chapter 3 - outline
+
+Built: the whole chapter is playable. What changed from this outline is written under "What we already have".
 
 Working title: IT *Il chicco che manca* / EN *The missing grain*.
 

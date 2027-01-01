@@ -1,79 +1,66 @@
 # SD Tridentum
- 
-An SD Snatcher-like adventure set in present-day Trento, Italy, during the
-Feste Vigiliane.
 
-**Play it in the browser: <https://sdtridentum.it>**
+![Jamie, Alice and the Salvanèl in front of the waterfall of Ponte Alto](docs/assets/social-card.jpg)
 
-Jamie Spring Montibeller, a Brazilian descendant of Trentino emigrants from
-Nova Trento, returns to Trento to restore justice to an ancestor who was
-branded a witch because nobody believed her warnings. Jamie has no powers:
-he must find Alice Thomasi, an environmental engineering graduate who works
-with water data and sensors, and who inherited the gift of listening to the
-waters. With them travels the Salvanèl, a red woodland sprite whom only
-those who honour the old pact can see as he is; everyone else sees a little
-red dog.
+A pixel-art adventure set in Trento, Italy, at the end of June 2026, among real places, legends of Trentino and the Feste Vigiliane. A homage to *SD Snatcher* (1990).
 
-Wet footprints on dry porphyry, false Anguane, hidden Bregostane, a Magnate
-who sells the water before he has it, and a city that still remembers the
-river it was separated from. The message of the game is
-simple: breaking a pact hurts, and things only improve when everyone does
-their part.
+**Play it in the browser, free, on a computer or a phone: <https://sdtridentum.it>**
 
-## Gameplay
+Italian and English. No installation, no account, no cookies, no adverts.
 
-- Top-down SD exploration of real Trento places, drawn from reference photos
-- Moving, interactable characters, keyboard and mouse controls
-- Investigation notebook, puzzles and minigames
-- First-person grid-aiming encounters in the SD Snatcher tradition:
-  unmask and disable, do not kill
-- In-game currency: fiorini delle Vigiliane, earned by helping citizens
-- Travel scenes with no backgrounds, only motion: electric bike, bus line 5
-  and electric car
-- 2.5D presentation: parallax, dynamic light, reflections and a
-  "water Trento" overlay showing the old course of the Adige
+## The story
+
+Jamie Spring Montibeller comes from Nova Trento, Brazil, where people from Trentino emigrated. He wants to give back the good name to an ancestor, Orsola: she listened to the water, and was called a witch. Jamie has no powers: he asks. With him are Alice Thomasi, an environmental engineer who listens to the water with sensors, and the Salvanèl, a sprite in red whom most people take for a small red dog.
+
+Somebody is closing the water, somebody else is selling it before he has it, and the town has forgotten a pact. Breaking a pact hurts, and things improve only when everyone does their part.
+
+**The story can be played to its end**: an opening, four chapters and a last table in Piazza Duomo. See [progress](docs/progress.md) for what is still to do.
+
+## How it plays
+
+- Walk freely through painted places, talk to people, look at things. Nothing can be lost for good, and one can always go back.
+- Small games in the middle of the story: carry a bowl without spilling it, catch the drops that play half a song, hold hands in the human chain, find a way through the mirrors.
+- Clashes in first person, without weapons: a bell, a light, water and a song.
+- A notebook with clues, stories and a guide to Trento. Every part of every note says if it is a **real fact** (with its source), a **legend of Trentino** or **fiction for the game**.
 
 ## Places
 
-Trento station, Piazza Dante and its monuments and lake, the mirror
-labyrinth beneath the gardens, Piazza Duomo and the petrified eagle at the
-start of Via Belenzani, the Vivane portelle, the Fersina sensors, Torre
-Vanga, Castello del Buonconsiglio and Torre Aquila with its lost March,
-the ghost river and Torre Verde, Monte Calisio and its silver mines,
-Piazza Fiera for the Disfida dei Ciusi e Gobj, and the UNITN environmental
-engineering campus in Mesiano.
+Railway station, Piazza Dante, Via Belenzani and the Eagle Fountain, Piazza Duomo, Via Mazzini, Piazza Fiera, the Fersina, Mesiano, Povo, the gorge of Ponte Alto, Ponte Cornicchio, Torre Vanga, Torre Verde, the bookshop in San Martino, Palazzo Fugger Galasso, the Castello del Buonconsiglio with Torre Aquila, the cable car and the terrace of Sardagna. The list, with what is real and what is not, is in [zones](docs/zones.md).
 
-## Technology
+## Run it on your computer
 
-Rust core with a React interface, playable on the web and as a desktop
-application. The repository and the code are written in English.
+There is nothing to build: plain JavaScript on a canvas, no libraries.
 
-## Languages
+```sh
+git clone https://github.com/napo/sd-tridentum.git
+cd sd-tridentum
+python3 -m http.server 8000 -d docs    # then open http://localhost:8000
+node --test tests/*.mjs                # the tests
+```
 
-The game itself is bilingual: the player chooses **Italian** or **English**
-for the interface and the dialogues.
+To open one scene, add `?scena=` to the address, for example `?scena=ponte-alto` or `?scena=tavola`. The saved game is not touched. The names are in the first line of [`docs/js/visit.js`](docs/js/visit.js).
 
-## Status
+## Documents
 
-Concept and prototyping phase: storyboard, comic booklet, character and
-vehicle sprites, a playable Piazza Duomo vertical slice, 2.5D scene tests
-animated travel scenes and the two on-foot routes between Piazza Duomo
-and Piazza Fiera, drawn stage by stage from real photos, exist as
-prototypes: see `prototypes/walk-routes-demo.html`. Also prototyped from
-real photos: the Vivane portelle that open on click
-(`prototypes/vivane-portelle.html`), the bicycle arrival at the Fersina
-following a hand-drawn route (`prototypes/fersina-bike-arrival.html`),
-Alice placing her water sensor (`prototypes/fersina-sensor.html`), the
-Trentino bus route up to the Mesiano university gate, where Alice gets
-off and walks in (`prototypes/mesiano-bus-route.html`), and the Mesiano
-classroom with the water-probe diagram on screen and a professor and
-students to talk to (`prototypes/mesiano-classroom.html`). The full game
-build has not started yet.
+| Document | What it says |
+|---|---|
+| [architecture](docs/architecture.md) | How the code works, and how to add a place, a note or a picture |
+| [game design](docs/game-design.md) | Pillars, rules, characters, structure |
+| [progress](docs/progress.md) | What is playable, what is to do |
+| [coherence](docs/coherence.md) | The clock of the story and the threads that come back |
+| [zones](docs/zones.md) | The places |
+| [legends](docs/legends.md) | The legends, with their sources |
+| [facts to check](docs/facts-to-check.md) | What was verified, and how |
+| [image sources](docs/image-sources.md) | Where every picture comes from |
+| Story (spoilers) | [chapter 1](docs/chapter-1-script.md), [2](docs/chapter-2-script.md), [3](docs/chapter-3-outline.md), [4](docs/chapter-4-outline.md), [the ending](docs/chapter-5-outline.md) |
+
+## Who made it
+
+Story, places and choices by Maurizio Napolitano (Napo). Many drawings were generated with Muse AI, then cut and corrected. The program and the music were written by Claude AI, which also helped with texts and research. Thanks and credits are in the game, in the menu: *The project*, then *Credits*.
+
+Found a mistake, in the game or about Trento? [Open an issue](https://github.com/napo/sd-tridentum/issues).
 
 ## Licences
 
-- Code: GNU Affero General Public License v3 or later
-  (`AGPL-3.0-or-later`), see [LICENSE](LICENSE).
-- Content, including images, sprites, texts and the comic booklet:
-  Creative Commons Attribution 4.0 International (`CC-BY-4.0`),
-  see [LICENSE-CONTENT.md](LICENSE-CONTENT.md).
+- Code: `AGPL-3.0-or-later`, see [LICENSE](LICENSE).
+- Texts and pictures: `CC-BY-4.0`, **with exceptions** (the Castle, the cable car, the 1966 photograph, provisional backgrounds and others), see [LICENSE-CONTENT.md](LICENSE-CONTENT.md).
