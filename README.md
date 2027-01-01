@@ -6,6 +6,8 @@ A pixel-art adventure set in Trento, Italy, at the end of June 2026, among real 
 
 **Play it in the browser, free, on a computer or a phone: <https://sdtridentum.it>**
 
+The story is also told in five comics, in Italian, free to read and print: <https://sdtridentum.it/#fumetti> (files in [docs/comics](docs/comics)).
+
 Italian and English. No installation, no account, no cookies, no adverts.
 
 ## The story

@@ -9,4 +9,4 @@ addEventListener("keydown", e => { if (e.key.toLowerCase() === "q" && !e.repeat 
 for (const k of ["map", "book", "menu", "goal"]) $(k).onclick = () => { const p = k === "goal" ? "help" : k; if (opening >= 0 && k !== "menu") return; if (open && !["map", "book", "menu", "help", "sure"].includes(open)) return; if (!open && (UI.panel || UI.queue.length || UI.choice) && k !== "menu") return; Panel.toggle(p); $(k).blur(); };
 addEventListener("keydown", e => { if (e.key === "Escape" && ["map", "book", "menu", "help", "sure"].includes(open)) Panel.toggle(open); if (e.key.toLowerCase() === "m" && !UI.busy() && !e.ctrlKey && !e.metaKey) Panel.toggle("map"); if (open === "book" && e.key.startsWith("Arrow")) { e.preventDefault(); Book.turn(e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : -1); } });
 addEventListener("pagehide", save);
-if (G.friend) scene.joined("salvanel"); Start.keep(); hud(); if (G.end) panel("end"); else panel("start");
+if (G.friend) scene.joined("salvanel"); Start.keep(); hud(); if (G.end) panel("end"); else panel("start"); if (/^#(fumetti|comics)$/.test(location.hash)) { Pages.from = G.end ? "end" : "start"; panel("comics"); }

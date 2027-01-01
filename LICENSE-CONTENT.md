@@ -88,6 +88,14 @@ a starting photo that is still to be confirmed. They are listed in
 CC-BY-4.0 licence, wherever they appear in this repository and in its history. Do not reuse them. They will be replaced before
 version 1.0.
 
+## Exception: pictures inside the comics
+
+The comics in `docs/comics/` are CC-BY-4.0 like the rest, but they contain pictures that have other terms: the
+provisional backgrounds, the Castle, the cable car and the terrace listed above, and drawings under CC BY-SA. The last page of
+each comic names them. In comic 5, the logo and two covers of the magazine of the MSX Club Tridentum come from
+[msxclubtridentum.it](https://msxclubtridentum.it) (CC BY 4.0); the computer is drawn from photographs of the Philips NMS 8280 on
+Wikimedia Commons by Micha L. Rieser (CC BY) and Soupmeister (CC BY-SA). The names MSX and SD Snatcher belong to their owners.
+
 Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode
 
 Source code in this repository is not covered by this content licence; it

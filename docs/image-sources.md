@@ -410,3 +410,7 @@ Minos, by `prototypes/minos-face.py`:
 - `plates/minos-close` and the head of Minos in `plates/minos`, `dante-night`, `dante-door`, `road/dante`, `dante-monument` and `face-minosse`: drawn by the author with an image generator.
 - `plates/dante-monument`, and the monument in `road/dante`, `dante-night`, `dante-door` (`prototypes/dante-monument.py`): drawn by the author with an image generator from a photograph by [Niccolò Caranti](https://commons.wikimedia.org/wiki/User:Jaqen), file « Monumento a Dante Alighieri (Trento) 08 », Wikimedia Commons, CC BY-SA. These pictures keep the same licence, not CC-BY-4.0. To do: write here the exact page and version of the licence.
 - The colours are those of the bronze already in `plates/minos`. In the pictures of the square the bronze groups lost their brown.
+
+## Comics
+
+`docs/comics/`: five comics made with the pictures of the game; the last page of each one carries its credits. The reading files have smaller pictures; the files `-stampa-a4` are laid out as booklets. Only in comic 5: the logo and the covers of issues 7 and 10 of the magazine of the MSX Club Tridentum, from [msxclubtridentum.it](https://msxclubtridentum.it) (CC BY 4.0), and the computer, drawn by the author with an image generator from `Philips_NMS-8280_total.jpeg` by Micha L. Rieser (CC BY) and `Philips_NMS8280_-_Retrosystems_2010.jpeg` by Soupmeister (CC BY-SA), Wikimedia Commons. To do: the exact versions of these two licences.
