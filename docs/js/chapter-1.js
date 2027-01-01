@@ -430,8 +430,8 @@ for (const n of ["geremia", "eagle", "duomo"]) PLACES[n].also = [...PLACES[n].al
 const EAGLE_TOP = { x: 252, y: 330 }; PLACES.eagle.also.push(P + "eagle-fountain.webp", EAGLE_HEAD, "assets/sprites/chapter-1/nightingale.webp", "assets/sprites/chapter-1/bell.webp", ...["showy", "child", "bird", "veil"].map(n => "assets/sprites/chapter-1/face-" + n + ".webp")); PLACES.duomo.also.push(BIKE, ...RIDE_ART, ...["elia", "alice"].map(n => "assets/sprites/chapter-1/face-" + n + ".webp"), P + "portella-door.webp", DANCE, P + "salvanel-farm.webp", P + "salvanel-jacket.webp", "assets/sprites/chapter-1/salvanel-talk.webp"); PLACES.eagle.also.push("assets/sprites/chapter-1/salvanel-talk.webp", "assets/sprites/chapter-1/eagle-alive.webp", ...["a1", "a2", "a3", "b1", "b2"].map(n => P + "eagle-tale-" + n + ".webp"));
 function go(place, caption, start) {
   const to = PLACES[place], first = place === "duomo" && !G.square;
-  UI.panel = false; scene.go(to, start || to.start, caption && t(caption), () => { G.place = place; if (!G.been.includes(place)) G.been.push(place); if (place === "duomo") G.square = true; hud(); Sound.music(MUSIC[place] || "water"); if (place === "platform") { Sound.train(); setTimeout(() => Sound.chime(), 2600); } }).then(() => {
-    save(); if (first) { bell(); scene.target = { x: 610, y: 470 }; } else if (to.walk && !(start && start.stay) && (!G.square || to.chase)) scene.target = { ...(to.hide < G.hunt ? { x: to.actors.at(-1).stand[0], y: to.actors.at(-1).stand[1] } : to.walk) };
+  UI.panel = false; scene.go(to, start || to.start, caption && t(caption), () => { G.place = place; if (!G.been.includes(place)) G.been.push(place); if (place === "duomo") G.square = true; hud(); Sound.music(MUSIC[place] || "water"); if (place === "platform") { Sound.train(); setTimeout(() => Sound.chime(), 2600); } }).then(done => {
+    if (done === false) return; save(); if (first) { bell(); scene.target = { x: 610, y: 470 }; } else if (to.walk && !(start && start.stay) && (!G.square || to.chase)) scene.target = { ...(to.hide < G.hunt ? { x: to.actors.at(-1).stand[0], y: to.actors.at(-1).stand[1] } : to.walk) };
   });
 }
 let scene = null;

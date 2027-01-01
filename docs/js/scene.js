@@ -8,16 +8,17 @@ class Scene {
     this.player = { ...def.player, dir: "front", step: 0, moving: false }; this.actors = def.actors; this.keys = {}; this.target = null; this.held = false;
     this.time = 0; this.last = 0; this.cam = null; this.camY = 0; this.vw = this.W; this.vh = this.H; this.watch = null; this.barks = []; this.closeup = null; this.full = null; this.images = {}; this.used = {}; this.tints = {};
     this.input(); this.ready = this.preload(!G.opened && def === PLATFORM ? { ...def, actors: [], also: def.first } : def); this.resize(); addEventListener("resize", () => this.resize());
-    const loop = now => { const dt = Math.min(.05, (now - this.last) / 1000 || 0); this.last = now; this.time += dt; this.update(dt); this.draw(); requestAnimationFrame(loop); };
+    const loop = now => { requestAnimationFrame(loop); const dt = Math.min(.05, (now - this.last) / 1000 || 0); this.last = now; this.time += dt; this.update(dt); this.draw(); }; // asked first: one error must not freeze the game
     requestAnimationFrame(loop);
   }
   img(src) { this.used[src] = this.time; if (!this.images[src]) { const i = new Image(); i.src = src; this.images[src] = i; } return G.scarf && src.includes("alice-") ? Bugs.wear(src, this.images[src]) : this.images[src]; }
   // Change place: dark, optional caption, wait for the pictures, light again.
   async go(def, player, caption, ready) {
+    const trip = this.trip = (this.trip || 0) + 1, late = () => trip !== this.trip; // two changes of place together: the last one wins, the first one stops (false)
     const cut = this.cut; this.cut = null; // no dark: a picture that moves is already joining the two places
-    this.moving = true; this.target = null; this.keys = {}; this.held = false; this.barks = []; this.watch = null; if (typeof Sound === "object") Sound.stream(0); const wait = ms => new Promise(ok => setTimeout(ok, ms)), to = async v => { while (this.fade !== v) { this.fade = v ? Math.min(1, this.fade + .08) : Math.max(0, this.fade - .08); await wait(25); } };
+    this.moving = true; this.target = null; this.keys = {}; this.held = false; this.barks = []; this.watch = null; if (typeof Sound === "object") Sound.stream(0); const wait = ms => new Promise(ok => setTimeout(ok, ms)), to = async v => { while (this.fade !== v && !late()) { this.fade = v ? Math.min(1, this.fade + .08) : Math.max(0, this.fade - .08); await wait(25); } };
     if (!cut || cut.dark) await to(1); this.caption = caption || ""; const slow = setTimeout(() => { if (!this.caption) this.caption = G.lang ? "One moment..." : "Un attimo..."; }, 1800); await Promise.all([this.preload(def), wait(cut && !cut.dark ? 0 : caption ? 1900 : 150)]);
-    clearTimeout(slow); this.caption = ""; this.full = null; this.def = def; this.W = def.width || 960; this.actors = def.actors; this.tints = {}; this.player = { dir: "front", step: 0, moving: false, ...player }; if (this.friend) this.joined(this.friend.sprite); this.resize(); if (ready) ready(); if (cut && cut.dark) cut(); /* they are already moving when the light comes back */ await to(0); if (!this.parade) this.moving = false; this.arrived = this.time; this.quiet = 0; this.found = null; if (cut && !cut.dark) { this.closeup = null; cut(); } this.ahead();
+    clearTimeout(slow); if (late()) return false; this.caption = ""; this.full = null; this.def = def; this.W = def.width || 960; this.actors = def.actors; this.tints = {}; this.player = { dir: "front", step: 0, moving: false, ...player }; if (this.friend) this.joined(this.friend.sprite); this.resize(); if (ready) ready(); if (cut && cut.dark) cut(); /* they are already moving when the light comes back */ await to(0); if (late()) return false; if (!this.parade) this.moving = false; this.arrived = this.time; this.quiet = 0; this.found = null; if (cut && !cut.dark) { this.closeup = null; cut(); } this.ahead();
   }
   // While one plays, the pictures of the next three places arrive, one place at a time; those not seen for two minutes are let go. The whole game is 65 MB: a phone must not hold it all.
   async ahead() {
@@ -39,7 +40,11 @@ class Scene {
     let done = 0; const all = [...new Set(list)];
     return Promise.all(all.map(src => this.load(src).then(() => { done++; if (this.ui.progress && !quiet) this.ui.progress(done / all.length); })));
   }
-  load(src) { return new Promise(ok => { const i = this.img(src); if (i.complete && i.naturalWidth) return ok(); i.addEventListener("load", ok, { once: true }); i.addEventListener("error", ok, { once: true }); }); }
+  // One picture. If it failed before (no network for a moment) it is asked again; if it fails now, one goes on without it: waiting for ever would leave the game in the dark.
+  load(src) {
+    this.img(src); let i = this.images[src]; if (i.complete && !i.naturalWidth) { delete this.images[src]; this.img(src); i = this.images[src]; }
+    return new Promise(ok => { if (i.complete && i.naturalWidth) return ok(); i.addEventListener("load", ok, { once: true }); i.addEventListener("error", ok, { once: true }); setTimeout(ok, 20000); });
+  }
   // Sprites are tinted once to belong to the dusk light.
   tint(src, col, row) {
     const id = src + (row === undefined ? "" : "#" + col + row); if (this.tints[id]) return this.tints[id];
@@ -91,7 +96,7 @@ class Scene {
   hit(a, x, y) { if (a.mark && a.use && !a.info && Math.hypot(x - a.mark[0], y - a.mark[1] + 3) < 17) return true; /* the arrow above a thing is the thing */ if (a.box) return x > a.box[0] && x < a.box[2] && y > a.box[1] && y < a.box[3]; const h = a.tall || this.scale(a.y) * (a.size || 1), w = a.wide || h * .7; return Math.abs(x - a.x) < Math.max(30, w / 2 + 8) && y > a.y - Math.max(h, 50) - (a.use ? 30 : 8) && y < a.y + 22; }
   spot(a) { return a.stand || [a.x, a.y]; }
   near() { const p = this.player; let b = null, bd = 1e9; for (const a of this.actors) if (a.use && this.shown(a)) { const [x, y] = this.spot(a), d = Math.hypot(p.x - x, (p.y - y) * 1.5); if (d < (a.reach || 62) && d < bd) { b = a; bd = d; } } return b; }
-  use(a) { if (a.known && a.known()) { this.target = null; this.found = a; this.foundAt = this.time; return; } this.target = null; this.keys = {}; this.held = false; this.player.moving = false; const dx = a.x - this.player.x, dy = a.y - this.player.y; this.player.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? "left" : "right") : (dy < 0 ? "back" : "front"); if (a.face) a.dir = Math.abs(dx) > 14 ? (dx > 0 ? "left" : "right") : "front"; a.use(); }
+  use(a) { if (!a.use) { this.target = null; return; } /* he had something to say when Jamie set off, not any more */ if (a.known && a.known()) { this.target = null; this.found = a; this.foundAt = this.time; return; } this.target = null; this.keys = {}; this.held = false; this.player.moving = false; const dx = a.x - this.player.x, dy = a.y - this.player.y; this.player.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? "left" : "right") : (dy < 0 ? "back" : "front"); if (a.face) a.dir = Math.abs(dx) > 14 ? (dx > 0 ? "left" : "right") : "front"; a.use(); }
   // Keep a point on the ground: outside solid ellipses and inside the walkable strip.
   ground(x, y) {
     for (let n = 0; n < 3; n++) {

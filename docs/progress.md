@@ -22,15 +22,20 @@ Every scene can be opened by itself with `?scena=` (list in `js/visit.js`).
 
 ## To do
 
-1. Play everything from the beginning to the end in one go, chapter 2 above all, and on a real phone with the sound on.
+1. Play on a real phone with the sound on. A program has played the whole story without stopping (see Tests), but it does not hear, and it does not judge.
 2. Replace the backgrounds that come from Google with photographs by the author (list in [image-sources.md](image-sources.md)).
 3. Written permissions: the licence of the Castle for the drawn rooms, Trentino Trasporti, TrentoToday.
 4. The bookseller and Andrea Borruso must see their lines at the last table, `t3d` and `t3e`.
-5. Pictures used only by the old prototype pages, or by nothing, in `docs/assets`: more than 20 MB. The player never downloads them. Ask the author before deleting.
 
 ## Tests
 
-`node --test tests/*.mjs`: the ring of Piazza Fiera, the labels of the notebook.
+- `node --test tests/*.mjs`: the ring of Piazza Fiera, the labels of the notebook.
+- `tests/play-through.py`: plays the whole story by itself, from the start to the credits, on a computer or a phone screen, and says where it stops.
+
+What the first play-through found, and is corrected:
+- walking to a person who in the meantime has nothing more to say stopped the game for good;
+- two changes of place at the same moment (a tap on an exit just before the end of a chapter) left the game in the dark;
+- a picture that failed to arrive once was awaited for ever.
 
 ## Weight and speed
 

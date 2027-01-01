@@ -35,7 +35,8 @@ There is nothing to build: plain JavaScript on a canvas, no libraries.
 git clone https://github.com/napo/sd-tridentum.git
 cd sd-tridentum
 python3 -m http.server 8000 -d docs    # then open http://localhost:8000
-node --test tests/*.mjs                # the tests
+node --test tests/*.mjs                # the quick tests
+python3 tests/play-through.py d        # plays the whole story by itself (needs Playwright, see the file)
 ```
 
 To open one scene, add `?scena=` to the address, for example `?scena=ponte-alto` or `?scena=tavola`. The saved game is not touched. The names are in the first line of [`docs/js/visit.js`](docs/js/visit.js).
