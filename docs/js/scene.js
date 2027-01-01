@@ -11,7 +11,7 @@ class Scene {
     const loop = now => { requestAnimationFrame(loop); const dt = Math.min(.05, (now - this.last) / 1000 || 0); this.last = now; this.time += dt; this.update(dt); this.draw(); }; // asked first: one error must not freeze the game
     requestAnimationFrame(loop);
   }
-  img(src) { this.used[src] = this.time; if (!this.images[src]) { const i = new Image(); i.src = src; this.images[src] = i; } return G.scarf && src.includes("alice-") ? Bugs.wear(src, this.images[src]) : this.images[src]; }
+  img(src) { this.used[src] = this.time; if (!this.images[src]) { const i = new Image(); i.src = src; this.images[src] = i; } return src.includes("alice-") && Bugs.wears() ? Bugs.wear(src, this.images[src]) : this.images[src]; }
   // Change place: dark, optional caption, wait for the pictures, light again.
   async go(def, player, caption, ready) {
     const trip = this.trip = (this.trip || 0) + 1, late = () => trip !== this.trip; // two changes of place together: the last one wins, the first one stops (false)

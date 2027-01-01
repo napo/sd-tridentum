@@ -21,7 +21,7 @@ Piazza Dante (a port) - labyrinth - canal with the boat - old bed of the Adige: 
 
 ## Threads that come back
 
-- The silk scarf of MAIA is part of the story: chapter 2 does not go on without it, and its thread opens the labyrinth. Saves that went past Povo without it get it by themselves.
+- The silk scarf of MAIA is part of the story: chapter 2 does not go on without it, and its thread opens the labyrinth. Saves that went past Povo without it get it by themselves. MAIA opens her drawer to give it. Alice wears it from that moment until she pulls its thread in the labyrinth; after that she has it no more.
 - "First you leave, then you ask": grandmother, portella, stone of Ponte Alto, hermit, lady of Via Mazzini.
 - The false Anguana of chapter 1 is the Bregostana who helps in the labyrinth and under Torre Verde; chapter 4 should use her again at the same door.
 - The bowl with a flower of the lady of the bread: the Bregostana promises to bring it back. [x] In chapter 3 it is back, clean, with a real flower: on the night run through Via Mazzini, and whenever one talks to the lady (`act4.flower`).

@@ -99,8 +99,23 @@ const Bugs = {
   },
   play(then) { this.start(() => { Sound.music("maia"); if (this.how !== "quit") { if (!G.bugs) found(); set({ bugs: true, silk: Math.max(G.silk || 0, this.score) }); } then(this.how); }); },
   // The riddle is solved: MAIA asks for a game. Without her scarf the story does not go on: its silk is the thread of the labyrinth (js/labyrinth.js).
-  // The prize of whoever fills five cocoons: a silk scarf. Jamie gives it to Alice, who wears it from then on.
-  prize(then) { if (G.scarf) return then(); UI.say([["maia", "bgPz1"], ["jamie", "bgPz2"], ["alice", "bgPz3"]], () => { found(); set({ scarf: true }); scene.tints = {}; UI.say([["salvanel", "bgPz4"]], then); }); },
+  // The prize of whoever fills five cocoons: a silk scarf, shut in a drawer of MAIA since 1988. Jamie gives it to Alice, who wears it until she unravels it in the labyrinth.
+  prize(then) { if (G.scarf) return then(); UI.say([["maia", "bgPz1"]], () => this.drawer(() => UI.say([["jamie", "bgPz2"], ["alice", "bgPz3"]], () => { scene.closeup = null; found(); set({ scarf: true }); scene.tints = {}; UI.say([["salvanel", "bgPz4"]], then); }))); },
+  wears: () => G.scarf && !(G.maze && G.maze.thread) && !G.mino && G.ch2 !== "firmato",
+  // The flap of the drawer is the grey panel in the lower half of MAIA's own picture: it falls open on its hinge, and the scarf comes up.
+  FLAP: [107, 147, 69, 38], SILK: ["assets/sprites/chapter-1/maia.webp", "assets/sprites/chapter-2/scarf-maia.webp"],
+  drawer(end) { const t0 = scene.time; UI.panel = true; Sound.stone(); setTimeout(() => Sound.thud(), 900); setTimeout(() => Sound.magic(), 1300); scene.closeup = (x, vw, vh) => this.open(x, vw, vh, scene.time - t0 - .4); setTimeout(() => { UI.panel = false; end(); }, 3200); },
+  open(x, vw, vh, q) {
+    const i = scene.img(this.SILK[0]), f = scene.img(this.SILK[1]), hall = scene.img("assets/plates/fbk-corridor.webp"), T = scene.time, ease = v => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); };
+    x.fillStyle = "#14102a"; x.fillRect(0, 0, vw, vh); if (hall.complete && hall.naturalWidth) { const s = Math.max(vw / 1600, vh / 900) * 1.3; x.globalAlpha = .5; x.drawImage(hall, vw / 2 - 800 * s, vh / 2 - 520 * s, 1600 * s, 900 * s); x.globalAlpha = 1; }
+    if (!i.complete || !i.naturalWidth) return; const k = Math.min(vw * .92, vh * .84) / 240, a = vw / 2 - 128 * k, b = vh * .97 - 236 * k, [u, v, w, h] = this.FLAP, X = a + u * k, Y = b + v * k, W = w * k, H = h * k, c = Math.cos(ease(q / 1.1) * 2.05), up = ease((q - 1.2) / 1.3);
+    x.fillStyle = "rgba(6,4,20,.5)"; x.beginPath(); x.ellipse(a + 126 * k, b + 232 * k, 96 * k, 9 * k, 0, 0, 7); x.fill(); x.imageSmoothingEnabled = false; x.drawImage(i, 240, 0, 240, 240, a, b, 240 * k, 240 * k); if (q <= 0) return;
+    x.fillStyle = "#0a0818"; x.fillRect(X, Y, W, H); x.fillStyle = "#1c1836"; x.fillRect(X + 3 * k, Y + 3 * k, W - 6 * k, H - 6 * k); x.fillStyle = "#2a2450"; x.fillRect(X + 3 * k, Y + H - 9 * k, W - 6 * k, 6 * k); x.strokeStyle = "#141230"; x.lineWidth = 1.5 * k; x.strokeRect(X, Y, W, H);
+    const ok = f.complete && f.naturalWidth, r = ok ? f.naturalHeight / f.naturalWidth : 1; if (ok && !up) { x.save(); x.beginPath(); x.rect(X + 3 * k, Y, W - 6 * k, H - 3 * k); x.clip(); x.drawImage(f, X + W * .14, Y + H * .3, W * .72, W * .72 * r); x.restore(); }
+    // the flap itself: from the front while it still hides the hole, then its inside
+    const fh = H * Math.abs(c); if (c > 0) x.drawImage(i, 240 + u, v, w, h, X, Y + H - fh, W, fh); else { x.fillStyle = "#3b4160"; x.fillRect(X, Y + H, W, fh); x.fillStyle = "#565e84"; x.fillRect(X + 2 * k, Y + H, W - 4 * k, Math.max(0, fh - 2 * k)); x.strokeRect(X, Y + H, W, fh); }
+    if (ok && up) { const z = W * (.72 + up * .78), m = X + W / 2, n = Y + H * .55 - up * 62 * k + Math.sin(T * 2) * k; scene.glow(m, n, z * .75, .6 * up, "255,120,150"); x.drawImage(f, m - z / 2, n - z * r / 2, z, z * r); for (let p = 0; p < 9; p++) { const g = p * .7 + T * .8; x.fillStyle = "rgba(255,230,190," + (.5 + Math.sin(T * 5 + p * 2) * .5).toFixed(2) + ")"; x.fillRect(m + Math.cos(g) * z * .62, n + Math.sin(g) * z * .4, 2 * k, 2 * k); } }
+  },
   // Drawn over Alice: in the pixels of her picture 400 high (the band round the neck, then the ends), and of her large face, 290 x 525.
   SCARF: { front: [107, [[62, 136], [80, 151], [95, 156], [112, 151], [129, 136], [134, 150], [114, 168], [95, 173], [77, 167], [56, 150]], [[92, 166], [80, 197], [95, 203], [101, 172]], [[97, 167], [108, 199], [120, 191], [106, 166]]], back: [88, [[50, 116], [68, 129], [87, 134], [87, 149], [66, 145], [45, 131]]],
     left: [130, [[84, 130], [104, 141], [132, 138], [160, 125], [167, 138], [140, 153], [104, 156], [81, 146]], [[84, 144], [71, 174], [86, 180], [97, 150]], [[90, 146], [95, 178], [108, 172], [101, 148]]], talk: [0, [[78, 322], [102, 345], [140, 358], [176, 346], [204, 318], [236, 326], [214, 362], [180, 390], [140, 399], [98, 386], [66, 352]], [[132, 388], [104, 482], [146, 496], [160, 398]], [[146, 392], [172, 484], [208, 466], [176, 384]]] },
@@ -116,7 +131,7 @@ const Bugs = {
     Object.defineProperties(c, { complete: { value: true }, naturalWidth: { value: W }, naturalHeight: { value: H } }); return this.worn[src] = c;
   },
   face(who) {
-    const plain = "assets/sprites/chapter-1/face-" + who + ".webp"; if (who !== "alice" || !G.scarf || !scene) return plain; if (this.worn.face) return this.worn.face; const i = scene.img("assets/sprites/chapter-1/alice-talk.webp"); if (!(i instanceof HTMLCanvasElement)) return plain;
+    const plain = "assets/sprites/chapter-1/face-" + who + ".webp"; if (who !== "alice" || !this.wears() || !scene) return plain; if (this.worn.face) return this.worn.face; const i = scene.img("assets/sprites/chapter-1/alice-talk.webp"); if (!(i instanceof HTMLCanvasElement)) return plain;
     const c = document.createElement("canvas"); c.width = c.height = 120; c.getContext("2d").drawImage(i, 0, 110, 290, 290, 0, 0, 120, 120); return this.worn.face = c.toDataURL();
   },
   // MAIA cannot go back to sleep with a hungry worm in her program, and her prize is needed later in the story: so the game must be won, but nobody is left behind.
@@ -128,5 +143,5 @@ const Bugs = {
   again() { UI.say([["jamie", "mz"]], () => UI.ask("jamie", "bgAgain", [["bgYes", function go() { Bugs.play(how => { if (how === "win") Bugs.prize(() => {}); if (how === "lost") UI.ask("jamie", "bgLost", [["bgMore", go], ["bgGo", () => {}]]); }); }], ["bgNo", () => {}]])); }
 };
 { const old = NOTES.tales; NOTES.tales = () => [...old(), [G.bugs, "nBugs", [["Smithsonian, il registro con la falena", "https://www.si.edu/object/log-book-computer-bug:nmah_334663"]]], [G.bugs, "nSilk", [["Trentino, La seta, i bachi e i gelsi", "https://www.giornaletrentino.it/cronaca/trento/la-seta-i-bachi-e-i-gelsi-una-lunghissima-storia-1.1034148"], ["FBK, Storia e territorio trentino, i filatoi", "https://storiaterritoriotrentino.fbk.eu/node/109"], ["il Mulo, I cavaleri di Lavis", "https://www.ilmulo.it/2019/04/08/quando-le-filande-riempivano-lavis-e-le-famiglie-coltivavano-i-gelsi-e-i-bachi-da-seta/"], ["Valle dei Laghi, le dormite dei cavaléri", "https://www.sentieridifamiglia.com/copia-di-approfondimento-5"], ["Campane di Pinzolo, Il baco da seta in Trentino", "https://www.campanedipinzolo.it/storia-trentina/"]]]]; }
-PLACES.fbk.also.push(...Bugs.FILES);
+PLACES.fbk.also.push(...Bugs.FILES, ...Bugs.SILK);
 if (past("alto")) G.scarf = true; // whoever went on before the scarf existed, or opens a later scene by link, has it too

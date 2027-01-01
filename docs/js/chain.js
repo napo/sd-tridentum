@@ -84,11 +84,10 @@ const Chain = {
   }
 };
 
-// The Strozzera at the pot, in five pieces that move: body, the arm with the broom, the arm that stirs, two legs. h: her height, without the broom.
+// The Strozzera at the pot: the blonde one, the main one in the story (the author's choice). Her side picture sways, and both her hands move the long paddle. h: her height.
 function stirring(x, px, py, h) {
-  const i = scene.img("assets/sprites/chapter-1/strozzera-parts.webp"); if (!i.complete || !i.naturalWidth) return; const T = scene.time, u = h / 209, a = T * 2.1, bob = -Math.sin(T * 2.4), hx = 26 + Math.cos(a) * 9, hy = 150 + Math.sin(a) * 4;
-  x.fillStyle = "rgba(10,5,30,.4)"; x.beginPath(); x.ellipse(px, py, h * .2, h * .05, 0, 0, 7); x.fill(); x.save(); x.translate(px, py); x.scale(u, u); x.translate(-101, -299); x.imageSmoothingEnabled = true;
-  const part = (k, ox, oy, turn, dy = 0) => { x.save(); x.translate(ox, oy + dy); x.rotate(turn); x.drawImage(i, k * 200, 0, 200, 315, -ox, -oy, 200, 315); x.restore(); };
-  part(3, 88, 205, 0); part(4, 116, 205, 0); x.lineCap = "round"; for (const [c, w] of [["#5b3416", 7], ["#a8713a", 4]]) { x.strokeStyle = c; x.lineWidth = w; x.beginPath(); x.moveTo(hx + 3, hy - 26); x.lineTo(hx - 6 + Math.cos(a) * 5, hy + 88); x.stroke(); }
-  part(1, 126, 142, .1 + Math.sin(T * 1.2) * .04, bob); part(0, 101, 200, Math.cos(a) * .02, bob); part(2, 79, 154, Math.sin(a) * .07, bob); x.restore();
+  const i = scene.img("assets/sprites/people/stro08.webp"); if (!i.complete || !i.naturalWidth) return; const T = scene.time, W = i.naturalWidth / 3, H = i.naturalHeight / 4, k = h / H, a = T * 2.1, lean = Math.cos(a) * .03, bob = Math.sin(T * 2.4) * h * .006, hand = [px - h * .2 + Math.cos(a) * h * .03, py - h * .47 + Math.sin(a) * h * .02];
+  x.fillStyle = "rgba(10,5,30,.4)"; x.beginPath(); x.ellipse(px, py, h * .24, h * .05, 0, 0, 7); x.fill(); x.imageSmoothingEnabled = true;
+  x.save(); x.translate(px, py); x.rotate(lean); x.drawImage(i, 0, H * 2, W, H, -W * k / 2, -H * k + bob, W * k, H * k); x.restore();
+  x.lineCap = "round"; for (const [c, w] of [["#5b3416", .036], ["#a8713a", .02]]) { x.strokeStyle = c; x.lineWidth = w * h; x.beginPath(); x.moveTo(hand[0] + h * .06, hand[1] - h * .16); x.lineTo(hand[0] - h * .12 + Math.cos(a) * h * .04, hand[1] + h * .2); x.stroke(); }
 }
