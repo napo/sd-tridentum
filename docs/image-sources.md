@@ -389,4 +389,4 @@ Changed by the script: the low milk is drawn again inside the mouth of the bowl,
 
 ## Taken away (1 January 2027)
 Approved by the author: 65 old pictures, 30 MB, that the game did not use. They were the first prologue, the first sheets of characters and citizens, the MUSE, the walk back by day (`fiera-duomo`, from Google), the first plates of some places, the first bowl, the first bodies of the chain, the first stall keeper.
-They are still in the history of the repository. Some rows above may name them. `prototype-anguane.html` used part of them and now shows empty spaces. `social-preview.jpg` stays for the links shared long ago.
+They are still in the history of the repository. Some rows above may name them. Then also the old pages and the code that only they used: `prototype-anguane.html`, `walk-duomo-fiera.html`, the pages in `prototypes/`, `src/`, `sprites/walk`. `social-preview.jpg` stays for the links shared long ago.

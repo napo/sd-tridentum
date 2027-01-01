@@ -68,4 +68,4 @@ Everything is in `localStorage`, under keys that start with `sd-tridentum`. Up t
 
 ## Not part of the game
 
-`src/` and the `.html` files in `prototypes/`, `docs/prototype-anguane.html` and `docs/walk-duomo-fiera.html` (with `walk.js` and `route-duomo-fiera.js`) are first experiments, kept for memory.
+`prototypes/*.py` are the scripts that cut and corrected the pictures: the record of what was changed. `docs/chapter-1.html` only sends old links to the game. The first experiments (pages and code of 2026) were taken away on 1 January 2027: they are in the history of the repository.

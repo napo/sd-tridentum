@@ -85,8 +85,7 @@ reuse it, ask the Ecomuseo.
 Some backgrounds were redrawn from Google Street View or Google Maps, or have
 a starting photo that is still to be confirmed. They are listed in
 [docs/image-sources.md](docs/image-sources.md) and are **not** covered by the
-CC-BY-4.0 licence, wherever they appear in this repository, including the
-prototypes that embed them. Do not reuse them. They will be replaced before
+CC-BY-4.0 licence, wherever they appear in this repository and in its history. Do not reuse them. They will be replaced before
 version 1.0.
 
 Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode
