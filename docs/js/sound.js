@@ -36,6 +36,8 @@ const Sound = {
   train() { this.noise(700, 2.4, .16, 0, 120, .7); [0, .16, .5, .66, 1.1, 1.26].forEach(a => this.noise(240, .07, .22, a, 120, 2)); },
   bird() { const f = 2400 + Math.random() * 900; for (let i = 0; i < 3; i++) this.tone(f, .07, .018, i * .11, "sine", f * 1.35); },
   slurp() { [0, .22, .44, .7, .92].forEach(a => this.noise(520, .13, .16, a, 1500, 5)); },
+  // A small tongue in the milk: a wet flick and a drop.
+  lap(n = 0) { this.noise(1500 + n % 3 * 160, .055, .2, 0, 3000, 3); this.tone(430 + n % 2 * 60, .06, .07, .03, "sine", 880); this.noise(700, .05, .1, .075, 300, 2); },
   magic() { [587, 740, 880, 1175, 1480].forEach((f, i) => this.tone(f, .5, .05, i * .07, "sine")); },
   sight(on) { this.tone(on ? 260 : 780, .35, .07, 0, "sine", on ? 1040 : 260); },
   stone() { this.noise(160, .6, .5, 0, 70, .9); this.noise(900, .16, .3, .08, 300, 1.5); this.tone(68, .5, .16, 0, "sine", 38); },

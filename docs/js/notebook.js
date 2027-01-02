@@ -12,7 +12,7 @@ const Book = {
     $("prev").onclick = () => this.turn(-1); $("next").onclick = () => this.turn(1); $("shut").textContent = t("close"); $("shut").onclick = () => panel(null); $("prev").setAttribute("aria-label", t("prevPage")); $("next").setAttribute("aria-label", t("nextPage"));
     let x0 = null, swiped = false; const leaf = $("leaf"); leaf.onpointerdown = e => { x0 = e.clientX; swiped = false; }; leaf.onclick = e => { if (swiped) e.preventDefault(); }; // a swipe that starts on a source does not open it
     leaf.onpointerup = e => { if (x0 !== null && Math.abs(e.clientX - x0) > 45) { swiped = true; this.turn(e.clientX < x0 ? 1 : -1); } x0 = null; };
-    this.show(this.tab, this.tab === "clues" ? 99 : this.page, 0); if (document.fonts && document.fonts.load) document.fonts.load("20px Hand").then(() => { if (open === "book") this.show(this.tab, this.page, 0); }).catch(() => {});
+    this.show(this.tab, this.tab === "clues" ? 99 : this.page, 0);
   },
   // Each part of a note says what it is: real facts, legend of Trentino, fiction for the game (js/truth.js). `cut` = [from, to]: only some sentences, when a note is longer than a page.
   lines([, k, , g]) { return g ? (G.lang ? g.en : g.it).map(s => ["F", s]) : Truth.list(k); },

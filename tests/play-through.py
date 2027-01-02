@@ -14,14 +14,14 @@ JS="""(()=>{const names=['Bowl','Bell','Chain','Unmask','Pull','Dial','Ride','Sc
 return {place:G.place,goal:t(goal())||goal(),aim:a&&a.id,games,ch:UI.choice?[...document.querySelectorAll('#options button')].map(b=>b.textContent):null,q:UI.queue.length,line:UI.queue[0]&&UI.queue[0][1]+'',panel:UI.panel,mov:!!scene.moving,busy:UI.busy(),tgt:!!scene.target,open,opening,cl:!!scene.closeup,full:!!scene.full,chap:CHAPTER_OF(G),ch2:G.ch2,ch4:G.ch4,months:G.months}})()"""
 SOLVE=dict(Bugs="Bugs.leave('win')",Clash="Clash.win()",Dial="Dial.step='back';Dial.mud=0;Dial.typed='7187';Dial.step='keys';Dial.press('5')",Chain="Chain.foes=[];Chain.links.forEach(l=>{l.s=0;l.open=0});Chain.next=1e9;Chain.t=Chain.LAST",Bowl="Bowl.tilt=0;Bowl.t=Bowl.LAST",Bell="Bell.good=true;Bell.r=40;Bell.tries=0;Bell.ring()",Pull="Pull.p=1")
 GEN="(n=>{const g=eval(n);if(!g.listen)return Hands.shut(g,100);g.on=false;g.listen(false);scene.closeup=null;UI.panel=false;if(g.end)g.end(true);else console.log('NOEND '+n)})('%s')"
-REAL=dict(Bus="Bus.mode==='tap'&&Bus.tap(Song.B[Bus.typed.length])",Decode="!Decode.done&&scene.time-Decode.at>.7&&Decode.tap(Song.A[Decode.n])",Minos="Minos.mode==='play'&&(Minos.soul().n?(Minos.p=Minos.soul().n,Minos.wait=1):(Minos.idle=5.9))",Maze="Maze.mode==='pick'&&Maze.go(Maze.flow(G.maze.at))",Hill="Hill.fast=8",Choir="Choir.mode==='you'&&Choir.tap(Song.C[Choir.i])")
+REAL=dict(Unmask="Unmask.cue&&!Unmask.out&&Unmask.use(Unmask.TOOLS.indexOf(Unmask.cue))",Bus="Bus.mode==='tap'&&Bus.tap(Song.B[Bus.typed.length])",Decode="!Decode.done&&scene.time-Decode.at>.7&&Decode.tap(Song.A[Decode.n])",Minos="Minos.mode==='play'&&(Minos.soul().n?(Minos.p=Minos.soul().n,Minos.wait=1):(Minos.idle=5.9))",Maze="Maze.mode==='pick'&&Maze.go(Maze.flow(G.maze.at))",Hill="Hill.fast=8",Choir="Choir.mode==='you'&&Choir.tap(Song.C[Choir.i])")
 async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(executable_path=os.environ.get('CHROME','/usr/bin/google-chrome'),args=['--no-sandbox','--mute-audio']);c=await b.new_context(viewport=dict(width=V[0],height=V[1]));pg=await c.new_page();bad=[];t0=time.time();ev=pg.evaluate
     say=lambda *a:print(int(time.time()-t0),*a,flush=True)
     pg.on('pageerror',lambda e:(bad.append(str(e)[:200]),say('ERRORE',str(e)[:300],(e.stack or '')[:300].replace('\n',' '))));pg.on('response',lambda r:r.status>399 and (bad.append(r.url),say('404',r.url)));pg.on('console',lambda m:'NOEND' in m.text and say(m.text))
     if ST: await c.add_init_script("if(!sessionStorage.w){sessionStorage.w=1;const s=%s;for(const k in s)localStorage.setItem(k,s[k])}"%open(ST).read())
-    await pg.goto('http://127.0.0.1:8123/');await pg.wait_for_selector('#panel button');await pg.wait_for_timeout(500);await pg.click('#panel button')
+    await pg.goto('http://127.0.0.1:8123/');await pg.wait_for_selector('#panel button');await pg.wait_for_timeout(500);await ev("document.querySelector('#panel button').click()")
     await ev("(()=>{const u=scene.update;scene.update=function(dt){for(let i=0;i<3;i++)u.call(this,dt)}})()")
     last=None;since=time.time();gs={};picks={};chap=None;held=False;nshot=0
     while time.time()-t0<MAX:
@@ -37,7 +37,7 @@ async def main():
       if s['open']=='end':
         B=await ev("[...document.querySelectorAll('#panel button')].map(b=>b.textContent)");await pg.screenshot(path=f'{OUT}/fine{nshot}.png');nshot+=1;say('PANNELLO',B)
         if (s['ch4'] or 0)>=9: say('FINE DEL GIOCO',bad);break
-        await pg.click('#panel button');await pg.wait_for_timeout(900);since=time.time();continue
+        await ev("document.querySelector('#panel button').click()");await pg.wait_for_timeout(900);since=time.time();continue
       if s['open']: await ev("panel(null);0")
       if held and (s['q'] or s['ch']): await pg.keyboard.up(held);held=False
       if s['q'] and not s['ch']: await ev("UI.shown=UI.text.length;UI.advance();0");await pg.wait_for_timeout(60);continue

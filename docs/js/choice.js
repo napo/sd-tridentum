@@ -9,8 +9,9 @@ const act6 = {
   },
   // Back in the square: she takes it from under her cloak and hands it over. Only then one looks at it.
   gift: 0,
-  pass() {
-    scene.full = null; const b = scene.actors.find(a => a.id === "brego"), p = scene.player; if (b) p.dir = b.x > p.x ? "right" : "left"; act6.gift = 0;
+  pass() { scene.full = null; act6.near(() => { UI.panel = false; act6.hand(); }); },
+  hand() {
+    const b = scene.actors.find(a => a.id === "brego"), p = scene.player; if (b) p.dir = b.x > p.x ? "right" : "left"; act6.gift = 0;
     UI.say([["brego", "bs9"], ["jamie", "bs9b"]], () => { act6.gift = scene.time; act6.given = false; Sound.noise(1800, .3, .2, 0, 700, 1); UI.say([["brego", "bs9c"]], () => { act6.given = scene.time; UI.panel = true; Sound.page(); setTimeout(() => { Sound.thud(); }, 1000); setTimeout(() => { UI.panel = false; act6.gift = 0; act6.sensor(); }, 1700); }); });
   },
   over(x, s) {
@@ -19,7 +20,29 @@ const act6 = {
   },
   sensor() { scene.full = null; scene.closeup = act6.draw; Sound.thud(); UI.say([["jamie", "bs10"], ["salvanel", "bs11"], ["jamie", "bs12"], ["brego", "bs13"]], () => { scene.closeup = null; found(); set({ told: true }); UI.say([["strozzera", "bs14"], ["ciuso", "bs15"], ["gobj", "bs16"]], act6.ask); }); },
   ask() { UI.ask("jamie", "bs17", [["chGive", act6.give], ["chRun", act6.run]]); },
-  give() { UI.say([["jamie", "gv1"], ["brego", "gv2"], ["jamie", "gv3"], ["brego", "gv4"], ["strozzera", "gv5"]], () => { set({ choice: "bread" }); act6.end(); }); },
+  // Jamie goes and stands in front of her, near enough to touch her.
+  near(then) { const b = scene.actors.find(a => a.id === "brego"), p = scene.player, f = scene.friend; if (!b) return then(); UI.panel = true; scene.target = null; const tx = b.x - scene.scale(b.y) * .62, ty = b.y + 4; if (f) { f.dir = "right"; } Stairs.walk([[p.x, p.y, scene.scale(p.y)], [tx, ty, scene.scale(ty)]], 110, null, () => { Stairs.settle(); p.x = tx; p.y = ty; p.dir = "right"; b.dir = "left"; if (f) { f.x = tx - scene.scale(ty) * .75; f.y = ty + 8; f.dir = "right"; } then(); }); },
+  // Seen from close by, the two of them alone: he holds the plate out, she takes it in her hands, sniffs, and eats it in four bites.
+  food: 0, meal(then) {
+    act6.food = scene.time; UI.panel = true; scene.closeup = act6.feast; setTimeout(() => Sound.page(), 1100); [2900, 3500, 4100, 4700].forEach((ms, n) => setTimeout(() => { Sound.noise(900 - n * 90, .12, .25, 0, 300, 2); Sound.noise(1900, .05, .12, .1, 900, 2); Sound.noise(700, .1, .14, .2, 260, 2); }, ms)); setTimeout(() => Sound.found(), 5200);
+    setTimeout(() => { act6.food = 0; scene.closeup = null; UI.panel = false; then(); }, 6300);
+  },
+  feast(x, vw, vh) {
+    const tall = vh > vw, T = scene.time, q = T - act6.food, ease = v => { const k = Math.max(0, Math.min(1, v)); return k * k * (3 - 2 * k); }, z = Math.max(tall ? 2 : 1.9, vw / 940, vh / 402), w = vw / z, h = vh / z;
+    Ring.view(x, [Math.max(0, Math.min(960 - w, 690 - w / 2)), 540 - h, w, h], 0, 0, vw, vh, false); x.fillStyle = "rgba(34,18,66,.34)"; x.fillRect(0, 0, vw, vh);
+    const H = tall ? Math.min(vh * .36, vw * .74) : Math.min(vh * .62, 360), B = H * .84, foot = tall ? vh * .74 : vh * .93, gap = H * (.66 - .12 * ease(q / .9)), jx = vw / 2 - gap / 2, bx = vw / 2 + gap / 2, e = ease((q - 1.1) / .9), bites = q < 2.9 ? 0 : Math.min(4, Math.floor((q - 2.9) / .6) + 1), chew = q > 2.9 && q < 5.3 ? Math.abs(Math.sin((q - 2.9) * 5.2)) : 0, joy = q > 5.2 ? Math.abs(Math.sin((q - 5.2) * 6)) * H * .05 : 0;
+    scene.glow(vw / 2, foot - H * .5, H * .8, .42, "255,190,110"); const man = (who, dir, px, hh, step, up = 0) => { const i = scene.sprite(who, dir, step); if (!i) return; const ww = hh * i.width / i.height; x.fillStyle = "rgba(10,5,30,.45)"; x.beginPath(); x.ellipse(px, foot, hh * .2, hh * .04, 0, 0, 7); x.fill(); x.imageSmoothingEnabled = false; x.drawImage(i, px - ww / 2, foot - hh - up, ww, hh); };
+    man("jamie", "right", jx, H, q < .9 ? Math.floor(T * 6) : 0); man("brego", "left", bx, B, 0, joy + chew * H * .008);
+    const X0 = jx + H * .17, Y0 = foot - H * .44, X1 = bx - B * .17, Y1 = foot - B * (.43 + .1 * ease((q - 2.2) / .6)) - chew * H * .02, X = X0 + (X1 - X0) * e, Y = Y0 + (Y1 - Y0) * e - Math.sin(e * Math.PI) * H * .03 - joy, i = scene.img("assets/sprites/chapter-1/portion.webp"), pw = H * .3, left = 1 - bites * .25;
+    const hand = (px, py, a, col, dark) => { x.save(); x.translate(px, py); x.rotate(a); x.fillStyle = dark; x.beginPath(); x.ellipse(0, 0, H * .034, H * .026, 0, 0, 7); x.fill(); x.fillStyle = col; x.beginPath(); x.ellipse(0, 0, H * .026, H * .019, 0, 0, 7); x.fill(); x.restore(); };
+    if (i.complete && i.naturalWidth) { const ph = pw * i.naturalHeight / i.naturalWidth; x.imageSmoothingEnabled = true; if (left > 0) x.drawImage(i, 0, 0, i.naturalWidth * left, i.naturalHeight, X - pw / 2, Y - ph / 2, pw * left, ph); if (e < 1) hand(X0 + (X - X0) * (e < .5 ? 1 : 1 - (e - .5) * 2) - pw * .42, Y0 + ph * .2, .2, "#f3b083", "#3a1d18"); if (e > .35 && left > 0) hand(X + pw * (left - .5) * .8 + (1 - Math.min(1, (e - .35) * 3)) * H * .06, Y + ph * .26, -.2, "#a8632c", "#3a1d10");
+      if (q < 3.4) for (let n = 0; n < 4; n++) { const u = (T * .7 + n / 4) % 1; x.globalAlpha = (1 - u) * .55; x.strokeStyle = "#fff"; x.lineWidth = 2.5; x.lineCap = "round"; x.beginPath(); x.moveTo(X + (n - 1.5) * pw * .2, Y - ph * .4 - u * H * .14); x.quadraticCurveTo(X + (n - 1.5) * pw * .2 + 5, Y - ph * .4 - u * H * .14 - 6, X + (n - 1.5) * pw * .2, Y - ph * .4 - u * H * .14 - 12); x.stroke(); } x.globalAlpha = 1; }
+    if (q > 2.9 && q < 5.4) for (let n = 0; n < 7; n++) { const u = (q * 1.7 + n * .143) % 1; x.globalAlpha = 1 - u; x.fillStyle = n % 2 ? "#f2b632" : "#ffe08a"; const s = H * .014; x.fillRect(X1 + Math.cos(n * 2.1) * H * .09 * u, Y1 - H * .03 + u * u * H * .22, s, s); } x.globalAlpha = 1;
+    if (q > 2.9 && q < 5.2) { x.font = "800 " + Math.round(H * .085) + "px system-ui, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.lineJoin = "round"; x.lineWidth = 6; x.strokeStyle = "#221836"; const s = t(["GNAM!", "YUM!"]), sx = bx + B * .1 + (bites % 2 ? 0 : B * .1), sy = foot - B * 1.08 - chew * 4; x.strokeText(s, sx, sy); x.fillStyle = "#ffe08a"; x.fillText(s, sx, sy); }
+    if (joy || q > 5.2) for (let n = 0; n < 5; n++) { const u = (T * .9 + n / 5) % 1; x.globalAlpha = 1 - u; x.fillStyle = "#ffd76a"; x.font = "700 " + Math.round(H * .07) + "px system-ui, sans-serif"; x.textAlign = "center"; x.fillText("✦", bx + Math.cos(n * 2.5) * B * .3, foot - B * (.9 + u * .3)); } x.globalAlpha = 1;
+  },
+  give() { act6.near(() => { UI.panel = false; UI.say([["jamie", "gv1"]], () => act6.meal(act6.thanks)); }); },
+  thanks() { UI.say([["brego", "gv2"], ["jamie", "gv3"], ["brego", "gv4"], ["strozzera", "gv5"]], () => { set({ choice: "bread" }); act6.end(); }); },
   run() { UI.say([["jamie", "lg1"], ["gobj", "lg2"], ["brego", "lg3"], ["jamie", "lg4"]], () => { UI.panel = true; set({ choice: "run" }); runner.sprite = "brego"; runner.size = .74; scene.watch = runner; runner.run([[720, 438], [850, 436], [985, 446]], () => { runner.sprite = "veiled"; runner.size = .55; scene.watch = null; UI.panel = false; UI.say([["salvanel", "lg5"]], act6.end); }); }); },
   end() { found(); Sound.music("square"); UI.say([["jamie", "bs18"]], () => hud()); }, // and he calls: js/ride.js
   // The sensor in Jamie's hands: as big as a lunch box. The label is shown larger, beside it; the writing is real text, so it stays sharp.

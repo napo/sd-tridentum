@@ -16,7 +16,7 @@ Object.assign(Sound, {
   after(Bell, "update", function (b) { const on = r => Math.abs(r - 30) < 11; if (this.on && on(this.r) && !on(b.r)) Sound.tone(1320, .06, .05, 0, "sine"); }); after(Bell, "ring", function (b) { if (this.hits > b.hits) { Sound.bell && Sound.tone(1568, 1.1, .07, 0, "sine"); if (this.hits === 3) Sound.win(); } });
   after(Chain, "pull", function (b, k) { if (this.foes.some(f => f.k === k && f.st === 1)) Sound.noise(420, .12, .2, 0, 210, 2); });
   after(Pull, "update", function (b) { if (this.say === "tfGood" && b.say !== "tfGood") Sound.noise(520, .3, .2, 0, 820, 1.2); if (this.out && !b.out) Sound.crowd(); });
-  after(Unmask, "use", function (b) { if (this.miss > b.miss) setTimeout(() => Sound.laugh(), 160); else if (Object.keys(this.done).length === 3) setTimeout(() => Sound.growl(), 900); });
+  after(Unmask, "use", function (b) { if (this.miss > b.miss) setTimeout(() => Sound.laugh(), 160); else if (this.got === this.NEED) setTimeout(() => Sound.growl(), 900); });
   after(Solder, "update", function (b) { if (this.hold && (this.fry = (this.fry || 0) - 1) < 0) { this.fry = 16; Sound.noise(4800, .32, .1 + this.heat * .12, 0, 3000, .8); } }); after(Solder, "release", function (b) { if (this.done > b.done) Sound.sizzle(); });
   after(Wheel, "update", function (b) { if (this.clank > b.clank && this.clank % 2) Sound.creak(); if (this.full && !b.full) { Sound.slab(); setTimeout(() => Sound.splash(), 1300); } });
   after(Shelf, "back", () => Sound.tone(330, .3, .06, .1, "triangle", 247)); after(Shelf, "take", function (b) { if (this.won && !b.won) Sound.once(); });
