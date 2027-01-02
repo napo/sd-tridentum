@@ -72,7 +72,7 @@ class Scene {
       if (this.moving) return; if (this.ui.busy()) return this.ui.advance();
       const [x, y] = at(e); let a = this.actors.filter(a => this.shown(a) && a.use && this.hit(a, x, y)).sort((p, q) => (q.first && q.first() ? 1 : 0) - (p.first && p.first() ? 1 : 0) || (p.info ? 1 : 0) - (q.info ? 1 : 0) || (p.info ? area(p) - area(q) : q.y - p.y))[0]; // of two notes the smaller wins: a detail on a palace
       if (e.pointerType === "touch" && a && a.info && this.found !== a) { this.found = a; this.foundAt = this.time; a = null; } // no hover on a phone: the first tap finds the sign, the second reads it
-      const arrow = this.actors.find(q => q.auto && this.shown(q) && Math.hypot(...(this.lost() ? this.markAt(q) : q.mark || this.markAt(q)).map((v, i) => v - [x, y][i])) < 26); if (arrow) a = arrow; // the arrows can be tapped, also at the edge of the screen
+      const arrow = (this.ways().filter(w => Math.hypot(w.x - x, w.y - y) < 32).sort((p, q) => Math.hypot(p.x - x, p.y - y) - Math.hypot(q.x - x, q.y - y))[0] || {}).a; if (arrow) a = arrow; // the arrows can be tapped, also at the edge of the screen
       const exit = q => q.auto || q.exit, onMark = a && a.mark && Math.hypot(x - a.mark[0], y - a.mark[1] + 3) < 20;
       if (!a || a.info || exit(a) && !arrow && !onMark) { const who = this.passer(x, y), p = this.player; if (who) { who.chat(); const d = who.x - p.x, near = Math.hypot(d, who.y - p.y) < 130 || this.actors.some(q => exit(q) && this.shown(q) && Math.hypot(this.spot(q)[0] - who.x, this.spot(q)[1] - who.y) < 110); /* whoever stands on a way out is a person, not the way out */ if (near) { this.target = null; p.dir = d < 0 ? "left" : "right"; } else this.target = { x: who.x - Math.sign(d) * 58, y: who.y + 4 }; return; } } // they stop and answer, and Jamie goes near them
       if (a && a.known && a.known()) { this.found = a; this.foundAt = this.time; if (a.far || a.info) return; } // already read: only its name
@@ -182,9 +182,9 @@ class Scene {
     if (this.def.behind && !this.parade && this.def.behind(this.player)) { x.globalAlpha = .4; this.body(this.player, Crock.hero(), this.scale(this.player.y)); x.globalAlpha = 1; } // still visible behind the fountain
     if (this.target && !this.target.actor && !this.held && this.target.goal) { x.strokeStyle = "#ffd96a"; x.lineWidth = 2; x.beginPath(); x.ellipse(...this.target.goal, 10, 4, 0, 0, 7); x.stroke(); }
     if (!this.ui.busy() && this.time - this.arrived < 4) { const p = this.player, y = p.y - this.scale(p.y) - 14 + Math.sin(this.time * 6) * 2; x.fillStyle = "#7fe0b0"; x.strokeStyle = "#14102a"; x.lineWidth = 2; x.beginPath(); x.moveTo(p.x - 7, y - 8); x.lineTo(p.x + 7, y - 8); x.lineTo(p.x, y + 3); x.closePath(); x.fill(); x.stroke(); } // here is Jamie
-    if (!this.ui.busy()) { const n = this.near(); const h = this.over(), goal = this.lost() && this.aim && this.aim(); if (goal && goal !== n && !goal.auto) this.mark(goal); if (n) this.mark(n); for (const a of this.actors) if (a.auto && a !== n && this.shown(a) && (this.lost() || a === h || (a.sign && Math.hypot(this.player.x - a.mark[0], this.player.y - a.stand[1]) < 170))) this.mark(a); // two passages of the square are shown as soon as Jamie is near
+    if (!this.ui.busy()) { const ways = this.ways(), n = this.near(), h = this.over(), goal = this.lost() && this.aim && this.aim(); if (goal && goal !== n && !goal.auto) this.mark(goal); if (n && !ways.some(w => w.a === n)) this.mark(n);
       if (this.found && this.time - this.foundAt > 5) this.found = null; const below = this.actors.filter(a => a.info && Math.abs(a.mark[0] - this.player.x) < 34).sort((a, b) => Math.abs(a.mark[0] - this.player.x) - Math.abs(b.mark[0] - this.player.x))[0]; // Jamie walks under it
-      for (const a of new Set([h && !h.auto ? h : null, this.found, below])) if (a) this.badge(a); this.c.style.cursor = h || this.pointer && this.passer(...this.toWorld(this.pointer)) ? "pointer" : "";  for (const b of this.barks) if (this.shown(b.a)) this.balloon(b.a, String(b.text)); }
+      for (const a of new Set([h && !h.auto ? h : null, this.found, below])) if (a) this.badge(a); this.c.style.cursor = h || this.pointer && this.passer(...this.toWorld(this.pointer)) ? "pointer" : "";  for (const b of this.barks) if (this.shown(b.a)) this.balloon(b.a, String(b.text)); for (const w of ways) this.arrow(w, goal === w.a); } // the ways out go over everything: people, balloons
   }
   draw() {
     const x = this.x, bg = this.img(this.def.plate); x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = "#120e24"; x.fillRect(0, 0, this.c.width, this.c.height);
@@ -210,10 +210,31 @@ class Scene {
   }
   top(a) { return a.y - (a.tall || this.scale(a.y) * (a.size || 1)); }
   markAt(a) { const m = a.mark || [a.x, this.top(a) - 16]; return [Math.max(this.cam + 16, Math.min(this.cam + this.vw - 16, m[0])), Math.max(this.camY + 74, m[1])]; }
+  // The ways out to show now, and where. On a narrow screen always, also those out of view, at the edge; on a wide one when Jamie is near,
+  // when the pointer passes over them, or after a while in the same place. Two arrows never cover each other.
+  ways() {
+    if (this.ui.busy() || this.moving) return []; const tall = this.vw < 420, h = this.pointer && this.over(), p = this.player, out = [];
+    for (const a of this.actors) {
+      if (!(a.auto || a.exit) || !a.mark || !this.shown(a)) continue; const inside = a.mark[0] > this.cam + 8 && a.mark[0] < this.cam + this.vw - 8; if (a.exit && !a.auto && !(inside && (tall || this.near() === a))) continue;
+      if (!tall && !this.lost() && a !== h && Math.hypot(p.x - a.mark[0], p.y - this.spot(a)[1]) > 190) continue;
+      const x = Math.max(this.cam + 24, Math.min(this.cam + this.vw - 24, a.mark[0])), side = inside ? a.point : a.mark[0] < this.cam + 8 ? "left" : "right"; let y = Math.max(this.camY + 82, Math.min(this.camY + this.vh - 34, a.mark[1])); while (out.some(o => Math.abs(o.x - x) < 42 && Math.abs(o.y - y) < 42)) y += 44; out.push({ a, x, y, side: side && side !== "down" ? side : this.spot(a)[1] < 470 ? "up" : "down" }); // far away: that is the way one walks
+    }
+    return out;
+  }
+  // A chubby pixel arrow with two eyes, looking where it points. It hops; when somebody is lost, the right one also glows.
+  arrow(w, here) {
+    const x = this.x, T = this.time, [u, v] = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] }[w.side], hop = Math.abs(Math.sin(T * 3.4)) * 5, shut = (T + w.a.mark[0]) % 3.7 < .13, key = w.side + shut, all = this.arrows = this.arrows || {}; let c = all[key];
+    if (!c) {
+      c = all[key] = document.createElement("canvas"); c.width = c.height = 24; const g = c.getContext("2d"), on = (a, b) => { const q = u ? a * u : b * v, k = u ? Math.abs(b + .5) : Math.abs(a + .5); return q > 8 ? false : q >= -1 ? k < 9.5 - q : q > -9 && k < 5; }; // q along the way it points, k across
+      for (let b = -12; b < 12; b++) for (let a = -12; a < 12; a++) { const edge = on(a - 1, b) || on(a + 1, b) || on(a, b - 1) || on(a, b + 1) || on(a, b - 2); if (on(a, b)) { g.fillStyle = !on(a, b - 1) ? "#fff0a8" : !on(a, b + 1) ? "#e8912a" : "#ffcb3d"; g.fillRect(a + 12, b + 12, 1, 1); } else if (edge) { g.fillStyle = "#221836"; g.fillRect(a + 12, b + 12, 1, 1); } }
+      const ex = 12 + (u ? u * 1 : 0), ey = 11 + (v > 0 ? 0 : v < 0 ? 1 : -1); for (const s of [-3, 2]) { g.fillStyle = "#221836"; if (shut) g.fillRect(ex + s - 1, ey + 1, 3, 1); else { g.fillRect(ex + s - 1, ey - 1, 3, 4); g.fillStyle = "#fff"; g.fillRect(ex + s - 1 + (u > 0 ? 1 : 0), ey - 1, 2, 2); } }
+    }
+    if (here) this.glow(w.x, w.y, 44 + Math.sin(T * 5) * 7, .8, "255,214,110"); else this.glow(w.x, w.y, 30, .45, "255,225,150"); const z = here ? 46 : 40; x.imageSmoothingEnabled = false; x.drawImage(c, w.x - z / 2 + u * (hop - 3), w.y - z / 2 + v * (hop - 3), z, z); x.imageSmoothingEnabled = true;
+  }
   mark(a) {
     if (a.known && a.known()) return this.badge(a);
     const x = this.x, b = Math.sin(this.time * 5) * 2, [px, py] = this.markAt(a);
-    x.save(); x.translate(px, py); x.rotate(a.point === "left" ? Math.PI / 2 : a.point === "right" ? -Math.PI / 2 : 0); x.translate(0, b); const s = a.auto ? 1.5 : 1; x.scale(s, s);
+    x.save(); x.translate(px, py); x.rotate(a.point === "left" ? Math.PI / 2 : a.point === "right" ? -Math.PI / 2 : 0); x.translate(0, b); x.scale(1.35, 1.35);
     x.fillStyle = "#f4c542"; x.strokeStyle = "#221836"; x.lineWidth = 2; x.beginPath(); x.moveTo(-9, -9); x.lineTo(9, -9); x.lineTo(0, 4); x.closePath(); x.fill(); x.stroke(); x.restore();
   }
   // Small "i": something to know about this place.
